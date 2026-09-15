@@ -2,11 +2,13 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../core/error/exception.dart';
 import '../../../../core/network_info/network_info.dart';
+import '../../../logging/domain/usecases/logging.dart';
 import '../../../settings/domain/usecases/settings.dart';
 import '../../domain/entities/push_status.dart';
 
@@ -75,12 +77,14 @@ class PushDataSourceImpl implements PushDataSource {
   final FirebaseMessaging messaging;
   final NetworkInfo networkInfo;
   final Settings settings;
+  final Logging logging;
 
   PushDataSourceImpl({
     required this.client,
     required this.messaging,
     required this.networkInfo,
     required this.settings,
+    required this.logging,
   });
 
   @override
@@ -159,9 +163,28 @@ class PushDataSourceImpl implements PushDataSource {
 
   @override
   Future<bool> requestPermission() async {
-    final notificationSettings = await messaging.requestPermission();
-    return notificationSettings.authorizationStatus == AuthorizationStatus.authorized ||
-        notificationSettings.authorizationStatus == AuthorizationStatus.provisional;
+    try {
+      final notificationSettings = await messaging.requestPermission();
+      return notificationSettings.authorizationStatus == AuthorizationStatus.authorized ||
+          notificationSettings.authorizationStatus == AuthorizationStatus.provisional;
+    } catch (e) {
+      // iOS can answer with an error instead of a decision. Treated as a denial so it neither skips
+      // launch setup nor revokes consent, and recorded with the current permission status because the
+      // cause is unknown and the status shows whether the device can still receive notifications.
+      final stack = StackTrace.current;
+      final status = await messaging.getNotificationSettings().then(
+        (settings) => settings.authorizationStatus.name,
+        onError: (Object _) => 'unavailable',
+      );
+      logging.warning('Notifications :: Unable to request notification permission, status is $status [$e]');
+      FirebaseCrashlytics.instance.recordError(
+        e,
+        stack,
+        reason: 'requesting notification permission (status: $status)',
+        fatal: false,
+      );
+      return false;
+    }
   }
 
   @override

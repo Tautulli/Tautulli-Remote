@@ -564,6 +564,7 @@ Future<void> init() async {
       messaging: sl(),
       networkInfo: sl(),
       settings: sl(),
+      logging: sl(),
     ),
   );
 

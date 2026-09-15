@@ -73,7 +73,7 @@ class TautulliRemoteState extends State<TautulliRemote> {
     // Nothing is requested until the user has accepted the data privacy notice,
     // which is what the wizard and the privacy page ask for.
     if (di.sl<Settings>().getNotificationsConsented()) {
-      await messaging.requestPermission();
+      await di.sl<Push>().requestPermission();
       await messaging.setAutoInitEnabled(true);
     }
 
