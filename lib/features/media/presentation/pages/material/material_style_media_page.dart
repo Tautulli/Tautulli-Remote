@@ -1,9 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../dependency_injection.dart' as di;
+import '../../../../../translations/locale_keys.g.dart';
 import '../../../../history/presentation/bloc/individual_history_bloc.dart';
 import '../../../../logging/domain/usecases/logging.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
@@ -91,6 +95,16 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
     final mediaType = widget.media.mediaType;
     if (ratingKey == null || mediaType == null) {
       di.sl<Logging>().error('Media :: Cannot load media page — ratingKey or mediaType is null for media ${widget.media.title}');
+      // Kept visible now that it no longer crashes. The details go in the message rather than `reason`,
+      // which the plugin stores as a custom key that sticks to every later report in the session.
+      // live and ancestryDisabled narrow down which screen opened the page.
+      FirebaseCrashlytics.instance.recordError(
+        'Media page opened without a ratingKey or mediaType (ratingKey ${ratingKey == null ? 'null' : 'set'}, '
+        'mediaType ${mediaType?.name ?? 'null'}, live ${widget.media.live}, '
+        'ancestryDisabled ${widget.disableAncestryNavigation})',
+        StackTrace.current,
+        fatal: false,
+      );
       return;
     }
 
@@ -128,6 +142,20 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
 
   @override
   Widget build(BuildContext context) {
+    context.locale; // Re-run translations in place on a language change.
+    // Every per-type page below force-unwraps both, and initState has already skipped fetching.
+    if (widget.media.ratingKey == null || widget.media.mediaType == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text(LocaleKeys.error_title).tr(),
+        ),
+        body: MaterialStyleStatusPage(
+          message: LocaleKeys.error_message_invalid_params.tr(),
+          suggestion: LocaleKeys.error_suggestion_generic.tr(),
+        ),
+      );
+    }
+
     switch (widget.media.mediaType) {
       case MediaType.album:
         return MaterialStyleAlbumMediaPage(
