@@ -64,8 +64,6 @@ class FailureHelper {
         return InvalidApiKeyFailure();
       case InvalidHeaderException _:
         return InvalidHeaderFailure();
-      // case HandshakeException _:
-      //   return TlsFailure();
       // case JsonDecodeException _:
       //   return JsonDecodeFailure();
       case ServerException _:
@@ -88,12 +86,14 @@ class FailureHelper {
         return ConnectionFailure();
       case SocketException _:
         return ConnectionFailure();
+      // Covers HandshakeException and CertificateException. Server calls never get here: the
+      // adapter and package map their TLS errors first, so this is only the tautulli.com fetch.
+      case TlsException _:
+        return ConnectionFailure();
       case TerminateStreamException _:
         return TerminateStreamFailure();
       case TimeoutException _:
         return TimeoutFailure();
-      // case TlsException _:
-      //   return TlsFailure();
       default:
         // Redacted because an unmapped exception often embeds the request URI,
         // carrying the user's server address and API key into Crashlytics and
