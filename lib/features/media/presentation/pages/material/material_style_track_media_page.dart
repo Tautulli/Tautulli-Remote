@@ -129,9 +129,7 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
                     ),
                   ),
                 );
-              }
-
-              if (value == MediaType.album) {
+              } else if (value == MediaType.album) {
                 await Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => MaterialStyleMediaPage(

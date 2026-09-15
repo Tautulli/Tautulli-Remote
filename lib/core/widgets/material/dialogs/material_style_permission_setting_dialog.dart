@@ -37,6 +37,7 @@ class MaterialStylePermissionSettingDialog extends StatelessWidget {
           onPressed: () async {
             await openAppSettings().then(
               (value) {
+                if (!context.mounted) return;
                 if (value) {
                   Navigator.of(context).pop();
                 }

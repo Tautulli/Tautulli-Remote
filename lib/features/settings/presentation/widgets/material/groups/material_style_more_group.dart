@@ -76,6 +76,9 @@ class MaterialStyleMoreGroup extends StatelessWidget {
           ),
           title: LocaleKeys.about_title.tr(),
           onTap: () async {
+            final applicationVersion =
+                '${await di.sl<PackageInformation>().version} (${await di.sl<PackageInformation>().buildNumber})';
+            if (!context.mounted) return;
             showAboutDialog(
               context: context,
               applicationIcon: SizedBox(
@@ -83,8 +86,7 @@ class MaterialStyleMoreGroup extends StatelessWidget {
                 child: Image.asset('assets/logos/logo.png'),
               ),
               applicationName: 'Tautulli Remote',
-              applicationVersion:
-                  '${await di.sl<PackageInformation>().version} (${await di.sl<PackageInformation>().buildNumber})',
+              applicationVersion: applicationVersion,
               applicationLegalese: LocaleKeys.about_legalese.tr(),
             );
           },

@@ -47,6 +47,7 @@ class CupertinoStyleCustomHeaderListTile extends StatelessWidget {
                   title: const Text(LocaleKeys.server_delete_dialog_title).tr(args: [title]),
                 ),
               );
+              if (!context.mounted) return;
 
               if (result == true) {
                 if (forRegistration) {

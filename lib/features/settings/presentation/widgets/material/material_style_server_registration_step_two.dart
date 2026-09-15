@@ -69,6 +69,7 @@ class MaterialStyleServerRegistrationStepTwoState extends State<MaterialStyleSer
                     widget.tokenController.text = qrCodeScan.value2;
                   }
                 } catch (_) {
+                  if (!context.mounted) return;
                   ScaffoldMessenger.of(context).hideCurrentSnackBar();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

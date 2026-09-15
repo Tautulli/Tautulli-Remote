@@ -37,6 +37,7 @@ class MaterialStyleDeleteServerButton extends StatelessWidget {
             ).tr(args: [server.plexName]),
           ),
         );
+        if (!context.mounted) return;
 
         if (result == true) {
           if (!isWizard) Navigator.of(context).pop();

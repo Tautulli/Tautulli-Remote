@@ -136,9 +136,7 @@ class MaterialStyleEpisodeMediaView extends StatelessWidget {
                     ),
                   ),
                 );
-              }
-
-              if (value == MediaType.season) {
+              } else if (value == MediaType.season) {
                 await Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => MaterialStyleMediaPage(

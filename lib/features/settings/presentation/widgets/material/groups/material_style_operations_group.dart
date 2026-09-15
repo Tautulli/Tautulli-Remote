@@ -28,6 +28,7 @@ class MaterialStyleOperationsGroup extends StatelessWidget {
               context: context,
               builder: (context) => const MaterialStyleClearAppImageCacheDialog(),
             );
+            if (!context.mounted) return;
 
             if (cleared == true) {
               ScaffoldMessenger.of(context).hideCurrentSnackBar();

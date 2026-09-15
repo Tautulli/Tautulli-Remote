@@ -54,6 +54,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!await initRateApp()) return;
+      if (!mounted) return;
       if (rateApp.shouldOpenDialog) {
         rateApp.showRateDialog(
           context,
@@ -67,6 +68,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               ),
               onPressed: () async {
                 await rateApp.callEvent(RateMyAppEventType.noButtonPressed);
+                if (!context.mounted) return;
                 Navigator.of(context).pop<RateMyAppDialogButton>(
                   RateMyAppDialogButton.no,
                 );
@@ -79,6 +81,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               ),
               onPressed: () async {
                 await rateApp.callEvent(RateMyAppEventType.laterButtonPressed);
+                if (!context.mounted) return;
                 Navigator.of(context).pop<RateMyAppDialogButton>(
                   RateMyAppDialogButton.later,
                 );
@@ -92,6 +95,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               onPressed: () async {
                 await rateApp.launchStore();
                 await rateApp.callEvent(RateMyAppEventType.rateButtonPressed);
+                if (!context.mounted) return;
                 Navigator.of(context).pop<RateMyAppDialogButton>(
                   RateMyAppDialogButton.rate,
                 );

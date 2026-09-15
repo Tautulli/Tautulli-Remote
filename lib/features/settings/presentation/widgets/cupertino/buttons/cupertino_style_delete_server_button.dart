@@ -39,6 +39,7 @@ class CupertinoStyleDeleteServerButton extends StatelessWidget {
                 ),
           ),
         );
+        if (!context.mounted) return;
 
         if (result == true) {
           context.read<SettingsBloc>().add(

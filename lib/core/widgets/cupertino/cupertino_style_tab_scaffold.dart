@@ -67,6 +67,7 @@ class _CupertinoStyleTabScaffoldState extends State<CupertinoStyleTabScaffold> {
       if (!mounted) return;
 
       if (!await initRateApp()) return;
+      if (!mounted) return;
       if (rateApp.shouldOpenDialog) {
         showCupertinoDialog(
           context: context,

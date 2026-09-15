@@ -80,6 +80,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
                     ).tr(args: [title]),
                   ),
                 );
+                if (!context.mounted) return;
 
                 if (result == true) {
                   if (forRegistration) {

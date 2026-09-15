@@ -25,6 +25,7 @@ class CupertinoStyleWizardQuitButton extends StatelessWidget {
           context: context,
           builder: (context) => const CupertinoStyleWizardQuitDialog(),
         );
+        if (!context.mounted) return;
 
         if (result == true) {
           context.read<SettingsBloc>().add(const SettingsUpdateWizardComplete(true));

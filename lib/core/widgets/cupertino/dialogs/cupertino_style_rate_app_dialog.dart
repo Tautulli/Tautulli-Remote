@@ -19,6 +19,7 @@ class CupertinoStyleRateAppDialog extends StatelessWidget {
           child: const Text(LocaleKeys.dont_ask_again_message).tr(),
           onPressed: () async {
             await rateApp.callEvent(RateMyAppEventType.noButtonPressed);
+            if (!context.mounted) return;
             Navigator.of(context).pop<RateMyAppDialogButton>(
               RateMyAppDialogButton.no,
             );
@@ -28,6 +29,7 @@ class CupertinoStyleRateAppDialog extends StatelessWidget {
           child: const Text(LocaleKeys.later_title).tr(),
           onPressed: () async {
             await rateApp.callEvent(RateMyAppEventType.laterButtonPressed);
+            if (!context.mounted) return;
             Navigator.of(context).pop<RateMyAppDialogButton>(
               RateMyAppDialogButton.later,
             );
@@ -38,6 +40,7 @@ class CupertinoStyleRateAppDialog extends StatelessWidget {
           onPressed: () async {
             await rateApp.launchStore();
             await rateApp.callEvent(RateMyAppEventType.rateButtonPressed);
+            if (!context.mounted) return;
             Navigator.of(context).pop<RateMyAppDialogButton>(
               RateMyAppDialogButton.rate,
             );
