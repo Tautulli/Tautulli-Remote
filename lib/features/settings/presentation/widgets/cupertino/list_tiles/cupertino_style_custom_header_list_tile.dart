@@ -74,7 +74,7 @@ class CupertinoStyleCustomHeaderListTile extends StatelessWidget {
           onTap: () => showCupertinoModalPopup(
             context: context,
             builder: (context) => CupertinoStyleEditCustomHttpHeaderBottomSheet(
-              forRegistration: false,
+              forRegistration: forRegistration,
               tautulliId: tautulliId,
               existingKey: title,
               existingValue: subtitle,
