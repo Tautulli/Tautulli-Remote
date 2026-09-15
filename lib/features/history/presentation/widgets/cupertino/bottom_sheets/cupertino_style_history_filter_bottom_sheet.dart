@@ -29,7 +29,8 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
     super.initState();
 
     _unalteredFilterMap = Map.from(widget.filterMap);
-    _filterMap = widget.filterMap;
+    // A copy, so toggles left by Cancel or a dismissal never reach the caller's map.
+    _filterMap = Map<String, bool>.from(widget.filterMap);
   }
 
   void changeValue({required String key}) {
@@ -59,7 +60,7 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
               (_unalteredFilterMap['directStream'] == _filterMap['directStream']) &&
               (_unalteredFilterMap['transcode'] == _filterMap['transcode']);
 
-          Navigator.of(context).pop(filterMapUnchanged);
+          Navigator.of(context).pop(filterMapUnchanged ? null : Map<String, bool>.from(_filterMap));
         },
       ),
       child: SingleChildScrollView(

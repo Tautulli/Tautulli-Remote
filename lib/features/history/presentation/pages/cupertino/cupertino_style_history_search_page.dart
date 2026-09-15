@@ -458,7 +458,7 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
               }
             }
             if (result == 'filter') {
-              final bool? filterUnchanged = await showCupertinoModalPopup(
+              final Map<String, bool>? updatedMap = await showCupertinoModalPopup<Map<String, bool>>(
                 context: context,
                 builder: (_) => CupertinoStyleHistoryFilterBottomSheet(
                   filterMap: _filterMap,
@@ -467,7 +467,8 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
 
               if (!mounted) return;
 
-              if (filterUnchanged == false) {
+              if (updatedMap != null) {
+                _filterMap = updatedMap;
                 setState(() {
                   _movieMediaType = _filterMap['movie'] ?? true;
                   _episodeMediaType = _filterMap['episode'] ?? true;

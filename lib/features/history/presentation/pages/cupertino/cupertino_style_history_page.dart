@@ -494,7 +494,7 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
               }
             }
             if (result == 'filter') {
-              final bool? filterUnchanged = await showCupertinoModalPopup(
+              final Map<String, bool>? updatedMap = await showCupertinoModalPopup<Map<String, bool>>(
                 context: context,
                 builder: (_) => CupertinoStyleHistoryFilterBottomSheet(
                   filterMap: _filterMap,
@@ -503,7 +503,8 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
 
               if (!mounted) return;
 
-              if (filterUnchanged == false) {
+              if (updatedMap != null) {
+                _filterMap = updatedMap;
                 _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
 
                 setState(() {
