@@ -118,6 +118,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
         ),
       );
     } on PlatformException catch (e) {
+      if (!mounted) return;
       var errorCode = PurchasesErrorHelper.getErrorCode(e);
       if (errorCode == PurchasesErrorCode.purchaseCancelledError) {
         // User cancelled
