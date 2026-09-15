@@ -143,7 +143,7 @@ class MaterialStyleSeasonMediaView extends StatelessWidget {
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata != null,
+                  enabled: !disableAncestryNavigation && metadata?.parentRatingKey != null,
                   value: MediaType.show,
                   child: const Text(LocaleKeys.go_to_show_title).tr(),
                 ),

@@ -40,6 +40,9 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
+    final loadedMetadata = context.watch<MetadataBloc>().state.metadata;
+    // copyWith keeps the current ratingKey when given null, so a missing key would open this item again.
+    bool keyMissing(int? Function(MediaModel metadata) key) => loadedMetadata != null && key(loadedMetadata) == null;
 
     return CupertinoStyleModalPopupScaffold(
       leading: const CupertinoStyleBottomSheetCancelButton(),
@@ -54,24 +57,27 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
               children: [
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_show_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            title: metadata.parentTitle,
-                            mediaType: MediaType.show,
-                            ratingKey: metadata.parentRatingKey,
-                            imageUri: metadata.parentImageUri,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.parentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.parentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  title: metadata.parentTitle,
+                                  mediaType: MediaType.show,
+                                  ratingKey: metadata.parentRatingKey,
+                                  imageUri: metadata.parentImageUri,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
               ],
             ),
@@ -82,46 +88,52 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
               children: [
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_show_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            title: metadata.grandparentTitle,
-                            mediaType: MediaType.show,
-                            ratingKey: metadata.grandparentRatingKey,
-                            imageUri: metadata.grandparentImageUri,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.grandparentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.grandparentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  title: metadata.grandparentTitle,
+                                  mediaType: MediaType.show,
+                                  ratingKey: metadata.grandparentRatingKey,
+                                  imageUri: metadata.grandparentImageUri,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_season_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            parentTitle: metadata.grandparentTitle,
-                            title: metadata.parentTitle,
-                            mediaType: MediaType.season,
-                            ratingKey: metadata.parentRatingKey,
-                            imageUri: metadata.parentImageUri,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.parentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.parentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  parentTitle: metadata.grandparentTitle,
+                                  title: metadata.parentTitle,
+                                  mediaType: MediaType.season,
+                                  ratingKey: metadata.parentRatingKey,
+                                  imageUri: metadata.parentImageUri,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
               ],
             ),
@@ -132,24 +144,27 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
               children: [
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_artist_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            title: metadata.parentTitle,
-                            mediaType: MediaType.artist,
-                            ratingKey: metadata.parentRatingKey,
-                            imageUri: metadata.parentImageUri,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.parentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.parentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  title: metadata.parentTitle,
+                                  mediaType: MediaType.artist,
+                                  ratingKey: metadata.parentRatingKey,
+                                  imageUri: metadata.parentImageUri,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
               ],
             ),
@@ -160,47 +175,53 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
               children: [
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_artist_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            title: metadata.grandparentTitle,
-                            mediaType: MediaType.artist,
-                            ratingKey: metadata.grandparentRatingKey,
-                            imageUri: metadata.grandparentImageUri,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.grandparentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.grandparentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  title: metadata.grandparentTitle,
+                                  mediaType: MediaType.artist,
+                                  ratingKey: metadata.grandparentRatingKey,
+                                  imageUri: metadata.grandparentImageUri,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
                 CupertinoStyleNotchedCupertinoListTile(
                   titleText: LocaleKeys.go_to_album_title.tr(),
-                  onTap: () async {
-                    final metadata = _requireMetadata(context);
-                    if (metadata == null) return;
-                    Navigator.of(context).pop();
-                    await Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleMediaPage(
-                          server: server,
-                          media: media.copyWith(
-                            parentTitle: metadata.grandparentTitle,
-                            title: metadata.parentTitle,
-                            mediaType: MediaType.album,
-                            ratingKey: metadata.parentRatingKey,
-                            imageUri: metadata.parentImageUri,
-                            year: metadata.year,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
+                  inactive: keyMissing((metadata) => metadata.parentRatingKey),
+                  onTap: keyMissing((metadata) => metadata.parentRatingKey)
+                      ? null
+                      : () async {
+                          final metadata = _requireMetadata(context);
+                          if (metadata == null) return;
+                          Navigator.of(context).pop();
+                          await Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleMediaPage(
+                                server: server,
+                                media: media.copyWith(
+                                  parentTitle: metadata.grandparentTitle,
+                                  title: metadata.parentTitle,
+                                  mediaType: MediaType.album,
+                                  ratingKey: metadata.parentRatingKey,
+                                  imageUri: metadata.parentImageUri,
+                                  year: metadata.year,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                 ),
               ],
             ),

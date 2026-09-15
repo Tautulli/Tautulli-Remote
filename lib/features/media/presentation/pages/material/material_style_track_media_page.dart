@@ -150,12 +150,12 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata != null,
+                  enabled: !disableAncestryNavigation && metadata?.grandparentRatingKey != null,
                   value: MediaType.artist,
                   child: const Text(LocaleKeys.go_to_artist_title).tr(),
                 ),
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata != null,
+                  enabled: !disableAncestryNavigation && metadata?.parentRatingKey != null,
                   value: MediaType.album,
                   child: const Text(LocaleKeys.go_to_album_title).tr(),
                 ),

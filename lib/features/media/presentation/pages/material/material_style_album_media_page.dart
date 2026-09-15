@@ -144,7 +144,7 @@ class MaterialStyleAlbumMediaView extends StatelessWidget {
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata != null,
+                  enabled: !disableAncestryNavigation && metadata?.parentRatingKey != null,
                   value: MediaType.artist,
                   child: const Text(LocaleKeys.go_to_artist_title).tr(),
                 ),
