@@ -289,6 +289,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
                             onPressed: () async {
                               try {
                                 CustomerInfo restoredInfo = await Purchases.restorePurchases();
+                                if (!context.mounted) return;
                                 setState(() {
                                   _customerInfo = restoredInfo;
                                 });
@@ -301,6 +302,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
                                   ),
                                 );
                               } on PlatformException catch (_) {
+                                if (!context.mounted) return;
                                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(

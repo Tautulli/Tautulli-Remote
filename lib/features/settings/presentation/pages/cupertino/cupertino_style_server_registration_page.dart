@@ -66,6 +66,7 @@ class _ServerRegistrationIosViewState extends State<ServerRegistrationIosView> {
           context: context,
           builder: (_) => const CupertinoStyleRegistrationExitDialog(),
         );
+        if (!context.mounted) return;
 
         if (shouldPop ?? false) {
           context.read<RegistrationHeadersBloc>().add(
@@ -123,6 +124,7 @@ class _ServerRegistrationIosViewState extends State<ServerRegistrationIosView> {
                   context: context,
                   builder: (context) => const CupertinoStyleRegistrationExitDialog(),
                 );
+                if (!context.mounted) return;
 
                 if (result == true) {
                   context.read<RegistrationHeadersBloc>().add(

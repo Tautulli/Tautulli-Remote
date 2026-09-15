@@ -283,6 +283,7 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
                           onPressed: () async {
                             try {
                               CustomerInfo restoredInfo = await Purchases.restorePurchases();
+                              if (!mounted) return;
                               setState(() {
                                 _customerInfo = restoredInfo;
                               });
