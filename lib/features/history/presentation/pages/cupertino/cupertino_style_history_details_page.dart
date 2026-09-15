@@ -173,7 +173,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
   }
 
   Widget _navBarActions(BuildContext context) {
-    // The media page needs a ratingKey and mediaType, and live items are never opened, as in the history lists.
+    // The media page needs a ratingKey and mediaType, and live items are never opened, whichever list this came from.
     final canViewMedia =
         viewMediaEnabled && history.live != true && history.ratingKey != null && history.mediaType != null;
     return Row(

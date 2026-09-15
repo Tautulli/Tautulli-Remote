@@ -143,7 +143,7 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
-    // Every per-type page below force-unwraps both, and initState has already skipped fetching.
+    // initState skipped every fetch, so no per-type page below could load, and most force-unwrap the ratingKey.
     if (widget.media.ratingKey == null || widget.media.mediaType == null) {
       return Scaffold(
         appBar: AppBar(
