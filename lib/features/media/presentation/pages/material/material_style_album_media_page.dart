@@ -112,6 +112,7 @@ class MaterialStyleAlbumMediaView extends StatelessWidget {
     return [
       BlocBuilder<MetadataBloc, MetadataState>(
         builder: (context, state) {
+          final metadata = state.metadata;
           return PopupMenuButton(
             icon: Icon(
               Icons.more_vert,
@@ -123,16 +124,17 @@ class MaterialStyleAlbumMediaView extends StatelessWidget {
               ),
             ),
             onSelected: (value) async {
+              if (metadata == null) return;
               if (value == MediaType.artist) {
                 await Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => MaterialStyleMediaPage(
                       server: server,
                       media: media.copyWith(
-                        title: state.metadata!.parentTitle,
+                        title: metadata.parentTitle,
                         mediaType: MediaType.artist,
-                        ratingKey: state.metadata!.parentRatingKey,
-                        imageUri: state.metadata!.parentImageUri,
+                        ratingKey: metadata.parentRatingKey,
+                        imageUri: metadata.parentImageUri,
                       ),
                     ),
                   ),
@@ -142,7 +144,7 @@ class MaterialStyleAlbumMediaView extends StatelessWidget {
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation,
+                  enabled: !disableAncestryNavigation && metadata != null,
                   value: MediaType.artist,
                   child: const Text(LocaleKeys.go_to_artist_title).tr(),
                 ),

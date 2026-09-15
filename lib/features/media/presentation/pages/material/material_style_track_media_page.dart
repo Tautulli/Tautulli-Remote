@@ -102,6 +102,7 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
     return [
       BlocBuilder<MetadataBloc, MetadataState>(
         builder: (context, state) {
+          final metadata = state.metadata;
           return PopupMenuButton(
             icon: Icon(
               Icons.more_vert,
@@ -113,16 +114,17 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
               ),
             ),
             onSelected: (value) async {
+              if (metadata == null) return;
               if (value == MediaType.artist) {
                 await Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (context) => MaterialStyleMediaPage(
                       server: server,
                       media: media.copyWith(
-                        title: state.metadata!.grandparentTitle,
+                        title: metadata.grandparentTitle,
                         mediaType: MediaType.artist,
-                        ratingKey: state.metadata!.grandparentRatingKey,
-                        imageUri: state.metadata!.grandparentImageUri,
+                        ratingKey: metadata.grandparentRatingKey,
+                        imageUri: metadata.grandparentImageUri,
                       ),
                     ),
                   ),
@@ -135,12 +137,12 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
                     builder: (context) => MaterialStyleMediaPage(
                       server: server,
                       media: media.copyWith(
-                        parentTitle: state.metadata!.grandparentTitle,
-                        title: state.metadata!.parentTitle,
+                        parentTitle: metadata.grandparentTitle,
+                        title: metadata.parentTitle,
                         mediaType: MediaType.album,
-                        ratingKey: state.metadata!.parentRatingKey,
-                        imageUri: state.metadata!.parentImageUri,
-                        year: state.metadata!.year,
+                        ratingKey: metadata.parentRatingKey,
+                        imageUri: metadata.parentImageUri,
+                        year: metadata.year,
                       ),
                     ),
                   ),
@@ -150,12 +152,12 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation,
+                  enabled: !disableAncestryNavigation && metadata != null,
                   value: MediaType.artist,
                   child: const Text(LocaleKeys.go_to_artist_title).tr(),
                 ),
                 PopupMenuItem(
-                  enabled: !disableAncestryNavigation,
+                  enabled: !disableAncestryNavigation && metadata != null,
                   value: MediaType.album,
                   child: const Text(LocaleKeys.go_to_album_title).tr(),
                 ),
