@@ -137,6 +137,9 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
   }
 
   List<Widget> _buildAppBarActions(BuildContext context) {
+    // The media page needs a ratingKey and mediaType, and live items are never opened, as in the history lists.
+    final canViewMedia =
+        viewMediaEnabled && history.live != true && history.ratingKey != null && history.mediaType != null;
     return [
       IconButton(
         icon: FaIcon(
@@ -166,9 +169,9 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
         icon: FaIcon(
           FontAwesomeIcons.circleInfo,
           size: 20,
-          color: viewMediaEnabled ? Theme.of(context).colorScheme.onSurface : null,
+          color: canViewMedia ? Theme.of(context).colorScheme.onSurface : null,
         ),
-        onPressed: viewMediaEnabled
+        onPressed: canViewMedia
             ? () {
                 final media = MediaModel(
                   grandparentRatingKey: history.grandparentRatingKey,

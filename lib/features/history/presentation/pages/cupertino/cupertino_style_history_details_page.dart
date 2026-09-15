@@ -173,6 +173,9 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
   }
 
   Widget _navBarActions(BuildContext context) {
+    // The media page needs a ratingKey and mediaType, and live items are never opened, as in the history lists.
+    final canViewMedia =
+        viewMediaEnabled && history.live != true && history.ratingKey != null && history.mediaType != null;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -203,7 +206,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
         ),
         CupertinoButton(
           padding: const EdgeInsets.all(8),
-          onPressed: viewMediaEnabled
+          onPressed: canViewMedia
               ? () {
                   final media = MediaModel(
                     grandparentRatingKey: history.grandparentRatingKey,
@@ -232,7 +235,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
               : null,
           child: Icon(
             CupertinoIcons.info_circle_fill,
-            color: viewMediaEnabled ? ThemeHelper.cupertinoNavigationBarItemColor : null,
+            color: canViewMedia ? ThemeHelper.cupertinoNavigationBarItemColor : null,
           ),
         ),
       ],

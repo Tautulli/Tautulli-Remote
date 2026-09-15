@@ -259,6 +259,8 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
   }
 
   Widget _navBarActions() {
+    // The media page cannot open without both.
+    final canViewMedia = activity.ratingKey != null && activity.mediaType != null;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -287,35 +289,37 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
         ),
         CupertinoButton(
           padding: const EdgeInsets.all(8),
-          child: const Icon(
-            CupertinoIcons.info_circle_fill,
-            color: ThemeHelper.cupertinoNavigationBarItemColor,
-          ),
-          onPressed: () {
-            final media = MediaModel(
-              grandparentRatingKey: activity.grandparentRatingKey,
-              grandparentTitle: activity.grandparentTitle,
-              imageUri: posterUri,
-              live: activity.live,
-              mediaIndex: activity.mediaIndex,
-              mediaType: activity.mediaType,
-              parentMediaIndex: activity.parentMediaIndex,
-              parentRatingKey: activity.parentRatingKey,
-              parentTitle: activity.parentTitle,
-              ratingKey: activity.ratingKey,
-              title: activity.title,
-              year: activity.year,
-            );
+          onPressed: canViewMedia
+              ? () {
+                  final media = MediaModel(
+                    grandparentRatingKey: activity.grandparentRatingKey,
+                    grandparentTitle: activity.grandparentTitle,
+                    imageUri: posterUri,
+                    live: activity.live,
+                    mediaIndex: activity.mediaIndex,
+                    mediaType: activity.mediaType,
+                    parentMediaIndex: activity.parentMediaIndex,
+                    parentRatingKey: activity.parentRatingKey,
+                    parentTitle: activity.parentTitle,
+                    ratingKey: activity.ratingKey,
+                    title: activity.title,
+                    year: activity.year,
+                  );
 
-            Navigator.of(context).push(
-              CupertinoPageRoute(
-                builder: (context) => CupertinoStyleMediaPage(
-                  server: widget.server,
-                  media: media,
-                ),
-              ),
-            );
-          },
+                  Navigator.of(context).push(
+                    CupertinoPageRoute(
+                      builder: (context) => CupertinoStyleMediaPage(
+                        server: widget.server,
+                        media: media,
+                      ),
+                    ),
+                  );
+                }
+              : null,
+          child: Icon(
+            CupertinoIcons.info_circle_fill,
+            color: canViewMedia ? ThemeHelper.cupertinoNavigationBarItemColor : null,
+          ),
         ),
         if (widget.server.plexPass == true && activity.mediaType != MediaType.photo)
           CupertinoButton(

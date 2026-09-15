@@ -231,6 +231,8 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
   }
 
   List<Widget> _buildAppBarActions(BuildContext context) {
+    // The media page cannot open without both.
+    final canViewMedia = _activity.ratingKey != null && _activity.mediaType != null;
     return [
       IconButton(
         icon: FaIcon(
@@ -258,32 +260,34 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
         icon: FaIcon(
           FontAwesomeIcons.circleInfo,
           size: 20,
-          color: Theme.of(context).colorScheme.onSurface,
+          color: canViewMedia ? Theme.of(context).colorScheme.onSurface : null,
         ),
-        onPressed: () {
-          final media = MediaModel(
-            grandparentRatingKey: _activity.grandparentRatingKey,
-            grandparentTitle: _activity.grandparentTitle,
-            imageUri: _posterUri,
-            live: _activity.live,
-            mediaIndex: _activity.mediaIndex,
-            mediaType: _activity.mediaType,
-            parentMediaIndex: _activity.parentMediaIndex,
-            parentRatingKey: _activity.parentRatingKey,
-            parentTitle: _activity.parentTitle,
-            ratingKey: _activity.ratingKey,
-            title: _activity.title,
-            year: _activity.year,
-          );
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => MaterialStyleMediaPage(
-                server: widget.server,
-                media: media,
-              ),
-            ),
-          );
-        },
+        onPressed: canViewMedia
+            ? () {
+                final media = MediaModel(
+                  grandparentRatingKey: _activity.grandparentRatingKey,
+                  grandparentTitle: _activity.grandparentTitle,
+                  imageUri: _posterUri,
+                  live: _activity.live,
+                  mediaIndex: _activity.mediaIndex,
+                  mediaType: _activity.mediaType,
+                  parentMediaIndex: _activity.parentMediaIndex,
+                  parentRatingKey: _activity.parentRatingKey,
+                  parentTitle: _activity.parentTitle,
+                  ratingKey: _activity.ratingKey,
+                  title: _activity.title,
+                  year: _activity.year,
+                );
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => MaterialStyleMediaPage(
+                      server: widget.server,
+                      media: media,
+                    ),
+                  ),
+                );
+              }
+            : null,
       ),
       if (widget.server.plexPass == true && _activity.mediaType != MediaType.photo)
         BlocBuilder<TerminateStreamBloc, TerminateStreamState>(
