@@ -171,6 +171,8 @@ class PushDataSourceImpl implements PushDataSource {
       // iOS can answer with an error instead of a decision. Treated as a denial so it neither skips
       // launch setup nor revokes consent, and recorded with the current permission status because the
       // cause is unknown and the status shows whether the device can still receive notifications.
+      // The status goes in the message rather than `reason`, which the plugin stores as a custom key
+      // that sticks to every later report in the session.
       final stack = StackTrace.current;
       final status = await messaging.getNotificationSettings().then(
         (settings) => settings.authorizationStatus.name,
@@ -178,9 +180,8 @@ class PushDataSourceImpl implements PushDataSource {
       );
       logging.warning('Notifications :: Unable to request notification permission, status is $status [$e]');
       FirebaseCrashlytics.instance.recordError(
-        e,
+        '$e (requesting notification permission, status: $status)',
         stack,
-        reason: 'requesting notification permission (status: $status)',
         fatal: false,
       );
       return false;
