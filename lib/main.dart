@@ -75,6 +75,9 @@ void main() async {
   // Load intl locale symbol data before any DateFormat use (e.g. FLog timestamps
   // during DB init) so early-startup logging can't throw LocaleDataException.
   await initializeDateFormatting();
+  // EasyLocalization sets the intl system locale to the raw device locale, which every
+  // DateFormat without an explicit locale uses; one intl has no data for (e.g. ksh_DE) throws.
+  Intl.systemLocale = Intl.verifiedLocale(Intl.systemLocale, DateFormat.localeExists, onFailure: (_) => 'en_US')!;
   TranslationHelper.registerTimeagoLocales();
   await di.init();
   GoogleFonts.config.allowRuntimeFetching = false;
