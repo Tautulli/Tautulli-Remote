@@ -11,7 +11,6 @@ abstract class ImageUrlRepository {
     int? width,
     int? height,
     int? opacity,
-    int? background,
     int? blur,
     String? imgFormat,
     ImageFallback? imageFallback,

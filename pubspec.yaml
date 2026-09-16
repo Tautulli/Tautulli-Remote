@@ -46,7 +46,7 @@ dependencies:
     git: https://github.com/TheMeanCanEHdian/flutter_inner_drawer.git
   flutter_sticky_header: ^0.8.0
   flutter_svg: ^2.0.0+1
-  fluttertoast: ^9.1.0
+  fluttertoast: ^10.0.0
   font_awesome_flutter: ^11.0.0
   gap: ^3.0.1
   get_it: ^9.2.1
@@ -59,7 +59,7 @@ dependencies:
   palette_generator_master: ^1.1.0
   path_provider: ^2.1.4
   percent_indicator: ^4.2.3
-  permission_handler: ^12.0.3
+  permission_handler: ^13.0.2
   purchases_flutter: ^10.2.2
   quick_actions: ^1.0.7
   quiver: ^3.2.2
@@ -71,7 +71,7 @@ dependencies:
   sqflite: ^2.4.3
   stream_transform: ^2.1.0
   system_theme: ^3.3.0
-  tautulli: ^3.1.0
+  tautulli: ^3.3.0
   timeago: ^3.7.1
   url_launcher: ^6.3.0
   validators: ^3.0.0

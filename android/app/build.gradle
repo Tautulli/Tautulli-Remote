@@ -33,7 +33,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace 'com.tautulli.tautulli_remote'
-    compileSdkVersion 36
+    compileSdkVersion 37
     ndkVersion "28.2.13676358"
 
     sourceSets {
