@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,16 +16,52 @@ class QrScannerPage extends StatefulWidget {
   State<QrScannerPage> createState() => _QrScannerPageState();
 }
 
-class _QrScannerPageState extends State<QrScannerPage> {
+class _QrScannerPageState extends State<QrScannerPage> with WidgetsBindingObserver {
   final _controller = MobileScannerController(
     formats: const [BarcodeFormat.qrCode],
   );
   bool _hasResult = false;
 
   @override
+  void initState() {
+    super.initState();
+    // MobileScanner only follows the lifecycle for a controller it creates itself, so ours is ours to
+    // stop and restart. iOS never recovers a session left running; Android's CameraX rebinds itself.
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!_controller.value.hasCameraPermission) return;
+
+    switch (state) {
+      case AppLifecycleState.resumed:
+        _toggleCamera(_controller.start);
+      case AppLifecycleState.inactive:
+        _toggleCamera(_controller.stop);
+      case AppLifecycleState.detached:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+        return;
+    }
+  }
+
+  /// The already-starting and disposed races are expected; anything else would be recorded as a crash.
+  Future<void> _toggleCamera(Future<void> Function() action) async {
+    try {
+      await action();
+    } on MobileScannerException catch (_) {
+      return;
+    } catch (e, stack) {
+      FirebaseCrashlytics.instance.recordError(e, stack, fatal: false);
+    }
   }
 
   Future<void> _onDetect(BarcodeCapture capture) async {
