@@ -170,13 +170,16 @@ class _SliverTabbedIconDetailsStatePage extends State<MaterialStyleTabbedIconDet
             ];
           },
           body: TabBarView(
-            children: widget.tabChildren.map(
-              (tabSliver) {
+            children: widget.tabChildren.indexed.map(
+              (entry) {
+                final (index, tabSliver) = entry;
                 return MediaQuery.removePadding(
                   context: context,
                   removeTop: true,
                   child: Builder(
-                    key: PageStorageKey(ObjectKey(tabSliver)),
+                    // Keyed by index, not the child instance: callers build new instances on every
+                    // rebuild, so an identity key would recreate each tab and its scroll position.
+                    key: PageStorageKey(index),
                     builder: (context) {
                       return DecoratedBox(
                         decoration: BoxDecoration(
