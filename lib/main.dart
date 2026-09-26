@@ -47,10 +47,8 @@ class MyHttpOverrides extends HttpOverrides {
   }
 }
 
-/// Network I/O failures are environmental, not app defects. When one reaches a
-/// global handler (an uncaught async error, or an image-load failure that
-/// cached_network_image reports via FlutterError) record it non-fatal so it
-/// stays visible without inflating the crash-free rate.
+/// Network I/O failures are environmental, not app defects, so the global
+/// handlers never record them as fatal.
 bool _isNetworkError(Object error) =>
     error is SocketException || error is HandshakeException || error is HttpException || error is http.ClientException;
 
@@ -102,16 +100,20 @@ void main() async {
   // Set unconditionally on every launch so the persisted native flag self-corrects.
   await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(kReleaseMode);
 
-  // Route framework errors to Crashlytics. Network I/O failures (e.g. image-load
-  // errors that cached_network_image reports through FlutterError) are environmental,
-  // not app defects, so record them as non-fatal to keep them visible without
-  // inflating the crash rate; everything else stays fatal.
+  // Route framework errors to Crashlytics. Image load and decode failures are caught by the
+  // framework and cannot crash the app, so they are recorded non-fatal, and network ones are not
+  // recorded at all: the UI already falls back, and Crashlytics keeps only the 8 most recent
+  // non-fatals per launch, so a burst of them would push out real errors. `silent` separates these
+  // framework reports from errors thrown by image listener callbacks, which stay fatal. Other network
+  // failures are recorded non-fatal; everything else is fatal.
   FlutterError.onError = (details) {
+    final isImageLoad = details.library == 'image resource service' && details.silent;
+    if (isImageLoad && _isNetworkError(details.exception)) return;
     FirebaseCrashlytics.instance.recordFlutterError(
       _redactDetails(details),
       // Classified on the ORIGINAL exception: the redacted copy is a String and
       // would no longer match any of the network types.
-      fatal: !_isNetworkError(details.exception),
+      fatal: !isImageLoad && !_isNetworkError(details.exception),
     );
   };
   // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework

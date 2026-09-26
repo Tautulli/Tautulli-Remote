@@ -182,7 +182,9 @@ class TautulliConnectionAdapter {
     );
 
     final uri = pkg.ImageService(connection).buildImageUrl(
-      img: img,
+      // The package drops only a null img. An empty one is sent as a bare `img` that Tautulli
+      // rejects with a 400, even when a rating key alone would have found the image.
+      img: img?.isNotEmpty == true ? img : null,
       ratingKey: ratingKey,
       width: width,
       height: height,

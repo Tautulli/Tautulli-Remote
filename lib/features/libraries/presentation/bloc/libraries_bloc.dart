@@ -236,28 +236,33 @@ class LibrariesBloc extends Bloc<LibrariesEvent, LibrariesState> {
         );
       }
 
-      final failureOrBackgroundUrl = await imageUrl.getImageUrl(
-        tautulliId: tautulliId,
-        img: library.thumb ?? library.libraryThumb,
-      );
+      // An empty thumb, not just a null one, falls through to libraryThumb.
+      final backgroundThumb = library.thumb?.isNotEmpty == true ? library.thumb : library.libraryThumb;
 
-      await failureOrBackgroundUrl.fold(
-        (failure) async {
-          logging.error(
-            'Libraries :: Failed to fetch background url for ${library.sectionName} [$failure]',
-          );
-        },
-        (uri) async {
-          settingsBloc.add(
-            SettingsUpdatePrimaryActive(
-              tautulliId: tautulliId,
-              primaryActive: uri.value2,
-            ),
-          );
+      if (backgroundThumb?.isNotEmpty == true) {
+        final failureOrBackgroundUrl = await imageUrl.getImageUrl(
+          tautulliId: tautulliId,
+          img: backgroundThumb,
+        );
 
-          backgroundUri = uri.value1;
-        },
-      );
+        await failureOrBackgroundUrl.fold(
+          (failure) async {
+            logging.error(
+              'Libraries :: Failed to fetch background url for ${library.sectionName} [$failure]',
+            );
+          },
+          (uri) async {
+            settingsBloc.add(
+              SettingsUpdatePrimaryActive(
+                tautulliId: tautulliId,
+                primaryActive: uri.value2,
+              ),
+            );
+
+            backgroundUri = uri.value1;
+          },
+        );
+      }
 
       libraryTablesWithImages.add(
         library.copyWith(

@@ -121,7 +121,7 @@ class LibraryMediaBloc extends Bloc<LibraryMediaEvent, LibraryMediaState> {
     for (LibraryMediaInfoModel libraryMedia in libraryMediaList) {
       Uri? posterUri;
 
-      if (libraryMedia.thumb != null) {
+      if (libraryMedia.thumb?.isNotEmpty == true) {
         final failureOrIconUrl = await imageUrl.getImageUrl(
           tautulliId: tautulliId,
           img: libraryMedia.thumb,
