@@ -117,12 +117,14 @@ void main() async {
     );
   };
   // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework
-  // to Crashlytics, with the same network-error classification.
+  // to Crashlytics. Network failures are non-fatal, and so are failed writes to the image
+  // cache's own database (its `cacheObject` table): the OS refusing a disk write there is
+  // environmental, and the app's database has no such table, so its errors stay fatal.
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(
       redactSensitive(error.toString()),
       stack,
-      fatal: !_isNetworkError(error),
+      fatal: !_isNetworkError(error) && !'$error'.contains('cacheObject'),
     );
     return true;
   };
