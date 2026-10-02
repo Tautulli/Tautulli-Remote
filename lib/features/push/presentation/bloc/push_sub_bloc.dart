@@ -40,9 +40,12 @@ class PushSubBloc extends Bloc<PushSubEvent, PushSubState> {
     } catch (e) {
       // The permission lookup is a platform call, and this check runs on every
       // resume. Uncaught, a failure reaches the global handler and is booked as
-      // a fatal crash each time, so the last answer stays on screen instead.
-      // Not treated as "no permission": that would show a wrong warning for
-      // what may be a passing failure.
+      // a fatal crash each time, so the last answer stays on screen instead of
+      // a "no permission" warning for what may be a passing failure. The token
+      // read after it is different: it folds its own failures, a failed mint
+      // included, into pushDisabled, which does show the warning. That is
+      // deliberate, since a device that cannot get a token, such as one without
+      // Google Play services, can never be notified.
       if (!_lookupFailureReported) {
         _lookupFailureReported = true;
         final stack = StackTrace.current;
