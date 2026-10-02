@@ -1117,6 +1117,12 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       },
     );
 
+    // All five values are written together, so both fetches must succeed. A
+    // failed one leaves its fields at what was read before the fetch (copyWith
+    // keeps a null), and writing those back could revert a change made
+    // meanwhile, such as a re-registration. The next refresh tries again.
+    if (failureOrPlexInfo.isLeft() || failureOrDateFormats.isLeft()) return;
+
     ServerModel updatedServer = server.copyWith(
       plexName: plexName,
       plexIdentifier: plexIdentifier,
