@@ -206,12 +206,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
   @override
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   }) async {
     return await dataSource.updateServerSort(
       serverId: serverId,
-      oldIndex: oldIndex,
       newIndex: newIndex,
     );
   }

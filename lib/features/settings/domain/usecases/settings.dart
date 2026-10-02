@@ -172,16 +172,14 @@ class Settings {
     return await repository.updateServer(server);
   }
 
-  /// Updates the server sort by taking the server with provided `serverId` and
-  ///moving it from `oldIndex` to `newIndex`.
+  /// Moves the server with `serverId` to `newIndex`, its position once it has
+  /// been taken out of the list.
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   }) async {
     return await repository.updateServerSort(
       serverId: serverId,
-      oldIndex: oldIndex,
       newIndex: newIndex,
     );
   }

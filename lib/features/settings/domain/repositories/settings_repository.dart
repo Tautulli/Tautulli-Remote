@@ -72,7 +72,6 @@ abstract class SettingsRepository {
 
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   });
 

@@ -244,42 +244,24 @@ class DBProvider {
   Future<void> deleteServer(int id) async {
     final db = await database;
     if (db == null) throw DatabaseInitException();
+
+    final remainingIds = [
+      for (final server in await getAllServers())
+        if (server.id != id) server.id!,
+    ];
+
     var batch = db.batch();
-
-    int count = Sqflite.firstIntValue(
-      await db.rawQuery('SELECT COUNT(*) FROM servers'),
-    )!;
-
     batch.delete('servers', where: 'id = ?', whereArgs: [id]);
-
-    if (count > 1) {
-      int sortIndex = await db
-          .query(
-            'servers',
-            columns: ['sort_index'],
-            where: 'id = ?',
-            whereArgs: [id],
-          )
-          .then(
-            (value) => value.first['sort_index'] as int,
-          );
-
-      for (var i = count - 1; i > sortIndex; i--) {
-        batch.update(
-          'servers',
-          {'sort_index': i - 1},
-          where: 'sort_index = ?',
-          whereArgs: [i],
-        );
-      }
-    }
+    _writeSortOrder(batch, remainingIds);
     await batch.commit();
   }
 
   Future<List<ServerModel>> getAllServers() async {
     final db = await database;
     if (db != null) {
-      var result = await db.query('servers');
+      // Ties are broken by id: older builds could leave servers sharing a sort
+      // index, and the next reorder or delete renumbers from this order.
+      var result = await db.query('servers', orderBy: 'sort_index, id');
 
       if (result.isEmpty) return [];
 
@@ -292,11 +274,6 @@ class DBProvider {
           // not block app launch — skip it rather than throwing out of getAllServers.
           logging.error('Database :: Skipping unparseable server row [$e]');
         }
-      }
-
-      // Sort server list using sort index
-      if (serverList.length > 1) {
-        serverList.sort((a, b) => a.sortIndex.compareTo(b.sortIndex));
       }
 
       return serverList;
@@ -456,53 +433,37 @@ class DBProvider {
     }
   }
 
+  /// Moves the server with [serverId] to [newIndex], its position once it has
+  /// been taken out of the list.
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   }) async {
     final db = await database;
     if (db != null) {
+      final serverIds = [for (final server in await getAllServers()) server.id!]
+        ..remove(serverId)
+        ..insert(newIndex, serverId);
+
       var batch = db.batch();
-      // Change moved item sort index to -1 to avoid 'where' conflicts
-      batch.update(
-        'servers',
-        {'sort_index': -1},
-        where: 'id = ?',
-        whereArgs: [serverId],
-      );
-      // If item moved higher in list
-      if (oldIndex > newIndex) {
-        for (var i = newIndex; i < oldIndex; i++) {
-          batch.update(
-            'servers',
-            {'sort_index': i + 1},
-            where: 'sort_index = ?',
-            whereArgs: [i],
-          );
-        }
-      }
-      // If item moved lower in list
-      if (newIndex > oldIndex) {
-        for (var i = newIndex; i > oldIndex; i--) {
-          batch.update(
-            'servers',
-            {'sort_index': i - 1},
-            where: 'sort_index = ?',
-            whereArgs: [i],
-          );
-        }
-      }
-      // Change sort index of moved item to new index
-      batch.update(
-        'servers',
-        {'sort_index': newIndex},
-        where: 'id = ?',
-        whereArgs: [serverId],
-      );
+      _writeSortOrder(batch, serverIds);
       await batch.commit();
     } else {
       throw DatabaseInitException();
+    }
+  }
+
+  // Stores each server's position in [serverIds] as its sort index. Keyed by id:
+  // shifting indices with `WHERE sort_index = ?` caught rows an earlier update in
+  // the same batch had already moved, and merged them onto one index.
+  void _writeSortOrder(Batch batch, List<int> serverIds) {
+    for (var i = 0; i < serverIds.length; i++) {
+      batch.update(
+        'servers',
+        {'sort_index': i},
+        where: 'id = ?',
+        whereArgs: [serverIds[i]],
+      );
     }
   }
 }

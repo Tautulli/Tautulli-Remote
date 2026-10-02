@@ -84,7 +84,6 @@ abstract class SettingsDataSource {
 
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   });
 
@@ -491,12 +490,10 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   @override
   Future<void> updateServerSort({
     required int serverId,
-    required int oldIndex,
     required int newIndex,
   }) async {
     return dbProvider.updateServerSort(
       serverId: serverId,
-      oldIndex: oldIndex,
       newIndex: newIndex,
     );
   }

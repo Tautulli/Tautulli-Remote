@@ -310,6 +310,10 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
     updatedList.removeAt(index);
 
+    // Renumbered the way deleteServer renumbers the rows, so a server added later
+    // in this session is not sorted against indices the database no longer holds.
+    updatedList = [for (final (i, server) in updatedList.indexed) server.copyWith(sortIndex: i)];
+
     AppSettingsModel appSettings = currentState.appSettings;
 
     // If server list is empty store empty string for activeServerId.
@@ -1024,7 +1028,6 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
     await settings.updateServerSort(
       serverId: event.serverId,
-      oldIndex: event.oldIndex,
       newIndex: event.newIndex,
     );
 
