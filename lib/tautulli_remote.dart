@@ -310,14 +310,18 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
   /// registrations this pass waited on, and writing all of it back would revert
   /// anything changed meanwhile: an edited address or header, a failover, a
   /// re-registration.
+  ///
+  /// The flag follows the token registerDevice recorded as sent to [server], not
+  /// one read before the pass's network calls: the two can differ, and nothing
+  /// registers the server again to correct the flag.
   Future<void> _recordRegistration(
     ServerModel server,
-    String token,
     dartz.Tuple2<RegisterDeviceModel, bool>? registerDevice,
   ) async {
+    final sentToken = di.sl<Settings>().getLastRegisteredPushToken(server.tautulliId) ?? '';
     await di.sl<Settings>().updatePushRegistered(
       tautulliId: server.tautulliId,
-      pushRegistered: _pushRegistered(token, registerDevice),
+      pushRegistered: sentToken.isNotEmpty && _pushRegistered(sentToken, registerDevice),
     );
 
     final version = registerDevice?.value1.tautulliVersion;
@@ -361,8 +365,6 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
     final servers = await di.sl<Settings>().getAllServers();
     if (servers.isEmpty) return;
 
-    final token = await di.sl<Push>().token;
-
     for (ServerModel server in servers) {
       final failureOrVersion = await di.sl<Settings>().getTautulliVersion(server.tautulliId);
 
@@ -391,7 +393,6 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
 
       await _recordRegistration(
         server,
-        token,
         failureOrRegisterDevice.toOption().toNullable(),
       );
 
@@ -420,8 +421,6 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
           'Settings :: App version changed, updating server registration',
         );
 
-        final token = await di.sl<Push>().token;
-
         for (ServerModel server in servers) {
           final failureOrRegisterDevice = await updateServerRegistration(server);
 
@@ -435,7 +434,6 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
             // The registration just told us what this server supports, so record it.
             await _recordRegistration(
               server,
-              token,
               failureOrRegisterDevice.toOption().toNullable(),
             );
 
@@ -488,7 +486,6 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
       } else {
         await _recordRegistration(
           server,
-          token,
           failureOrRegisterDevice.toOption().toNullable(),
         );
 
