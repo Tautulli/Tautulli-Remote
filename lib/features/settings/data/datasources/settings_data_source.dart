@@ -46,6 +46,7 @@ abstract class SettingsDataSource {
     required String deviceToken,
     List<CustomHeaderModel>? customHeaders,
     bool trustCert,
+    String? tautulliId,
   });
 
   //* Database Interactions
@@ -158,8 +159,7 @@ abstract class SettingsDataSource {
   Future<bool> setNotificationsConsented(bool value);
 
   // Last Registered Push Token
-  String? getLastRegisteredPushToken();
-  Future<bool> setLastRegisteredPushToken(String value);
+  String? getLastRegisteredPushToken(String tautulliId);
   String? getLastRegisteredServerVersion(String tautulliId);
   Future<bool> setLastRegisteredServerVersion(String tautulliId, String value);
 
@@ -241,9 +241,11 @@ const multiserverActivity = 'multiserverActivity';
 // over from the OneSignal era without prompting the user again.
 const notificationsBannerDismissed = 'oneSignalBannerDismissed';
 const notificationsConsented = 'oneSignalConsented';
-const lastRegisteredPushToken = 'lastRegisteredPushToken';
-// Per-server, so the key carries the Tautulli id. A server that is removed
-// leaves its key behind; that is inert, and re-adding it registers anyway.
+// Per-server, so the keys carry the Tautulli id. A server that is removed
+// leaves its keys behind; they are inert, and re-adding it registers anyway.
+// Earlier builds kept one 'lastRegisteredPushToken' for every server; it is
+// left behind, unread.
+const lastRegisteredPushTokenPrefix = 'lastRegisteredPushToken_';
 const lastRegisteredServerVersionPrefix = 'lastRegisteredServerVersion_';
 const recentlyAddedFilter = 'recentlyAddedFilter';
 const refreshRate = 'refreshRate';
@@ -337,6 +339,7 @@ class SettingsDataSourceImpl implements SettingsDataSource {
     required String deviceToken,
     List<CustomHeaderModel>? customHeaders,
     bool trustCert = false,
+    String? tautulliId,
   }) async {
     // Registering without an identifier is worse than not registering: Tautulli
     // treats device_id as unique, so a stand-in value claims the row of every
@@ -349,6 +352,13 @@ class SettingsDataSourceImpl implements SettingsDataSource {
     final String pushToken = await di.sl<PushDataSource>().tokenForRegistration;
     final String platform = deviceInfo.platform;
     final String version = await packageInfo.version;
+
+    // A token the server does not hold yet clears its record before sending: a
+    // server that applies it but whose answer is lost must be left due for
+    // another registration, not recorded as still holding the old token.
+    if (tautulliId != null && getLastRegisteredPushToken(tautulliId) != pushToken) {
+      await localStorage.setString('$lastRegisteredPushTokenPrefix$tautulliId', '');
+    }
 
     final result = await _adapter.callDirect(
       protocol: connectionProtocol,
@@ -380,7 +390,20 @@ class SettingsDataSourceImpl implements SettingsDataSource {
       throw ServerVersionException();
     }
 
-    return Tuple2(RegisterDeviceModel.fromJson(responseData), result.primaryActive);
+    final model = RegisterDeviceModel.fromJson(responseData);
+
+    // Every registration passes through here, so this is the one place that
+    // knows what each server was actually sent. push-disabled is recorded like
+    // any token: the token itself survives a permission change, so a server told
+    // push-disabled is only found again by comparing against this. Keyed by the
+    // stored server the comparison reads, falling back to the id the response
+    // reports for a server not stored yet.
+    final recordId = tautulliId ?? model.serverId;
+    if (recordId != null) {
+      await localStorage.setString('$lastRegisteredPushTokenPrefix$recordId', pushToken);
+    }
+
+    return Tuple2(model, result.primaryActive);
   }
 
   //* Database Interactions
@@ -685,13 +708,8 @@ class SettingsDataSourceImpl implements SettingsDataSource {
 
   // Last Registered Push Token
   @override
-  String? getLastRegisteredPushToken() {
-    return localStorage.getString(lastRegisteredPushToken);
-  }
-
-  @override
-  Future<bool> setLastRegisteredPushToken(String value) {
-    return localStorage.setString(lastRegisteredPushToken, value);
+  String? getLastRegisteredPushToken(String tautulliId) {
+    return localStorage.getString('$lastRegisteredPushTokenPrefix$tautulliId');
   }
 
   @override

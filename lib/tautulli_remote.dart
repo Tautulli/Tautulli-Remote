@@ -39,7 +39,7 @@ class TautulliRemote extends StatefulWidget {
   TautulliRemoteState createState() => TautulliRemoteState();
 }
 
-class TautulliRemoteState extends State<TautulliRemote> {
+class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObserver {
   Future<void>? _registrationInFlight;
 
   @override
@@ -53,7 +53,11 @@ class TautulliRemoteState extends State<TautulliRemote> {
     initializePush();
     initializeFLogConfiguration();
     checkForAppUpdate();
-    checkLaunchRegistration();
+    // Resumes are only watched once the launch checks are done, so the two never
+    // register the same server at once.
+    checkLaunchRegistration().whenComplete(() {
+      if (mounted) WidgetsBinding.instance.addObserver(this);
+    });
 
     context.read<PushPrivacyBloc>().add(PushPrivacyCheck());
     // Delay the subscription check on app start to give messaging time to
@@ -63,6 +67,24 @@ class TautulliRemoteState extends State<TautulliRemote> {
       context.read<PushSubBloc>().add(PushSubCheck());
     });
     context.read<AnnouncementsBloc>().add(AnnouncementsFetch());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if (state != AppLifecycleState.resumed) return;
+
+    // The notification permission can be switched in the OS settings while the
+    // app is in the background, and nothing reports it: re-read it for the
+    // settings warning, and for every server's registration.
+    context.read<PushSubBloc>().add(PushSubCheck());
+    checkIfPushTokenChanged();
   }
 
   Future<void> initializePush() async {
@@ -189,8 +211,13 @@ class TautulliRemoteState extends State<TautulliRemote> {
     }
   }
 
-  /// Re-registers every server when the push token differs from the one last
-  /// sent, which covers a refresh that happened while the app was not running.
+  /// Re-registers when a server was last sent a different push token from the
+  /// one a registration would send now.
+  ///
+  /// Runs at launch and on every resume, which covers a token refreshed while
+  /// the app was not running and the notification permission being switched in
+  /// the OS settings, in either direction. The token itself does not change with
+  /// the permission, so [pushDisabled] is compared like any other token.
   Future<void> checkIfPushTokenChanged() async {
     //! Wait for SettingsBloc to be SettingsSuccess
     // Checked before subscribing: this runs after several awaits, so the state
@@ -201,14 +228,28 @@ class TautulliRemoteState extends State<TautulliRemote> {
       await settingsBloc.stream.firstWhere((state) => state is SettingsSuccess);
     }
 
-    final token = await di.sl<Push>().token;
-    if (token == pushDisabled) return;
+    final token = await _registrationToken();
+    if (token == null) return;
 
-    if (di.sl<Settings>().getLastRegisteredPushToken() == token) return;
+    final servers = await di.sl<Settings>().getAllServers();
+    if (servers.every((server) => di.sl<Settings>().getLastRegisteredPushToken(server.tautulliId) == token)) return;
 
-    di.sl<Logging>().info('Notifications :: Push token changed, updating server registration');
+    di.sl<Logging>().info(
+      'Notifications :: A server has not been sent the current push token, updating server registration',
+    );
 
     await pushRegistrationChange();
+  }
+
+  /// The push token a registration would send now, or null while it cannot be
+  /// determined. That is transient, and registering through it would fail on
+  /// every server anyway.
+  Future<String?> _registrationToken() async {
+    try {
+      return await di.sl<Push>().tokenForRegistration;
+    } catch (_) {
+      return null;
+    }
   }
 
   void initializeFLogConfiguration() {
@@ -376,7 +417,6 @@ class TautulliRemoteState extends State<TautulliRemote> {
         );
 
         final token = await di.sl<Push>().token;
-        bool allAccepted = true;
 
         for (ServerModel server in servers) {
           final failureOrRegisterDevice = await updateServerRegistration(server);
@@ -384,8 +424,6 @@ class TautulliRemoteState extends State<TautulliRemote> {
           // Either.fold does not await async callbacks — use if/else so the
           // await on updateServer is properly sequenced before setRegistrationUpdateNeeded.
           if (failureOrRegisterDevice.isLeft()) {
-            allAccepted = false;
-
             di.sl<Logging>().error(
               'Settings :: Failed to update registration for ${server.plexName} with new app version',
             );
@@ -406,14 +444,6 @@ class TautulliRemoteState extends State<TautulliRemote> {
             di.sl<Settings>().setRegistrationUpdateNeeded(false);
           }
         }
-
-        // This pass handed every server the current token, so record it on the
-        // same terms pushRegistrationChange uses. Without this the token check
-        // later in the same launch, and on every launch after, still sees a
-        // mismatch and registers all of them again.
-        if (allAccepted && token != pushDisabled) {
-          await di.sl<Settings>().setLastRegisteredPushToken(token);
-        }
       }
     }
   }
@@ -432,24 +462,24 @@ class TautulliRemoteState extends State<TautulliRemote> {
 
     await Future.delayed(const Duration(seconds: 5));
 
-    final token = await di.sl<Push>().token;
-    // Tracks whether every server actually took the registration. A server too
-    // old to store a push token still counts: it accepted what it was given,
-    // and treating that as failure would re-register on every launch forever,
-    // for as long as the user stays on that Tautulli version.
-    // With no servers there is nowhere to hand the token, so it must not be
-    // recorded as registered: doing so would skip the check on later launches
-    // and leave a server added afterwards without a token.
-    bool allAccepted = servers.isNotEmpty;
+    final token = await _registrationToken();
+    if (token == null) {
+      di.sl<Logging>().warning('Notifications :: Unable to determine the push token, server registration not updated');
+      return;
+    }
 
     for (ServerModel server in servers) {
+      // Each registration costs the server a relay lookup, so a server already
+      // sent this token is left alone, and one that keeps failing is retried on
+      // its own. Skipped servers miss the new app version, so the app-update
+      // flag is left for checkIfRegistrationUpdateNeeded to clear.
+      if (di.sl<Settings>().getLastRegisteredPushToken(server.tautulliId) == token) continue;
+
       final failureOrRegisterDevice = await updateServerRegistration(server);
 
       // Either.fold does not await async callbacks — use if/else so the
-      // await on updateServer is properly sequenced before setRegistrationUpdateNeeded.
+      // await on updateServer is properly sequenced.
       if (failureOrRegisterDevice.isLeft()) {
-        allAccepted = false;
-
         di.sl<Logging>().error(
           'Notifications :: Failed to update registration for ${server.plexName} with push token',
         );
@@ -463,16 +493,13 @@ class TautulliRemoteState extends State<TautulliRemote> {
         di.sl<Logging>().info(
           'Notifications :: Updated registration for ${server.plexName} with push token',
         );
-
-        di.sl<Settings>().setRegistrationUpdateNeeded(false);
       }
     }
 
-    // Only remember the token once every server has taken it, so a partial
-    // failure is retried on the next launch instead of being forgotten.
-    if (allAccepted && token != pushDisabled) {
-      await di.sl<Settings>().setLastRegisteredPushToken(token);
-    }
+    // A permission switched while this pass ran was handed this pass by the
+    // single flight instead of starting its own, so look once more.
+    final latest = await _registrationToken();
+    if (latest != null && latest != token) await _pushRegistrationChange();
   }
 
   Future<dartz.Either<Failure, dartz.Tuple2<RegisterDeviceModel, bool>>> updateServerRegistration(
@@ -500,6 +527,7 @@ class TautulliRemoteState extends State<TautulliRemote> {
       connectionPath: connectionPath ?? '',
       deviceToken: server.deviceToken,
       customHeaders: server.customHeaders,
+      tautulliId: server.tautulliId,
     );
 
     return failureOrRegisterDevice;

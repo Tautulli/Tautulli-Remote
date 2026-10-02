@@ -34,6 +34,7 @@ abstract class SettingsRepository {
     required String deviceToken,
     List<CustomHeaderModel>? customHeaders,
     bool trustCert,
+    String? tautulliId,
   });
 
   //* Database Interactions
@@ -146,8 +147,7 @@ abstract class SettingsRepository {
   Future<bool> setNotificationsConsented(bool value);
 
   // Last Registered Push Token
-  String? getLastRegisteredPushToken();
-  Future<bool> setLastRegisteredPushToken(String value);
+  String? getLastRegisteredPushToken(String tautulliId);
   String? getLastRegisteredServerVersion(String tautulliId);
   Future<bool> setLastRegisteredServerVersion(String tautulliId, String value);
 

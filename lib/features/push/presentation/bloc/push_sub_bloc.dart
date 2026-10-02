@@ -31,17 +31,23 @@ class PushSubBloc extends Bloc<PushSubEvent, PushSubState> {
     final bool isSubscribed = await push.isSubscribed;
     final String token = await push.token;
 
+    // Also runs on every resume, so an answer that has not changed is not logged
+    // again.
     if (isSubscribed && isNotBlank(token) && token != pushDisabled) {
-      logging.info('Notifications :: This device is registered to receive notifications');
+      if (state is! PushSubSuccess) {
+        logging.info('Notifications :: This device is registered to receive notifications');
+      }
 
       emit(
         PushSubSuccess(),
       );
     } else if (!isSubscribed) {
-      logging.warning(
-        'Notifications :: This device is not registered to receive notifications, '
-        'notification permission or consent may be missing',
-      );
+      if (state is! PushSubFailure) {
+        logging.warning(
+          'Notifications :: This device is not registered to receive notifications, '
+          'notification permission or consent may be missing',
+        );
+      }
 
       emit(
         PushSubFailure(

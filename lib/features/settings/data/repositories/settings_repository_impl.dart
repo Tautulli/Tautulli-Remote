@@ -104,6 +104,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     required String deviceToken,
     List<CustomHeaderModel>? customHeaders,
     bool trustCert = false,
+    String? tautulliId,
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -114,6 +115,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
           deviceToken: deviceToken,
           customHeaders: customHeaders,
           trustCert: trustCert,
+          tautulliId: tautulliId,
         );
 
         return Right(result);
@@ -410,13 +412,8 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   // Last Registered Push Token
   @override
-  String? getLastRegisteredPushToken() {
-    return dataSource.getLastRegisteredPushToken();
-  }
-
-  @override
-  Future<bool> setLastRegisteredPushToken(String value) async {
-    return await dataSource.setLastRegisteredPushToken(value);
+  String? getLastRegisteredPushToken(String tautulliId) {
+    return dataSource.getLastRegisteredPushToken(tautulliId);
   }
 
   @override

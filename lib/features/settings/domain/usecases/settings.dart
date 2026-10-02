@@ -63,6 +63,7 @@ class Settings {
     required String deviceToken,
     List<CustomHeaderModel>? customHeaders,
     bool trustCert = false,
+    String? tautulliId,
   }) async {
     return await repository.registerDevice(
       connectionProtocol: connectionProtocol,
@@ -71,6 +72,7 @@ class Settings {
       deviceToken: deviceToken,
       customHeaders: customHeaders,
       trustCert: trustCert,
+      tautulliId: tautulliId,
     );
   }
 
@@ -405,17 +407,12 @@ class Settings {
     return await repository.setNotificationsConsented(value);
   }
 
-  /// Returns the push token used the last time this device registered with a
-  /// Tautulli server.
+  /// Returns the push token, or `push-disabled`, that this device last sent
+  /// [tautulliId] when registering.
   ///
-  /// Returns `null` if the device has never registered a push token.
-  String? getLastRegisteredPushToken() {
-    return repository.getLastRegisteredPushToken();
-  }
-
-  /// Sets the push token used for the most recent registration.
-  Future<bool> setLastRegisteredPushToken(String value) async {
-    return await repository.setLastRegisteredPushToken(value);
+  /// Returns `null` if no registration with that server has been recorded.
+  String? getLastRegisteredPushToken(String tautulliId) {
+    return repository.getLastRegisteredPushToken(tautulliId);
   }
 
   /// Returns the Tautulli version this device last registered against for
