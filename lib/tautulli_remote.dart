@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:app_version_update/app_version_update.dart';
@@ -42,6 +43,15 @@ class TautulliRemote extends StatefulWidget {
 class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObserver {
   Future<void>? _registrationInFlight;
 
+  /// Completes when the launch-time registration checks end, whether or not
+  /// they succeed, so a resume can wait for them without picking up their error.
+  final Completer<void> _launchChecksDone = Completer<void>();
+
+  /// Set once the delayed launch check of the settings warning has run. A resume
+  /// reported before then leaves the warning to that check, which first gives
+  /// messaging time to hand back a token.
+  bool _initialSubCheckDone = false;
+
   @override
   void initState() {
     super.initState();
@@ -53,17 +63,19 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
     initializePush();
     initializeFLogConfiguration();
     checkForAppUpdate();
-    // Resumes are only watched once the launch checks are done, so the two never
-    // register the same server at once.
-    checkLaunchRegistration().whenComplete(() {
-      if (mounted) WidgetsBinding.instance.addObserver(this);
-    });
+    // Resumes are watched from the start, so a permission switched while the
+    // launch checks run (tens of seconds behind an unreachable server) is not
+    // missed. Their registration check waits for the launch checks, so the two
+    // never register the same server at once.
+    WidgetsBinding.instance.addObserver(this);
+    checkLaunchRegistration().whenComplete(_launchChecksDone.complete);
 
     context.read<PushPrivacyBloc>().add(PushPrivacyCheck());
     // Delay the subscription check on app start to give messaging time to
     // finish initialising and hand back a token.
     Future.delayed(const Duration(seconds: 2), () {
       if (!mounted) return;
+      _initialSubCheckDone = true;
       context.read<PushSubBloc>().add(PushSubCheck());
     });
     context.read<AnnouncementsBloc>().add(AnnouncementsFetch());
@@ -83,8 +95,10 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
     // The notification permission can be switched in the OS settings while the
     // app is in the background, and nothing reports it: re-read it for the
     // settings warning, and for every server's registration.
-    context.read<PushSubBloc>().add(PushSubCheck());
-    checkIfPushTokenChanged();
+    if (_initialSubCheckDone) context.read<PushSubBloc>().add(PushSubCheck());
+    _launchChecksDone.future.then((_) {
+      if (mounted) checkIfPushTokenChanged();
+    });
   }
 
   Future<void> initializePush() async {
