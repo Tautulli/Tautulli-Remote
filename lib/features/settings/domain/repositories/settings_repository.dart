@@ -56,9 +56,16 @@ abstract class SettingsRepository {
     required List<CustomHeaderModel> headers,
   });
 
+  Future<int> updatePlexAndTautulliInfo(ServerModel server);
+
   Future<int> updatePrimaryActive({
     required String tautulliId,
     required bool primaryActive,
+  });
+
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
   });
 
   Future<int> updateServer(ServerModel server);

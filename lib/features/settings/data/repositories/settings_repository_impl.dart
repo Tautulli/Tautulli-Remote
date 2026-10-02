@@ -172,6 +172,11 @@ class SettingsRepositoryImpl implements SettingsRepository {
   }
 
   @override
+  Future<int> updatePlexAndTautulliInfo(ServerModel server) async {
+    return await dataSource.updatePlexAndTautulliInfo(server);
+  }
+
+  @override
   Future<int> updatePrimaryActive({
     required String tautulliId,
     required bool primaryActive,
@@ -179,6 +184,17 @@ class SettingsRepositoryImpl implements SettingsRepository {
     return await dataSource.updatePrimaryActive(
       tautulliId: tautulliId,
       primaryActive: primaryActive,
+    );
+  }
+
+  @override
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
+  }) async {
+    return await dataSource.updatePushRegistered(
+      tautulliId: tautulliId,
+      pushRegistered: pushRegistered,
     );
   }
 

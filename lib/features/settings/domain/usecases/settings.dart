@@ -130,6 +130,15 @@ class Settings {
     );
   }
 
+  /// Updates the Plex name, Plex identifier, Plex Pass state and date and time
+  /// formats of the server with `server.tautulliId`.
+  ///
+  /// Only those values are written, so the rest of `server` cannot overwrite
+  /// anything that changed after it was read.
+  Future<int> updatePlexAndTautulliInfo(ServerModel server) async {
+    return await repository.updatePlexAndTautulliInfo(server);
+  }
+
   /// Updates the primary active state of the server with `tautulliId`
   ///
   /// Primary Active is used to determine if the primary connection address is
@@ -141,6 +150,20 @@ class Settings {
     return await repository.updatePrimaryActive(
       tautulliId: tautulliId,
       primaryActive: primaryActive,
+    );
+  }
+
+  /// Updates the push registered state of the server with `tautulliId`.
+  ///
+  /// Push Registered is true when the server was sent a push token it can
+  /// store, so it can notify this device.
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
+  }) async {
+    return await repository.updatePushRegistered(
+      tautulliId: tautulliId,
+      pushRegistered: pushRegistered,
     );
   }
 

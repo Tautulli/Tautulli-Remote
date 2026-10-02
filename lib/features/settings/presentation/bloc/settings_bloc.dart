@@ -973,21 +973,35 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     SettingsUpdateServerPlexAndTautulliInfo event,
     Emitter<SettingsState> emit,
   ) async {
-    final currentState = state as SettingsSuccess;
+    final info = event.serverModel;
 
-    List<ServerModel> updatedList = [...currentState.serverList];
+    // Only the refreshed values are written: the rest of serverModel was read
+    // before the fetch, and writing it back would revert anything changed while
+    // the fetch ran, such as an edit, a failover or a push registration.
+    await settings.updatePlexAndTautulliInfo(info);
+
+    // Read after the write, so a state emitted during it is not overwritten. A
+    // reload in progress re-reads the database instead.
+    final currentState = state;
+    if (currentState is! SettingsSuccess) return;
 
     final int index = currentState.serverList.indexWhere(
-      (server) => server.id == event.serverModel.id,
+      (server) => server.tautulliId == info.tautulliId,
     );
 
     // The server may have been removed while the Plex/Tautulli info fetch was
     // in flight (e.g. deleted by the user); skip rather than indexing at -1.
     if (index == -1) return;
 
-    updatedList[index] = event.serverModel;
+    List<ServerModel> updatedList = [...currentState.serverList];
 
-    await settings.updateServer(event.serverModel);
+    updatedList[index] = currentState.serverList[index].copyWith(
+      plexName: info.plexName,
+      plexIdentifier: info.plexIdentifier,
+      plexPass: info.plexPass,
+      dateFormat: info.dateFormat,
+      timeFormat: info.timeFormat,
+    );
 
     emit(
       currentState.copyWith(serverList: updatedList),

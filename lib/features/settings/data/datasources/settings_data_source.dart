@@ -68,9 +68,16 @@ abstract class SettingsDataSource {
     required List<CustomHeaderModel> headers,
   });
 
+  Future<int> updatePlexAndTautulliInfo(ServerModel server);
+
   Future<int> updatePrimaryActive({
     required String tautulliId,
     required bool primaryActive,
+  });
+
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
   });
 
   Future<int> updateServer(ServerModel server);
@@ -450,6 +457,11 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   }
 
   @override
+  Future<int> updatePlexAndTautulliInfo(ServerModel server) async {
+    return await dbProvider.updatePlexAndTautulliInfo(server);
+  }
+
+  @override
   Future<int> updatePrimaryActive({
     required String tautulliId,
     required bool primaryActive,
@@ -457,6 +469,17 @@ class SettingsDataSourceImpl implements SettingsDataSource {
     return await dbProvider.updatePrimaryActive(
       tautulliId: tautulliId,
       primaryActive: primaryActive,
+    );
+  }
+
+  @override
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
+  }) async {
+    return await dbProvider.updatePushRegistered(
+      tautulliId: tautulliId,
+      pushRegistered: pushRegistered,
     );
   }
 

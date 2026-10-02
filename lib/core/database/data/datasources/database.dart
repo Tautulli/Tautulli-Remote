@@ -380,6 +380,28 @@ class DBProvider {
     }
   }
 
+  Future<int> updatePlexAndTautulliInfo(ServerModel server) async {
+    final db = await database;
+    if (db != null) {
+      var result = await db.update(
+        'servers',
+        {
+          'plex_name': server.plexName,
+          'plex_identifier': server.plexIdentifier,
+          'plex_pass': Cast.castToInt(server.plexPass),
+          'date_format': server.dateFormat,
+          'time_format': server.timeFormat,
+        },
+        where: 'tautulli_id = ?',
+        whereArgs: [server.tautulliId],
+      );
+
+      return result;
+    } else {
+      throw DatabaseInitException();
+    }
+  }
+
   Future<int> updatePrimaryActive({
     required String tautulliId,
     required bool primaryActive,
@@ -389,6 +411,25 @@ class DBProvider {
       var result = await db.update(
         'servers',
         {'primary_active': Cast.castToInt(primaryActive)},
+        where: 'tautulli_id = ?',
+        whereArgs: [tautulliId],
+      );
+
+      return result;
+    } else {
+      throw DatabaseInitException();
+    }
+  }
+
+  Future<int> updatePushRegistered({
+    required String tautulliId,
+    required bool pushRegistered,
+  }) async {
+    final db = await database;
+    if (db != null) {
+      var result = await db.update(
+        'servers',
+        {'onesignal_registered': Cast.castToInt(pushRegistered)},
         where: 'tautulli_id = ?',
         whereArgs: [tautulliId],
       );

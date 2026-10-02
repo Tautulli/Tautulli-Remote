@@ -305,15 +305,19 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
   /// The flag and the server version are written together so that a server one
   /// launch-time check has already registered is not registered again by
   /// another: each registration costs a relay lookup on the Tautulli side.
+  ///
+  /// Only the flag is written to the server's row. [server] was read before the
+  /// registrations this pass waited on, and writing all of it back would revert
+  /// anything changed meanwhile: an edited address or header, a failover, a
+  /// re-registration.
   Future<void> _recordRegistration(
     ServerModel server,
     String token,
     dartz.Tuple2<RegisterDeviceModel, bool>? registerDevice,
   ) async {
-    await di.sl<Settings>().updateServer(
-      server.copyWith(
-        pushRegistered: _pushRegistered(token, registerDevice),
-      ),
+    await di.sl<Settings>().updatePushRegistered(
+      tautulliId: server.tautulliId,
+      pushRegistered: _pushRegistered(token, registerDevice),
     );
 
     final version = registerDevice?.value1.tautulliVersion;
@@ -422,15 +426,13 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
           final failureOrRegisterDevice = await updateServerRegistration(server);
 
           // Either.fold does not await async callbacks — use if/else so the
-          // await on updateServer is properly sequenced before setRegistrationUpdateNeeded.
+          // await on _recordRegistration is properly sequenced before setRegistrationUpdateNeeded.
           if (failureOrRegisterDevice.isLeft()) {
             di.sl<Logging>().error(
               'Settings :: Failed to update registration for ${server.plexName} with new app version',
             );
           } else {
-            // The registration just told us what this server supports, so record
-            // it. Writing the unmodified server back here would re-stamp the
-            // stale value and discard the answer that was just fetched.
+            // The registration just told us what this server supports, so record it.
             await _recordRegistration(
               server,
               token,
@@ -478,7 +480,7 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
       final failureOrRegisterDevice = await updateServerRegistration(server);
 
       // Either.fold does not await async callbacks — use if/else so the
-      // await on updateServer is properly sequenced.
+      // await on _recordRegistration is properly sequenced.
       if (failureOrRegisterDevice.isLeft()) {
         di.sl<Logging>().error(
           'Notifications :: Failed to update registration for ${server.plexName} with push token',
