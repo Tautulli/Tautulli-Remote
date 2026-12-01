@@ -222,6 +222,18 @@ class Settings {
     return await repository.setAppUpdateAvailable(value);
   }
 
+  /// Returns if crash reports should be sent to Crashlytics.
+  ///
+  /// If no value is stored returns `true`.
+  bool getCrashReporting() {
+    return repository.getCrashReporting();
+  }
+
+  /// Sets if crash reports should be sent to Crashlytics.
+  Future<bool> setCrashReporting(bool value) async {
+    return await repository.setCrashReporting(value);
+  }
+
   /// Returns a list of user approved certificate hashes.
   ///
   /// Used for communicating with servers that could not be authenticated by

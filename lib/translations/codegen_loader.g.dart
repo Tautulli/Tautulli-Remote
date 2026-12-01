@@ -2793,6 +2793,8 @@ static const Map<String,dynamic> _en = {
   "converting_title": "Converting",
   "copied_to_clipboard_snackbar_message": "Copied to clipboard",
   "count_title": "Count",
+  "crash_reporting_subtitle": "Help fix bugs by sending crash reports to Google Firebase",
+  "crash_reporting_title": "Send Crash Reports",
   "custom_color_title": "Custom Color",
   "custom_time_range_dialog_content": "It is recommended you do not exceed 90 days for most screen sizes.",
   "custom_time_range_title": "Custom Time Range",

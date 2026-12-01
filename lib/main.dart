@@ -15,6 +15,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 
 import 'core/global_keys/global_keys.dart';
+import 'core/helpers/crash_reporting_helper.dart';
 import 'core/helpers/redaction_helper.dart';
 import 'core/helpers/translation_helper.dart';
 import 'core/package_information/package_information.dart';
@@ -98,7 +99,7 @@ void main() async {
   // otherwise land in the production dashboard indistinguishable from user crashes,
   // including debug-only assert failures that cannot occur in a release build.
   // Set unconditionally on every launch so the persisted native flag self-corrects.
-  await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(kReleaseMode);
+  await applyCrashReporting(di.sl<Settings>().getCrashReporting());
 
   // Route framework errors to Crashlytics. Image load and decode failures are caught by the
   // framework and cannot crash the app, so they are recorded non-fatal, and network ones are not

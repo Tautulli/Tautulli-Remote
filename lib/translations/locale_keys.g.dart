@@ -58,6 +58,8 @@ abstract class  LocaleKeys {
   static const converting_title = 'converting_title';
   static const copied_to_clipboard_snackbar_message = 'copied_to_clipboard_snackbar_message';
   static const count_title = 'count_title';
+  static const crash_reporting_subtitle = 'crash_reporting_subtitle';
+  static const crash_reporting_title = 'crash_reporting_title';
   static const custom_color_title = 'custom_color_title';
   static const custom_time_range_dialog_content = 'custom_time_range_dialog_content';
   static const custom_time_range_title = 'custom_time_range_title';

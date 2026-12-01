@@ -88,6 +88,10 @@ abstract class SettingsRepository {
   bool getAppUpdateAvailable();
   Future<bool> setAppUpdateAvailable(bool value);
 
+  // Crash Reporting
+  bool getCrashReporting();
+  Future<bool> setCrashReporting(bool value);
+
   // Custom Cert Hash List
   List<int> getCustomCertHashList();
   Future<bool> setCustomCertHashList(List<int> certHashList);

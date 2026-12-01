@@ -165,6 +165,30 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
             );
           },
         ),
+        BlocBuilder<SettingsBloc, SettingsState>(
+          builder: (context, state) {
+            state as SettingsSuccess;
+            final crashReporting = state.appSettings.crashReporting;
+
+            return MaterialStyleToggleSettingsListTile(
+              subtitleIsTwoLines: true,
+              leading: FaIcon(
+                FontAwesomeIcons.bug,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+              title: LocaleKeys.crash_reporting_title.tr(),
+              subtitle: LocaleKeys.crash_reporting_subtitle.tr(),
+              value: crashReporting,
+              onChanged: (value) {
+                if (value != null) {
+                  context.read<SettingsBloc>().add(
+                    SettingsUpdateCrashReporting(value),
+                  );
+                }
+              },
+            );
+          },
+        ),
       ],
     );
   }

@@ -32,6 +32,7 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
         final libraryMediaFullRefresh = state.appSettings.libraryMediaFullRefresh;
         final homePageSetting = state.appSettings.homePage;
         final appStyle = state.appSettings.appStyle;
+        final crashReporting = state.appSettings.crashReporting;
 
         return CupertinoStyleListSection(
           headerText: LocaleKeys.settings_title.tr(),
@@ -132,6 +133,22 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
                   child: CupertinoStyleLanguageBottomSheet(initialValue: context.locale),
                 ),
               ),
+            ),
+            CupertinoStyleNotchedCupertinoListTile(
+              leading: const Icon(
+                CupertinoIcons.ant_fill,
+                color: ThemeHelper.cupertinoListTileIconColor,
+              ),
+              trailing: CupertinoSwitch(
+                value: crashReporting,
+                onChanged: (value) {
+                  context.read<SettingsBloc>().add(
+                    SettingsUpdateCrashReporting(value),
+                  );
+                },
+              ),
+              titleText: LocaleKeys.crash_reporting_title.tr(),
+              subtitleText: LocaleKeys.crash_reporting_subtitle.tr(),
             ),
           ],
         );

@@ -11,6 +11,7 @@ class AppSettingsModel extends Equatable {
   final ServerModel activeServer;
   final AppStyle appStyle;
   final bool appUpdateAvailable;
+  final bool crashReporting;
   final bool disableImageBackgrounds;
   final bool doubleBackToExit;
   final int graphTimeRange;
@@ -43,6 +44,7 @@ class AppSettingsModel extends Equatable {
     required this.activeServer,
     required this.appStyle,
     required this.appUpdateAvailable,
+    required this.crashReporting,
     required this.disableImageBackgrounds,
     required this.doubleBackToExit,
     required this.graphTimeRange,
@@ -76,6 +78,7 @@ class AppSettingsModel extends Equatable {
     ServerModel? activeServer,
     AppStyle? appStyle,
     bool? appUpdateAvailable,
+    bool? crashReporting,
     bool? disableImageBackgrounds,
     bool? doubleBackToExit,
     int? graphTimeRange,
@@ -108,6 +111,7 @@ class AppSettingsModel extends Equatable {
       activeServer: activeServer ?? this.activeServer,
       appStyle: appStyle ?? this.appStyle,
       appUpdateAvailable: appUpdateAvailable ?? this.appUpdateAvailable,
+      crashReporting: crashReporting ?? this.crashReporting,
       disableImageBackgrounds: disableImageBackgrounds ?? this.disableImageBackgrounds,
       doubleBackToExit: doubleBackToExit ?? this.doubleBackToExit,
       graphTimeRange: graphTimeRange ?? this.graphTimeRange,
@@ -143,6 +147,7 @@ class AppSettingsModel extends Equatable {
       'Active Server': '${activeServer.plexName} (${activeServer.id})',
       'App Style': appStyle.toString(),
       'App Update Available': appUpdateAvailable.toString(),
+      'Crash Reporting': crashReporting.toString(),
       'Disable Image Backgrounds': disableImageBackgrounds.toString(),
       'Double Back To Exit': doubleBackToExit.toString(),
       'Graph Time Range': graphTimeRange.toString(),
@@ -177,6 +182,7 @@ class AppSettingsModel extends Equatable {
     activeServer,
     appStyle,
     appUpdateAvailable,
+    crashReporting,
     disableImageBackgrounds,
     doubleBackToExit,
     graphTimeRange,

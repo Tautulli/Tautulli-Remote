@@ -100,6 +100,10 @@ abstract class SettingsDataSource {
   bool getAppUpdateAvailable();
   Future<bool> setAppUpdateAvailable(bool value);
 
+  // Crash Reporting
+  bool getCrashReporting();
+  Future<bool> setCrashReporting(bool value);
+
   // Custom Cert Hash List
   List<int> getCustomCertHashList();
   Future<bool> setCustomCertHashList(List<int> certHashList);
@@ -229,6 +233,7 @@ abstract class SettingsDataSource {
 const activeServerId = 'activeServerId';
 const appStyle = 'appStyle';
 const appUpdateAvailable = 'appUpdateAvailable';
+const crashReporting = 'crashReporting';
 const customCertHashList = 'customCertHashList';
 const disableImageBackgrounds = 'disableImageBackgrounds';
 const doubleBackToExit = 'doubleTapToExit';
@@ -534,6 +539,17 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   @override
   Future<bool> setAppUpdateAvailable(bool value) {
     return localStorage.setBool(appUpdateAvailable, value);
+  }
+
+  // Crash Reporting
+  @override
+  bool getCrashReporting() {
+    return localStorage.getBool(crashReporting) ?? true;
+  }
+
+  @override
+  Future<bool> setCrashReporting(bool value) {
+    return localStorage.setBool(crashReporting, value);
   }
 
   // Custom Cert Hash List

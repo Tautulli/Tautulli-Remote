@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 
+import '../../../../core/helpers/crash_reporting_helper.dart';
 import '../../../../core/helpers/custom_header_helper.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -98,6 +99,9 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     );
     on<SettingsUpdateLibraryMediaFullRefresh>(
       (event, emit) => _onSettingsUpdateLibraryMediaFullRefresh(event, emit),
+    );
+    on<SettingsUpdateCrashReporting>(
+      (event, emit) => _onSettingsUpdateCrashReporting(event, emit),
     );
     on<SettingsUpdateMaskSensitiveInfo>(
       (event, emit) => _onSettingsUpdateMaskSensitiveInfo(event, emit),
@@ -374,6 +378,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
             : blankServer,
         appStyle: settings.getAppStyle(),
         appUpdateAvailable: settings.getAppUpdateAvailable(),
+        crashReporting: settings.getCrashReporting(),
         disableImageBackgrounds: settings.getDisableImageBackgrounds(),
         doubleBackToExit: settings.getDoubleBackToExit(),
         graphTimeRange: settings.getGraphTimeRange(),
@@ -742,6 +747,25 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     emit(
       currentState.copyWith(
         appSettings: currentState.appSettings.copyWith(libraryMediaFullRefresh: event.libraryMediaFullRefresh),
+      ),
+    );
+  }
+
+  void _onSettingsUpdateCrashReporting(
+    SettingsUpdateCrashReporting event,
+    Emitter<SettingsState> emit,
+  ) async {
+    final currentState = state as SettingsSuccess;
+
+    await settings.setCrashReporting(event.crashReporting);
+    if (!event.crashReporting) await applyCrashReporting(false);
+    logging.info(
+      'Settings :: Crash Reporting set to ${event.crashReporting}',
+    );
+
+    emit(
+      currentState.copyWith(
+        appSettings: currentState.appSettings.copyWith(crashReporting: event.crashReporting),
       ),
     );
   }

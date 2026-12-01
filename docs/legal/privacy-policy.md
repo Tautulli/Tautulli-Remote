@@ -136,9 +136,7 @@ Crashlytics deletes reports after 90 days. Because reports aren't linked to you,
 
 ### Objecting to crash reports
 
-We rely on our legitimate interest in keeping the app working to send crash reports. You have the right to object.
-
-The app doesn't yet have a setting to turn crash reporting off. We plan to add one, and we'll update this policy when we do. Until then, if you object, contact us at drivard100@gmail.com.
+We rely on our legitimate interest in keeping the app working to send crash reports. You have the right to object: turn off **Send Crash Reports** under **Settings > Advanced**. The app then stops sending crash reports and deletes, without sending, any it has stored but not yet sent.
 
 ## Donations
 
@@ -212,6 +210,7 @@ We're based in the United States, and these companies process information in the
 
 **Your choices:**
 - **Notifications:** turn them off at any time.
+- **Crash reports:** turn them off at any time.
 - **Donations:** don't donate.
 - **Logs:** clear them in the app.
 - **Your Tautulli server:** remove the device in Tautulli.

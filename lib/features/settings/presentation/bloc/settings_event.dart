@@ -226,6 +226,15 @@ class SettingsUpdateLibraryMediaFullRefresh extends SettingsEvent {
   List<Object> get props => [libraryMediaFullRefresh];
 }
 
+class SettingsUpdateCrashReporting extends SettingsEvent {
+  final bool crashReporting;
+
+  const SettingsUpdateCrashReporting(this.crashReporting);
+
+  @override
+  List<Object> get props => [crashReporting];
+}
+
 class SettingsUpdateMaskSensitiveInfo extends SettingsEvent {
   final bool maskSensitiveInfo;
 

@@ -248,6 +248,17 @@ class SettingsRepositoryImpl implements SettingsRepository {
     return await dataSource.setAppUpdateAvailable(value);
   }
 
+  // Crash Reporting
+  @override
+  bool getCrashReporting() {
+    return dataSource.getCrashReporting();
+  }
+
+  @override
+  Future<bool> setCrashReporting(bool value) async {
+    return await dataSource.setCrashReporting(value);
+  }
+
   // Custom Cert Hash List
   @override
   List<int> getCustomCertHashList() {
