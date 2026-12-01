@@ -2,7 +2,7 @@
 
 **Effective date:** [DATE OF PUBLICATION]
 
-This policy explains what information the Tautulli Remote app and the Tautulli Remote push notification relay handle, why, and what choices you have. It covers version 3.6.0 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), and the relay at `relay.tautulliremote.com`. Older versions are described [below](#older-versions-of-the-app).
+This policy explains what information the Tautulli Remote app and the Tautulli Remote push notification relay handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), and the relay at `relay.tautulliremote.com`.
 
 It does not cover your Tautulli server, Plex, the tautulli.com website, or other companies' services. Each of those has its own privacy practices.
 
@@ -104,11 +104,7 @@ The app contacts the relay itself in two cases:
 
 ### Before you turn notifications on
 
-The app includes Google's Firebase Cloud Messaging software. When the app first starts, this software registers with Google, and on Apple devices with Apple's push notification service, even if you never turn notifications on:
-- it creates a push token and a Firebase installation ID
-- it sends Google basic information such as the app version, device model, operating system version, language, and time zone
-
-The app doesn't use that token or send it anywhere until you give consent.
+The app includes Google's Firebase Cloud Messaging software, which stays off until you give consent. Until then, the app creates no push token and registers with neither Google nor, on Apple devices, Apple's push notification service. When you consent, this software creates a push token and sends Google basic information such as the app version, device model, operating system version, language, and time zone.
 
 ### Turning notifications off
 
@@ -121,15 +117,9 @@ If you turn off notifications for Tautulli Remote entirely in your device settin
 
 Turning off only some notification settings, such as a notification category or alert style, hides notifications without telling your servers. To stop them right away, turn off consent in the app or delete the device in Tautulli.
 
-If you turn notifications back on in your device settings, the app sends your servers its push token again the same way. Versions 3.6.0 and 3.6.1 tell your servers about either change only when they next update their registration, for example the first time you open the app after updating it or Tautulli.
+If you turn notifications back on in your device settings, the app sends your servers its push token again the same way.
 
 Once notifications stop reaching a device, our relay deletes its counter after 30 full days (UTC) without a delivered notification.
-
-### Older versions of the app
-
-Versions of Tautulli Remote before 3.6.0, and Tautulli versions before 2.18.0, used OneSignal instead of our relay. If either your app or your Tautulli server is older than that, Tautulli sends notifications through OneSignal, and [OneSignal's privacy policy](https://onesignal.com/privacy_policy) applies.
-
-Those older app versions also contain OneSignal's software. Versions 3.5.0 to 3.5.2 also contain Google Analytics for Firebase, which sends Google information about how the app is used and, on Android, may use your advertising identifier. They also send crash reports without the filter described under [Crash reports](#crash-reports), so those reports can include server addresses and device tokens; Crashlytics deletes reports after 90 days, and we delete any we find that contain them. Updating the app, and Tautulli if needed, ends all of this.
 
 ## Crash reports
 
@@ -191,7 +181,7 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 |---|---|---|---|---|
 | Server details, settings, logs, and image cache | To run the app | — | Nobody; it stays on your device | Until you delete it or uninstall the app |
 | Device ID, device name, platform, app version, and push token | To connect to your server and send you notifications | — (whoever runs your server is responsible for it) | Your Tautulli server. The push token and platform also reach our relay (see the rows below) | Until the server's admin removes the device |
-| Push token, Firebase installation ID, and basic app and device details | To deliver notifications | Consent. For the token Google's software creates at first launch, legitimate interests (having push delivery ready once you opt in) | Google, Apple (on Apple devices), and our relay | Until the token is deleted or expires, under Google's and Apple's retention |
+| Push token, Firebase installation ID, and basic app and device details | To deliver notifications | Consent | Google, Apple (on Apple devices), and our relay | Until the token is deleted or expires, under Google's and Apple's retention |
 | Notification content (encrypted, or readable if your server can't encrypt) | To deliver notifications | Consent | Our relay, Google, and (on Apple devices) Apple, in transit only | Not stored by the relay; up to 3 days with Google or (on Apple devices) Apple if your device is offline |
 | Relay counter: hashed ID, platform, and latest daily count | To set, and later apply, fair-use limits | Legitimate interests | Our relay, hosted by Cloudflare | Deleted after 30 full days (UTC) without a delivered notification |
 | Relay usage statistics: date, platform, relay device ID, and count | To understand usage and set fair-use limits | Legitimate interests | Cloudflare (Analytics Engine) | 3 months |
@@ -214,7 +204,6 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 - **Apple and Google:** app stores, payments, push delivery on Apple devices, update checks, and ML Kit on Android. See the [Apple Privacy Policy](https://www.apple.com/legal/privacy/), the [Google Privacy Policy](https://policies.google.com/privacy), and the [ML Kit terms](https://developers.google.com/ml-kit/terms).
 - **Plex:** profile pictures. See [Plex privacy](https://www.plex.tv/about/privacy-legal/).
 - **GitHub and Cloudflare:** host tautulli.com. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
-- **OneSignal:** only for app versions before 3.6.0 and Tautulli versions before 2.18.0.
 - **Whoever runs your Tautulli server.**
 
 We're based in the United States, and these companies process information in the United States and other countries. Where the law of the European Economic Area, the United Kingdom, or Switzerland requires it, these transfers rely on one of two safeguards: the provider's certification under the EU-U.S. Data Privacy Framework (and its UK and Swiss extensions), or Standard Contractual Clauses in the provider's data processing terms. Ask us for a copy of these safeguards.

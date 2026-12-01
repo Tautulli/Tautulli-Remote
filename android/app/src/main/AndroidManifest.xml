@@ -75,6 +75,14 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- No push token until the user consents: by default FCM mints one at
+             first launch and uploads its identifier to Firebase. Consenting calls
+             setAutoInitEnabled(true), which FCM stores and prefers over this
+             default, so devices that already consented are unaffected. -->
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="false" />
+
         <!-- Receives relay pushes and builds the notification. Declaring our own
              service takes over from the firebase_messaging plugin's, which is
              what lets the payload be decrypted natively before display. -->
