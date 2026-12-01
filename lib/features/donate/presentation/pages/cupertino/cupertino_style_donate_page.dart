@@ -3,10 +3,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:gap/gap.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 import '../base/donate_helpers.dart';
 
+import '../../../../../core/helpers/legal_links_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
@@ -300,6 +303,35 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
                               );
                             }
                           },
+                        ),
+                        Center(
+                          child: GestureDetector(
+                            onTap: () {
+                              launchUrlString(
+                                mode: LaunchMode.externalApplication,
+                                termsOfUseUrl,
+                              );
+                            },
+                            child: const Text(
+                              LocaleKeys.terms_of_use_title,
+                              style: TextStyle(color: CupertinoColors.systemGrey2),
+                            ).tr(),
+                          ),
+                        ),
+                        const Gap(4),
+                        Center(
+                          child: GestureDetector(
+                            onTap: () {
+                              launchUrlString(
+                                mode: LaunchMode.externalApplication,
+                                privacyPolicyUrl,
+                              );
+                            },
+                            child: const Text(
+                              LocaleKeys.privacy_policy_title,
+                              style: TextStyle(color: CupertinoColors.systemGrey2),
+                            ).tr(),
+                          ),
                         ),
                       ],
                     );

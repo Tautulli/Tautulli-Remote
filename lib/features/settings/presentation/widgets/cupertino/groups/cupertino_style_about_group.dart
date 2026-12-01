@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../../../../../core/device_info/device_info.dart';
+import '../../../../../../core/helpers/legal_links_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/package_information/package_information.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_tile_external.dart';
@@ -66,22 +66,21 @@ class CupertinoStyleAboutGroup extends StatelessWidget {
             );
           },
         ),
-        if (di.sl<DeviceInfo>().platform == 'ios')
-          CupertinoStyleNotchedCupertinoListTile(
-            leading: const FaIcon(
-              FontAwesomeIcons.fileInvoice,
-              color: ThemeHelper.cupertinoListTileIconColor,
-              size: 23,
-            ),
-            trailing: const CupertinoStyleListTileExternal(),
-            titleText: LocaleKeys.terms_of_use_title.tr(),
-            onTap: () async {
-              await launchUrlString(
-                mode: LaunchMode.externalApplication,
-                'https://tautulli.com/tautulli_remote_ios_terms_and_conditions',
-              );
-            },
+        CupertinoStyleNotchedCupertinoListTile(
+          leading: const FaIcon(
+            FontAwesomeIcons.fileInvoice,
+            color: ThemeHelper.cupertinoListTileIconColor,
+            size: 23,
           ),
+          trailing: const CupertinoStyleListTileExternal(),
+          titleText: LocaleKeys.terms_of_use_title.tr(),
+          onTap: () async {
+            await launchUrlString(
+              mode: LaunchMode.externalApplication,
+              termsOfUseUrl,
+            );
+          },
+        ),
         CupertinoStyleNotchedCupertinoListTile(
           leading: const FaIcon(
             FontAwesomeIcons.fileInvoice,
@@ -93,7 +92,7 @@ class CupertinoStyleAboutGroup extends StatelessWidget {
           onTap: () async {
             await launchUrlString(
               mode: LaunchMode.externalApplication,
-              'https://tautulli.com/tautulli_remote_privacy',
+              privacyPolicyUrl,
             );
           },
         ),

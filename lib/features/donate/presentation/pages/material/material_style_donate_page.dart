@@ -8,13 +8,12 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../base/donate_helpers.dart';
 
-import '../../../../../core/device_info/device_info.dart';
+import '../../../../../core/helpers/legal_links_helper.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../core/widgets/material/material_style_list_tile_group.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
-import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../widgets/material/material_style_donate_heading_card.dart';
 
@@ -322,30 +321,29 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
                         ],
                       ),
                       const Gap(8),
-                      if (di.sl<DeviceInfo>().platform == 'ios')
-                        Center(
-                          child: GestureDetector(
-                            onTap: () {
-                              launchUrlString(
-                                mode: LaunchMode.externalApplication,
-                                'https://tautulli.com/tautulli_remote_ios_terms_and_conditions',
-                              );
-                            },
-                            child: Text(
-                              LocaleKeys.terms_of_use_title,
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
-                            ).tr(),
-                          ),
-                        ),
-                      if (di.sl<DeviceInfo>().platform == 'ios') const Gap(4),
                       Center(
                         child: GestureDetector(
                           onTap: () {
                             launchUrlString(
                               mode: LaunchMode.externalApplication,
-                              'https://tautulli.com/tautulli_remote_privacy',
+                              termsOfUseUrl,
+                            );
+                          },
+                          child: Text(
+                            LocaleKeys.terms_of_use_title,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                          ).tr(),
+                        ),
+                      ),
+                      const Gap(4),
+                      Center(
+                        child: GestureDetector(
+                          onTap: () {
+                            launchUrlString(
+                              mode: LaunchMode.externalApplication,
+                              privacyPolicyUrl,
                             );
                           },
                           child: Text(
