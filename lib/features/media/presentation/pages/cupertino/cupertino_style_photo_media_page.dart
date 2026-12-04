@@ -10,6 +10,7 @@ import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
 import '../../widgets/cupertino/cupertino_style_media_details_tab.dart';
+import '../../widgets/cupertino/cupertino_style_view_on_plex_button.dart';
 import 'cupertino_style_tabbed_poster_details_page.dart';
 
 class CupertinoStylePhotoMediaPage extends StatelessWidget {
@@ -67,6 +68,13 @@ class CupertinoStylePhotoMediaView extends StatelessWidget {
                 headerModel.key: headerModel.value,
             },
           ),
+          navBarActions: disableAppBarActions
+              ? null
+              : CupertinoStyleViewOnPlexButton(
+                  plexIdentifier: server.plexIdentifier,
+                  ratingKey: media.parentRatingKey,
+                  useLegacy: true,
+                ),
           poster: CupertinoStylePoster(
             mediaType: media.mediaType,
             uri: media.imageUri,

@@ -12,6 +12,7 @@ import '../../../data/models/media_model.dart';
 import '../../widgets/cupertino/cupertino_style_media_children_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_details_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_history_tab.dart';
+import '../../widgets/cupertino/cupertino_style_view_on_plex_button.dart';
 import 'cupertino_style_tabbed_poster_details_page.dart';
 
 class CupertinoStyleArtistMediaPage extends StatelessWidget {
@@ -65,6 +66,10 @@ class CupertinoStyleArtistMediaView extends StatelessWidget {
               for (CustomHeaderModel headerModel in settingsState.appSettings.activeServer.customHeaders)
                 headerModel.key: headerModel.value,
             },
+          ),
+          navBarActions: CupertinoStyleViewOnPlexButton(
+            plexIdentifier: server.plexIdentifier,
+            ratingKey: media.ratingKey,
           ),
           poster: CupertinoStylePoster(
             mediaType: media.mediaType,

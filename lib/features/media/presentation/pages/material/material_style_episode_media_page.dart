@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/open_in_plex/open_in_plex.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
+import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
@@ -165,15 +167,15 @@ class MaterialStyleEpisodeMediaView extends StatelessWidget {
                   value: MediaType.season,
                   child: const Text(LocaleKeys.go_to_season_title).tr(),
                 ),
-                // PopupMenuItem(
-                //   child: const Text(LocaleKeys.view_on_plex_title).tr(),
-                //   onTap: () async {
-                //     await di.sl<OpenInPlex>().open(
-                //           plexIdentifier: server.plexIdentifier,
-                //           ratingKey: media.ratingKey!,
-                //         );
-                //   },
-                // ),
+                PopupMenuItem(
+                  child: const Text(LocaleKeys.view_on_plex_title).tr(),
+                  onTap: () async {
+                    await di.sl<OpenInPlex>().open(
+                      plexIdentifier: server.plexIdentifier,
+                      ratingKey: media.ratingKey!,
+                    );
+                  },
+                ),
               ];
             },
           );

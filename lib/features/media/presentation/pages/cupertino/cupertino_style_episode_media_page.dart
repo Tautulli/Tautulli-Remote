@@ -14,6 +14,7 @@ import '../../bloc/metadata_bloc.dart';
 import '../../widgets/cupertino/bottom_sheets/cupertino_style_media_navigate_bottom_sheet.dart';
 import '../../widgets/cupertino/cupertino_style_media_details_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_history_tab.dart';
+import '../../widgets/cupertino/cupertino_style_view_on_plex_button.dart';
 import 'cupertino_style_tabbed_poster_details_page.dart';
 
 class CupertinoStyleEpisodeMediaPage extends StatelessWidget {
@@ -112,6 +113,10 @@ class CupertinoStyleEpisodeMediaView extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        CupertinoStyleViewOnPlexButton(
+          plexIdentifier: server.plexIdentifier,
+          ratingKey: media.ratingKey,
+        ),
         if (!disableAncestryNavigation)
           CupertinoButton(
             padding: const EdgeInsets.all(8),
