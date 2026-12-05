@@ -459,5 +459,11 @@
     "wizard_notifications_title": "Push-értesítések",
     "wizard_notifications_view_privacy_title": "Értesítési adatvédelem megtekintése",
     "notifications_data_privacy_not_accepted_content": "Ahhoz, hogy értesítéseket kapjon a Tautulli-tól, hozzá kell járulnia az értesítésekre vonatkozó adatvédelmi szabályokhoz.",
-    "taken_title": "Foglalt"
+    "taken_title": "Foglalt",
+    "crash_reporting_subtitle": "Segítse a hibák kijavítását azzal, hogy összeomlási jelentéseket küld a Google Firebase-nek",
+    "crash_reporting_title": "Összeomlási jelentések elküldése",
+    "donate_github_sponsors_title": "GitHub szponzorok",
+    "donate_web_subtitle": "Egyszeri vagy rendszeres",
+    "donate_web_title": "Online adományok",
+    "no_app_store_fees": "Nincsenek alkalmazásbolti díjak"
 }
