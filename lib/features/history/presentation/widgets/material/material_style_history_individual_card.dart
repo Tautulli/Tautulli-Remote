@@ -94,6 +94,7 @@ class MaterialStyleHistoryIndividualCard extends StatelessWidget {
                         },
                       ),
                     ),
+                    const Gap(8),
                     IconHelper.mapWatchedStatusToIcon(
                       context: context,
                       watchedStatus: history.watchedStatus,
