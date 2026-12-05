@@ -115,38 +115,42 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
                     child: Container(
                       width: double.infinity,
                       color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 97,
-                            padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
-                            //* Item Info
-                            child: HistoryDetailsInfo(
-                              history: history,
-                              fontSize: 20,
-                            ),
-                          ),
-                          //* Details
-                          Expanded(
-                            child: SingleChildScrollView(
-                              child: HistoryDetailsPageDetails(
-                                server: server,
+                      child: SafeArea(
+                        top: false,
+                        bottom: false,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              constraints: const BoxConstraints(minHeight: 97),
+                              padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
+                              //* Item Info
+                              child: HistoryDetailsInfo(
                                 history: history,
-                                loadingIndicator: const Padding(
-                                  padding: EdgeInsets.only(top: 2, bottom: 2),
-                                  child: SizedBox(
-                                    width: 130,
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: CupertinoActivityIndicator(radius: 8),
+                                fontSize: 20,
+                              ),
+                            ),
+                            //* Details
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: HistoryDetailsPageDetails(
+                                  server: server,
+                                  history: history,
+                                  loadingIndicator: const Padding(
+                                    padding: EdgeInsets.only(top: 2, bottom: 2),
+                                    child: SizedBox(
+                                      width: 130,
+                                      child: Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: CupertinoActivityIndicator(radius: 8),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -154,7 +158,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
               ),
               //* Poster
               Positioned(
-                left: 8,
+                left: 8 + MediaQuery.paddingOf(context).left,
                 top: topAreaHeight,
                 child: SizedBox(
                   height: 150,

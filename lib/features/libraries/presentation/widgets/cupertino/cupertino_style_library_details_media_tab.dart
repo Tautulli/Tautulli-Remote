@@ -60,7 +60,6 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
-    final double screenWidth = MediaQuery.of(context).size.width;
 
     return CupertinoScrollbar(
       controller: _scrollController,
@@ -88,86 +87,92 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
             }
           },
           builder: (context, state) {
-            return SliverPadding(
-              padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-              sliver: BlocBuilder<SettingsBloc, SettingsState>(
-                builder: (context, settingsState) {
-                  settingsState as SettingsSuccess;
+            return SliverLayoutBuilder(
+              builder: (context, constraints) {
+                final double screenWidth = constraints.crossAxisExtent;
 
-                  if (state.status == BlocStatus.initial && state.libraryItems.isEmpty) {
-                    return const SliverFillRemaining(
-                      child: Center(
-                        child: CupertinoActivityIndicator(),
-                      ),
-                    );
-                  }
+                return SliverPadding(
+                  padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                  sliver: BlocBuilder<SettingsBloc, SettingsState>(
+                    builder: (context, settingsState) {
+                      settingsState as SettingsSuccess;
 
-                  if (state.status == BlocStatus.failure) {
-                    return SliverFillRemaining(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                        suggestion: state.suggestion,
-                      ),
-                    );
-                  }
-
-                  return SliverGrid(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: screenWidth > 1000
-                          ? 9
-                          : screenWidth > 580
-                          ? 6
-                          : 3,
-                      crossAxisSpacing: 0,
-                      mainAxisSpacing: 0,
-                      mainAxisExtent: _calculateCellHeight(screenWidth),
-                    ),
-                    delegate: SliverChildBuilderDelegate(
-                      childCount: state.libraryItems.length,
-                      (context, index) {
-                        final item = state.libraryItems[index];
-
-                        return Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: CupertinoStyleMediaListPoster(
-                            mediaType: item.mediaType,
-                            title: item.title,
-                            ratingKey: item.ratingKey,
-                            posterUri: item.posterUri,
-                            onTap: () async {
-                              final media = MediaModel(
-                                grandparentRatingKey: item.grandparentRatingKey,
-                                // grandparentTitle: item.grandparentTitle,
-                                imageUri: item.posterUri,
-                                // live: item.live,
-                                mediaIndex: item.mediaIndex,
-                                mediaType: item.mediaType,
-                                parentMediaIndex: item.parentMediaIndex,
-                                parentRatingKey: item.parentRatingKey,
-                                parentTitle: widget.libraryTableModel.sectionName,
-                                ratingKey: item.ratingKey,
-                                title: item.title,
-                                year: item.year,
-                              );
-
-                              await Navigator.of(context).push(
-                                CupertinoPageRoute(
-                                  builder: (context) => CupertinoStyleMediaPage(
-                                    server: widget.server,
-                                    media: media,
-                                    disableAppBarActions: item.mediaType == MediaType.photo,
-                                    previousPageTitle: widget.currentPageTitle,
-                                  ),
-                                ),
-                              );
-                            },
+                      if (state.status == BlocStatus.initial && state.libraryItems.isEmpty) {
+                        return const SliverFillRemaining(
+                          child: Center(
+                            child: CupertinoActivityIndicator(),
                           ),
                         );
-                      },
-                    ),
-                  );
-                },
-              ),
+                      }
+
+                      if (state.status == BlocStatus.failure) {
+                        return SliverFillRemaining(
+                          child: CupertinoStyleStatusPage(
+                            message: state.message ?? LocaleKeys.error_message_generic.tr(),
+                            suggestion: state.suggestion,
+                          ),
+                        );
+                      }
+
+                      return SliverGrid(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: screenWidth > 1000
+                              ? 9
+                              : screenWidth > 580
+                              ? 6
+                              : 3,
+                          crossAxisSpacing: 0,
+                          mainAxisSpacing: 0,
+                          mainAxisExtent: _calculateCellHeight(screenWidth),
+                        ),
+                        delegate: SliverChildBuilderDelegate(
+                          childCount: state.libraryItems.length,
+                          (context, index) {
+                            final item = state.libraryItems[index];
+
+                            return Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: CupertinoStyleMediaListPoster(
+                                mediaType: item.mediaType,
+                                title: item.title,
+                                ratingKey: item.ratingKey,
+                                posterUri: item.posterUri,
+                                onTap: () async {
+                                  final media = MediaModel(
+                                    grandparentRatingKey: item.grandparentRatingKey,
+                                    // grandparentTitle: item.grandparentTitle,
+                                    imageUri: item.posterUri,
+                                    // live: item.live,
+                                    mediaIndex: item.mediaIndex,
+                                    mediaType: item.mediaType,
+                                    parentMediaIndex: item.parentMediaIndex,
+                                    parentRatingKey: item.parentRatingKey,
+                                    parentTitle: widget.libraryTableModel.sectionName,
+                                    ratingKey: item.ratingKey,
+                                    title: item.title,
+                                    year: item.year,
+                                  );
+
+                                  await Navigator.of(context).push(
+                                    CupertinoPageRoute(
+                                      builder: (context) => CupertinoStyleMediaPage(
+                                        server: widget.server,
+                                        media: media,
+                                        disableAppBarActions: item.mediaType == MediaType.photo,
+                                        previousPageTitle: widget.currentPageTitle,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
             );
           },
         ),

@@ -239,22 +239,26 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
                 }
               },
               builder: (context, state) {
-                return BlocBuilder<SettingsBloc, SettingsState>(
-                  builder: (context, settingsState) {
-                    settingsState as SettingsSuccess;
+                return LayoutBuilder(
+                  builder: (context, constraints) => BlocBuilder<SettingsBloc, SettingsState>(
+                    builder: (context, settingsState) {
+                      settingsState as SettingsSuccess;
 
-                    if (_multiserver && _serverList.length > 1) {
-                      return _buildMultiserverActivity(
-                        serverActivityModelList: state.serverActivityList,
-                      );
-                    } else {
-                      return _buildSingleServerActivity(
-                        serverActivityModelList: state.serverActivityList,
-                        freshFetch: state.freshFetch,
-                        wizardComplete: settingsState.appSettings.wizardComplete,
-                      );
-                    }
-                  },
+                      if (_multiserver && _serverList.length > 1) {
+                        return _buildMultiserverActivity(
+                          serverActivityModelList: state.serverActivityList,
+                          screenWidth: constraints.maxWidth,
+                        );
+                      } else {
+                        return _buildSingleServerActivity(
+                          serverActivityModelList: state.serverActivityList,
+                          freshFetch: state.freshFetch,
+                          wizardComplete: settingsState.appSettings.wizardComplete,
+                          screenWidth: constraints.maxWidth,
+                        );
+                      }
+                    },
+                  ),
                 );
               },
             ),
@@ -285,8 +289,8 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
     required List<ServerActivityModel> serverActivityModelList,
     required bool freshFetch,
     required bool wizardComplete,
+    required double screenWidth,
   }) {
-    final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> serverActivityWidgets = [];
 
     final serverActivityMatch = serverActivityModelList.where((server) => server.tautulliId == _activeServerId);
@@ -391,8 +395,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
             sliver: SliverGrid.count(
               crossAxisCount: crossAxisCount,
               childAspectRatio:
-                  (2 * MediaQuery.of(context).size.width / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
-                  crossAxisCount,
+                  (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) / crossAxisCount,
               mainAxisSpacing: 4,
               crossAxisSpacing: 4,
               children: serverActivityWidgets,
@@ -405,8 +408,8 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
 
   Widget _buildMultiserverActivity({
     required List<ServerActivityModel> serverActivityModelList,
+    required double screenWidth,
   }) {
-    final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> activityServerList = [];
 
     if (serverActivityModelList.isNotEmpty) {
@@ -470,9 +473,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
                       shrinkWrap: true,
                       crossAxisCount: crossAxisCount,
                       childAspectRatio:
-                          (2 *
-                              MediaQuery.of(context).size.width /
-                              (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
+                          (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
                           crossAxisCount,
                       mainAxisSpacing: 4,
                       crossAxisSpacing: 4,

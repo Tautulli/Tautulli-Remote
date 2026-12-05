@@ -78,55 +78,61 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
                 child: Container(
                   width: double.infinity,
                   color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8 + 80 + 8, right: 8 + 80 + 8, top: 4),
-                        //* User Info
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(widget.title).sensitive(enabled: widget.sensitive),
-                            widget.subtitle,
-                          ],
-                        ),
-                      ),
-                      const Gap(12),
-                      //* User Details
-                      if (widget.segments.keys.length >= 2)
+                  child: SafeArea(
+                    top: false,
+                    bottom: false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Center(
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: CupertinoSlidingSegmentedControl(
-                                groupValue: _selectedIndex,
-                                onValueChanged: _onSegmentChanged,
-                                children: widget.segments,
+                          padding: const EdgeInsets.only(left: 8 + 80 + 8, right: 8 + 80 + 8, top: 4),
+                          //* User Info
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(widget.title).sensitive(enabled: widget.sensitive),
+                              widget.subtitle,
+                            ],
+                          ),
+                        ),
+                        const Gap(12),
+                        //* User Details
+                        if (widget.segments.keys.length >= 2)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Center(
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: CupertinoSlidingSegmentedControl(
+                                  groupValue: _selectedIndex,
+                                  onValueChanged: _onSegmentChanged,
+                                  children: widget.segments,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      if (widget.segments.keys.length >= 2) const Gap(8),
-                      Expanded(
-                        // Need to remove the top and bottom padding since PageView starts partway down the screen. The scrollbar was offsetting for the top and bottom areas by default.
-                        child: MediaQuery.removePadding(
-                          context: context,
-                          removeTop: true,
-                          removeBottom: true,
-                          child: PageView(
-                            physics: const NeverScrollableScrollPhysics(),
-                            controller: _pageController,
-                            children: widget.segmentChildren,
+                        if (widget.segments.keys.length >= 2) const Gap(8),
+                        Expanded(
+                          // PageView starts partway down the screen inside the SafeArea, so remove all padding to keep the scrollbar from offsetting for it.
+                          child: MediaQuery.removePadding(
+                            context: context,
+                            removeTop: true,
+                            removeBottom: true,
+                            removeLeft: true,
+                            removeRight: true,
+                            child: PageView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              controller: _pageController,
+                              children: widget.segmentChildren,
+                            ),
                           ),
                         ),
-                      ),
-                      // Leaves space for the tab bar and below
-                      SizedBox(
-                        height: MediaQuery.paddingOf(context).bottom,
-                      ),
-                    ],
+                        // Leaves space for the tab bar and below
+                        SizedBox(
+                          height: MediaQuery.paddingOf(context).bottom,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -134,7 +140,7 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
           ),
           //* Icon
           Positioned(
-            left: 8,
+            left: 8 + MediaQuery.paddingOf(context).left,
             top: topAreaHeight,
             child: widget.icon ?? const SizedBox(),
           ),

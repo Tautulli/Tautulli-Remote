@@ -206,16 +206,18 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
                             BlocStatus.inProgress
                     ? true
                     : false,
-                child: Builder(
-                  builder: (context) {
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
                     if (_multiserver && _serverList.length > 1) {
                       return _buildMultiserverActivity(
                         serverActivityModelList: state.serverActivityList,
+                        screenWidth: constraints.maxWidth,
                       );
                     } else {
                       return _buildSingleServerActivity(
                         serverActivityModelList: state.serverActivityList,
                         freshFetch: state.freshFetch,
+                        screenWidth: constraints.maxWidth,
                       );
                     }
                   },
@@ -231,8 +233,8 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
   Widget _buildSingleServerActivity({
     required List<ServerActivityModel> serverActivityModelList,
     required bool freshFetch,
+    required double screenWidth,
   }) {
-    final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> serverActivityWidgets = [];
 
     final serverActivityMatch = serverActivityModelList.where((server) => server.tautulliId == _activeServerId);
@@ -307,8 +309,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
             sliver: SliverGrid.count(
               crossAxisCount: crossAxisCount,
               childAspectRatio:
-                  (2 * MediaQuery.of(context).size.width / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
-                  crossAxisCount,
+                  (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) / crossAxisCount,
               mainAxisSpacing: 4,
               crossAxisSpacing: 4,
               children: serverActivityWidgets,
@@ -321,8 +322,8 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
 
   Widget _buildMultiserverActivity({
     required List<ServerActivityModel> serverActivityModelList,
+    required double screenWidth,
   }) {
-    final double screenWidth = MediaQuery.of(context).size.width;
     List<Widget> activityServerList = [];
 
     if (serverActivityModelList.isNotEmpty) {
@@ -386,9 +387,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
                       shrinkWrap: true,
                       crossAxisCount: crossAxisCount,
                       childAspectRatio:
-                          (2 *
-                              MediaQuery.of(context).size.width /
-                              (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
+                          (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
                           crossAxisCount,
                       mainAxisSpacing: 4,
                       crossAxisSpacing: 4,

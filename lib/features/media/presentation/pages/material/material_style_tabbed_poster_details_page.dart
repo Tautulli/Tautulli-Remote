@@ -56,18 +56,22 @@ class _MediaSliverTabbedDetailsStatePage extends State<MaterialStyleTabbedPoster
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        final TextStyle textStyle = DefaultTextStyle.of(context).style;
         final tpItemTitle = TextPainter(
-          text: TextSpan(text: widget.itemTitle ?? ''),
+          text: TextSpan(text: widget.itemTitle ?? '', style: textStyle.copyWith(fontSize: 18)),
           maxLines: 1,
           textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
         );
         final tpItemSubtitle = TextPainter(
-          text: TextSpan(text: widget.itemSubtitle ?? ''),
+          text: TextSpan(text: widget.itemSubtitle ?? '', style: textStyle),
           maxLines: 1,
           textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
         );
-        tpItemTitle.layout(maxWidth: constraints.maxWidth - 127);
-        tpItemSubtitle.layout(maxWidth: constraints.maxWidth - 127);
+        final double textWidth = constraints.maxWidth - 127 - MediaQuery.paddingOf(context).horizontal;
+        tpItemTitle.layout(maxWidth: textWidth);
+        tpItemSubtitle.layout(maxWidth: textWidth);
 
         return DefaultTabController(
           length: widget.tabs.length,
@@ -150,7 +154,7 @@ class _MediaSliverTabbedDetailsStatePage extends State<MaterialStyleTabbedPoster
                                         ),
                                       ),
                                       Positioned(
-                                        left: 8,
+                                        left: 8 + MediaQuery.paddingOf(context).left,
                                         bottom: 10,
                                         child: Opacity(
                                           opacity: detailsOpacity,
@@ -166,8 +170,8 @@ class _MediaSliverTabbedDetailsStatePage extends State<MaterialStyleTabbedPoster
                                             return Padding(
                                               padding: EdgeInsets.only(
                                                 top: constraints.maxHeight - 97,
-                                                left: 116,
-                                                right: 8,
+                                                left: 116 + MediaQuery.paddingOf(context).left,
+                                                right: 8 + MediaQuery.paddingOf(context).right,
                                               ),
                                               child: Opacity(
                                                 opacity: detailsOpacity,

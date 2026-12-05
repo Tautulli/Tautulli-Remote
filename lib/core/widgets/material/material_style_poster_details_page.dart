@@ -126,7 +126,7 @@ class _MaterialStylePosterDetailsPageState extends State<MaterialStylePosterDeta
                             ),
                             // Poster
                             Positioned(
-                              left: 8,
+                              left: 8 + MediaQuery.paddingOf(context).left,
                               bottom: 10,
                               child: Opacity(
                                 opacity: _detailsOpacity,
@@ -145,11 +145,29 @@ class _MaterialStylePosterDetailsPageState extends State<MaterialStylePosterDeta
                             Positioned.fill(
                               child: LayoutBuilder(
                                 builder: (context, constraints) {
+                                  final TextStyle textStyle = DefaultTextStyle.of(context).style;
+                                  final tpItemTitle = TextPainter(
+                                    text: TextSpan(text: widget.itemTitle, style: textStyle.copyWith(fontSize: 18)),
+                                    maxLines: 1,
+                                    textDirection: Directionality.of(context),
+                                    textScaler: MediaQuery.textScalerOf(context),
+                                  );
+                                  final tpItemSubtitle = TextPainter(
+                                    text: TextSpan(text: widget.itemSubtitle ?? '', style: textStyle),
+                                    maxLines: 1,
+                                    textDirection: Directionality.of(context),
+                                    textScaler: MediaQuery.textScalerOf(context),
+                                  );
+                                  final double textWidth =
+                                      constraints.maxWidth - 127 - MediaQuery.paddingOf(context).horizontal;
+                                  tpItemTitle.layout(maxWidth: textWidth);
+                                  tpItemSubtitle.layout(maxWidth: textWidth);
+
                                   return Padding(
                                     padding: EdgeInsets.only(
                                       top: constraints.maxHeight - 97,
-                                      left: 116,
-                                      right: 8,
+                                      left: 116 + MediaQuery.paddingOf(context).left,
+                                      right: 8 + MediaQuery.paddingOf(context).right,
                                     ),
                                     child: Opacity(
                                       opacity: _detailsOpacity,
@@ -159,7 +177,9 @@ class _MaterialStylePosterDetailsPageState extends State<MaterialStylePosterDeta
                                           Text(
                                             widget.itemTitle,
                                             style: const TextStyle(fontSize: 18),
-                                            maxLines: 2,
+                                            maxLines: tpItemTitle.didExceedMaxLines && tpItemSubtitle.didExceedMaxLines
+                                                ? 1
+                                                : 2,
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                           if (widget.itemSubtitle != null)
@@ -202,10 +222,14 @@ class _MaterialStylePosterDetailsPageState extends State<MaterialStylePosterDeta
                       SliverOverlapInjector(
                         handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                       ),
-                      SliverPadding(
-                        padding: EdgeInsets.only(top: widget.bodyTopPadding),
-                        sliver: SliverToBoxAdapter(
-                          child: widget.body,
+                      SliverSafeArea(
+                        top: false,
+                        bottom: false,
+                        sliver: SliverPadding(
+                          padding: EdgeInsets.only(top: widget.bodyTopPadding),
+                          sliver: SliverToBoxAdapter(
+                            child: widget.body,
+                          ),
                         ),
                       ),
                     ],

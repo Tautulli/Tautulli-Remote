@@ -209,6 +209,7 @@ class _AppDrawerState extends State<_AppDrawer> {
     return MediaQuery.removePadding(
       context: context,
       removeTop: true,
+      removeRight: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

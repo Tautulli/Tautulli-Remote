@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -262,7 +264,7 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
           return BlocBuilder<SettingsBloc, SettingsState>(
             builder: (context, state) {
               if (state is SettingsSuccess) {
-                return child!;
+                return _withMinimumTopPadding(context, child!);
               }
 
               return const Scaffold(
@@ -344,7 +346,7 @@ class _CupertinoFramework extends StatelessWidget {
                 data: cupertinoTheme,
                 child: DefaultTextStyle(
                   style: cupertinoTheme.textTheme.textStyle,
-                  child: child!,
+                  child: _withMinimumTopPadding(context, child!),
                 ),
               );
             }
@@ -371,4 +373,18 @@ class _CupertinoFramework extends StatelessWidget {
       home: const CupertinoStyleTabScaffold(),
     );
   }
+}
+
+// The iPhone Duo reports no top padding because its status bar sits in a column on the right.
+Widget _withMinimumTopPadding(BuildContext context, Widget child) {
+  if (defaultTargetPlatform != TargetPlatform.iOS) return child;
+
+  final MediaQueryData mediaQuery = MediaQuery.of(context);
+  return MediaQuery(
+    data: mediaQuery.copyWith(
+      padding: mediaQuery.padding.copyWith(top: math.max(mediaQuery.padding.top, 20)),
+      viewPadding: mediaQuery.viewPadding.copyWith(top: math.max(mediaQuery.viewPadding.top, 20)),
+    ),
+    child: child,
+  );
 }

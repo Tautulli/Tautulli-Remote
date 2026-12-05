@@ -54,18 +54,22 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        final TextStyle textStyle = DefaultTextStyle.of(context).style;
         final tpItemTitle = TextPainter(
-          text: TextSpan(text: widget.itemTitle ?? ''),
+          text: TextSpan(text: widget.itemTitle ?? '', style: textStyle.copyWith(fontSize: 18)),
           maxLines: 1,
           textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
         );
         final tpItemSubtitle = TextPainter(
-          text: TextSpan(text: widget.itemSubtitle ?? ''),
+          text: TextSpan(text: widget.itemSubtitle ?? '', style: textStyle),
           maxLines: 1,
           textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
         );
-        tpItemTitle.layout(maxWidth: constraints.maxWidth - 127);
-        tpItemSubtitle.layout(maxWidth: constraints.maxWidth - 127);
+        final double textWidth = constraints.maxWidth - 127 - MediaQuery.paddingOf(context).horizontal;
+        tpItemTitle.layout(maxWidth: textWidth);
+        tpItemSubtitle.layout(maxWidth: textWidth);
 
         return CupertinoPageScaffold(
           backgroundColor: CupertinoColors.transparent,
@@ -112,72 +116,80 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
                     child: Container(
                       width: double.infinity,
                       color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 97,
-                            padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
-                            //* Item Info
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.itemTitle ?? '',
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                  ),
-                                  maxLines: tpItemTitle.didExceedMaxLines && tpItemSubtitle.didExceedMaxLines ? 1 : 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ).sensitive(enabled: widget.sensitive),
-                                if (widget.itemSubtitle != null)
+                      child: SafeArea(
+                        top: false,
+                        bottom: false,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              constraints: const BoxConstraints(minHeight: 97),
+                              padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
+                              //* Item Info
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   Text(
-                                    widget.itemSubtitle!,
-                                    maxLines: 2,
-                                  ),
-                                if (widget.itemDetail != null)
-                                  Text(
-                                    widget.itemDetail!,
-                                    maxLines: tpItemTitle.didExceedMaxLines || tpItemSubtitle.didExceedMaxLines ? 1 : 2,
+                                    widget.itemTitle ?? '',
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                    ),
+                                    maxLines: tpItemTitle.didExceedMaxLines && tpItemSubtitle.didExceedMaxLines ? 1 : 2,
                                     overflow: TextOverflow.ellipsis,
-                                  ),
-                              ],
+                                  ).sensitive(enabled: widget.sensitive),
+                                  if (widget.itemSubtitle != null)
+                                    Text(
+                                      widget.itemSubtitle!,
+                                      maxLines: 2,
+                                    ),
+                                  if (widget.itemDetail != null)
+                                    Text(
+                                      widget.itemDetail!,
+                                      maxLines: tpItemTitle.didExceedMaxLines || tpItemSubtitle.didExceedMaxLines
+                                          ? 1
+                                          : 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                          //* Item Details
-                          if (widget.segments.keys.length >= 2)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8),
-                              child: Center(
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  child: CupertinoSlidingSegmentedControl(
-                                    groupValue: _selectedIndex,
-                                    onValueChanged: _onSegmentChanged,
-                                    children: widget.segments,
+                            //* Item Details
+                            if (widget.segments.keys.length >= 2)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
+                                child: Center(
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: CupertinoSlidingSegmentedControl(
+                                      groupValue: _selectedIndex,
+                                      onValueChanged: _onSegmentChanged,
+                                      children: widget.segments,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          if (widget.segments.keys.length >= 2) const Gap(8),
-                          Expanded(
-                            // Need to remove the top and bottom padding since PageView starts partway down the screen. The scrollbar was offsetting for the top and bottom areas by default.
-                            child: MediaQuery.removePadding(
-                              context: context,
-                              removeTop: true,
-                              removeBottom: true,
-                              child: PageView(
-                                physics: const NeverScrollableScrollPhysics(),
-                                controller: _pageController,
-                                children: widget.segmentChildren,
+                            if (widget.segments.keys.length >= 2) const Gap(8),
+                            Expanded(
+                              // PageView starts partway down the screen inside the SafeArea, so remove all padding to keep the scrollbar from offsetting for it.
+                              child: MediaQuery.removePadding(
+                                context: context,
+                                removeTop: true,
+                                removeBottom: true,
+                                removeLeft: true,
+                                removeRight: true,
+                                child: PageView(
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  controller: _pageController,
+                                  children: widget.segmentChildren,
+                                ),
                               ),
                             ),
-                          ),
-                          // Leaves space for the tab bar and below
-                          SizedBox(
-                            height: MediaQuery.paddingOf(context).bottom,
-                          ),
-                        ],
+                            // Leaves space for the tab bar and below
+                            SizedBox(
+                              height: MediaQuery.paddingOf(context).bottom,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -185,7 +197,7 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
               ),
               //* Poster
               Positioned(
-                left: 8,
+                left: 8 + MediaQuery.paddingOf(context).left,
                 top: topAreaHeight,
                 child: SizedBox(
                   height: 150,

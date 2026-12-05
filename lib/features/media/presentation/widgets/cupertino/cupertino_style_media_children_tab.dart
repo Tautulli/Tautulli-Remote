@@ -151,75 +151,77 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
                     );
                   }
 
-                  return SliverGrid(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxistCount,
-                      crossAxisSpacing: 0,
-                      mainAxisSpacing: 0,
-                      mainAxisExtent: _calculateCellHeight(screenWidth, crossAxistCount),
-                    ),
-                    delegate: SliverChildBuilderDelegate(
-                      childCount: state.children?.length,
-                      (context, index) {
-                        final item = state.children![index];
+                  return SliverLayoutBuilder(
+                    builder: (context, constraints) => SliverGrid(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: crossAxistCount,
+                        crossAxisSpacing: 0,
+                        mainAxisSpacing: 0,
+                        mainAxisExtent: _calculateCellHeight(constraints.crossAxisExtent, crossAxistCount),
+                      ),
+                      delegate: SliverChildBuilderDelegate(
+                        childCount: state.children?.length,
+                        (context, index) {
+                          final item = state.children![index];
 
-                        if (item.mediaType == MediaType.episode) {
+                          if (item.mediaType == MediaType.episode) {
+                            return Padding(
+                              padding: const EdgeInsetsGeometry.all(4),
+                              child: CupertinoStyleMediaListThumbnail(
+                                title: item.title,
+                                mediaIndex: item.mediaIndex,
+                                thumbUri: item.imageUri,
+                                onTap: () async {
+                                  await Navigator.of(context).push(
+                                    CupertinoPageRoute(
+                                      builder: (context) => CupertinoStyleMediaPage(
+                                        server: widget.server,
+                                        media: item,
+                                        disableAncestryNavigation: true,
+                                        parentPosterUri: widget.parentPosterUri,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          }
+
                           return Padding(
                             padding: const EdgeInsetsGeometry.all(4),
-                            child: CupertinoStyleMediaListThumbnail(
+                            child: CupertinoStyleMediaListPoster(
+                              mediaType: item.mediaType,
                               title: item.title,
-                              mediaIndex: item.mediaIndex,
-                              thumbUri: item.imageUri,
+                              year: item.year,
+                              ratingKey: item.ratingKey,
+                              posterUri: item.imageUri,
                               onTap: () async {
-                                await Navigator.of(context).push(
-                                  CupertinoPageRoute(
-                                    builder: (context) => CupertinoStyleMediaPage(
-                                      server: widget.server,
-                                      media: item,
-                                      disableAncestryNavigation: true,
-                                      parentPosterUri: widget.parentPosterUri,
+                                if (item.mediaType == MediaType.photoAlbum) {
+                                  await Navigator.of(context).push(
+                                    CupertinoPageRoute(
+                                      builder: (context) => CupertinoStyleMediaPage(
+                                        server: widget.server,
+                                        disableAncestryNavigation: true,
+                                        media: item,
+                                      ),
                                     ),
-                                  ),
-                                );
+                                  );
+                                } else {
+                                  await Navigator.of(context).push(
+                                    CupertinoPageRoute(
+                                      builder: (context) => CupertinoStyleMediaPage(
+                                        server: widget.server,
+                                        disableAncestryNavigation: true,
+                                        media: item,
+                                      ),
+                                    ),
+                                  );
+                                }
                               },
                             ),
                           );
-                        }
-
-                        return Padding(
-                          padding: const EdgeInsetsGeometry.all(4),
-                          child: CupertinoStyleMediaListPoster(
-                            mediaType: item.mediaType,
-                            title: item.title,
-                            year: item.year,
-                            ratingKey: item.ratingKey,
-                            posterUri: item.imageUri,
-                            onTap: () async {
-                              if (item.mediaType == MediaType.photoAlbum) {
-                                await Navigator.of(context).push(
-                                  CupertinoPageRoute(
-                                    builder: (context) => CupertinoStyleMediaPage(
-                                      server: widget.server,
-                                      disableAncestryNavigation: true,
-                                      media: item,
-                                    ),
-                                  ),
-                                );
-                              } else {
-                                await Navigator.of(context).push(
-                                  CupertinoPageRoute(
-                                    builder: (context) => CupertinoStyleMediaPage(
-                                      server: widget.server,
-                                      disableAncestryNavigation: true,
-                                      media: item,
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                          ),
-                        );
-                      },
+                        },
+                      ),
                     ),
                   );
                 },
@@ -231,8 +233,8 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
     );
   }
 
-  double _calculateCellHeight(double screenWidth, int crossAxisCount) {
-    final double itemWidth = (screenWidth - 16) / crossAxisCount;
+  double _calculateCellHeight(double gridWidth, int crossAxisCount) {
+    final double itemWidth = gridWidth / crossAxisCount;
     final bool isSquare = [
       MediaType.album,
       MediaType.artist,

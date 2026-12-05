@@ -182,55 +182,61 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                       child: Container(
                         width: double.infinity,
                         color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              height: 97,
-                              padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
-                              //* Item Info
-                              child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
-                            ),
-                            //* Details
-                            ProgressBar(
-                              activity: activity,
-                              backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
-                              transcodeColor: ThemeHelper.cupertinoCardIconColor,
-                              progressColor: CupertinoTheme.of(context).primaryColor,
-                            ),
-                            ActivityDetailsProgress(activity: activity),
-                            const Gap(8),
-                            Expanded(
-                              child: SingleChildScrollView(
-                                child: ActivityDetailsPageDetails(
-                                  server: widget.server,
-                                  activity: activity,
-                                  arrowIcon: const Icon(
-                                    CupertinoIcons.arrow_right,
-                                    size: 17,
-                                    color: ThemeHelper.cupertinoBottomSheetTextColor,
-                                  ),
-                                  iconColor: ThemeHelper.cupertinoBottomSheetTextColor,
-                                  titleColor: ThemeHelper.cupertinoBottomSheetHeadingColor,
-                                  lockIcon: Icon(
-                                    activity.secure == true ? CupertinoIcons.lock_fill : CupertinoIcons.lock_open_fill,
-                                    size: 17,
-                                    color: ThemeHelper.cupertinoBottomSheetTextColor,
-                                  ),
-                                  loadingIndicator: const Padding(
-                                    padding: EdgeInsets.only(top: 2, bottom: 2),
-                                    child: SizedBox(
-                                      width: 130,
-                                      child: Align(
-                                        alignment: Alignment.centerLeft,
-                                        child: CupertinoActivityIndicator(radius: 8),
+                        child: SafeArea(
+                          top: false,
+                          bottom: false,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                constraints: const BoxConstraints(minHeight: 97),
+                                padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
+                                //* Item Info
+                                child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
+                              ),
+                              //* Details
+                              ProgressBar(
+                                activity: activity,
+                                backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
+                                transcodeColor: ThemeHelper.cupertinoCardIconColor,
+                                progressColor: CupertinoTheme.of(context).primaryColor,
+                              ),
+                              ActivityDetailsProgress(activity: activity),
+                              const Gap(8),
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  child: ActivityDetailsPageDetails(
+                                    server: widget.server,
+                                    activity: activity,
+                                    arrowIcon: const Icon(
+                                      CupertinoIcons.arrow_right,
+                                      size: 17,
+                                      color: ThemeHelper.cupertinoBottomSheetTextColor,
+                                    ),
+                                    iconColor: ThemeHelper.cupertinoBottomSheetTextColor,
+                                    titleColor: ThemeHelper.cupertinoBottomSheetHeadingColor,
+                                    lockIcon: Icon(
+                                      activity.secure == true
+                                          ? CupertinoIcons.lock_fill
+                                          : CupertinoIcons.lock_open_fill,
+                                      size: 17,
+                                      color: ThemeHelper.cupertinoBottomSheetTextColor,
+                                    ),
+                                    loadingIndicator: const Padding(
+                                      padding: EdgeInsets.only(top: 2, bottom: 2),
+                                      child: SizedBox(
+                                        width: 130,
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: CupertinoActivityIndicator(radius: 8),
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -238,7 +244,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                 ),
                 //* Poster
                 Positioned(
-                  left: 8,
+                  left: 8 + MediaQuery.paddingOf(context).left,
                   top: topAreaHeight,
                   child: SizedBox(
                     height: 150,
