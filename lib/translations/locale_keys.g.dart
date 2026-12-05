@@ -99,6 +99,7 @@ abstract class  LocaleKeys {
   static const donate_big_tip_title = 'donate_big_tip_title';
   static const donate_burger_title = 'donate_burger_title';
   static const donate_cone_title = 'donate_cone_title';
+  static const donate_github_sponsors_title = 'donate_github_sponsors_title';
   static const donate_heading_card_title = 'donate_heading_card_title';
   static const donate_heading_card_content = 'donate_heading_card_content';
   static const donate_load_failed_message = 'donate_load_failed_message';
@@ -113,6 +114,8 @@ abstract class  LocaleKeys {
   static const donate_thanks_snackbar_message = 'donate_thanks_snackbar_message';
   static const donate_tip_jar_title = 'donate_tip_jar_title';
   static const donate_title = 'donate_title';
+  static const donate_web_subtitle = 'donate_web_subtitle';
+  static const donate_web_title = 'donate_web_title';
   static const dont_ask_again_message = 'dont_ask_again_message';
   static const double_back_to_exit_toast_message = 'double_back_to_exit_toast_message';
   static const double_back_to_exit_subtitle = 'double_back_to_exit_subtitle';
@@ -257,6 +260,7 @@ abstract class  LocaleKeys {
   static const next_title = 'next_title';
   static const normal_title = 'normal_title';
   static const no_title = 'no_title';
+  static const no_app_store_fees = 'no_app_store_fees';
   static const no_data = 'no_data';
   static const none_title = 'none_title';
   static const not_accepted_title = 'not_accepted_title';

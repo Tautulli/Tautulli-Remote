@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,8 +8,7 @@ import 'package:gap/gap.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../base/donate_helpers.dart';
-
+import '../../../../../core/helpers/donate_helpers.dart';
 import '../../../../../core/helpers/legal_links_helper.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/widgets/material/material_style_list_tile.dart';
@@ -16,6 +17,7 @@ import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../widgets/material/material_style_donate_heading_card.dart';
+import '../../widgets/material/material_style_donate_web_group.dart';
 
 class MaterialStyleDonatePage extends StatelessWidget {
   final bool showDrawer;
@@ -59,6 +61,7 @@ class MaterialStyleDonateView extends StatefulWidget {
 class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
   CustomerInfo? _customerInfo;
   Offerings? _offerings;
+  bool _showWebDonations = Platform.isAndroid;
 
   @override
   void initState() {
@@ -68,6 +71,14 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
 
   Future<void> _initialize() async {
     try {
+      await configurePurchases();
+
+      if (Platform.isIOS) {
+        final usStorefront = await isUsAppStorefront();
+        if (!mounted) return;
+        setState(() => _showWebDonations = usStorefront);
+      }
+
       final result = await loadDonateData();
 
       if (!mounted) return;
@@ -148,14 +159,26 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
           const MaterialStyleDonateHeadingCard(),
           const Gap(8),
           Expanded(
-            child: _offerings == null
-                ? Center(
-                    child: CircularProgressIndicator(
-                      color: Theme.of(context).colorScheme.onSurface,
+            child: CustomScrollView(
+              slivers: [
+                if (_showWebDonations)
+                  const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: 8),
+                      child: MaterialStyleDonateWebGroup(),
+                    ),
+                  ),
+                if (_offerings == null)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     ),
                   )
-                : _offerings!.all.isNotEmpty
-                ? ListView(
+                else if (_offerings!.all.isNotEmpty)
+                  SliverList.list(
                     children: [
                       MaterialStyleListTileGroup(
                         heading: LocaleKeys.donate_onetime_title.tr(),
@@ -356,9 +379,14 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
                       ),
                     ],
                   )
-                : MaterialStyleStatusPage(
-                    message: LocaleKeys.donate_load_failed_message.tr(),
+                else
+                  SliverFillRemaining(
+                    child: MaterialStyleStatusPage(
+                      message: LocaleKeys.donate_load_failed_message.tr(),
+                    ),
                   ),
+              ],
+            ),
           ),
         ],
       ),

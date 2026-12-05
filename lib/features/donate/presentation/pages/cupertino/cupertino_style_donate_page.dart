@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
@@ -7,8 +9,7 @@ import 'package:gap/gap.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../base/donate_helpers.dart';
-
+import '../../../../../core/helpers/donate_helpers.dart';
 import '../../../../../core/helpers/legal_links_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -18,6 +19,7 @@ import '../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../widgets/cupertino/cupertino_style_donate_heading_card.dart';
+import '../../widgets/cupertino/cupertino_style_donate_web_group.dart';
 
 class CupertinoStyleDonatePage extends StatelessWidget {
   final bool showBackButton;
@@ -57,6 +59,7 @@ class CupertinoStyleDonateView extends StatefulWidget {
 class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
   CustomerInfo? _customerInfo;
   Offerings? _offerings;
+  bool _showWebDonations = Platform.isAndroid;
 
   @override
   void initState() {
@@ -66,6 +69,14 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
 
   Future<void> _initialize() async {
     try {
+      await configurePurchases();
+
+      if (Platform.isIOS) {
+        final usStorefront = await isUsAppStorefront();
+        if (!mounted) return;
+        setState(() => _showWebDonations = usStorefront);
+      }
+
       final result = await loadDonateData();
 
       if (!mounted) return;
@@ -125,14 +136,18 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
           children: [
             const CupertinoStyleDonateHeadingCard(),
             Expanded(
-              child: Builder(
-                builder: (context) {
-                  if (_offerings == null) {
-                    return const Center(
-                      child: CupertinoActivityIndicator(),
-                    );
-                  } else if (_offerings!.all.isNotEmpty) {
-                    return ListView(
+              child: CustomScrollView(
+                slivers: [
+                  if (_showWebDonations) const SliverToBoxAdapter(child: CupertinoStyleDonateWebGroup()),
+                  if (_offerings == null)
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: CupertinoActivityIndicator(),
+                      ),
+                    )
+                  else if (_offerings!.all.isNotEmpty)
+                    SliverList.list(
                       children: [
                         CupertinoStyleListSectionHeading(LocaleKeys.donate_onetime_title.tr()),
                         CupertinoStyleListSection(
@@ -334,13 +349,14 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
                           ),
                         ),
                       ],
-                    );
-                  }
-
-                  return CupertinoStyleStatusPage(
-                    message: LocaleKeys.donate_load_failed_message.tr(),
-                  );
-                },
+                    )
+                  else
+                    SliverFillRemaining(
+                      child: CupertinoStyleStatusPage(
+                        message: LocaleKeys.donate_load_failed_message.tr(),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],

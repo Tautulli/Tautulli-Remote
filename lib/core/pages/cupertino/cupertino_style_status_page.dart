@@ -18,37 +18,41 @@ class CupertinoStyleStatusPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        return ConstrainedBox(
-          constraints: BoxConstraints(
-            minHeight: constraints.maxHeight,
-            minWidth: constraints.maxWidth,
-          ),
-          child: IntrinsicHeight(
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    message,
-                    style: const TextStyle(
-                      fontSize: 18,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  if (isNotBlank(suggestion)) const Gap(8),
-                  if (isNotBlank(suggestion))
+        return SingleChildScrollView(
+          primary: false,
+          physics: const NeverScrollableScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight,
+              minWidth: constraints.maxWidth,
+            ),
+            child: IntrinsicHeight(
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
                     Text(
-                      suggestion!,
+                      message,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 18,
                       ),
                       textAlign: TextAlign.center,
                     ),
-                  if (action != null) const Gap(16),
-                  ?action,
-                ],
+                    if (isNotBlank(suggestion)) const Gap(8),
+                    if (isNotBlank(suggestion))
+                      Text(
+                        suggestion!,
+                        style: const TextStyle(
+                          fontSize: 16,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    if (action != null) const Gap(16),
+                    ?action,
+                  ],
+                ),
               ),
             ),
           ),
