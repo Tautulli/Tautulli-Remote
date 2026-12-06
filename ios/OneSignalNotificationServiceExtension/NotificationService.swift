@@ -357,8 +357,8 @@ class NotificationService: UNNotificationServiceExtension {
         print("Tautulli Notification Info: Encypted notification received...")
 
         let saltData: Data = Data(base64Encoded: salt)!
-        let nonce: Array<UInt8> = Array(Data(base64Encoded: nonce)!.bytes)
-        let cipherText: Array<UInt8> = Array(Data(base64Encoded: cipherText)!.bytes)
+        let nonce: Array<UInt8> = Array(Data(base64Encoded: nonce)!)
+        let cipherText: Array<UInt8> = Array(Data(base64Encoded: cipherText)!)
 
         if (version == 2) {
             do {
