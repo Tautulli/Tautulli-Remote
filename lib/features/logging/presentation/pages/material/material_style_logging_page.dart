@@ -4,9 +4,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:f_logs/model/flog/log.dart';
 import 'package:f_logs/model/flog/log_level.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../dependency_injection.dart' as di;
 import '../../../../../core/helpers/logging_helper.dart';

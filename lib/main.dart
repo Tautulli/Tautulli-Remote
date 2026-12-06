@@ -2,17 +2,15 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:intl/date_symbol_data_local.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:system_theme/system_theme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'firebase_options.dart';
-
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:system_theme/system_theme.dart';
 
 import 'core/global_keys/global_keys.dart';
 import 'core/helpers/crash_reporting_helper.dart';
@@ -28,6 +26,7 @@ import 'features/push/presentation/bloc/push_sub_bloc.dart';
 import 'features/settings/domain/usecases/settings.dart';
 import 'features/settings/presentation/bloc/registration_headers_bloc.dart';
 import 'features/settings/presentation/bloc/settings_bloc.dart';
+import 'firebase_options.dart';
 import 'tautulli_remote.dart';
 import 'translations/codegen_loader.g.dart';
 

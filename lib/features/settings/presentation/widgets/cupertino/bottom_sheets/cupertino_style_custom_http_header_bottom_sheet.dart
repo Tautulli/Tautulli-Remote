@@ -1,6 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:quiver/strings.dart';
@@ -147,7 +146,7 @@ class _CupertinoStyleCustomHttpHeaderBottomSheetState extends State<CupertinoSty
               ),
               const Gap(20),
               CupertinoFormSection.insetGrouped(
-                backgroundColor: Colors.transparent,
+                backgroundColor: CupertinoColors.transparent,
                 children: [
                   CupertinoTextFormFieldRow(
                     controller: _keyController,

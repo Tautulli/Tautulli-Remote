@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart' hide showAboutDialog;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart' hide showAboutDialog;
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../../core/helpers/legal_links_helper.dart';

@@ -1,5 +1,6 @@
+import 'dart:ui';
+
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 
 import '../../data/models/plex_info_model.dart';
 import '../../data/models/register_device_model.dart';

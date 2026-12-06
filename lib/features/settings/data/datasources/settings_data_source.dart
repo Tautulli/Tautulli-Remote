@@ -1,8 +1,8 @@
 import 'dart:convert';
+import 'dart:ui';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:system_theme/system_theme.dart';
 
 import '../models/plex_info_model.dart';

@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:system_theme/system_theme.dart';
 
 import '../../../../../../core/device_info/device_info.dart';
@@ -97,9 +97,20 @@ class MaterialStyleDynamicColorGroup extends StatelessWidget {
                         contentPadding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
                         content: SingleChildScrollView(
                           child: ColorPicker(
-                            pickerColor: state.appSettings.themeCustomColor,
-                            hexInputBar: true,
-                            enableAlpha: false,
+                            color: state.appSettings.themeCustomColor,
+                            pickersEnabled: const {
+                              ColorPickerType.primary: false,
+                              ColorPickerType.accent: false,
+                              ColorPickerType.wheel: true,
+                            },
+                            showColorCode: true,
+                            colorCodeHasColor: true,
+                            enableShadesSelection: false,
+                            columnSpacing: 14,
+                            padding: EdgeInsets.zero,
+                            copyPasteBehavior: const ColorPickerCopyPasteBehavior(
+                              copyFormat: ColorPickerCopyFormat.hexRRGGBB,
+                            ),
                             onColorChanged: (value) => pickerColor = value,
                           ),
                         ),

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
 import '../../features/graphs/data/models/chart_data_model.dart';
@@ -93,7 +93,7 @@ class GraphHelper {
             BarChartRodData(
               toY: maxBarY,
               width: barWidth,
-              color: Colors.transparent,
+              color: const Color(0x00000000),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(
                   barWidth < 10

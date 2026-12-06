@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../painters/quarter_circle_progress_painter.dart';
@@ -58,11 +58,10 @@ class IconHelper {
   }
 
   static Widget mapWatchedStatusToIcon({
-    required BuildContext context,
+    required Color color,
     WatchedStatus? watchedStatus,
   }) {
     const double size = 16;
-    final Color color = Theme.of(context).colorScheme.onSurface;
 
     return Stack(
       children: [

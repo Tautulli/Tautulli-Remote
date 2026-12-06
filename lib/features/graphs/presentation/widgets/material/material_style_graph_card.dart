@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/graph_chart_type.dart';

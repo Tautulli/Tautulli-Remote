@@ -1,12 +1,12 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 import 'package:system_theme/system_theme.dart';
 import 'package:tautulli_remote/core/widgets/cupertino/cupertino_style_list_section_heading.dart';
@@ -278,9 +278,7 @@ class _DeviceDetails extends StatelessWidget {
             const _DataDumpRowHeading('System Accent'),
             const Gap(16),
             Text(
-              defaultTargetPlatform.supportsAccentColor
-                  ? SystemTheme.accentColor.accent.toHexString().substring(2, 8)
-                  : 'Unsupported',
+              defaultTargetPlatform.supportsAccentColor ? SystemTheme.accentColor.accent.hex : 'Unsupported',
               // style: TextStyle(
               //   color: defaultTargetPlatform.supportsAccentColor ? SystemTheme.accentColor.accent : null,
               // ),
@@ -388,7 +386,7 @@ class _AppSettings extends StatelessWidget {
                       builder: (context) {
                         if (e.key == 'Theme Custom Color') {
                           return Text(
-                            settingsState.appSettings.themeCustomColor.toHexString().substring(2, 8),
+                            settingsState.appSettings.themeCustomColor.hex,
                             style: TextStyle(color: settingsState.appSettings.themeCustomColor),
                           );
                         }

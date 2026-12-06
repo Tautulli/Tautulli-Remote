@@ -1,9 +1,10 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/icon_helper.dart';
+import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
@@ -112,7 +113,7 @@ class CupertinoStyleHistoryIndividualCard extends StatelessWidget {
                       ),
                       const Gap(8),
                       IconHelper.mapWatchedStatusToIcon(
-                        context: context,
+                        color: ThemeHelper.cupertinoCardIconColor,
                         watchedStatus: history.watchedStatus,
                       ),
                     ],

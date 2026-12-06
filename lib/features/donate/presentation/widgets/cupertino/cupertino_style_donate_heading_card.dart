@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../../core/widgets/cupertino/cupertino_style_card.dart';
 import '../base/donate_heading_card_content.dart';

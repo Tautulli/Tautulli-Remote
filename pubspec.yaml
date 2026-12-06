@@ -19,6 +19,7 @@ dependencies:
   crypto: ^3.0.8
   cryptography_flutter_plus: ^3.2.0
   cupertino_icons: ^2.0.0
+  cupertino_ui: ^1.1.7
   dartz: ^0.10.1
   device_info_plus: ^13.3.0
   draggable_scrollbar: ^0.1.0
@@ -34,14 +35,13 @@ dependencies:
   firebase_crashlytics: ^6.1.0
   firebase_messaging: ^17.1.0
   fl_chart: ^1.3.2
-  flex_color_picker: ^3.8.0
-  flex_seed_scheme: ^4.0.1
+  flex_color_picker: ^4.0.0
+  flex_seed_scheme: ^5.0.1
   flutter:
     sdk: flutter
   flutter_app_group_directory: ^2.0.0
   flutter_bloc: ^9.1.2
   flutter_cache_manager: ^3.5.0
-  flutter_colorpicker: ^1.1.0
   flutter_inner_drawer:
     git: https://github.com/TheMeanCanEHdian/flutter_inner_drawer.git
   flutter_sticky_header: ^0.11.0
@@ -50,10 +50,11 @@ dependencies:
   font_awesome_flutter: ^11.0.0
   gap: ^3.1.0
   get_it: ^9.3.0
-  google_fonts: ^8.2.1
+  google_fonts: ^9.0.0
   http: ^1.6.0
   im_stepper: ^1.0.1+1
   json_annotation: ^4.12.0
+  material_ui: ^1.12.0
   mobile_scanner: ^7.5.0
   package_info_plus: ^10.2.2
   palette_generator_master: ^1.3.0

@@ -39,7 +39,7 @@ shorebird release ios
 #   3. Restart the Dart Analysis Server in VS Code (Cmd+Shift+P → "Dart: Restart Analysis Server")
 ```
 
-There is one test, `test/version_gate_test.dart`; the repository has no broader test suite.
+There are two small tests, `test/version_gate_test.dart` and `test/navigator_helper_test.dart`; the repository has no broader test suite.
 
 ## Architecture
 
@@ -76,6 +76,8 @@ The app supports both Material (Android) and Cupertino (iOS) styles, controlled 
 - Feature widgets that differ between platforms live in a `cupertino/` subfolder alongside their Material counterpart
 - Use `flutter_platform_widgets` utilities when a single widget can adapt automatically; create explicit `cupertino/` variants when the UI differs significantly
 - Routes are defined in both `materialRoutes` and `cupertinoRoutes` maps in `app_framework.dart`
+- **Imports:** Material and Cupertino widgets come from `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never `package:flutter/material.dart` or `package:flutter/cupertino.dart`. The SDK versions are deprecated and their types (`ThemeData`, `ColorScheme`, `Material`, ...) are distinct, so a widget that imports them sees only the colors and text styles the bridges pass on. Code shared by both styles (`base/` widgets, helpers, data and domain layers, BLoCs) imports `package:flutter/widgets.dart`, or `dart:ui` if it only needs types like `Color`, and takes style-dependent colors as parameters instead of calling `Theme.of`
+- **Compatibility bridges:** Some dependencies still use the SDK libraries (e.g. `fl_chart`, `rate_my_app`, `reorderables`). `app_framework.dart` wraps the Material app in `MaterialUiCompatibilityBridge` and the Cupertino app in `CupertinoUiCompatibilityBridge`, which pass the app's colors and text styles to them. The Cupertino app needs no Material bridge: the SDK's `Theme.of` derives a Material theme from the Cupertino one. The bridges pass no component themes and no `Material` ancestor. Keep them outside the `SettingsSuccess` gate. They also delay the Navigator by a few frames at launch, so launch code that navigates must `await navigatorReady()` (`lib/core/helpers/navigator_helper.dart`) first. Remove them when no dependency imports the SDK libraries
 - **Icons:** Material widgets use `font_awesome_flutter` (`FaIcon`/`FaIconData`); Cupertino widgets use `CupertinoIcons`. `lib/core/helpers/icon_helper.dart` maps domain types (e.g. `MediaType`, playback state strings) to `FaIconData` for the Material side
 
 When fixing a bug in a `material_style_` file, always check the corresponding `cupertino_style_` file for the same bug (and vice versa). Both UI stacks are maintained in parallel and bugs are frequently duplicated.

@@ -1,7 +1,7 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flex_seed_scheme/flex_seed_scheme.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../types/theme_enhancement_type.dart';
 import '../types/theme_type.dart';
@@ -90,6 +90,10 @@ class ThemeHelper {
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surfaceColor,
+        modalBarrierColor: Colors.black54,
+      ),
+      dialogTheme: const DialogThemeData(
+        barrierColor: Colors.black54,
       ),
       appBarTheme: const AppBarTheme(
         scrolledUnderElevation: 0,
@@ -177,6 +181,10 @@ class ThemeHelper {
       colorScheme: colorScheme,
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colorScheme.surface,
+        modalBarrierColor: Colors.black54,
+      ),
+      dialogTheme: const DialogThemeData(
+        barrierColor: Colors.black54,
       ),
       appBarTheme: const AppBarTheme(
         scrolledUnderElevation: 0,

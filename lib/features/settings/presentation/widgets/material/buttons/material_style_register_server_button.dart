@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../pages/material/material_style_server_registration_page.dart';

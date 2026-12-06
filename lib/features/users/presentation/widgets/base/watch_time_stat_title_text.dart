@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../data/models/user_watch_time_stat_model.dart';
 import '../../../../../translations/locale_keys.g.dart';

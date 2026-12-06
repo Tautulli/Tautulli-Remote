@@ -1,9 +1,10 @@
+import 'dart:ui';
+
 import 'package:bloc/bloc.dart';
 
 import '../../../../core/helpers/crash_reporting_helper.dart';
 import '../../../../core/helpers/custom_header_helper.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:quiver/strings.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 

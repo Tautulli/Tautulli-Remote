@@ -5,16 +5,16 @@ import 'package:app_version_update/app_version_update.dart';
 import 'package:dartz/dartz.dart' as dartz;
 import 'package:f_logs/f_logs.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_actions/quick_actions.dart';
 
 import 'app_framework.dart';
-import 'features/settings/data/models/register_device_model.dart';
 import 'core/database/data/models/server_model.dart';
 import 'core/error/failure.dart';
 import 'core/global_keys/global_keys.dart';
+import 'core/helpers/navigator_helper.dart';
 import 'core/helpers/notification_helper.dart';
 import 'core/helpers/quick_actions_helper.dart';
 import 'core/package_information/package_information.dart';
@@ -30,6 +30,7 @@ import 'features/push/presentation/bloc/push_health_bloc.dart';
 import 'features/push/presentation/bloc/push_privacy_bloc.dart';
 import 'features/push/presentation/bloc/push_sub_bloc.dart';
 import 'features/recently_added/presentation/pages/material/material_style_recently_added_page.dart';
+import 'features/settings/data/models/register_device_model.dart';
 import 'features/settings/domain/usecases/settings.dart';
 import 'features/settings/presentation/bloc/settings_bloc.dart';
 
@@ -187,8 +188,7 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
   Future<void> _handleNotificationAction(String? action) async {
     if (action == null || action.isEmpty) return;
 
-    // Add small delay to help make sure navigatorKey is not null
-    await Future.delayed(const Duration(milliseconds: 10));
+    await navigatorReady();
 
     final isCupertino = currentAppStyle == AppStyle.cupertino;
 

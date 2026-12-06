@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 /// For use with CupertinoStyleListSection when it's margin has been adjusted.
 ///

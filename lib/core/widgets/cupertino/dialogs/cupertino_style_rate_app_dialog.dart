@@ -1,5 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 import '../../../../translations/locale_keys.g.dart';

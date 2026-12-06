@@ -7,6 +7,7 @@ import '../../features/settings/domain/usecases/settings.dart';
 import '../../translations/locale_keys.g.dart';
 import '../global_keys/global_keys.dart';
 import '../types/app_style.dart';
+import 'navigator_helper.dart';
 
 void initializeQuickActions(QuickActions quickActions) {
   final shortcutItems = _shortcutItems();
@@ -18,11 +19,13 @@ void initializeQuickActions(QuickActions quickActions) {
   // its route cannot drift apart either.
   final declaredTypes = shortcutItems.map((item) => item.type).toSet();
 
-  quickActions.initialize((String shortcutType) {
+  quickActions.initialize((String shortcutType) async {
     if (!declaredTypes.contains(shortcutType)) {
       di.sl<Logging>().warning('QuickActions :: Ignored an undeclared shortcut $shortcutType');
       return;
     }
+
+    await navigatorReady();
 
     try {
       if (di.sl<Settings>().getAppStyle() == AppStyle.cupertino) {

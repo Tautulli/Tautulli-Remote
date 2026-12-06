@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';

@@ -100,7 +100,7 @@ class HistoryCardDetails extends StatelessWidget {
                     ),
                     const SizedBox(width: 5),
                     IconHelper.mapWatchedStatusToIcon(
-                      context: context,
+                      color: iconColor,
                       watchedStatus: history.watchedStatus,
                     ),
                   ],

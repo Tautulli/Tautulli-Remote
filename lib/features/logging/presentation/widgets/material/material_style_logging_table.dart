@@ -1,5 +1,5 @@
 import 'package:f_logs/model/flog/log.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/helpers/theme_helper.dart';
 import '../base/logging_table_headers.dart';

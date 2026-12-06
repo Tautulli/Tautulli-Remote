@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../widgets/base/sensitive_text.dart';

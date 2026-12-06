@@ -1,14 +1,15 @@
 import 'dart:math' as math;
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:system_theme/system_theme.dart';
 
 import 'core/global_keys/global_keys.dart';
+import 'core/helpers/navigator_helper.dart';
 import 'core/helpers/theme_helper.dart';
 import 'core/types/app_style.dart';
 import 'core/types/theme_enhancement_type.dart';
@@ -232,23 +233,22 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
       // would land on top of whichever page asked for the reload.
       listenWhen: (previous, current) =>
           pushChangelog && !_changelogPushed && previous is! SettingsSuccess && current is SettingsSuccess,
-      listener: (context, state) {
+      listener: (context, state) async {
         _changelogPushed = true;
-        // The MaterialApp.builder gates the Navigator behind SettingsSuccess;
-        // wait one frame for that BlocBuilder to rebuild and mount the Navigator.
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          navigatorKey.currentState?.push(
-            MaterialPageRoute(
-              fullscreenDialog: true,
-              builder: (context) => const MaterialStyleChangelogPage(),
-            ),
-          );
-        });
+        await navigatorReady();
+        if (!mounted) return;
+
+        navigatorKey.currentState?.push(
+          MaterialPageRoute(
+            fullscreenDialog: true,
+            builder: (context) => const MaterialStyleChangelogPage(),
+          ),
+        );
       },
       child: MaterialApp(
         navigatorKey: navigatorKey,
         debugShowCheckedModeBanner: false,
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: [...context.localizationDelegates, ...GlobalMaterialLocalizations.delegates],
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         title: 'Tautulli Remote',
@@ -261,16 +261,18 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
           fontName: widget.useAtkinsonHyperLegible ? 'Atkinson Hyperlegible Next' : null,
         ),
         builder: (context, child) {
-          return BlocBuilder<SettingsBloc, SettingsState>(
-            builder: (context, state) {
-              if (state is SettingsSuccess) {
-                return _withMinimumTopPadding(context, child!);
-              }
+          return MaterialUiCompatibilityBridge(
+            child: BlocBuilder<SettingsBloc, SettingsState>(
+              builder: (context, state) {
+                if (state is SettingsSuccess) {
+                  return _withMinimumTopPadding(context, child!);
+                }
 
-              return const Scaffold(
-                body: MaterialStyleSettingsNotLoaded(),
-              );
-            },
+                return const Scaffold(
+                  body: MaterialStyleSettingsNotLoaded(),
+                );
+              },
+            ),
           );
         },
         routes: materialRoutes,
@@ -310,7 +312,7 @@ class _CupertinoFramework extends StatelessWidget {
     return CupertinoApp(
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: context.localizationDelegates,
+      localizationsDelegates: [...context.localizationDelegates, ...GlobalMaterialLocalizations.delegates],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       title: 'Tautulli Remote',
@@ -321,46 +323,42 @@ class _CupertinoFramework extends StatelessWidget {
         fontName: useAtkinsonHyperLegible ? 'Atkinson Hyperlegible Next' : null,
       ),
       builder: (context, child) {
-        return BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            // CupertinoTheme does not support a fontName like MaterialTheme. As a result we need to edit the CupertinoTheme and use that to change the Cupertino widgets and the DefaultTextStyle below.
-            CupertinoThemeData theme = CupertinoTheme.of(context);
-            final fontFamily = GoogleFonts.getFont(
-              useAtkinsonHyperLegible ? 'Atkinson Hyperlegible Next' : 'Open Sans',
-            ).fontFamily;
-            final cupertinoTheme = theme.copyWith(
-              textTheme: theme.textTheme.copyWith(
-                textStyle: theme.textTheme.textStyle.copyWith(fontFamily: fontFamily),
-                navLargeTitleTextStyle: theme.textTheme.navLargeTitleTextStyle.copyWith(fontFamily: fontFamily),
-                actionTextStyle: theme.textTheme.actionTextStyle.copyWith(fontFamily: fontFamily),
-                dateTimePickerTextStyle: theme.textTheme.dateTimePickerTextStyle.copyWith(fontFamily: fontFamily),
-                navActionTextStyle: theme.textTheme.navActionTextStyle.copyWith(fontFamily: fontFamily),
-                navTitleTextStyle: theme.textTheme.navTitleTextStyle.copyWith(fontFamily: fontFamily),
-                pickerTextStyle: theme.textTheme.pickerTextStyle.copyWith(fontFamily: fontFamily),
-                tabLabelTextStyle: theme.textTheme.tabLabelTextStyle.copyWith(fontFamily: fontFamily),
-              ),
-            );
+        // CupertinoTheme does not support a fontName like MaterialTheme. As a result we need to edit the CupertinoTheme and use that to change the Cupertino widgets and the DefaultTextStyle below.
+        CupertinoThemeData theme = CupertinoTheme.of(context);
+        final fontFamily = GoogleFonts.getFont(
+          useAtkinsonHyperLegible ? 'Atkinson Hyperlegible Next' : 'Open Sans',
+        ).fontFamily;
+        final cupertinoTheme = theme.copyWith(
+          textTheme: theme.textTheme.copyWith(
+            textStyle: theme.textTheme.textStyle.copyWith(fontFamily: fontFamily),
+            navLargeTitleTextStyle: theme.textTheme.navLargeTitleTextStyle.copyWith(fontFamily: fontFamily),
+            actionTextStyle: theme.textTheme.actionTextStyle.copyWith(fontFamily: fontFamily),
+            dateTimePickerTextStyle: theme.textTheme.dateTimePickerTextStyle.copyWith(fontFamily: fontFamily),
+            navActionTextStyle: theme.textTheme.navActionTextStyle.copyWith(fontFamily: fontFamily),
+            navTitleTextStyle: theme.textTheme.navTitleTextStyle.copyWith(fontFamily: fontFamily),
+            pickerTextStyle: theme.textTheme.pickerTextStyle.copyWith(fontFamily: fontFamily),
+            tabLabelTextStyle: theme.textTheme.tabLabelTextStyle.copyWith(fontFamily: fontFamily),
+          ),
+        );
 
-            if (state is SettingsSuccess) {
-              return CupertinoTheme(
-                data: cupertinoTheme,
-                child: DefaultTextStyle(
-                  style: cupertinoTheme.textTheme.textStyle,
-                  child: _withMinimumTopPadding(context, child!),
-                ),
-              );
-            }
+        return CupertinoTheme(
+          data: cupertinoTheme,
+          child: DefaultTextStyle(
+            style: cupertinoTheme.textTheme.textStyle,
+            child: CupertinoUiCompatibilityBridge(
+              child: BlocBuilder<SettingsBloc, SettingsState>(
+                builder: (context, state) {
+                  if (state is SettingsSuccess) {
+                    return _withMinimumTopPadding(context, child!);
+                  }
 
-            return CupertinoTheme(
-              data: cupertinoTheme,
-              child: DefaultTextStyle(
-                style: cupertinoTheme.textTheme.textStyle,
-                child: const Scaffold(
-                  body: CupertinoStyleSettingsNotLoaded(),
-                ),
+                  return const Scaffold(
+                    body: CupertinoStyleSettingsNotLoaded(),
+                  );
+                },
               ),
-            );
-          },
+            ),
+          ),
         );
       },
       routes: cupertinoRoutes,

@@ -9,8 +9,8 @@ import 'dart:developer' show Flow, Timeline;
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' hide Flow;
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart' hide Flow;
 
 // Examples can assume:
 // BuildContext context;

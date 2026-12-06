@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'dart:ui';
+
 import '../types/graph_series_type.dart';
 
 /// Provides access to official Plex colors.
-///
-/// Creates a custom [MaterialColor] swatch with [createSwatch].
 class PlexColorPalette {
   // Primary Palette
   static const Color primaryGold = Color.fromRGBO(235, 175, 0, 1.0);
@@ -29,9 +28,6 @@ class TautulliColorPalette {
   static const Color notWhite = Color.fromRGBO(238, 238, 238, 1.0);
   static const Color amber = Color.fromRGBO(249, 190, 3, 1.0);
 
-  /// Returns a given [Color] for the provided platform.
-  ///
-  /// Unknown platforms default to Plex's `Gamboge` orange.
   /// Colour for a graph series, used by every chart and its tooltip.
   static Color mapGraphSeriesTypeToColor(GraphSeriesType seriesType) {
     switch (seriesType) {
@@ -40,7 +36,7 @@ class TautulliColorPalette {
         return PlexColorPalette.primaryGold;
       case GraphSeriesType.music:
       case GraphSeriesType.transcode:
-        return Colors.red;
+        return const Color(0xFFF44336);
       case GraphSeriesType.live:
         return PlexColorPalette.blue;
       case GraphSeriesType.concurrent:
@@ -53,6 +49,9 @@ class TautulliColorPalette {
     }
   }
 
+  /// Returns a given [Color] for the provided platform.
+  ///
+  /// Unknown platforms default to [PlexColorPalette.primaryGold].
   static Color mapPlatformToColor(String? platform) {
     switch (platform) {
       case 'alexa':
