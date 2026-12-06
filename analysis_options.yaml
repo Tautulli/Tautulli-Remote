@@ -3,6 +3,9 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - tools/**
+    - build/**
+    - android/**
+    - ios/**
 
 plugins:
   dependency_overrides:
