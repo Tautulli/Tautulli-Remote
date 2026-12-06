@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../../../../../core/types/media_type.dart';
 import '../../../data/models/activity_model.dart';
@@ -45,23 +44,35 @@ class ProgressBar extends StatelessWidget {
       progressPercent = activity.progressPercent ?? 0;
     }
 
-    return Stack(
-      children: [
-        LinearPercentIndicator(
-          lineHeight: 5,
-          backgroundColor: backgroundColor,
-          progressColor: transcodeColor,
-          barRadius: const Radius.circular(4),
-          percent: (transcodeProgress / 100).clamp(0.0, 1.0),
+    return Container(
+      height: 5,
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildBar(transcodeColor, transcodeProgress),
+          _buildBar(progressColor, activity.live != true ? progressPercent : 100),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBar(Color color, int percent) {
+    return FractionallySizedBox(
+      alignment: Alignment.centerLeft,
+      widthFactor: (percent / 100).clamp(0.0, 1.0),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(4),
         ),
-        LinearPercentIndicator(
-          lineHeight: 5,
-          backgroundColor: const Color(0x00000000),
-          progressColor: progressColor,
-          barRadius: const Radius.circular(4),
-          percent: ((activity.live != true ? progressPercent : 100) / 100).clamp(0.0, 1.0),
-        ),
-      ],
+        child: const SizedBox.expand(),
+      ),
     );
   }
 }

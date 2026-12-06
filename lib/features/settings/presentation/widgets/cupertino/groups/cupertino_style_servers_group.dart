@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:reorderables/reorderables.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../../core/helpers/theme_helper.dart';
+import '../../../../../../core/widgets/base/reorderable_tile_list.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
@@ -26,19 +26,16 @@ class CupertinoStyleServersGroup extends StatelessWidget {
     return CupertinoStyleListSection(
       // Transparent decoration: the section has a single child (BlocBuilder), so
       // CupertinoListSection renders no separators and no separator inset areas.
-      // Tiles provide their own backgrounds, allowing the placeholder opacity to
-      // show the darker scaffold color behind the drop target position.
+      // Tiles provide their own backgrounds, so the gap at the drop position shows
+      // the darker scaffold color.
       decoration: const BoxDecoration(),
       margin: isWizard ? EdgeInsets.zero : null,
       headerText: isWizard ? null : LocaleKeys.servers_title.tr(),
       children: [
         BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
-            return ReorderableColumn(
-              // Reorderables' default feedback wraps in Material(elevation:6) + Card,
-              // which is correct for Material style but wrong here — it applies Material
-              // theming and rectangular corners instead of squircle.
-              buildDraggableFeedback: (context, constraints, child) {
+            return ReorderableTileList(
+              proxyDecorator: (child, index, animation) {
                 return DecoratedBox(
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -52,7 +49,7 @@ class CupertinoStyleServersGroup extends StatelessWidget {
                   ),
                   child: ClipRSuperellipse(
                     borderRadius: const BorderRadius.all(Radius.circular(10)),
-                    child: ConstrainedBox(constraints: constraints, child: child),
+                    child: child,
                   ),
                 );
               },

@@ -1,4 +1,3 @@
-import 'package:draggable_scrollbar/draggable_scrollbar.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -109,12 +108,18 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                 return MediaQuery.removePadding(
                   context: context,
                   removeTop: true,
-                  child: DraggableScrollbar.arrows(
-                    backgroundColor: Theme.of(context).colorScheme.onSurface,
-                    scrollbarTimeToFade: const Duration(seconds: 1),
+                  child: RawScrollbar(
                     controller: scrollController,
+                    interactive: true,
+                    thumbColor: Theme.of(context).colorScheme.onSurface,
+                    thickness: 8,
+                    radius: const Radius.circular(4),
+                    minThumbLength: 48,
+                    timeToFade: const Duration(seconds: 1),
                     child: GridView.count(
                       controller: scrollController,
+                      // Bouncing physics let a drag on the thumb scroll far past the ends.
+                      physics: const ClampingScrollPhysics(),
                       crossAxisCount: screenWidth > 1000
                           ? 9
                           : screenWidth > 580

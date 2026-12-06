@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:im_stepper/stepper.dart';
+
+import '../base/wizard_stepper_dots.dart';
 
 class CupertinoStyleWizardStepper extends StatelessWidget {
   final int stepCount;
@@ -13,19 +14,10 @@ class CupertinoStyleWizardStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DotStepper(
-      dotCount: stepCount,
+    return WizardStepperDots(
+      stepCount: stepCount,
       activeStep: activeStep,
-      dotRadius: 6,
-      spacing: 8,
-      indicatorDecoration: IndicatorDecoration(
-        color: CupertinoTheme.of(context).primaryColor,
-        strokeWidth: 0,
-      ),
-      fixedDotDecoration: const FixedDotDecoration(
-        strokeWidth: 0,
-      ),
-      tappingEnabled: false,
+      activeColor: CupertinoTheme.of(context).primaryColor,
     );
   }
 }

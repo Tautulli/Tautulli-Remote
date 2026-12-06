@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:reorderables/reorderables.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../../core/widgets/base/reorderable_tile_list.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_chevron.dart';
 import '../../../../../../core/widgets/material/material_style_heading.dart';
@@ -39,12 +39,8 @@ class MaterialStyleServersGroup extends StatelessWidget {
             const Gap(8),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: ReorderableColumn(
-                mainAxisSize: MainAxisSize.min,
-                buildDraggableFeedback: (context, constraints, child) => Card(
-                  elevation: 6,
-                  child: ConstrainedBox(constraints: constraints, child: child),
-                ),
+              child: ReorderableTileList(
+                proxyDecorator: (child, index, animation) => Card(elevation: 6, child: child),
                 onReorder: (oldIndex, newIndex) {
                   if (state is SettingsSuccess) {
                     final int movedServerId = state.serverList[oldIndex].id!;
