@@ -50,43 +50,16 @@ project(':app') {
     }
 }
 
-rootProject.buildDir = '../build'
+def newBuildDir = rootProject.layout.buildDirectory.dir('../../build').get()
+rootProject.layout.buildDirectory.value(newBuildDir)
 
-// Need to remove this when subprojects have namespace properly updated for gradle 8
 subprojects {
-    afterEvaluate { project ->
-        if (project.hasProperty('android')) {
-            project.android {
-                if (namespace == null) {
-                    namespace = project.group.toString()  // Set namespace as fallback
-                }
-                project.tasks.whenTaskAdded { task ->
-                    if (task.name.contains('processDebugManifest') || task.name.contains('processReleaseManifest')) {
-                        task.doFirst {
-                            File manifestFile = file("${projectDir}/src/main/AndroidManifest.xml")
-                            if (manifestFile.exists()) {
-                                String manifestContent = manifestFile.text
-                                if (manifestContent.contains('package=')) {
-                                    manifestContent = manifestContent.replaceAll(/package="[^"]*"/, "")
-                                    manifestFile.write(manifestContent)
-                                    println "Removed 'package' attribute from ${manifestFile}"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-// 
-subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.layout.buildDirectory.value(newBuildDir.dir(project.name))
 }
 subprojects {
     project.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
-    delete rootProject.buildDir
+    delete rootProject.layout.buildDirectory
 }

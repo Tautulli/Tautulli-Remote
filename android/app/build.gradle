@@ -1,10 +1,8 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
     id "com.google.gms.google-services"
     id 'com.google.firebase.crashlytics'
-    id "kotlin-kapt"
 }
 
 def localProperties = new Properties()
@@ -32,22 +30,18 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace 'com.tautulli.tautulli_remote'
-    compileSdkVersion 37
-    ndkVersion "28.2.13676358"
+    namespace = 'com.tautulli.tautulli_remote'
+    compileSdk = 37
+    ndkVersion = "28.2.13676358"
 
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
-
-    lintOptions {
+    lint {
         disable 'InvalidPackage'
     }
 
     defaultConfig {
         applicationId "com.tautulli.tautulli_remote"
-        minSdkVersion 24
-        targetSdkVersion 36
+        minSdk = 24
+        targetSdk = 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
@@ -63,8 +57,8 @@ android {
 
    buildTypes {
        release {
-           signingConfig signingConfigs.release
-           shrinkResources true
+           signingConfig = signingConfigs.release
+           shrinkResources = true
            minifyEnabled true
            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
        }
@@ -74,20 +68,19 @@ android {
       sourceCompatibility JavaVersion.VERSION_17
       targetCompatibility JavaVersion.VERSION_17
     }
+}
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
 flutter {
-    source '../..'
+    source = '../..'
 }
 
 dependencies {
-    implementation 'com.google.code.gson:gson:2.8.5'
-    implementation "com.android.support:support-compat:28.0.0"
-
     // PushMessagingService extends FirebaseMessagingService, so the app module
     // needs messaging on its own compile classpath — the firebase_messaging
     // plugin declares it privately. The version is pinned by the same BoM the
@@ -96,6 +89,4 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging'
 
     implementation 'com.github.bumptech.glide:glide:4.12.0'
-    kapt 'com.github.bumptech.glide:compiler:4.12.0'
-
 }
