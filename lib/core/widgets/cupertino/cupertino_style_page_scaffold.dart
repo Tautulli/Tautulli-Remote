@@ -114,7 +114,7 @@ class _CupertinoStylePageScaffoldState extends State<CupertinoStylePageScaffold>
             if (widget.showBackButton == false) ?widget.leading,
           ],
         ),
-        middle: widget.middle,
+        middle: Semantics(headingLevel: 1, child: widget.middle),
         trailing: widget.trailing,
       ),
       child: SafeArea(

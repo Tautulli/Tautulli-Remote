@@ -1,4 +1,12 @@
-//* Added `enableBackgroundFilterBlur: false` as some pages use a transparent navbar with a color beneath and this caused bleeding issues between the two
+// Copy of nav_bar.dart from cupertino_ui 1.1.7, with these changes:
+// - The two _wrapWithBackground calls in _NavigationBarComponentsTransition pass
+//   `enableBackgroundFilterBlur: false`. Some pages have a transparent nav bar over a
+//   colored background, and the blur made the two bleed into each other.
+// - `Color.alpha`, which is deprecated, is replaced with `Color.a`.
+// - The _RenderLargeTitle constructor avoids private named parameters, which need a
+//   newer language version than the app's.
+
+// ignore_for_file: unintended_html_in_doc_comment
 
 library;
 
@@ -205,7 +213,7 @@ Widget _wrapWithBackground({
   bool updateSystemUiOverlay = true,
   bool enableBackgroundFilterBlur = true,
 }) {
-  Widget result = child;
+  var result = child;
   if (updateSystemUiOverlay) {
     final bool isDark = backgroundColor.computeLuminance() < 0.179;
     final Brightness newBrightness = brightness ?? (isDark ? Brightness.dark : Brightness.light);
@@ -230,14 +238,14 @@ Widget _wrapWithBackground({
       child: result,
     );
   }
-  final DecoratedBox childWithBackground = DecoratedBox(
+  final childWithBackground = DecoratedBox(
     decoration: BoxDecoration(border: border, color: backgroundColor),
     child: result,
   );
 
   return ClipRect(
     child: BackdropFilter(
-      enabled: backgroundColor.alpha != 0xFF && enableBackgroundFilterBlur,
+      enabled: backgroundColor.a != 1.0 && enableBackgroundFilterBlur,
       filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
       child: childWithBackground,
     ),
@@ -312,21 +320,33 @@ bool _isTransitionable(BuildContext context) {
 /// this behavior, wrap each of the `navigationBar`'s components inside a
 /// [MediaQuery] with the desired [TextScaler].
 ///
-/// {@tool dartpad}
+/// <callout-box>
+///
 /// This example shows a [CupertinoNavigationBar] placed in a [CupertinoPageScaffold].
 /// Since [backgroundColor]'s opacity is not 1.0, there is a blur effect and
 /// content slides underneath.
 ///
-/// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_navigation_bar.0.dart **
-/// {@end-tool}
+// TODO(framework): Replace the following block with a @dartpad directive
+// when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+/// {@macro cupertino_ui.dartpad_guide}
 ///
-/// {@tool dartpad}
+/// {@example /example/lib/nav_bar/cupertino_navigation_bar.0.dart#body}
+///
+/// </callout-box>
+///
+/// <callout-box>
+///
 /// This example shows the resulting layout from [CupertinoNavigationBar.large]
 /// constructor, showing a large title similar to the expanded state of
 /// [CupertinoSliverNavigationBar].
 ///
-/// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_navigation_bar.2.dart **
-/// {@end-tool}
+// TODO(framework): Replace the following block with a @dartpad directive
+// when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+/// {@macro cupertino_ui.dartpad_guide}
+///
+/// {@example /example/lib/nav_bar/cupertino_navigation_bar.2.dart#body}
+///
+/// </callout-box>
 ///
 /// See also:
 ///
@@ -422,7 +442,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   ///     dynamically change size in response to scrolling.
   final Widget? largeTitle;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.leading}
+  /// {@template cupertino_ui.CupertinoNavigationBar.leading}
   /// Widget to place at the start of the navigation bar. Normally a back button
   /// for a normal page or a cancel button for full page dialogs.
   ///
@@ -431,7 +451,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final Widget? leading;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.automaticallyImplyLeading}
+  /// {@template cupertino_ui.CupertinoNavigationBar.automaticallyImplyLeading}
   /// Controls whether we should try to imply the leading widget if null.
   ///
   /// If true and [leading] is null, automatically try to deduce what the [leading]
@@ -455,7 +475,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// If [middle] widget is not null, this parameter has no effect.
   final bool automaticallyImplyMiddle;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.previousPageTitle}
+  /// {@template cupertino_ui.CupertinoNavigationBar.previousPageTitle}
   /// Manually specify the previous route's title when automatically implying
   /// the leading back button.
   ///
@@ -484,13 +504,13 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   ///    dynamically change size in response to scrolling.
   final Widget? middle;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.trailing}
+  /// {@template cupertino_ui.CupertinoNavigationBar.trailing}
   /// Widget to place at the end of the navigation bar. Normally additional actions
   /// taken on the page such as a search or edit function.
   /// {@endtemplate}
   final Widget? trailing;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.backgroundColor}
+  /// {@template cupertino_ui.CupertinoNavigationBar.backgroundColor}
   /// The background color of the navigation bar. If it contains transparency, the
   /// tab bar will automatically produce a blurring effect to the content
   /// behind it. This behavior can be disabled by setting [enableBackgroundFilterBlur]
@@ -503,7 +523,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final Color? backgroundColor;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.automaticBackgroundVisibility}
+  /// {@template cupertino_ui.CupertinoNavigationBar.automaticBackgroundVisibility}
   /// Whether the navigation bar appears transparent when no content is scrolled under.
   ///
   /// If this is true, the navigation bar's background color will be transparent
@@ -516,7 +536,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final bool automaticBackgroundVisibility;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.brightness}
+  /// {@template cupertino_ui.CupertinoNavigationBar.brightness}
   /// The brightness of the specified [backgroundColor].
   ///
   /// Setting this value changes the style of the system status bar. Typically
@@ -528,7 +548,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final Brightness? brightness;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.padding}
+  /// {@template cupertino_ui.CupertinoNavigationBar.padding}
   /// Padding for the contents of the navigation bar.
   ///
   /// If null, the navigation bar will adopt the following defaults:
@@ -543,14 +563,14 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final EdgeInsetsDirectional? padding;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.border}
+  /// {@template cupertino_ui.CupertinoNavigationBar.border}
   /// The border of the navigation bar. By default renders a single pixel bottom border side.
   ///
   /// If a border is null, the navigation bar will not display a border.
   /// {@endtemplate}
   final Border? border;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.transitionBetweenRoutes}
+  /// {@template cupertino_ui.CupertinoNavigationBar.transitionBetweenRoutes}
   /// Whether to transition between navigation bars.
   ///
   /// When [transitionBetweenRoutes] is true, this navigation bar will transition
@@ -569,7 +589,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final bool transitionBetweenRoutes;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.enableBackgroundFilterBlur}
+  /// {@template cupertino_ui.CupertinoNavigationBar.enableBackgroundFilterBlur}
   /// Whether to have a blur effect when a non-opaque background color is used.
   ///
   /// When [enableBackgroundFilterBlur] is set to false, the blur effect will be
@@ -580,7 +600,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// {@endtemplate}
   final bool enableBackgroundFilterBlur;
 
-  /// {@template flutter.cupertino.CupertinoNavigationBar.heroTag}
+  /// {@template cupertino_ui.CupertinoNavigationBar.heroTag}
   /// Tag for the navigation bar's Hero widget if [transitionBetweenRoutes] is true.
   ///
   /// Defaults to a common tag between all [CupertinoNavigationBar] and
@@ -602,12 +622,18 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// Only widgets that implement [PreferredSizeWidget] can be used at the
   /// bottom of a navigation bar.
   ///
-  /// {@tool dartpad}
+  /// <callout-box>
+  ///
   /// This example shows a [CupertinoSearchTextField] at the bottom of a
   /// [CupertinoNavigationBar].
   ///
-  /// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_navigation_bar.1.dart **
-  /// {@end-tool}
+  // TODO(framework): Replace the following block with a @dartpad directive
+  // when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+  /// {@macro cupertino_ui.dartpad_guide}
+  ///
+  /// {@example /example/lib/nav_bar/cupertino_navigation_bar.1.dart#body}
+  ///
+  /// </callout-box>
   ///
   /// See also:
   ///
@@ -620,13 +646,16 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
     final Color backgroundColor =
         CupertinoDynamicColor.maybeResolve(this.backgroundColor, context) ??
         CupertinoTheme.of(context).barBackgroundColor;
-    return backgroundColor.alpha == 0xFF;
+    return backgroundColor.a == 1.0;
   }
 
   @override
   Size get preferredSize {
-    final double heightForDrawer = bottom?.preferredSize.height ?? 0.0;
-    return Size.fromHeight(_kNavBarPersistentHeight + heightForDrawer);
+    final double bottomHeight = bottom?.preferredSize.height ?? 0.0;
+
+    final double effectiveLargeHeight = largeTitle != null ? _kNavBarLargeTitleHeightExtension : 0.0;
+
+    return Size.fromHeight(_kNavBarPersistentHeight + bottomHeight + effectiveLargeHeight);
   }
 
   @override
@@ -669,7 +698,7 @@ class _CupertinoNavigationBarState extends State<CupertinoNavigationBar> {
     if (notification is ScrollUpdateNotification && notification.depth == 0) {
       final ScrollMetrics metrics = notification.metrics;
       final double oldScrollAnimationValue = _scrollAnimationValue;
-      double scrollExtent = 0.0;
+      var scrollExtent = 0.0;
       switch (metrics.axisDirection) {
         case AxisDirection.up:
           // Scroll view is reversed
@@ -734,7 +763,7 @@ class _CupertinoNavigationBarState extends State<CupertinoNavigationBar> {
     final double persistentHeight = _kNavBarPersistentHeight + bottomHeight + MediaQuery.paddingOf(context).top;
     final double largeHeight = persistentHeight + _kNavBarLargeTitleHeightExtension;
 
-    final _NavigationBarStaticComponents components = _NavigationBarStaticComponents(
+    final components = _NavigationBarStaticComponents(
       keys: keys,
       route: ModalRoute.of(context),
       userLeading: widget.leading,
@@ -845,6 +874,8 @@ class _CupertinoNavigationBarState extends State<CupertinoNavigationBar> {
 
 /// An iOS-styled navigation bar with iOS-11-style large titles using slivers.
 ///
+/// Learn more about [CupertinoSliverNavigationBar] on the [Flutter YouTube channel](https://www.youtube.com/watch?v=xiTuAwvKxBY).
+///
 /// The [CupertinoSliverNavigationBar] must be placed in a sliver group such
 /// as the [CustomScrollView].
 ///
@@ -897,17 +928,29 @@ class _CupertinoNavigationBarState extends State<CupertinoNavigationBar> {
 /// user scrolls, but it will also stretch when the user over-scrolls if the
 /// [stretch] value is `true`. Defaults to `false`.
 ///
-/// {@tool dartpad}
+/// <callout-box>
+///
 /// This example shows [CupertinoSliverNavigationBar] in action inside a [CustomScrollView].
 ///
-/// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_sliver_nav_bar.0.dart **
-/// {@end-tool}
+// TODO(framework): Replace the following block with a @dartpad directive
+// when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+/// {@macro cupertino_ui.dartpad_guide}
 ///
-/// {@tool dartpad}
+/// {@example /example/lib/nav_bar/cupertino_sliver_nav_bar.0.dart#body}
+///
+/// </callout-box>
+///
+/// <callout-box>
+///
 /// To add a widget to the bottom of the nav bar, wrap it with [PreferredSize] and provide its fully extended size.
 ///
-/// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_sliver_nav_bar.2.dart **
-/// {@end-tool}
+// TODO(framework): Replace the following block with a @dartpad directive
+// when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+/// {@macro cupertino_ui.dartpad_guide}
+///
+/// {@example /example/lib/nav_bar/cupertino_sliver_nav_bar.2.dart#body}
+///
+/// </callout-box>
 ///
 /// See also:
 ///
@@ -971,12 +1014,18 @@ class CupertinoSliverNavigationBar extends StatefulWidget {
   /// If [automaticallyImplyTitle] is false, then the [largeTitle] argument is
   /// required.
   ///
-  /// {@tool dartpad}
+  /// <callout-box>
+  ///
   /// This example demonstrates how to use a
   /// [CupertinoSliverNavigationBar.search] to manage a search view.
   ///
-  /// ** See code in examples/api/lib/cupertino/nav_bar/cupertino_sliver_nav_bar.1.dart **
-  /// {@end-tool}
+  // TODO(framework): Replace the following block with a @dartpad directive
+  // when it's supported. https://github.com/dart-lang/dartdoc/issues/4123
+  /// {@macro cupertino_ui.dartpad_guide}
+  ///
+  /// {@example /example/lib/nav_bar/cupertino_sliver_nav_bar.1.dart#body}
+  ///
+  /// </callout-box>
   const CupertinoSliverNavigationBar.search({
     super.key,
     required Widget this.searchField,
@@ -1031,12 +1080,12 @@ class CupertinoSliverNavigationBar extends StatefulWidget {
   /// ([CupertinoPageRoute.title]) and [automaticallyImplyTitle] must be true.
   final Widget? largeTitle;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.leading}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.leading}
   ///
   /// This widget is visible in both collapsed and expanded states.
   final Widget? leading;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.automaticallyImplyLeading}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.automaticallyImplyLeading}
   final bool automaticallyImplyLeading;
 
   /// Controls whether we should try to imply the [largeTitle] widget if null.
@@ -1057,7 +1106,7 @@ class CupertinoSliverNavigationBar extends StatefulWidget {
   /// expanded state and [middle] in collapsed state.
   final bool alwaysShowMiddle;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.previousPageTitle}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.previousPageTitle}
   final String? previousPageTitle;
 
   /// A widget to place in the middle of the static navigation bar instead of
@@ -1071,33 +1120,33 @@ class CupertinoSliverNavigationBar extends StatefulWidget {
   /// state.
   final Widget? middle;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.trailing}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.trailing}
   ///
   /// This widget is visible in both collapsed and expanded states.
   final Widget? trailing;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.backgroundColor}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.backgroundColor}
   final Color? backgroundColor;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.automaticBackgroundVisibility}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.automaticBackgroundVisibility}
   final bool automaticBackgroundVisibility;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.enableBackgroundFilterBlur}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.enableBackgroundFilterBlur}
   final bool enableBackgroundFilterBlur;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.brightness}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.brightness}
   final Brightness? brightness;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.padding}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.padding}
   final EdgeInsetsDirectional? padding;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.border}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.border}
   final Border? border;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.transitionBetweenRoutes}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.transitionBetweenRoutes}
   final bool transitionBetweenRoutes;
 
-  /// {@macro flutter.cupertino.CupertinoNavigationBar.heroTag}
+  /// {@macro cupertino_ui.CupertinoNavigationBar.heroTag}
   final Object heroTag;
 
   /// A widget to place at the bottom of the large title or static navigation
@@ -1123,7 +1172,7 @@ class CupertinoSliverNavigationBar extends StatefulWidget {
   final ValueChanged<bool>? onSearchableBottomTap;
 
   /// True if the navigation bar's background color has no transparency.
-  bool get opaque => backgroundColor?.alpha == 0xFF;
+  bool get opaque => backgroundColor?.a == 1.0;
 
   /// Whether the nav bar should stretch to fill the over-scroll area.
   ///
@@ -1178,10 +1227,18 @@ class _CupertinoSliverNavigationBarState extends State<CupertinoSliverNavigation
   }
 
   @override
+  void didUpdateWidget(CupertinoSliverNavigationBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.middle != oldWidget.middle) {
+      _updateEffectiveMiddle();
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     isPortrait = MediaQuery.orientationOf(context) == Orientation.portrait;
-    effectiveMiddle = widget.middle ?? (isPortrait ? null : widget.largeTitle);
+    _updateEffectiveMiddle();
     _computeScaledHeights();
     _setupSearchableAnimation();
     _scrollableState?.position.isScrollingNotifier.removeListener(_handleScrollChange);
@@ -1209,6 +1266,10 @@ class _CupertinoSliverNavigationBarState extends State<CupertinoSliverNavigation
     return 0.0;
   }
 
+  void _updateEffectiveMiddle() {
+    effectiveMiddle = widget.middle ?? (isPortrait ? null : widget.largeTitle);
+  }
+
   void _computeScaledHeights() {
     final TextScaler textScaler = MediaQuery.textScalerOf(context);
     scaledSearchFieldHeight =
@@ -1229,16 +1290,10 @@ class _CupertinoSliverNavigationBarState extends State<CupertinoSliverNavigation
   }
 
   void _setupSearchableAnimation() {
-    final Tween<double> persistentHeightTween = Tween<double>(
-      begin: _kNavBarPersistentHeight,
-      end: 0.0,
-    );
+    final persistentHeightTween = Tween<double>(begin: _kNavBarPersistentHeight, end: 0.0);
     persistentHeightAnimation = persistentHeightTween.animate(_animationController)
       ..addStatusListener(_handleSearchFieldStatusChanged);
-    final Tween<double> largeTitleHeightTween = Tween<double>(
-      begin: scaledLargeTitleHeight,
-      end: 0.0,
-    );
+    final largeTitleHeightTween = Tween<double>(begin: scaledLargeTitleHeight, end: 0.0);
     largeTitleHeightAnimation = largeTitleHeightTween.animate(_animationController);
   }
 
@@ -1299,7 +1354,7 @@ class _CupertinoSliverNavigationBarState extends State<CupertinoSliverNavigation
 
   @override
   Widget build(BuildContext context) {
-    final _NavigationBarStaticComponents components = _NavigationBarStaticComponents(
+    final components = _NavigationBarStaticComponents(
       keys: keys,
       route: ModalRoute.of(context),
       userLeading: widget.leading != null ? Visibility(visible: !searchIsActive, child: widget.leading!) : null,
@@ -1440,7 +1495,7 @@ class _LargeTitleNavigationBarSliverDelegate extends SliverPersistentHeaderDeleg
       1,
     );
 
-    final _PersistentNavigationBar persistentNavigationBar = _PersistentNavigationBar(
+    final persistentNavigationBar = _PersistentNavigationBar(
       components: components,
       padding: padding,
       // If a user specified middle exists, always show it. Otherwise, show
@@ -1652,7 +1707,7 @@ class _RenderLargeTitle extends RenderShiftedBox {
     if (distance == null) {
       return null;
     }
-    final BoxParentData childParentData = child!.parentData! as BoxParentData;
+    final childParentData = child!.parentData! as BoxParentData;
     return childParentData.offset.dy + distance * _scale;
   }
 
@@ -1685,7 +1740,7 @@ class _RenderLargeTitle extends RenderShiftedBox {
     final BoxConstraints childConstraints = constraints.widthConstraints().loosen();
     child.layout(childConstraints, parentUsesSize: true);
     _scale = _computeTitleScale(child.size, constraints, height);
-    final BoxParentData childParentData = child.parentData! as BoxParentData;
+    final childParentData = child.parentData! as BoxParentData;
     childParentData.offset = alignment.alongOffset(size - (child.size * _scale) as Offset);
   }
 
@@ -1705,7 +1760,7 @@ class _RenderLargeTitle extends RenderShiftedBox {
     if (child == null) {
       layer = null;
     } else {
-      final BoxParentData childParentData = child.parentData! as BoxParentData;
+      final childParentData = child.parentData! as BoxParentData;
 
       layer = context.pushTransform(
         needsCompositing,
@@ -1727,7 +1782,7 @@ class _RenderLargeTitle extends RenderShiftedBox {
 
     final Offset childOffset = (child.parentData! as BoxParentData).offset;
 
-    final Matrix4 transform = Matrix4.identity()
+    final transform = Matrix4.identity()
       ..scaleByDouble(1.0 / _scale, 1.0 / _scale, 1.0, 1)
       ..translateByDouble(-childOffset.dx, -childOffset.dy, 0, 1);
 
@@ -1958,11 +2013,7 @@ class _NavigationBarStaticComponents {
       child: Padding(
         padding: EdgeInsetsDirectional.only(start: padding?.start ?? _kNavBarEdgePadding),
         child: MediaQuery(
-          data: MediaQueryData(
-            textScaler: MediaQuery.textScalerOf(
-              context,
-            ).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor),
-          ),
+          data: MediaQuery.of(context).copyWith(textScaler: _clampedTextScaler(context)),
           child: IconTheme.merge(data: const IconThemeData(size: 32.0), child: leadingContent),
         ),
       ),
@@ -1988,11 +2039,7 @@ class _NavigationBarStaticComponents {
     return KeyedSubtree(
       key: backChevronKey,
       child: MediaQuery(
-        data: MediaQueryData(
-          textScaler: MediaQuery.textScalerOf(
-            context,
-          ).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor),
-        ),
+        data: MediaQuery.of(context).copyWith(textScaler: _clampedTextScaler(context)),
         child: const _BackChevron(),
       ),
     );
@@ -2020,11 +2067,7 @@ class _NavigationBarStaticComponents {
     return KeyedSubtree(
       key: backLabelKey,
       child: MediaQuery(
-        data: MediaQueryData(
-          textScaler: MediaQuery.textScalerOf(
-            context,
-          ).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor),
-        ),
+        data: MediaQuery.of(context).copyWith(textScaler: _clampedTextScaler(context)),
         child: _BackLabel(specifiedPreviousTitle: previousPageTitle, route: route),
       ),
     );
@@ -2043,7 +2086,7 @@ class _NavigationBarStaticComponents {
     required ModalRoute<dynamic>? route,
     required BuildContext context,
   }) {
-    Widget? middleContent = userMiddle;
+    var middleContent = userMiddle;
 
     if (large && staticBar) {
       // Static bar only displays the middle, or the large, not both.
@@ -2067,11 +2110,7 @@ class _NavigationBarStaticComponents {
     return KeyedSubtree(
       key: middleKey,
       child: MediaQuery(
-        data: MediaQueryData(
-          textScaler: MediaQuery.textScalerOf(
-            context,
-          ).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor),
-        ),
+        data: MediaQuery.of(context).copyWith(textScaler: _clampedTextScaler(context)),
         child: middleContent,
       ),
     );
@@ -2093,11 +2132,7 @@ class _NavigationBarStaticComponents {
       child: Padding(
         padding: EdgeInsetsDirectional.only(end: padding?.end ?? _kNavBarEdgePadding),
         child: MediaQuery(
-          data: MediaQueryData(
-            textScaler: MediaQuery.textScalerOf(
-              context,
-            ).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor),
-          ),
+          data: MediaQuery.of(context).copyWith(textScaler: _clampedTextScaler(context)),
           child: IconTheme.merge(data: const IconThemeData(size: 32.0), child: userTrailing),
         ),
       ),
@@ -2130,7 +2165,7 @@ class _NavigationBarStaticComponents {
     return KeyedSubtree(
       key: largeTitleKey,
       child: MediaQuery(
-        data: MediaQueryData(
+        data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(
             _dampScaleFactor(
               MediaQuery.textScalerOf(context).scale(_kNavBarLargeTitleHeightExtension),
@@ -2153,10 +2188,14 @@ class _NavigationBarStaticComponents {
     return KeyedSubtree(
       key: navBarBottomKey,
       child: MediaQuery(
-        data: MediaQueryData(textScaler: MediaQuery.textScalerOf(context)),
+        data: MediaQuery.of(context).copyWith(textScaler: MediaQuery.textScalerOf(context)),
         child: userBottom ?? const SizedBox.shrink(),
       ),
     );
+  }
+
+  static TextScaler _clampedTextScaler(BuildContext context) {
+    return MediaQuery.textScalerOf(context).clamp(minScaleFactor: 1.0, maxScaleFactor: _kMaxScaleFactor);
   }
 }
 
@@ -2327,7 +2366,7 @@ class _BackLabel extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    Text textWidget = Text(previousTitle, maxLines: 1, overflow: TextOverflow.ellipsis);
+    var textWidget = Text(previousTitle, maxLines: 1, overflow: TextOverflow.ellipsis);
 
     if (previousTitle.length > 12) {
       textWidget = Text(CupertinoLocalizations.of(context).backButtonLabel);
@@ -2341,7 +2380,7 @@ class _BackLabel extends StatelessWidget {
     if (specifiedPreviousTitle != null) {
       return _buildPreviousTitleWidget(context, specifiedPreviousTitle, null);
     } else if (route is CupertinoRouteTransitionMixin<dynamic> && !route!.isFirst) {
-      final CupertinoRouteTransitionMixin<dynamic> cupertinoRoute = route! as CupertinoRouteTransitionMixin<dynamic>;
+      final cupertinoRoute = route! as CupertinoRouteTransitionMixin<dynamic>;
       // There is no timing issue because the previousTitle Listenable changes
       // happen during route modifications before the ValueListenableBuilder
       // is built.
@@ -2534,7 +2573,7 @@ class _TransitionableNavigationBar extends StatelessWidget {
   final Widget child;
 
   RenderBox get renderBox {
-    final RenderBox box = componentsKeys.navBarBoxKey.currentContext!.findRenderObject()! as RenderBox;
+    final box = componentsKeys.navBarBoxKey.currentContext!.findRenderObject()! as RenderBox;
     assert(
       box.attached,
       '_TransitionableNavigationBar.renderBox should be called when building '
@@ -2551,7 +2590,7 @@ class _TransitionableNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     assert(() {
-      bool inHero = false;
+      var inHero = false;
       context.visitAncestorElements((Element ancestor) {
         if (ancestor is ComponentElement) {
           assert(
@@ -2612,31 +2651,31 @@ class _NavigationBarTransition extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _NavigationBarComponentsTransition componentsTransition = _NavigationBarComponentsTransition(
+    final componentsTransition = _NavigationBarComponentsTransition(
       animation: animation,
       bottomNavBar: bottomNavBar,
       topNavBar: topNavBar,
       directionality: Directionality.of(context),
     );
 
-    final List<Widget> children = <Widget>[
-      if (componentsTransition.bottomNavBarBackground != null) componentsTransition.bottomNavBarBackground!,
-      if (componentsTransition.bottomBackChevron != null) componentsTransition.bottomBackChevron!,
-      if (componentsTransition.bottomBackLabel != null) componentsTransition.bottomBackLabel!,
-      if (componentsTransition.bottomLeading != null) componentsTransition.bottomLeading!,
-      if (componentsTransition.bottomMiddle != null) componentsTransition.bottomMiddle!,
-      if (componentsTransition.bottomLargeTitle != null) componentsTransition.bottomLargeTitle!,
-      if (componentsTransition.bottomTrailing != null) componentsTransition.bottomTrailing!,
-      if (componentsTransition.bottomNavBarBottom != null) componentsTransition.bottomNavBarBottom!,
+    final children = <Widget>[
+      ?componentsTransition.bottomNavBarBackground,
+      ?componentsTransition.bottomBackChevron,
+      ?componentsTransition.bottomBackLabel,
+      ?componentsTransition.bottomLeading,
+      ?componentsTransition.bottomMiddle,
+      ?componentsTransition.bottomLargeTitle,
+      ?componentsTransition.bottomTrailing,
+      ?componentsTransition.bottomNavBarBottom,
       // Draw top components on top of the bottom components.
-      if (componentsTransition.topNavBarBackground != null) componentsTransition.topNavBarBackground!,
-      if (componentsTransition.topLeading != null) componentsTransition.topLeading!,
-      if (componentsTransition.topBackChevron != null) componentsTransition.topBackChevron!,
-      if (componentsTransition.topBackLabel != null) componentsTransition.topBackLabel!,
-      if (componentsTransition.topMiddle != null) componentsTransition.topMiddle!,
-      if (componentsTransition.topLargeTitle != null) componentsTransition.topLargeTitle!,
-      if (componentsTransition.topTrailing != null) componentsTransition.topTrailing!,
-      if (componentsTransition.topNavBarBottom != null) componentsTransition.topNavBarBottom!,
+      ?componentsTransition.topNavBarBackground,
+      ?componentsTransition.topLeading,
+      ?componentsTransition.topBackChevron,
+      ?componentsTransition.topBackLabel,
+      ?componentsTransition.topMiddle,
+      ?componentsTransition.topLargeTitle,
+      ?componentsTransition.topTrailing,
+      ?componentsTransition.topNavBarBottom,
     ];
 
     // The text scaling is disabled to avoid odd transitions between pages.
@@ -2747,7 +2786,7 @@ class _NavigationBarComponentsTransition {
   // Take a widget in its original ancestor navigation bar render box and
   // translate it into a RelativeBox in the transition navigation bar box.
   RelativeRect positionInTransitionBox(GlobalKey key, {required RenderBox from}) {
-    final RenderBox componentBox = key.currentContext!.findRenderObject()! as RenderBox;
+    final componentBox = key.currentContext!.findRenderObject()! as RenderBox;
     assert(componentBox.attached);
 
     return RelativeRect.fromRect(
@@ -2777,15 +2816,15 @@ class _NavigationBarComponentsTransition {
     Curve curve = const Interval(0.0, 1.0),
     required Widget child,
   }) {
-    final RenderBox fromBox = fromKey.currentContext!.findRenderObject()! as RenderBox;
-    final RenderBox toBox = toKey.currentContext!.findRenderObject()! as RenderBox;
+    final fromBox = fromKey.currentContext!.findRenderObject()! as RenderBox;
+    final toBox = toKey.currentContext!.findRenderObject()! as RenderBox;
 
     final bool isLTR = forwardDirection > 0;
 
     // The animation moves the fromBox so its anchor (left-center or right-center
     // depending on the writing direction) aligns with toBox's anchor.
-    final Offset fromAnchorLocal = Offset(isLTR ? 0 : fromBox.size.width, fromBox.size.height / 2);
-    final Offset toAnchorLocal = Offset(isLTR ? 0 : toBox.size.width, toBox.size.height / 2);
+    final fromAnchorLocal = Offset(isLTR ? 0 : fromBox.size.width, fromBox.size.height / 2);
+    final toAnchorLocal = Offset(isLTR ? 0 : toBox.size.width, toBox.size.height / 2);
     final Offset fromAnchorInFromBox = fromBox.localToGlobal(
       fromAnchorLocal,
       ancestor: fromNavBarBox,
@@ -2806,12 +2845,12 @@ class _NavigationBarComponentsTransition {
               Offset(fromNavBarBox.size.width - fromAnchorInFromBox.dx, fromAnchorInFromBox.dy);
 
     final RelativeRect fromBoxMargin = positionInTransitionBox(fromKey, from: fromNavBarBox);
-    final Offset fromOriginInTransitionBox = Offset(
+    final fromOriginInTransitionBox = Offset(
       isLTR ? fromBoxMargin.left : fromBoxMargin.right,
       fromBoxMargin.top,
     );
 
-    final Tween<Offset> anchorMovementInTransitionBox = Tween<Offset>(
+    final anchorMovementInTransitionBox = Tween<Offset>(
       begin: fromOriginInTransitionBox,
       end: fromOriginInTransitionBox + translation,
     );
@@ -2857,7 +2896,7 @@ class _NavigationBarComponentsTransition {
       from: bottomNavBarBox,
     );
 
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       end: from.shift(Offset(forwardDirection * -bottomNavBarBox.size.width, 0.0)),
       begin: from,
     );
@@ -2867,7 +2906,6 @@ class _NavigationBarComponentsTransition {
       child: _wrapWithBackground(
         // Don't update the system status bar color mid-flight.
         updateSystemUiOverlay: false,
-        //! Added to prevent issues with the transparent nav bars on the details pages
         enableBackgroundFilterBlur: false,
         backgroundColor: bottomBackgroundColor!,
         border: topBorder,
@@ -2877,7 +2915,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomLeading {
-    final KeyedSubtree? bottomLeading = bottomComponents.leadingKey.currentWidget as KeyedSubtree?;
+    final bottomLeading = bottomComponents.leadingKey.currentWidget as KeyedSubtree?;
 
     if (bottomLeading == null) {
       return null;
@@ -2890,7 +2928,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomBackChevron {
-    final KeyedSubtree? bottomBackChevron = bottomComponents.backChevronKey.currentWidget as KeyedSubtree?;
+    final bottomBackChevron = bottomComponents.backChevronKey.currentWidget as KeyedSubtree?;
 
     if (bottomBackChevron == null) {
       return null;
@@ -2906,7 +2944,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomBackLabel {
-    final KeyedSubtree? bottomBackLabel = bottomComponents.backLabelKey.currentWidget as KeyedSubtree?;
+    final bottomBackLabel = bottomComponents.backLabelKey.currentWidget as KeyedSubtree?;
 
     if (bottomBackLabel == null) {
       return null;
@@ -2918,7 +2956,7 @@ class _NavigationBarComponentsTransition {
     );
 
     // Transition away by sliding horizontally to the leading edge off of the screen.
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: from,
       end: from.shift(Offset(forwardDirection * (-bottomNavBarBox.size.width / 2.0), 0.0)),
     );
@@ -2933,9 +2971,9 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomMiddle {
-    final KeyedSubtree? bottomMiddle = bottomComponents.middleKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? topLeading = topComponents.leadingKey.currentWidget as KeyedSubtree?;
+    final bottomMiddle = bottomComponents.middleKey.currentWidget as KeyedSubtree?;
+    final topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
+    final topLeading = topComponents.leadingKey.currentWidget as KeyedSubtree?;
 
     // The middle component is non-null when the nav bar is a large title
     // nav bar but would be invisible when expanded, therefore don't show it here.
@@ -2986,8 +3024,8 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomLargeTitle {
-    final KeyedSubtree? bottomLargeTitle = bottomComponents.largeTitleKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
+    final bottomLargeTitle = bottomComponents.largeTitleKey.currentWidget as KeyedSubtree?;
+    final topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
 
     if (bottomLargeTitle == null || !bottomLargeExpanded) {
       return null;
@@ -3027,7 +3065,7 @@ class _NavigationBarComponentsTransition {
       from: bottomNavBarBox,
     );
 
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: from,
       end: from.shift(Offset(forwardDirection * bottomNavBarBox.size.width / 4.0, 0.0)),
     );
@@ -3045,7 +3083,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomTrailing {
-    final KeyedSubtree? bottomTrailing = bottomComponents.trailingKey.currentWidget as KeyedSubtree?;
+    final bottomTrailing = bottomComponents.trailingKey.currentWidget as KeyedSubtree?;
 
     if (bottomTrailing == null) {
       return null;
@@ -3058,7 +3096,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get bottomNavBarBottom {
-    final KeyedSubtree? bottomNavBarBottom = bottomComponents.navBarBottomKey.currentWidget as KeyedSubtree?;
+    final bottomNavBarBottom = bottomComponents.navBarBottomKey.currentWidget as KeyedSubtree?;
 
     if (bottomNavBarBottom == null) {
       return null;
@@ -3069,7 +3107,7 @@ class _NavigationBarComponentsTransition {
       from: bottomNavBarBox,
     );
     // Shift in from the leading edge of the screen.
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: from,
       end: from.shift(Offset(forwardDirection * -bottomNavBarBox.size.width, 0.0)),
     );
@@ -3113,7 +3151,7 @@ class _NavigationBarComponentsTransition {
 
     final RelativeRect to = positionInTransitionBox(topComponents.navBarBoxKey, from: topNavBarBox);
 
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: to.shift(Offset(forwardDirection * topNavBarBox.size.width, 0.0)),
       end: to,
     );
@@ -3123,7 +3161,6 @@ class _NavigationBarComponentsTransition {
       child: _wrapWithBackground(
         // Don't update the system status bar color mid-flight.
         updateSystemUiOverlay: false,
-        //! Added to prevent issues with the transparent nav bars on the details pages
         enableBackgroundFilterBlur: false,
         backgroundColor: topBackgroundColor!,
         border: topBorder,
@@ -3133,7 +3170,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topLeading {
-    final KeyedSubtree? topLeading = topComponents.leadingKey.currentWidget as KeyedSubtree?;
+    final topLeading = topComponents.leadingKey.currentWidget as KeyedSubtree?;
 
     if (topLeading == null) {
       return null;
@@ -3146,8 +3183,8 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topBackChevron {
-    final KeyedSubtree? topBackChevron = topComponents.backChevronKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? bottomBackChevron = bottomComponents.backChevronKey.currentWidget as KeyedSubtree?;
+    final topBackChevron = topComponents.backChevronKey.currentWidget as KeyedSubtree?;
+    final bottomBackChevron = bottomComponents.backChevronKey.currentWidget as KeyedSubtree?;
 
     if (topBackChevron == null) {
       return null;
@@ -3157,7 +3194,7 @@ class _NavigationBarComponentsTransition {
       topComponents.backChevronKey,
       from: topNavBarBox,
     );
-    RelativeRect from = to;
+    var from = to;
 
     Widget child = topBackChevron.child;
     // Values eyeballed from an iPhone 15 simulator running iOS 17.5.
@@ -3179,7 +3216,7 @@ class _NavigationBarComponentsTransition {
     // If it's the first page with a back chevron, shrink and shift in slightly
     // from the right.
     if (bottomBackChevron == null) {
-      final RenderBox topBackChevronBox = topComponents.backChevronKey.currentContext!.findRenderObject()! as RenderBox;
+      final topBackChevronBox = topComponents.backChevronKey.currentContext!.findRenderObject()! as RenderBox;
       from = to.shift(Offset(forwardDirection * topBackChevronBox.size.width * 2.0, 0.0));
       child = ScaleTransition(
         scale: routeAnimation.drive(CurveTween(curve: effectiveScaleCurve)),
@@ -3187,7 +3224,7 @@ class _NavigationBarComponentsTransition {
       );
     }
 
-    final RelativeRectTween positionTween = RelativeRectTween(begin: from, end: to);
+    final positionTween = RelativeRectTween(begin: from, end: to);
 
     return PositionedTransition(
       rect: routeAnimation.drive(CurveTween(curve: effectivePositionCurve)).drive(positionTween),
@@ -3207,9 +3244,9 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topBackLabel {
-    final KeyedSubtree? bottomMiddle = bottomComponents.middleKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? bottomLargeTitle = bottomComponents.largeTitleKey.currentWidget as KeyedSubtree?;
-    final KeyedSubtree? topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
+    final bottomMiddle = bottomComponents.middleKey.currentWidget as KeyedSubtree?;
+    final bottomLargeTitle = bottomComponents.largeTitleKey.currentWidget as KeyedSubtree?;
+    final topBackLabel = topComponents.backLabelKey.currentWidget as KeyedSubtree?;
 
     if (topBackLabel == null) {
       return null;
@@ -3275,7 +3312,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topMiddle {
-    final KeyedSubtree? topMiddle = topComponents.middleKey.currentWidget as KeyedSubtree?;
+    final topMiddle = topComponents.middleKey.currentWidget as KeyedSubtree?;
 
     if (topMiddle == null) {
       return null;
@@ -3288,16 +3325,16 @@ class _NavigationBarComponentsTransition {
     }
 
     final RelativeRect to = positionInTransitionBox(topComponents.middleKey, from: topNavBarBox);
-    final RenderBox toBox = topComponents.middleKey.currentContext!.findRenderObject()! as RenderBox;
+    final toBox = topComponents.middleKey.currentContext!.findRenderObject()! as RenderBox;
 
     final bool isLTR = forwardDirection > 0;
 
     // Anchor is the top-leading point of toBox, in transition box's top-leading
     // coordinate space.
-    final Offset toAnchorInTransitionBox = Offset(isLTR ? to.left : to.right, to.top);
+    final toAnchorInTransitionBox = Offset(isLTR ? to.left : to.right, to.top);
 
     // Shift in from the trailing edge of the screen.
-    final Tween<Offset> anchorMovementInTransitionBox = Tween<Offset>(
+    final anchorMovementInTransitionBox = Tween<Offset>(
       begin: Offset(
         // the "width / 2" here makes the middle widget's horizontal center on
         // the trailing edge of the top nav bar.
@@ -3320,7 +3357,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topTrailing {
-    final KeyedSubtree? topTrailing = topComponents.trailingKey.currentWidget as KeyedSubtree?;
+    final topTrailing = topComponents.trailingKey.currentWidget as KeyedSubtree?;
 
     if (topTrailing == null) {
       return null;
@@ -3333,7 +3370,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topLargeTitle {
-    final KeyedSubtree? topLargeTitle = topComponents.largeTitleKey.currentWidget as KeyedSubtree?;
+    final topLargeTitle = topComponents.largeTitleKey.currentWidget as KeyedSubtree?;
 
     if (topLargeTitle == null || !topLargeExpanded) {
       return null;
@@ -3345,7 +3382,7 @@ class _NavigationBarComponentsTransition {
     );
 
     // Shift in from the trailing edge of the screen.
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: to.shift(Offset(forwardDirection * topNavBarBox.size.width, 0.0)),
       end: to,
     );
@@ -3373,7 +3410,7 @@ class _NavigationBarComponentsTransition {
   }
 
   Widget? get topNavBarBottom {
-    final KeyedSubtree? topNavBarBottom = topComponents.navBarBottomKey.currentWidget as KeyedSubtree?;
+    final topNavBarBottom = topComponents.navBarBottomKey.currentWidget as KeyedSubtree?;
 
     if (topNavBarBottom == null) {
       return null;
@@ -3384,7 +3421,7 @@ class _NavigationBarComponentsTransition {
       from: topNavBarBox,
     );
     // Shift in from the trailing edge of the screen.
-    final RelativeRectTween positionTween = RelativeRectTween(
+    final positionTween = RelativeRectTween(
       begin: to.shift(Offset(forwardDirection * topNavBarBox.size.width, 0.0)),
       end: to,
     );
@@ -3418,7 +3455,7 @@ class _NavigationBarComponentsTransition {
 /// Navigation bars' hero rect tween that will move between the static bars
 /// but keep a constant size that's the bigger of both navigation bars.
 RectTween _linearTranslateWithLargestRectSizeTween(Rect? begin, Rect? end) {
-  final Size largestSize = Size(
+  final largestSize = Size(
     math.max(begin!.size.width, end!.size.width),
     math.max(begin.size.height, end.size.height),
   );
@@ -3458,14 +3495,14 @@ Widget _navBarHeroFlightShuttleBuilder(
   assert(fromHeroContext.widget is Hero);
   assert(toHeroContext.widget is Hero);
 
-  final Hero fromHeroWidget = fromHeroContext.widget as Hero;
-  final Hero toHeroWidget = toHeroContext.widget as Hero;
+  final fromHeroWidget = fromHeroContext.widget as Hero;
+  final toHeroWidget = toHeroContext.widget as Hero;
 
   assert(fromHeroWidget.child is _TransitionableNavigationBar);
   assert(toHeroWidget.child is _TransitionableNavigationBar);
 
-  final _TransitionableNavigationBar fromNavBar = fromHeroWidget.child as _TransitionableNavigationBar;
-  final _TransitionableNavigationBar toNavBar = toHeroWidget.child as _TransitionableNavigationBar;
+  final fromNavBar = fromHeroWidget.child as _TransitionableNavigationBar;
+  final toNavBar = toHeroWidget.child as _TransitionableNavigationBar;
 
   assert(
     fromNavBar.componentsKeys.navBarBoxKey.currentContext!.owner != null,
