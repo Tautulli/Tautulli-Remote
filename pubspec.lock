@@ -564,7 +564,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: "926111cca2aa4e787b067362509bcb9b940633cd"
+      resolved-ref: a9933264dcb397b2dfc2b584929aa403bddcffaa
       url: "https://github.com/TheMeanCanEHdian/flutter_inner_drawer.git"
     source: git
     version: "1.0.0+1"
