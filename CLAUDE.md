@@ -97,10 +97,24 @@ When fixing a bug in a `material_style_` file, always check the corresponding `c
 - **Trailing commas:** Preserved (formatter respects existing commas)
 - **Const:** Prefer const constructors and declarations everywhere
 - **Branches:** All PRs target `develop`, not `main`
-- **Localization:** All user-facing strings must use `easy_localization` — no hardcoded English strings. Translation files are in `assets/translations/`; the codegen loader is at `lib/translations/codegen_loader.g.dart`
+- **Localization:** All user-facing strings must use `easy_localization` — no hardcoded English strings, except text that is the same in every language (see Translation Keys). Translation files are in `assets/translations/`; the codegen loader is at `lib/translations/codegen_loader.g.dart`
 - **Git commits:** Never stage or commit files unless the user explicitly asks. Do not run `git add` or `git commit` automatically at the end of a task.
 
 **`PrimaryScrollController` ownership:** When a widget uses `PrimaryScrollController.of(context)` rather than creating its own controller, do not call `.dispose()` on it — the ancestor owns it. Assign the reference in `didChangeDependencies()`, not `build()`, and only call `.removeListener()` in dispose.
+
+## Translation Keys
+
+Keys in `assets/translations/en.json` take the form `<area>_<what>_<role>` in snake_case. `<area>` is the feature or screen (`donate_`, `wizard_`, `server_registration_`); strings shared across screens omit it (`cancel_title`, `save_title`).
+
+- **Role suffixes:** `_title` (headings, section headers, list tile titles, tab names, and button labels — not `_button`), `_subtitle` (list tile subtitles; may stand alone when the tile title is a literal, e.g. `tautulli_theme_subtitle`), `_dialog_title` / `_dialog_content`, `_heading_card_title` / `_heading_card_content`, `_content` (other body text in cards, banners, and info popups), `_snackbar_message`, `_toast_message`, `_empty_message`, `_failed_message`, `_hint`, `_validation`, `_menu_item`, and `_format` (a string that wraps a value, e.g. `time_left_format`). There is no `_footer`.
+- **Plain keys:** a short standalone string that fits no role gets a key that spells out its text, with no area prefix: `no_data`, `never`, `no_app_store_fees`.
+- **Descriptive keys:** prose that fits no role gets an area prefix and a name for what it is, with no role suffix: `about_legalese`, `wizard_closing_support`.
+- **Multi-part prose:** number the parts with digits: `_text_1`, `_text_2`. Older keys such as `server_registration_bullet_one` use words; do not copy them.
+- **Errors:** `error_message_<case>` and `error_suggestion_<case>` pairs, mapped in `lib/core/helpers/failure_helper.dart`.
+
+`_title` values capitalize every word, including short words (`Buy Me A Burger`, `Go To Album`); the exception is a `_dialog_title` or `_heading_card_title` that is a full sentence (`Are you sure you want to exit?`). All other roles use sentence case. `{}` is a positional placeholder filled with `.tr(args: [...])`. `%...%` marks a tappable span that the widget splits out of the string. Text that is the same in every language, such as brand names (`'Tautulli'`, `'Ko-fi'`), is a literal in code, not a key.
+
+Add new keys only to `en.json`, at their alphabetical position near related keys; other languages are translated through Weblate and fall back to English until then. Then run both localization codegen commands under Commands.
 
 ## SSL Certificate Pinning
 
