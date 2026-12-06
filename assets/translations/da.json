@@ -464,5 +464,6 @@
     "crash_reporting_title": "Send nedbrudsrapporter",
     "donate_github_sponsors_title": "GitHub-sponsorer",
     "donate_web_title": "Web-donationer",
-    "no_app_store_fees": "Ingen appbutik-gebyrer"
+    "no_app_store_fees": "Ingen appbutik-gebyrer",
+    "donate_web_subtitle": "Engangs- eller tilbagevendende"
 }
