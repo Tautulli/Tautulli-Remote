@@ -70,6 +70,7 @@ class _CupertinoStyleUserCardState extends State<CupertinoStyleUserCard> {
 
         return CupertinoStyleCard(
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => Navigator.of(context).push(
               CupertinoPageRoute(
                 builder: (context) => CupertinoStyleUserDetailsPage(

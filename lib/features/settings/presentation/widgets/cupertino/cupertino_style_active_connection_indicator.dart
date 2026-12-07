@@ -10,6 +10,7 @@ class CupertinoStyleActiveConnectionIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       child: const SizedBox(
         width: 35,
         height: 35,

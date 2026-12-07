@@ -62,6 +62,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
               style: Theme.of(context).textTheme.titleSmall,
             ).sensitive(enabled: sensitive),
             trailing: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               child: SizedBox(
                 width: 35,
                 child: Center(

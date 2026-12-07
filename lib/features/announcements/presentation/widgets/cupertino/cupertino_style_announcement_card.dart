@@ -24,6 +24,7 @@ class CupertinoStyleAnnouncementCard extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return CupertinoStyleCard(
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: isNotBlank(announcement.actionUrl)
             ? () async {
                 launchUrlString(

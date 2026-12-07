@@ -35,6 +35,7 @@ class CupertinoStyleBottomLoader extends StatelessWidget {
         : ClipRSuperellipse(
             borderRadius: BorderRadius.circular(12),
             child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: onTap,
               child: Container(
                 height: 50,

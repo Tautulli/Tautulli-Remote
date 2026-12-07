@@ -32,6 +32,7 @@ class CupertinoStyleMediaDetailsTabSummary extends StatelessWidget {
           return CupertinoStyleCard(
             horizontalPadding: 8,
             child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onTap: tp.didExceedMaxLines
                   ? () async {
                       return await showCupertinoDialog(
