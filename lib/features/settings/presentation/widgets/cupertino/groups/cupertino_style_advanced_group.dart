@@ -28,6 +28,7 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
         state as SettingsSuccess;
         final doubleBackToExit = state.appSettings.doubleBackToExit;
         final maskSensitiveInfo = state.appSettings.maskSensitiveInfo;
+        final showArchivedData = state.appSettings.showArchivedData;
         final multiserverActivity = state.appSettings.multiserverActivity;
         final libraryMediaFullRefresh = state.appSettings.libraryMediaFullRefresh;
         final homePageSetting = state.appSettings.homePage;
@@ -69,6 +70,22 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
               ),
               titleText: LocaleKeys.mask_senstivie_info_title.tr(),
               subtitleText: LocaleKeys.mask_senstivie_info_subtitle.tr(),
+            ),
+            CupertinoStyleNotchedCupertinoListTile(
+              leading: const Icon(
+                CupertinoIcons.archivebox_fill,
+                color: ThemeHelper.cupertinoListTileIconColor,
+              ),
+              trailing: CupertinoSwitch(
+                value: showArchivedData,
+                onChanged: (value) {
+                  context.read<SettingsBloc>().add(
+                    SettingsUpdateShowArchivedData(value),
+                  );
+                },
+              ),
+              titleText: LocaleKeys.show_archived_data_title.tr(),
+              subtitleText: LocaleKeys.show_archived_data_subtitle.tr(),
             ),
             CupertinoStyleNotchedCupertinoListTile(
               leading: const FaIcon(

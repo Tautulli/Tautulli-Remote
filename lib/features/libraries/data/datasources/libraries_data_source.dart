@@ -65,6 +65,7 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_libraries_table', params: {
+        ...adapter.archivedParams,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
         if (orderColumn != null) 'order_column': orderColumn,
         if (orderDir != null) 'order_dir': orderDir,
@@ -108,6 +109,7 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_library_media_info', params: {
+        ...adapter.archivedParams,
         'section_id': sectionId,
         if (ratingKey != null) 'rating_key': ratingKey,
         if (sectionType != null) 'section_type': sectionType.value,
@@ -137,6 +139,7 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_library_user_stats', params: {
+        ...adapter.archivedParams,
         'section_id': sectionId,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
       }),
@@ -159,6 +162,7 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_library_watch_time_stats', params: {
+        ...adapter.archivedParams,
         'section_id': sectionId,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
         if (queryDays != null) 'query_days': queryDays,

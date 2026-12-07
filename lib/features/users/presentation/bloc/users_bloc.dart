@@ -73,6 +73,9 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
             ),
           );
 
+          // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+          if (emit.isDone) return;
+
           users.value1.sort(
             ((a, b) => (a.friendlyName ?? '').compareTo(b.friendlyName ?? '')),
           );

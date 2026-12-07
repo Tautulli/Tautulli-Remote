@@ -61,6 +61,7 @@ class HistoryDataSourceImpl implements HistoryDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_history', params: {
+        ...adapter.archivedParams,
         'grouping': grouping ?? true ? 1 : 0,
         'include_activity': includeActivity ?? false ? 1 : 0,
         if (user != null) 'user': user,

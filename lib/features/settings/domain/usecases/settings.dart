@@ -519,6 +519,18 @@ class Settings {
     return await repository.setServerTimeout(value);
   }
 
+  /// Returns `true` if archived users and libraries should be included.
+  ///
+  /// If no value is stored returns `false`.
+  bool getShowArchivedData() {
+    return repository.getShowArchivedData();
+  }
+
+  /// Sets if archived users and libraries should be included.
+  Future<bool> setShowArchivedData(bool value) async {
+    return await repository.setShowArchivedData(value);
+  }
+
   /// Returns the number of days to use for statistics.
   ///
   /// If no value is stored returns `30`.

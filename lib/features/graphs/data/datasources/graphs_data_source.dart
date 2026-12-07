@@ -114,7 +114,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
   ) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute(cmd, params: params),
+      action: (client) => client.execute(cmd, params: {...params, ...adapter.archivedParams}),
     );
     return Tuple2(GraphDataModel.fromJson(result.data['data']), result.primaryActive);
   }

@@ -18,6 +18,11 @@ part 'library_statistics_state.dart';
 Map<String, List<LibraryWatchTimeStatModel>> _watchTimeStatsCache = {};
 Map<String, List<LibraryUserStatModel>> _userStatsCache = {};
 
+void clearLibraryStatisticsCache() {
+  _watchTimeStatsCache.clear();
+  _userStatsCache.clear();
+}
+
 class LibraryStatisticsBloc extends Bloc<LibraryStatisticsEvent, LibraryStatisticsState> {
   final Libraries libraries;
   final Logging logging;

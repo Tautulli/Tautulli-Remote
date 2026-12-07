@@ -507,6 +507,17 @@ class SettingsRepositoryImpl implements SettingsRepository {
     return await dataSource.setServerTimeout(value);
   }
 
+  // Show Archived Data
+  @override
+  bool getShowArchivedData() {
+    return dataSource.getShowArchivedData();
+  }
+
+  @override
+  Future<bool> setShowArchivedData(bool value) async {
+    return await dataSource.setShowArchivedData(value);
+  }
+
   // Statistics Stat Type
   @override
   PlayMetricType getStatisticsStatType() {

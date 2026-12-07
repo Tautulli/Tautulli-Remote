@@ -182,6 +182,10 @@ abstract class SettingsRepository {
   int getServerTimeout();
   Future<bool> setServerTimeout(int value);
 
+  // Show Archived Data
+  bool getShowArchivedData();
+  Future<bool> setShowArchivedData(bool value);
+
   // Statistics Stats Type
   PlayMetricType getStatisticsStatType();
   Future<bool> setStatisticsStatType(PlayMetricType value);

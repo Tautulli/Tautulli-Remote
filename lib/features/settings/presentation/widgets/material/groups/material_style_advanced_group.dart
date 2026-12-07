@@ -76,6 +76,30 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
         BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
             state as SettingsSuccess;
+            final showArchivedData = state.appSettings.showArchivedData;
+
+            return MaterialStyleToggleSettingsListTile(
+              subtitleIsTwoLines: true,
+              leading: FaIcon(
+                FontAwesomeIcons.boxArchive,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+              title: LocaleKeys.show_archived_data_title.tr(),
+              subtitle: LocaleKeys.show_archived_data_subtitle.tr(),
+              value: showArchivedData,
+              onChanged: (value) {
+                if (value != null) {
+                  context.read<SettingsBloc>().add(
+                    SettingsUpdateShowArchivedData(value),
+                  );
+                }
+              },
+            );
+          },
+        ),
+        BlocBuilder<SettingsBloc, SettingsState>(
+          builder: (context, state) {
+            state as SettingsSuccess;
             final multiserverActivity = state.appSettings.multiserverActivity;
 
             return MaterialStyleToggleSettingsListTile(

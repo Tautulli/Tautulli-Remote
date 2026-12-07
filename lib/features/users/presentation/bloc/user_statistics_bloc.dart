@@ -18,6 +18,11 @@ part 'user_statistics_state.dart';
 Map<String, List<UserPlayerStatModel>> _playerStatsCache = {};
 Map<String, List<UserWatchTimeStatModel>> _watchTimeStatsCache = {};
 
+void clearUserStatisticsCache() {
+  _playerStatsCache.clear();
+  _watchTimeStatsCache.clear();
+}
+
 class UserStatisticsBloc extends Bloc<UserStatisticsEvent, UserStatisticsState> {
   final Users users;
   final Logging logging;

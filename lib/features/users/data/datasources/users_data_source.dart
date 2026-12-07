@@ -57,6 +57,7 @@ class UsersDataSourceImpl implements UsersDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_user_player_stats', params: {
+        ...adapter.archivedParams,
         'user_id': userId,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
       }),
@@ -79,6 +80,7 @@ class UsersDataSourceImpl implements UsersDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_user_watch_time_stats', params: {
+        ...adapter.archivedParams,
         'user_id': userId,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
         if (queryDays != null) 'query_days': queryDays,
@@ -101,6 +103,7 @@ class UsersDataSourceImpl implements UsersDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_user', params: {
+        ...adapter.archivedParams,
         'user_id': userId,
         'include_last_seen': includeLastSeen ?? true ? 1 : 0,
       }),
@@ -115,7 +118,7 @@ class UsersDataSourceImpl implements UsersDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_user_names'),
+      action: (client) => client.execute('get_user_names', params: adapter.archivedParams),
     );
 
     final List<UserModel> userList =
@@ -137,6 +140,7 @@ class UsersDataSourceImpl implements UsersDataSource {
     final result = await adapter.call(
       tautulliId: tautulliId,
       action: (client) => client.execute('get_users_table', params: {
+        ...adapter.archivedParams,
         if (grouping != null) 'grouping': grouping ? 1 : 0,
         if (orderColumn != null) 'order_column': orderColumn,
         if (orderDir != null) 'order_dir': orderDir,

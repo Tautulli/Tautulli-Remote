@@ -193,6 +193,10 @@ abstract class SettingsDataSource {
   int getServerTimeout();
   Future<bool> setServerTimeout(int value);
 
+  // Show Archived Data
+  bool getShowArchivedData();
+  Future<bool> setShowArchivedData(bool value);
+
   // Statistics Stats Type
   String getStatisticsStatType();
   Future<bool> setStatisticsStatType(PlayMetricType value);
@@ -263,6 +267,7 @@ const refreshRate = 'refreshRate';
 const registrationUpdateNeeded = 'registrationUpdateNeeded';
 const secret = 'secret';
 const serverTimeout = 'serverTimeout';
+const showArchivedData = 'showArchivedData';
 const statisticsStatType = 'statisticsStatsType';
 const statisticsTimeRange = 'statisticsTimeRange';
 const theme = 'theme';
@@ -811,6 +816,17 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   @override
   Future<bool> setServerTimeout(int value) {
     return localStorage.setInt(serverTimeout, value);
+  }
+
+  // Show Archived Data
+  @override
+  bool getShowArchivedData() {
+    return localStorage.getBool(showArchivedData) ?? false;
+  }
+
+  @override
+  Future<bool> setShowArchivedData(bool value) {
+    return localStorage.setBool(showArchivedData, value);
   }
 
   // Statistics Stat Type

@@ -391,6 +391,15 @@ class SettingsUpdateServerTimeout extends SettingsEvent {
   List<Object> get props => [timeout];
 }
 
+class SettingsUpdateShowArchivedData extends SettingsEvent {
+  final bool showArchivedData;
+
+  const SettingsUpdateShowArchivedData(this.showArchivedData);
+
+  @override
+  List<Object> get props => [showArchivedData];
+}
+
 class SettingsUpdateStatisticsStatType extends SettingsEvent {
   final PlayMetricType statisticsStatType;
 

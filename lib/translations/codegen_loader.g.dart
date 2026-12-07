@@ -3108,6 +3108,8 @@ static const Map<String,dynamic> _en = {
   "settings_loading_message": "Settings are loading.",
   "settings_title": "Settings",
   "settings_and_operations_title": "Settings & Operations",
+  "show_archived_data_subtitle": "Include archived users and libraries",
+  "show_archived_data_title": "Show Archived Data",
   "shows_title": "Shows",
   "skip_title": "Skip",
   "slow_title": "Slow",

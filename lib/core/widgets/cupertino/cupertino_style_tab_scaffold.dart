@@ -11,6 +11,7 @@ import '../../../features/history/presentation/pages/cupertino/cupertino_style_h
 import '../../../features/libraries/presentation/pages/cupertino/cupertino_style_libraries_page.dart';
 import '../../../features/more/presentation/pages/cupertino/cupertino_style_more_page.dart';
 import '../../../features/recently_added/presentation/pages/cupertino/cupertino_style_recently_added_page.dart';
+import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../features/wizard/presentation/pages/cupertino/cupertino_style_wizard_page.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../global_keys/global_keys.dart';
@@ -193,18 +194,26 @@ class _CupertinoStyleTabScaffoldState extends State<CupertinoStyleTabScaffold> {
         return CupertinoTabView(
           routes: cupertinoRoutes,
           builder: (context) {
+            // Tabs stay alive, so the key is what makes the pages below load again when the setting changes.
+            final archivedDataKey = ValueKey(
+              context.select<SettingsBloc, bool>((bloc) {
+                final state = bloc.state;
+                return state is SettingsSuccess && state.appSettings.showArchivedData;
+              }),
+            );
+
             switch (index) {
               case 1:
-                return const DoubleBackToExit(
-                  child: CupertinoStyleHistoryPage(showBackButton: false),
+                return DoubleBackToExit(
+                  child: CupertinoStyleHistoryPage(key: archivedDataKey, showBackButton: false),
                 );
               case 2:
                 return const DoubleBackToExit(
                   child: CupertinoStyleRecentlyAddedPage(showBackButton: false),
                 );
               case 3:
-                return const DoubleBackToExit(
-                  child: CupertinoStyleLibrariesPage(showBackButton: false),
+                return DoubleBackToExit(
+                  child: CupertinoStyleLibrariesPage(key: archivedDataKey, showBackButton: false),
                 );
               case 0:
               default:

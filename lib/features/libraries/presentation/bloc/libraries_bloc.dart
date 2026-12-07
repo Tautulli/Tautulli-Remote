@@ -187,6 +187,9 @@ class LibrariesBloc extends Bloc<LibrariesEvent, LibrariesState> {
           libraryList: libraries.value1,
         );
 
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
+
         librariesCache[event.server.tautulliId] = librariesCache[event.server.tautulliId]! + libraryListWithUris;
         hasReachedMaxCache = libraryListWithUris.length < length;
 

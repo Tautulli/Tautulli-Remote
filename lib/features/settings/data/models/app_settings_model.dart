@@ -31,6 +31,7 @@ class AppSettingsModel extends Equatable {
   final int refreshRate;
   final bool secret;
   final int serverTimeout;
+  final bool showArchivedData;
   final PlayMetricType statisticsStatType;
   final int statisticsTimeRange;
   final ThemeType theme;
@@ -64,6 +65,7 @@ class AppSettingsModel extends Equatable {
     required this.refreshRate,
     required this.secret,
     required this.serverTimeout,
+    required this.showArchivedData,
     required this.statisticsStatType,
     required this.statisticsTimeRange,
     required this.theme,
@@ -98,6 +100,7 @@ class AppSettingsModel extends Equatable {
     int? refreshRate,
     bool? secret,
     int? serverTimeout,
+    bool? showArchivedData,
     PlayMetricType? statisticsStatType,
     int? statisticsTimeRange,
     ThemeType? theme,
@@ -131,6 +134,7 @@ class AppSettingsModel extends Equatable {
       refreshRate: refreshRate ?? this.refreshRate,
       secret: secret ?? this.secret,
       serverTimeout: serverTimeout ?? this.serverTimeout,
+      showArchivedData: showArchivedData ?? this.showArchivedData,
       statisticsStatType: statisticsStatType ?? this.statisticsStatType,
       statisticsTimeRange: statisticsTimeRange ?? this.statisticsTimeRange,
       theme: theme ?? this.theme,
@@ -166,6 +170,7 @@ class AppSettingsModel extends Equatable {
       'Recently Added Filter': recentlyAddedFilter,
       'Refresh Rate': refreshRate.toString(),
       'Server Timeout': serverTimeout.toString(),
+      'Show Archived Data': showArchivedData.toString(),
       'Statistics Stat Type': statisticsStatType.toString(),
       'Statistics Time Range': statisticsTimeRange.toString(),
       'Theme': theme.themeName(),
@@ -202,6 +207,7 @@ class AppSettingsModel extends Equatable {
     refreshRate,
     secret,
     serverTimeout,
+    showArchivedData,
     statisticsStatType,
     statisticsTimeRange,
     theme,

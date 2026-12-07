@@ -25,6 +25,12 @@ class TautulliConnectionAdapter {
   }) : _settings = settings,
        _logging = logging;
 
+  /// Spread into the params of every command that can filter out archived users
+  /// and libraries. Tautulli leaves them out by default.
+  Map<String, dynamic> get archivedParams => {
+    if (_settings.getShowArchivedData()) 'include_archived': 1,
+  };
+
   /// Looks up [tautulliId] from Settings, then calls [action] on a typed
   /// [pkg.TautulliClient]. Falls over to the secondary connection on failure.
   ///

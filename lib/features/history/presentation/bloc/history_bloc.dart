@@ -239,6 +239,9 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
           logging: logging,
         );
 
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
+
         historyCache[event.server.tautulliId] = historyCache[event.server.tautulliId]! + historyListWithUris;
         hasReachedMaxCache = historyListWithUris.length < length;
 

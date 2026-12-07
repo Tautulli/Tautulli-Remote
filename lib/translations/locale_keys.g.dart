@@ -373,6 +373,8 @@ abstract class  LocaleKeys {
   static const settings_loading_message = 'settings_loading_message';
   static const settings_title = 'settings_title';
   static const settings_and_operations_title = 'settings_and_operations_title';
+  static const show_archived_data_subtitle = 'show_archived_data_subtitle';
+  static const show_archived_data_title = 'show_archived_data_title';
   static const shows_title = 'shows_title';
   static const skip_title = 'skip_title';
   static const slow_title = 'slow_title';

@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
 
+import '../../../../core/helpers/cache_helper.dart';
 import '../../../../core/helpers/crash_reporting_helper.dart';
 import '../../../../core/helpers/custom_header_helper.dart';
 import 'package:equatable/equatable.dart';
@@ -139,6 +140,9 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     );
     on<SettingsUpdateServerTimeout>(
       (event, emit) => _onSettingsUpdateServerTimeout(event, emit),
+    );
+    on<SettingsUpdateShowArchivedData>(
+      (event, emit) => _onSettingsUpdateShowArchivedData(event, emit),
     );
     on<SettingsUpdateStatisticsStatType>(
       (event, emit) => _onSettingsUpdateStatisticsStatType(event, emit),
@@ -400,6 +404,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         refreshRate: settings.getRefreshRate(),
         secret: settings.getSecret(),
         serverTimeout: settings.getServerTimeout(),
+        showArchivedData: settings.getShowArchivedData(),
         statisticsStatType: settings.getStatisticsStatType(),
         statisticsTimeRange: settings.getStatisticsTimeRange(),
         theme: settings.getTheme(),
@@ -1081,6 +1086,26 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         appSettings: currentState.appSettings.copyWith(
           serverTimeout: event.timeout,
         ),
+      ),
+    );
+  }
+
+  void _onSettingsUpdateShowArchivedData(
+    SettingsUpdateShowArchivedData event,
+    Emitter<SettingsState> emit,
+  ) async {
+    final currentState = state as SettingsSuccess;
+
+    await settings.setShowArchivedData(event.showArchivedData);
+    logging.info(
+      'Settings :: Show Archived Data set to ${event.showArchivedData}',
+    );
+
+    clearArchivableCaches();
+
+    emit(
+      currentState.copyWith(
+        appSettings: currentState.appSettings.copyWith(showArchivedData: event.showArchivedData),
       ),
     );
   }
