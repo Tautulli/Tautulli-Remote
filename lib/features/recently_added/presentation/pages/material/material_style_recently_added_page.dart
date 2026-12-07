@@ -1,14 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/helpers/recently_added_filter_helper.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
-import '../../../../../core/utilities/cast.dart';
 import '../../../../../core/widgets/material/material_style_bottom_loader.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
@@ -54,7 +55,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
   late RecentlyAddedBloc _recentlyAddedBloc;
   late SettingsBloc _settingsBloc;
   late ServerModel _server;
-  MediaType? _mediaType;
+  late Set<MediaType> _mediaTypes;
 
   @override
   void initState() {
@@ -67,16 +68,12 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
 
     _server = settingsState.appSettings.activeServer;
 
-    _mediaType = settingsState.appSettings.recentlyAddedFilter == 'all'
-        ? null
-        : Cast.castStringToMediaType(
-            settingsState.appSettings.recentlyAddedFilter,
-          );
+    _mediaTypes = RecentlyAddedFilterHelper.fromSetting(settingsState.appSettings.recentlyAddedFilter);
 
     _recentlyAddedBloc.add(
       RecentlyAddedFetched(
         server: _server,
-        mediaType: _mediaType,
+        mediaTypes: _mediaTypes,
         freshFetch: widget.refreshOnLoad,
       ),
     );
@@ -93,7 +90,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
           _recentlyAddedBloc.add(
             RecentlyAddedFetched(
               server: _server,
-              mediaType: _mediaType,
+              mediaTypes: _mediaTypes,
             ),
           );
         }
@@ -110,7 +107,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
                   _recentlyAddedBloc.add(
                     RecentlyAddedFetched(
                       server: _server,
-                      mediaType: _mediaType,
+                      mediaTypes: _mediaTypes,
                       freshFetch: true,
                     ),
                   );
@@ -154,7 +151,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
                               _recentlyAddedBloc.add(
                                 RecentlyAddedFetched(
                                   server: _server,
-                                  mediaType: _mediaType,
+                                  mediaTypes: _mediaTypes,
                                 ),
                               );
                             },
@@ -192,7 +189,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
       _recentlyAddedBloc.add(
         RecentlyAddedFetched(
           server: _server,
-          mediaType: _mediaType,
+          mediaTypes: _mediaTypes,
         ),
       );
     }
@@ -212,32 +209,32 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
         icon: FaIcon(
           FontAwesomeIcons.filter,
           size: 20,
-          color: _mediaType != null ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurface,
+          color: _mediaTypes.isNotEmpty ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurface,
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<({MediaType? mediaType})>(
+          final result = await showModalBottomSheet<Set<MediaType>>(
             context: context,
             isScrollControlled: true,
             builder: (_) => MaterialStyleRecentlyAddedFilterBottomSheet(
-              mediaType: _mediaType,
+              mediaTypes: _mediaTypes,
             ),
           );
 
           if (!mounted) return;
 
-          if (result != null && result.mediaType != _mediaType) {
+          if (result != null && !setEquals(result, _mediaTypes)) {
             setState(() {
-              _mediaType = result.mediaType;
+              _mediaTypes = result;
             });
 
             _settingsBloc.add(
-              SettingsUpdateRecentlyAddedFilter(Cast.castToString(_mediaType) ?? 'all'),
+              SettingsUpdateRecentlyAddedFilter(RecentlyAddedFilterHelper.toSetting(_mediaTypes)),
             );
 
             _recentlyAddedBloc.add(
               RecentlyAddedFetched(
                 server: _server,
-                mediaType: _mediaType,
+                mediaTypes: _mediaTypes,
                 freshFetch: true,
               ),
             );

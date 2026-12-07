@@ -9,19 +9,21 @@ abstract class RecentlyAddedEvent extends Equatable {
 
 class RecentlyAddedFetched extends RecentlyAddedEvent {
   final ServerModel server;
-  final MediaType? mediaType;
+
+  /// Empty for every media type.
+  final Set<MediaType> mediaTypes;
   final int? sectionId;
   final int? start;
   final bool freshFetch;
 
   const RecentlyAddedFetched({
     required this.server,
-    this.mediaType,
+    this.mediaTypes = const {},
     this.sectionId,
     this.start,
     this.freshFetch = false,
   });
 
   @override
-  List<Object?> get props => [server, mediaType, sectionId, start, freshFetch];
+  List<Object?> get props => [server, mediaTypes, sectionId, start, freshFetch];
 }

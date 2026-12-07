@@ -10,7 +10,7 @@ abstract class RecentlyAddedRepository {
     required String tautulliId,
     required int count,
     int? start,
-    MediaType? mediaType,
+    Set<MediaType> mediaTypes = const {},
     int? sectionId,
   });
 }

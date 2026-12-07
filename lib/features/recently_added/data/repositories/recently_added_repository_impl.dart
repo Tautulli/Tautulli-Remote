@@ -23,7 +23,7 @@ class RecentlyAddedRepositoryImpl implements RecentlyAddedRepository {
     required String tautulliId,
     required int count,
     int? start,
-    MediaType? mediaType,
+    Set<MediaType> mediaTypes = const {},
     int? sectionId,
   }) async {
     if (await networkInfo.isConnected) {
@@ -32,7 +32,7 @@ class RecentlyAddedRepositoryImpl implements RecentlyAddedRepository {
           tautulliId: tautulliId,
           count: count,
           start: start,
-          mediaType: mediaType,
+          mediaTypes: mediaTypes,
           sectionId: sectionId,
         );
 

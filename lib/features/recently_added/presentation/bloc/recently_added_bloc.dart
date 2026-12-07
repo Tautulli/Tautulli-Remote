@@ -20,7 +20,6 @@ part 'recently_added_state.dart';
 
 String? tautulliIdCache;
 Map<String, List<RecentlyAddedModel>> recentlyAddedCache = {};
-MediaType? mediaTypeCache;
 bool hasReachedMaxCache = false;
 
 const throttleDuration = Duration(milliseconds: 100);
@@ -91,13 +90,15 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
     }
 
     tautulliIdCache = event.server.tautulliId;
-    mediaTypeCache = event.mediaType;
 
     if (state.hasReachedMax) {
       return emit(
         state.copyWith(status: BlocStatus.success),
       );
     }
+
+    // Tautulli can only page through a single media type.
+    final int fetchCount = event.mediaTypes.length == 1 ? count : 50;
 
     if (state.status == BlocStatus.initial) {
       // Prevent triggering initial fetch when navigating back to Recently Added page
@@ -110,8 +111,8 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
       }
       final failureOrRecentlyAdded = await recentlyAdded.getRecentlyAdded(
         tautulliId: event.server.tautulliId,
-        count: event.mediaType == null ? 50 : count,
-        mediaType: event.mediaType,
+        count: fetchCount,
+        mediaTypes: event.mediaTypes,
         sectionId: event.sectionId,
       );
 
@@ -129,8 +130,8 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
 
       final failureOrRecentlyAdded = await recentlyAdded.getRecentlyAdded(
         tautulliId: event.server.tautulliId,
-        count: count,
-        mediaType: event.mediaType,
+        count: fetchCount,
+        mediaTypes: event.mediaTypes,
         sectionId: event.sectionId,
         start: recentlyAddedCache[event.server.tautulliId]!.length,
       );
@@ -177,13 +178,13 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
 
         recentlyAddedCache[event.server.tautulliId] =
             recentlyAddedCache[event.server.tautulliId]! + recentlyAddedListWithUris;
-        hasReachedMaxCache = recentlyAddedListWithUris.length < count;
+        hasReachedMaxCache = event.mediaTypes.length != 1 || recentlyAddedListWithUris.length < count;
 
         return emit(
           state.copyWith(
             status: BlocStatus.success,
             recentlyAdded: recentlyAddedCache[event.server.tautulliId],
-            hasReachedMax: event.mediaType == null ? true : hasReachedMaxCache,
+            hasReachedMax: hasReachedMaxCache,
           ),
         );
       },

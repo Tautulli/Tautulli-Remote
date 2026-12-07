@@ -17,14 +17,14 @@ class RecentlyAdded {
     required String tautulliId,
     required int count,
     int? start,
-    MediaType? mediaType,
+    Set<MediaType> mediaTypes = const {},
     int? sectionId,
   }) async {
     return await repository.getRecentlyAdded(
       tautulliId: tautulliId,
       count: count,
       start: start,
-      mediaType: mediaType,
+      mediaTypes: mediaTypes,
       sectionId: sectionId,
     );
   }
