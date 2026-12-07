@@ -17,6 +17,13 @@ import 'redaction_helper.dart';
 const String timeoutMessage = 'Connection to server timed out.';
 
 class FailureHelper {
+  /// Whether [exception] is Tautulli (2.19.0 and newer) refusing a client outside its local
+  /// network because no admin password is set.
+  static bool isNoPasswordRefusal(Object exception) =>
+      exception is pkg.TautulliServerException &&
+      exception.statusCode == 403 &&
+      (exception.message?.contains('no password is set') ?? false);
+
   /// Map `Exception` to corresponding `Failure`.
   ///
   /// Unknown exceptions will map to `GenericFailure`.
@@ -35,6 +42,8 @@ class FailureHelper {
         return ConnectionFailure();
       case pkg.TautulliInvalidApiKeyException _:
         return InvalidApiKeyFailure();
+      case pkg.TautulliServerException _ when isNoPasswordRefusal(exception):
+        return NoPasswordFailure();
       case pkg.TautulliServerException _:
         return ServerFailure();
       case pkg.TautulliTerminateStreamException _:
@@ -135,6 +144,8 @@ class FailureHelper {
       //   return jsonMessage;
       case MissingServerFailure _:
         return LocaleKeys.error_message_no_servers.tr();
+      case NoPasswordFailure _:
+        return LocaleKeys.error_message_no_password.tr();
       case ServerFailure _:
         return LocaleKeys.error_message_server.tr();
       case ServerVersionFailure _:
@@ -185,6 +196,8 @@ class FailureHelper {
       //   return checkConnectionAddressSuggestion;
       case MissingServerFailure _:
         return LocaleKeys.error_suggestion_register_server.tr();
+      case NoPasswordFailure _:
+        return LocaleKeys.error_suggestion_no_password.tr();
       case ServerFailure _:
         return LocaleKeys.error_suggestion_check_server_settings.tr();
       case ServerVersionFailure _:

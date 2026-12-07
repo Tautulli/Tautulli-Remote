@@ -50,6 +50,9 @@ class InvalidHeaderFailure extends Failure {}
 /// No servers are configured.
 class MissingServerFailure extends Failure {}
 
+/// Tautulli refused the connection because no admin password is set.
+class NoPasswordFailure extends Failure {}
+
 /// The push token could not be determined.
 class PushTokenUnavailableFailure extends Failure {}
 

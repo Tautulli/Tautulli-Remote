@@ -8,6 +8,7 @@ import '../../features/settings/data/models/custom_header_model.dart';
 import '../../features/settings/domain/usecases/settings.dart';
 import '../error/exception.dart';
 import '../helpers/custom_header_helper.dart';
+import '../helpers/failure_helper.dart';
 import '../types/image_fallback.dart';
 import 'api_result.dart';
 
@@ -95,6 +96,8 @@ class TautulliConnectionAdapter {
         } catch (_) {
           primaryActive = !primaryActive;
           _logging.warning('ConnectionAdapter :: Both connections failed');
+          // The other address usually just times out, which would hide the refusal.
+          if (FailureHelper.isNoPasswordRefusal(e)) throw e;
           rethrow;
         }
       } else {

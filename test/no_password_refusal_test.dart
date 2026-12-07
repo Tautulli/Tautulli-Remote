@@ -1,0 +1,108 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tautulli_remote/core/api/tautulli_connection_adapter.dart';
+import 'package:tautulli_remote/core/database/data/models/server_model.dart';
+import 'package:tautulli_remote/core/error/failure.dart';
+import 'package:tautulli_remote/core/helpers/failure_helper.dart';
+import 'package:tautulli_remote/features/logging/domain/usecases/logging.dart';
+import 'package:tautulli_remote/features/settings/domain/usecases/settings.dart';
+
+// The body Tautulli 2.19 sends (no_password_gate in plexpy/webstart.py).
+const _refusal =
+    'Tautulli refused this connection because no password is set and you are not on the local network.\n\n'
+    'Connect to Tautulli from the local network to set a password in the Settings.\n';
+
+class _Settings extends Fake implements Settings {
+  final ServerModel server;
+
+  _Settings(this.server);
+
+  @override
+  Future<ServerModel?> getServerByTautulliId(String tautulliId) async => server;
+
+  @override
+  List<int> getCustomCertHashList() => [];
+
+  @override
+  int getServerTimeout() => 5;
+}
+
+class _Logging extends Fake implements Logging {
+  @override
+  void warning(dynamic message, [dynamic exception, StackTrace? stackTrace]) {}
+}
+
+Future<String> _serve(String body) async {
+  final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+  addTearDown(() => server.close(force: true));
+  server.listen((request) {
+    request.response
+      ..statusCode = 403
+      ..headers.contentType = ContentType.text
+      ..write(body)
+      ..close();
+  });
+  return '127.0.0.1:${server.port}';
+}
+
+Future<String> _unreachable() async {
+  final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  final domain = '127.0.0.1:${socket.port}';
+  await socket.close();
+  return domain;
+}
+
+Future<Failure> _failure(String primary, {String? secondary, bool primaryActive = true}) async {
+  final adapter = TautulliConnectionAdapter(
+    settings: _Settings(
+      ServerModel(
+        sortIndex: 0,
+        plexName: 'Plex',
+        plexIdentifier: 'plex',
+        tautulliId: 'tautulli',
+        primaryConnectionAddress: 'http://$primary',
+        primaryConnectionProtocol: 'http',
+        primaryConnectionDomain: primary,
+        secondaryConnectionAddress: secondary == null ? null : 'http://$secondary',
+        secondaryConnectionProtocol: secondary == null ? null : 'http',
+        secondaryConnectionDomain: secondary,
+        deviceToken: 'token',
+        primaryActive: primaryActive,
+        pushRegistered: false,
+        plexPass: false,
+        customHeaders: const [],
+      ),
+    ),
+    logging: _Logging(),
+  );
+  try {
+    await adapter.call(tautulliId: 'tautulli', action: (client) => client.execute('get_activity'));
+  } catch (e) {
+    return FailureHelper.castToFailure(e);
+  }
+  fail('The call should have failed');
+}
+
+void main() {
+  test('a no-password refusal gets its own failure', () async {
+    expect(await _failure(await _serve(_refusal)), NoPasswordFailure());
+  });
+
+  test('any other 403 stays a server failure', () async {
+    expect(await _failure(await _serve('Forbidden')), ServerFailure());
+  });
+
+  test('the refusal is reported whichever address sent it', () async {
+    final home = await _unreachable();
+    final public = await _serve(_refusal);
+    expect(await _failure(home, secondary: public, primaryActive: false), NoPasswordFailure());
+    expect(await _failure(home, secondary: public), NoPasswordFailure());
+  });
+
+  test('other pairs of errors report the second one', () async {
+    final home = await _unreachable();
+    final public = await _serve('Forbidden');
+    expect(await _failure(home, secondary: public, primaryActive: false), ConnectionFailure());
+  });
+}
