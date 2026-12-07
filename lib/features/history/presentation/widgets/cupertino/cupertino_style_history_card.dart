@@ -34,6 +34,11 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
       details: HistoryCardDetails(
         history: history,
         iconColor: ThemeHelper.cupertinoCardIconColor,
+        archivedIcon: const Icon(
+          CupertinoIcons.archivebox_fill,
+          color: ThemeHelper.cupertinoCardIconColor,
+          size: 18,
+        ),
         titleRow: HistoryDetailsTitleRow(
           history: history,
           fontSize: 16,

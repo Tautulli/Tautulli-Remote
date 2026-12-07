@@ -1,3 +1,4 @@
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
@@ -31,6 +32,11 @@ class MaterialStyleHistoryCard extends StatelessWidget {
       details: HistoryCardDetails(
         history: history,
         iconColor: Theme.of(context).colorScheme.onSurface,
+        archivedIcon: FaIcon(
+          FontAwesomeIcons.boxArchive,
+          color: Theme.of(context).colorScheme.onSurface,
+          size: 15,
+        ),
         titleRow: HistoryDetailsTitleRow(
           history: history,
           fontSize: 17,

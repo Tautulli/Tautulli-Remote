@@ -49,6 +49,7 @@ class _MaterialStyleUserCardState extends State<MaterialStyleUserCard> {
       friendlyName: widget.user.friendlyName,
       userThumb: widget.user.userThumb,
       isActive: widget.user.isActive,
+      isArchived: widget.user.isArchived,
       lastSeen: widget.user.lastSeen,
     );
 

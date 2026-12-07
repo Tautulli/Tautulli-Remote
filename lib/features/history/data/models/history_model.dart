@@ -30,6 +30,8 @@ class HistoryModel extends Equatable {
   final int? id;
   @JsonKey(name: 'ip_address', fromJson: Cast.castToString)
   final String? ipAddress;
+  @JsonKey(name: 'library_is_archived', fromJson: Cast.castToBool)
+  final bool? libraryIsArchived;
   @JsonKey(name: 'live', fromJson: Cast.castToBool)
   final bool? live;
   @JsonKey(name: 'location', fromJson: Cast.castStringToLocation)
@@ -89,6 +91,8 @@ class HistoryModel extends Equatable {
   final String? user;
   @JsonKey(name: 'user_id', fromJson: Cast.castToInt)
   final int? userId;
+  @JsonKey(name: 'user_is_archived', fromJson: Cast.castToBool)
+  final bool? userIsArchived;
   @JsonKey(name: 'user_thumb', fromJson: Cast.castToString)
   final String? userThumb;
   @JsonKey(name: 'watched_status', fromJson: watchedStatusFromDouble)
@@ -108,6 +112,7 @@ class HistoryModel extends Equatable {
     this.guid,
     this.id,
     this.ipAddress,
+    this.libraryIsArchived,
     this.live,
     this.location,
     this.machineId,
@@ -138,6 +143,7 @@ class HistoryModel extends Equatable {
     this.transcodeDecision,
     this.user,
     this.userId,
+    this.userIsArchived,
     this.userThumb,
     this.watchedStatus,
     this.year,
@@ -155,6 +161,7 @@ class HistoryModel extends Equatable {
     final String? guid,
     final int? id,
     final String? ipAddress,
+    final bool? libraryIsArchived,
     final bool? live,
     final Location? location,
     final String? machineId,
@@ -185,6 +192,7 @@ class HistoryModel extends Equatable {
     final StreamDecision? transcodeDecision,
     final String? user,
     final int? userId,
+    final bool? userIsArchived,
     final String? userThumb,
     final WatchedStatus? watchedStatus,
     final int? year,
@@ -201,6 +209,7 @@ class HistoryModel extends Equatable {
       guid: guid ?? this.guid,
       id: id ?? this.id,
       ipAddress: ipAddress ?? this.ipAddress,
+      libraryIsArchived: libraryIsArchived ?? this.libraryIsArchived,
       live: live ?? this.live,
       location: location ?? this.location,
       machineId: machineId ?? this.machineId,
@@ -231,6 +240,7 @@ class HistoryModel extends Equatable {
       transcodeDecision: transcodeDecision ?? this.transcodeDecision,
       user: user ?? this.user,
       userId: userId ?? this.userId,
+      userIsArchived: userIsArchived ?? this.userIsArchived,
       userThumb: userThumb ?? this.userThumb,
       watchedStatus: watchedStatus ?? this.watchedStatus,
       year: year ?? this.year,
@@ -288,6 +298,7 @@ class HistoryModel extends Equatable {
         guid,
         id,
         ipAddress,
+        libraryIsArchived,
         live,
         location,
         machineId,
@@ -318,6 +329,7 @@ class HistoryModel extends Equatable {
         transcodeDecision,
         user,
         userId,
+        userIsArchived,
         userThumb,
         watchedStatus,
         year,

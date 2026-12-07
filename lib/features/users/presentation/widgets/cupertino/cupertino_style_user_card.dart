@@ -51,6 +51,7 @@ class _CupertinoStyleUserCardState extends State<CupertinoStyleUserCard> {
       friendlyName: widget.user.friendlyName,
       userThumb: widget.user.userThumb,
       isActive: widget.user.isActive,
+      isArchived: widget.user.isArchived,
       lastSeen: widget.user.lastSeen,
     );
 

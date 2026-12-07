@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -6,6 +7,7 @@ import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/media_type_icon.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
+import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/history_model.dart';
 import 'history_details_item_details_row.dart';
@@ -14,6 +16,7 @@ import 'history_details_subtitle_row.dart';
 class HistoryCardDetails extends StatelessWidget {
   final HistoryModel history;
   final Color iconColor;
+  final Widget archivedIcon;
   final Widget titleRow;
   final bool showUser;
 
@@ -21,12 +24,14 @@ class HistoryCardDetails extends StatelessWidget {
     super.key,
     required this.history,
     required this.iconColor,
+    required this.archivedIcon,
     required this.titleRow,
     this.showUser = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    context.locale; // Re-run translations in place on a language change.
     return BlocBuilder<SettingsBloc, SettingsState>(
       buildWhen: (previous, current) {
         if (previous is SettingsSuccess && current is SettingsSuccess) {
@@ -94,6 +99,13 @@ class HistoryCardDetails extends StatelessWidget {
                   ),
                 Row(
                   children: [
+                    if (history.userIsArchived == true || history.libraryIsArchived == true) ...[
+                      Semantics(
+                        label: LocaleKeys.archived.tr(),
+                        child: archivedIcon,
+                      ),
+                      const SizedBox(width: 5),
+                    ],
                     MediaTypeIcon(
                       mediaType: history.mediaType,
                       iconColor: iconColor,

@@ -56,6 +56,7 @@ class CupertinoStyleHistoryIndividualCard extends StatelessWidget {
                         user: UserModel(
                           userId: history.userId,
                           userThumb: history.userThumb,
+                          isArchived: history.userIsArchived,
                         ),
                       ),
                       const Gap(8),

@@ -25,6 +25,7 @@ abstract class  LocaleKeys {
   static const app_logs_title = 'app_logs_title';
   static const app_update_available_message = 'app_update_available_message';
   static const appearance_title = 'appearance_title';
+  static const archived = 'archived';
   static const artists_title = 'artists_title';
   static const audio_title = 'audio_title';
   static const back_title = 'back_title';

@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/types/user_icon_size.dart';
+import '../../../../../core/widgets/material/material_style_archived_icon.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/user_model.dart';
 
@@ -68,7 +69,13 @@ class MaterialStyleUserIcon extends StatelessWidget {
                 },
               ),
             ),
-            if (user.isActive != null && !user.isActive!)
+            if (user.isArchived == true)
+              Positioned(
+                bottom: size == UserIconSize.normal ? -1 : -2,
+                right: 0,
+                child: MaterialStyleArchivedIcon(size: size == UserIconSize.normal ? 22 : 29),
+              )
+            else if (user.isActive != null && !user.isActive!)
               Positioned(
                 bottom: size == UserIconSize.normal ? -1 : -2,
                 right: 0,

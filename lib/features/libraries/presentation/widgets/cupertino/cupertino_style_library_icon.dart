@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_archived_icon.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 
@@ -24,6 +25,7 @@ class CupertinoStyleLibraryIcon extends StatelessWidget {
     );
 
     return Stack(
+      clipBehavior: Clip.none,
       children: [
         Builder(
           builder: (context) {
@@ -42,7 +44,13 @@ class CupertinoStyleLibraryIcon extends StatelessWidget {
             }
           },
         ),
-        if (library.isActive != true)
+        if (library.isArchived == true)
+          const Positioned(
+            bottom: -4,
+            right: -5,
+            child: CupertinoStyleArchivedIcon(size: 26),
+          )
+        else if (library.isActive != true)
           Positioned(
             bottom: -4,
             right: 0,

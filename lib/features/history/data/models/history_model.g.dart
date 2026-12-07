@@ -18,6 +18,7 @@ HistoryModel _$HistoryModelFromJson(Map<String, dynamic> json) => HistoryModel(
   guid: Cast.castToString(json['guid']),
   id: Cast.castToInt(json['id']),
   ipAddress: Cast.castToString(json['ip_address']),
+  libraryIsArchived: Cast.castToBool(json['library_is_archived']),
   live: Cast.castToBool(json['live']),
   location: Cast.castStringToLocation(json['location'] as String?),
   machineId: Cast.castToString(json['machine_id']),
@@ -60,10 +61,11 @@ HistoryModel _$HistoryModelFromJson(Map<String, dynamic> json) => HistoryModel(
   ),
   user: Cast.castToString(json['user']),
   userId: Cast.castToInt(json['user_id']),
+  userIsArchived: Cast.castToBool(json['user_is_archived']),
   userThumb: Cast.castToString(json['user_thumb']),
-  watchedStatus: HistoryModel.watchedStatusFromDouble(
-    json['watched_status'] as num,
-  ),
+  watchedStatus: json['watched_status'] == null
+      ? null
+      : HistoryModel.watchedStatusFromDouble(json['watched_status'] as num),
   year: Cast.castToInt(json['year']),
 );
 
@@ -81,6 +83,7 @@ Map<String, dynamic> _$HistoryModelToJson(
   'guid': instance.guid,
   'id': instance.id,
   'ip_address': instance.ipAddress,
+  'library_is_archived': instance.libraryIsArchived,
   'live': instance.live,
   'location': _$LocationEnumMap[instance.location],
   'machine_id': instance.machineId,
@@ -111,6 +114,7 @@ Map<String, dynamic> _$HistoryModelToJson(
   'transcode_decision': _$StreamDecisionEnumMap[instance.transcodeDecision],
   'user': instance.user,
   'user_id': instance.userId,
+  'user_is_archived': instance.userIsArchived,
   'user_thumb': instance.userThumb,
   'watched_status': _$WatchedStatusEnumMap[instance.watchedStatus],
   'year': instance.year,

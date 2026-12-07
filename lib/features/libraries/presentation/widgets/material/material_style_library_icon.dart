@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/helpers/asset_helper.dart';
+import '../../../../../core/widgets/material/material_style_archived_icon.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 
@@ -28,6 +29,7 @@ class MaterialStyleLibraryIcon extends StatelessWidget {
     );
 
     return Stack(
+      clipBehavior: Clip.none,
       children: [
         Builder(
           builder: (context) {
@@ -46,7 +48,13 @@ class MaterialStyleLibraryIcon extends StatelessWidget {
             }
           },
         ),
-        if (library.isActive != true)
+        if (library.isArchived == true)
+          const Positioned(
+            bottom: -3,
+            right: -3,
+            child: MaterialStyleArchivedIcon(size: 22),
+          )
+        else if (library.isActive != true)
           Positioned(
             bottom: -1,
             right: 0,

@@ -26,6 +26,7 @@ LibraryTableModel _$LibraryTableModelFromJson(
       ? null
       : Uri.parse(json['iconUri'] as String),
   isActive: Cast.castToBool(json['is_active']),
+  isArchived: Cast.castToBool(json['is_archived']),
   keepHistory: Cast.castToBool(json['keep_history']),
   labels: (json['labels'] as List<dynamic>?)?.map((e) => e as String).toList(),
   lastAccessed: LibraryTableModel.dateTimeFromEpochSeconds(
@@ -68,6 +69,7 @@ Map<String, dynamic> _$LibraryTableModelToJson(
   'history_row': instance.historyRow,
   'iconUri': instance.iconUri?.toString(),
   'is_active': instance.isActive,
+  'is_archived': instance.isArchived,
   'keep_history': instance.keepHistory,
   'labels': instance.labels,
   'last_accessed': instance.lastAccessed?.toIso8601String(),

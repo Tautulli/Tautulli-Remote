@@ -19,6 +19,7 @@ UserTableModel _$UserTableModelFromJson(Map<String, dynamic> json) =>
       historyRowId: Cast.castToInt(json['history_row_id']),
       ipAddress: Cast.castToString(json['ip_address']),
       isActive: Cast.castToBool(json['is_active']),
+      isArchived: Cast.castToBool(json['is_archived']),
       keepHistory: Cast.castToBool(json['keep_history']),
       lastPlayed: Cast.castToString(json['last_played']),
       lastSeen: UserTableModel.dateTimeFromEpochSeconds(
@@ -55,6 +56,7 @@ Map<String, dynamic> _$UserTableModelToJson(UserTableModel instance) =>
       'history_row_id': instance.historyRowId,
       'ip_address': instance.ipAddress,
       'is_active': instance.isActive,
+      'is_archived': instance.isArchived,
       'keep_history': instance.keepHistory,
       'last_played': instance.lastPlayed,
       'last_seen': instance.lastSeen?.toIso8601String(),

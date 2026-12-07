@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/user_icon_size.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_archived_icon.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/user_model.dart';
 
@@ -64,7 +65,13 @@ class CupertinoStyleUserIcon extends StatelessWidget {
               },
             ),
           ),
-          if (user.isActive != null && !user.isActive!)
+          if (user.isArchived == true)
+            Positioned(
+              bottom: size == UserIconSize.normal ? -3 : -5,
+              right: 0,
+              child: CupertinoStyleArchivedIcon(size: size == UserIconSize.normal ? 26 : 36),
+            )
+          else if (user.isActive != null && !user.isActive!)
             Positioned(
               bottom: size == UserIconSize.normal ? -3 : -5,
               right: 0,

@@ -26,6 +26,8 @@ class UserTableModel extends Equatable {
   final String? ipAddress;
   @JsonKey(name: 'is_active', fromJson: Cast.castToBool)
   final bool? isActive;
+  @JsonKey(name: 'is_archived', fromJson: Cast.castToBool)
+  final bool? isArchived;
   @JsonKey(name: 'keep_history', fromJson: Cast.castToBool)
   final bool? keepHistory;
   @JsonKey(name: 'last_played', fromJson: Cast.castToString)
@@ -82,6 +84,7 @@ class UserTableModel extends Equatable {
     this.historyRowId,
     this.ipAddress,
     this.isActive,
+    this.isArchived,
     this.keepHistory,
     this.lastPlayed,
     this.lastSeen,
@@ -132,6 +135,7 @@ class UserTableModel extends Equatable {
         historyRowId,
         ipAddress,
         isActive,
+        isArchived,
         keepHistory,
         lastPlayed,
         lastSeen,

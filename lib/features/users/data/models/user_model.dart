@@ -31,6 +31,8 @@ class UserModel extends Equatable {
   final bool? isAdmin;
   @JsonKey(name: 'is_allow_sync', fromJson: Cast.castToBool)
   final bool? isAllowSync;
+  @JsonKey(name: 'is_archived', fromJson: Cast.castToBool)
+  final bool? isArchived;
   @JsonKey(name: 'is_home_user', fromJson: Cast.castToBool)
   final bool? isHomeUser;
   @JsonKey(name: 'is_restricted', fromJson: Cast.castToBool)
@@ -63,6 +65,7 @@ class UserModel extends Equatable {
     this.isActive,
     this.isAdmin,
     this.isAllowSync,
+    this.isArchived,
     this.isHomeUser,
     this.isRestricted,
     this.keepHistory,
@@ -104,6 +107,7 @@ class UserModel extends Equatable {
         isActive,
         isAdmin,
         isAllowSync,
+        isArchived,
         isHomeUser,
         isRestricted,
         keepHistory,

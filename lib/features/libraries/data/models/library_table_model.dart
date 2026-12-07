@@ -29,6 +29,8 @@ class LibraryTableModel extends Equatable {
   final Uri? iconUri;
   @JsonKey(name: 'is_active', fromJson: Cast.castToBool)
   final bool? isActive;
+  @JsonKey(name: 'is_archived', fromJson: Cast.castToBool)
+  final bool? isArchived;
   @JsonKey(name: 'keep_history', fromJson: Cast.castToBool)
   final bool? keepHistory;
   @JsonKey(name: 'labels')
@@ -86,6 +88,7 @@ class LibraryTableModel extends Equatable {
     this.historyRow,
     this.iconUri,
     this.isActive,
+    this.isArchived,
     this.keepHistory,
     this.labels,
     this.lastAccessed,
@@ -122,6 +125,7 @@ class LibraryTableModel extends Equatable {
     int? historyRow,
     Uri? iconUri,
     bool? isActive,
+    bool? isArchived,
     bool? keepHistory,
     List<String>? labels,
     DateTime? lastAccessed,
@@ -157,6 +161,7 @@ class LibraryTableModel extends Equatable {
       historyRow: historyRow ?? this.historyRow,
       iconUri: iconUri ?? this.iconUri,
       isActive: isActive ?? this.isActive,
+      isArchived: isArchived ?? this.isArchived,
       keepHistory: keepHistory ?? this.keepHistory,
       labels: labels ?? this.labels,
       lastAccessed: lastAccessed ?? this.lastAccessed,
@@ -216,6 +221,7 @@ class LibraryTableModel extends Equatable {
     historyRow,
     iconUri,
     isActive,
+    isArchived,
     keepHistory,
     labels,
     lastAccessed,
