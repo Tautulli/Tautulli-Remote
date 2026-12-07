@@ -248,6 +248,7 @@ class _MaterialStyleIndividualStatisticViewState extends State<MaterialStyleIndi
                   friendlyName: statData.friendlyName,
                   userThumb: statData.userThumb,
                 ),
+                fetchUser: true,
                 details: TopUsersStatisticDetails(
                   statData: statData,
                   textColor: Theme.of(context).colorScheme.onSurface,

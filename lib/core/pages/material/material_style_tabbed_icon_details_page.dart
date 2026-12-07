@@ -10,6 +10,7 @@ const double _expandedHeight = 196;
 
 class MaterialStyleTabbedIconDetailsPage extends StatefulWidget {
   final bool sensitive;
+  final List<Widget>? appBarActions;
   final Widget? background;
   final Widget? icon;
   final String title;
@@ -20,6 +21,7 @@ class MaterialStyleTabbedIconDetailsPage extends StatefulWidget {
   const MaterialStyleTabbedIconDetailsPage({
     super.key,
     this.sensitive = false,
+    this.appBarActions,
     this.background,
     this.icon,
     required this.title,
@@ -65,6 +67,7 @@ class _SliverTabbedIconDetailsStatePage extends State<MaterialStyleTabbedIconDet
                     opacity: titleOpacity,
                     child: Text(widget.title).sensitive(enabled: widget.sensitive),
                   ),
+                  actions: widget.appBarActions,
                   flexibleSpace: FlexibleSpaceBar(
                     collapseMode: CollapseMode.pin,
                     background: Column(

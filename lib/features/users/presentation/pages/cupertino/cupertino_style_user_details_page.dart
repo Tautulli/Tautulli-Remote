@@ -1,9 +1,11 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/palette_helper.dart';
+import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_tabbed_icon_details_page.dart';
 import '../../../../../core/types/bloc_status.dart';
@@ -15,6 +17,7 @@ import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/user_model.dart';
 import '../../bloc/user_individual_bloc.dart';
 import '../../bloc/user_statistics_bloc.dart';
+import '../../widgets/cupertino/bottom_sheets/cupertino_style_user_info_bottom_sheet.dart';
 import '../../widgets/cupertino/cupertino_style_user_details_history_tab.dart';
 import '../../widgets/cupertino/cupertino_style_user_details_stats_tab.dart';
 import '../../widgets/cupertino/cupertino_style_user_icon.dart';
@@ -128,6 +131,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
 
         return CupertinoStyleTabbedIconDetailsPage(
           previousPageTitle: widget.previousPageTitle,
+          navBarActions: _infoButton(),
           sensitive: settingsState.appSettings.maskSensitiveInfo,
           background: widget.backgroundColor != null
               ? Container(
@@ -157,7 +161,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
           icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
             builder: (context, state) {
               return CupertinoStyleUserIcon(
-                user: widget.fetchUser && state.user.userId != null ? state.user : widget.user,
+                user: _loadedUser(state) ?? widget.user,
                 size: UserIconSize.large,
               );
             },
@@ -178,7 +182,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
                       text: ' ',
                     ),
                     TextSpan(
-                      text: widget.user.lastSeen != null && !widget.fetchUser
+                      text: widget.user.lastSeen != null
                           ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
                           : widget.fetchUser && state.user.lastSeen != null
                           ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
@@ -210,6 +214,38 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
               user: widget.user,
             ),
           ],
+        );
+      },
+    );
+  }
+
+  /// The user to show, or null while it is still being fetched or if the fetch failed.
+  UserModel? _loadedUser(UserIndividualState state) {
+    if (!widget.fetchUser) return widget.user;
+    // Tautulli returns its "Local" user for an ID it does not know.
+    final found = state.status == BlocStatus.success && state.user.userId == widget.user.userId;
+    return found ? state.user : null;
+  }
+
+  Widget _infoButton() {
+    return BlocBuilder<UserIndividualBloc, UserIndividualState>(
+      builder: (context, state) {
+        final user = _loadedUser(state);
+        final canViewInfo = user != null && isNotBlank(user.username);
+
+        return CupertinoButton(
+          padding: const EdgeInsets.all(8),
+          onPressed: canViewInfo
+              ? () => showCupertinoModalPopup(
+                  context: context,
+                  builder: (context) => CupertinoStyleUserInfoBottomSheet(user: user),
+                )
+              : null,
+          child: Icon(
+            CupertinoIcons.info_circle_fill,
+            color: canViewInfo ? ThemeHelper.cupertinoNavigationBarItemColor : null,
+            semanticLabel: LocaleKeys.user_info_title.tr(),
+          ),
         );
       },
     );

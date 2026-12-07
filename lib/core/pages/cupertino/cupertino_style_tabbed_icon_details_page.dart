@@ -9,6 +9,7 @@ import '../../widgets/base/sensitive_text.dart';
 
 class CupertinoStyleTabbedIconDetailsPage extends StatefulWidget {
   final String? previousPageTitle;
+  final Widget? navBarActions;
   final bool sensitive;
   final Widget? background;
   final Widget? icon;
@@ -20,6 +21,7 @@ class CupertinoStyleTabbedIconDetailsPage extends StatefulWidget {
   const CupertinoStyleTabbedIconDetailsPage({
     super.key,
     this.previousPageTitle,
+    this.navBarActions,
     this.sensitive = false,
     this.background,
     this.icon,
@@ -52,6 +54,7 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
           color: ThemeHelper.cupertinoNavigationBarItemColor,
           onPressed: () => Navigator.pop(context),
         ),
+        trailing: widget.navBarActions,
       ),
       child: Stack(
         children: [

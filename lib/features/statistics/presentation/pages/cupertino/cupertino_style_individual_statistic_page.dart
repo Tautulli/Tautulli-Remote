@@ -242,6 +242,7 @@ class _CupertinoStyleIndividualStatisticViewState extends State<CupertinoStyleIn
                   friendlyName: statData.friendlyName,
                   userThumb: statData.userThumb,
                 ),
+                fetchUser: true,
                 details: TopUsersStatisticDetails(statData: statData),
               ),
             )

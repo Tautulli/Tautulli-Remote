@@ -386,6 +386,7 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
                   friendlyName: statData.friendlyName,
                   userThumb: statData.userThumb,
                 ),
+                fetchUser: true,
                 details: TopUsersStatisticDetails(statData: statData),
               ),
             );

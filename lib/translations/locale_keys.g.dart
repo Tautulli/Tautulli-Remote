@@ -127,6 +127,7 @@ abstract class  LocaleKeys {
   static const dynamic_theme_subtitle = 'dynamic_theme_subtitle';
   static const edit_basic_authentication_header_title = 'edit_basic_authentication_header_title';
   static const edit_custom_header_title = 'edit_custom_header_title';
+  static const email_title = 'email_title';
   static const ends_at_title = 'ends_at_title';
   static const enhancements_title = 'enhancements_title';
   static const enter_an_integer_message = 'enter_an_integer_message';
@@ -428,6 +429,7 @@ abstract class  LocaleKeys {
   static const tv_shows_title = 'tv_shows_title';
   static const unknown_title = 'unknown_title';
   static const update_title = 'update_title';
+  static const user_info_title = 'user_info_title';
   static const user_stats_empty_message = 'user_stats_empty_message';
   static const user_stats_title = 'user_stats_title';
   static const user_title = 'user_title';

@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/palette_helper.dart';
@@ -15,6 +17,7 @@ import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/user_model.dart';
 import '../../bloc/user_individual_bloc.dart';
 import '../../bloc/user_statistics_bloc.dart';
+import '../../widgets/material/bottom_sheets/material_style_user_info_bottom_sheet.dart';
 import '../../widgets/material/material_style_user_details_history_tab.dart';
 import '../../widgets/material/material_style_user_details_stats_tab.dart';
 import '../../widgets/material/material_style_user_icon.dart';
@@ -124,6 +127,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
 
           return MaterialStyleTabbedIconDetailsPage(
             sensitive: settingsState.appSettings.maskSensitiveInfo,
+            appBarActions: [_infoButton()],
             background: widget.backgroundColor != null
                 ? DecoratedBox(
                     decoration: BoxDecoration(
@@ -161,7 +165,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
             icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
               builder: (context, state) {
                 return MaterialStyleUserIcon(
-                  user: widget.fetchUser && state.user.userId != null ? state.user : widget.user,
+                  user: _loadedUser(state) ?? widget.user,
                   size: UserIconSize.large,
                 );
               },
@@ -182,7 +186,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
                         text: ' ',
                       ),
                       TextSpan(
-                        text: widget.user.lastSeen != null && !widget.fetchUser
+                        text: widget.user.lastSeen != null
                             ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
                             : widget.fetchUser && state.user.lastSeen != null
                             ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
@@ -220,6 +224,39 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
           );
         },
       ),
+    );
+  }
+
+  /// The user to show, or null while it is still being fetched or if the fetch failed.
+  UserModel? _loadedUser(UserIndividualState state) {
+    if (!widget.fetchUser) return widget.user;
+    // Tautulli returns its "Local" user for an ID it does not know.
+    final found = state.status == BlocStatus.success && state.user.userId == widget.user.userId;
+    return found ? state.user : null;
+  }
+
+  Widget _infoButton() {
+    return BlocBuilder<UserIndividualBloc, UserIndividualState>(
+      builder: (context, state) {
+        final user = _loadedUser(state);
+        final canViewInfo = user != null && isNotBlank(user.username);
+
+        return IconButton(
+          tooltip: LocaleKeys.user_info_title.tr(),
+          icon: FaIcon(
+            FontAwesomeIcons.circleInfo,
+            size: 20,
+            color: canViewInfo ? Theme.of(context).colorScheme.onSurface : null,
+          ),
+          onPressed: canViewInfo
+              ? () => showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (context) => MaterialStyleUserInfoBottomSheet(user: user),
+                )
+              : null,
+        );
+      },
     );
   }
 }

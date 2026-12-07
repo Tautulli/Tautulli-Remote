@@ -51,6 +51,8 @@ class _MaterialStyleUserCardState extends State<MaterialStyleUserCard> {
       isActive: widget.user.isActive,
       isArchived: widget.user.isArchived,
       lastSeen: widget.user.lastSeen,
+      username: widget.user.username,
+      email: widget.user.email,
     );
 
     return FutureBuilder(

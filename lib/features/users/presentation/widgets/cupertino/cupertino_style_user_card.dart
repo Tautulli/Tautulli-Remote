@@ -53,6 +53,8 @@ class _CupertinoStyleUserCardState extends State<CupertinoStyleUserCard> {
       isActive: widget.user.isActive,
       isArchived: widget.user.isArchived,
       lastSeen: widget.user.lastSeen,
+      username: widget.user.username,
+      email: widget.user.email,
     );
 
     return FutureBuilder(
