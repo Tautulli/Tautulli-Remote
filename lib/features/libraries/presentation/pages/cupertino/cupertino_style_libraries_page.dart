@@ -232,11 +232,16 @@ class _CupertinoStyleLibrariesViewState extends State<CupertinoStyleLibrariesVie
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_server.id == null) return Future.value();
+
+        _filterRefresh = true;
+
         _librariesBloc.add(
           LibrariesFetched(
             server: _server,
             orderColumn: _orderColumn,
             orderDir: _orderDir,
+            freshFetch: true,
           ),
         );
 

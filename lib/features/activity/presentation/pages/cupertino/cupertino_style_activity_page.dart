@@ -271,6 +271,8 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_serverList.isEmpty) return Future.value();
+
         _activityBloc.add(
           ActivityFetched(
             serverList: _serverList,

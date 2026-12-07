@@ -312,6 +312,10 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_server.id == null) return Future.value();
+
+        _filterRefresh = true;
+
         _historyBloc.add(
           HistoryFetched(
             server: _server,

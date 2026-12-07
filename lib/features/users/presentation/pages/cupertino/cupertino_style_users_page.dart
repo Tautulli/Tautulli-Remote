@@ -231,11 +231,16 @@ class _CupertinoStyleUsersViewState extends State<CupertinoStyleUsersView> {
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_server.id == null) return Future.value();
+
+        _filterRefresh = true;
+
         _usersTableBloc.add(
           UsersTableFetched(
             server: _server,
             orderColumn: _orderColumn,
             orderDir: _orderDir,
+            freshFetch: true,
           ),
         );
 

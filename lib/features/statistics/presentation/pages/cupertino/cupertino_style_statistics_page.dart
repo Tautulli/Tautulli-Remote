@@ -223,6 +223,10 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_server.id == null) return Future.value();
+
+        _filterRefresh = true;
+
         _statisticsBloc.add(
           StatisticsFetched(
             server: _server,

@@ -232,10 +232,15 @@ class _CupertinoStyleRecentlyAddedViewState extends State<CupertinoStyleRecently
   Widget _statusWidget({required Widget child}) {
     return CupertinoStyleRefreshPage(
       onRefresh: () {
+        if (_server.id == null) return Future.value();
+
+        _filterRefresh = true;
+
         _recentlyAddedBloc.add(
           RecentlyAddedFetched(
             server: _server,
             mediaTypes: _mediaTypes,
+            freshFetch: true,
           ),
         );
 
