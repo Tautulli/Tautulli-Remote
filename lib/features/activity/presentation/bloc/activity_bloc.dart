@@ -418,7 +418,8 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
         final failureOrGrandparentImageUrl = await imageUrl.getImageUrl(
           tautulliId: tautulliId,
           img: activity.grandparentThumb,
-          ratingKey: activity.grandparentRatingKey,
+          // Live TV has no grandparent key, and Tautulli 2.19+ only proxies its web images with a matching key.
+          ratingKey: activity.grandparentRatingKey ?? activity.ratingKey,
         );
 
         await failureOrGrandparentImageUrl.fold(

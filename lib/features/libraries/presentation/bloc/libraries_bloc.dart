@@ -243,6 +243,8 @@ class LibrariesBloc extends Bloc<LibrariesEvent, LibrariesState> {
         final failureOrBackgroundUrl = await imageUrl.getImageUrl(
           tautulliId: tautulliId,
           img: backgroundThumb,
+          // Tautulli 2.19+ only proxies Live TV's web images with a matching key.
+          ratingKey: library.ratingKey,
         );
 
         await failureOrBackgroundUrl.fold(

@@ -256,8 +256,10 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
       List<StatisticDataModel> statisticDataModelList = [];
 
       for (StatisticDataModel statData in stat.stats) {
-        final int? ratingKey =
-            statData.mediaType == MediaType.episode ? statData.grandparentRatingKey : statData.ratingKey;
+        // Live TV has no grandparent key, and Tautulli 2.19+ only proxies its web images with a matching key.
+        final int? ratingKey = statData.mediaType == MediaType.episode
+            ? statData.grandparentRatingKey ?? statData.ratingKey
+            : statData.ratingKey;
 
         if ((statData.thumb == null && ratingKey == null)) {
           statisticDataModelList.add(statData);
