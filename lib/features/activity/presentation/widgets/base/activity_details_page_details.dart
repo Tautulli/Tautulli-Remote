@@ -73,7 +73,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   widget.activity.duration != null &&
                   widget.activity.viewOffset != null)
                 _ItemRow(
-                  title: LocaleKeys.eta_title.tr(),
+                  title: LocaleKeys.ends_at_title.tr(),
                   item: Text(
                     TimeHelper.eta(
                       widget.activity.duration!,

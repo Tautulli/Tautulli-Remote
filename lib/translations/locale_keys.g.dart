@@ -126,6 +126,7 @@ abstract class  LocaleKeys {
   static const dynamic_theme_subtitle = 'dynamic_theme_subtitle';
   static const edit_basic_authentication_header_title = 'edit_basic_authentication_header_title';
   static const edit_custom_header_title = 'edit_custom_header_title';
+  static const ends_at_title = 'ends_at_title';
   static const enhancements_title = 'enhancements_title';
   static const enter_an_integer_message = 'enter_an_integer_message';
   static const enter_time_range_in_days_message = 'enter_time_range_in_days_message';
@@ -164,7 +165,6 @@ abstract class  LocaleKeys {
   static const error_suggestion_server_version = 'error_suggestion_server_version';
   static const error_suggestion_terminate_stream_failed = 'error_suggestion_terminate_stream_failed';
   static const error_title = 'error_title';
-  static const eta_title = 'eta_title';
   static const exit_title = 'exit_title';
   static const failed_users_fetch_message = 'failed_users_fetch_message';
   static const failure_title = 'failure_title';
