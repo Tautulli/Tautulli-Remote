@@ -28,7 +28,7 @@ I took over development of Tautulli Remote back in 2020 by starting to learn Dar
 - Terminate streams (requires Plex Pass).
 - View history and filter by user and media type.
 - See synced items for all users and allows you to delete those synced items.
-- Receive [encrypted notifications](https://github.com/Tautulli/Tautulli/wiki/Frequently-Asked-Questions#notifications-pycryptodome) from Tautulli.
+- Receive [encrypted notifications](https://docs.tautulli.com/frequently-asked-questions#notifications-cryptography) from Tautulli.
 - Navigate through your libraries without going to Plex.
 - Open an item in the Plex app right from Tautulli Remote.
 - Supports basic authentication.

@@ -24,7 +24,7 @@ class _MaterialStyleNotificationsPrivacyTextState extends State<MaterialStyleNot
       ..onTap = () {
         launchUrlString(
           mode: LaunchMode.externalApplication,
-          'https://github.com/Tautulli/Tautulli/wiki/Frequently-Asked-Questions#notifications-pycryptodome',
+          'https://docs.tautulli.com/frequently-asked-questions#notifications-cryptography',
         );
       };
     _tapFirebaseRecognizer = TapGestureRecognizer()
