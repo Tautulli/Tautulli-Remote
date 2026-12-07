@@ -15,7 +15,6 @@ class CupertinoStyleNavigationBarBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoNavigationBarBackButton(
-      //TODO: Eventually remove workaround for https://github.com/flutter/flutter/issues/89888
       previousPageTitle: previousPageTitle,
       onPressed: () async {
         await onBeforePop?.call();
