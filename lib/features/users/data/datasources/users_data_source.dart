@@ -102,7 +102,7 @@ class UsersDataSourceImpl implements UsersDataSource {
       tautulliId: tautulliId,
       action: (client) => client.execute('get_user', params: {
         'user_id': userId,
-        if (includeLastSeen != null) 'include_last_seen': includeLastSeen ? 1 : 0,
+        'include_last_seen': includeLastSeen ?? true ? 1 : 0,
       }),
     );
 
