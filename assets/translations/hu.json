@@ -372,7 +372,6 @@
     "visuals_title": "Látvány",
     "daily_concurrent_stream_count_by_stream_type_title": "Napi egyidejű streamek száma streamtípus szerint",
     "daily_play_count_by_media_type_title": "Napi lejátszások száma médiatípusonként",
-    "eta_title": "Becsült idő",
     "play_time_by_hour_of_the_day": "Lejátszási idő a nap órái szerint",
     "play_time_by_platform_stream_type": "Játékidő platformonként és streamtípusonként",
     "play_time_by_stream_resolution": "Lejátszási idő a stream felbontása szerint",

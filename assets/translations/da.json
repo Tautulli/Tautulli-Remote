@@ -209,7 +209,6 @@
     "error_suggestion_server_version": "Opdatér Tautulli-serveren til v{} eller nyere",
     "error_suggestion_terminate_stream_failed": "Denne stream er muligvis ikke længere aktiv",
     "error_title": "Fejl",
-    "eta_title": "ETA",
     "exit_title": "Afslut",
     "failed_users_fetch_message": "Kunne ikke hente brugerlisten.",
     "failure_title": "Mislykkedes",
