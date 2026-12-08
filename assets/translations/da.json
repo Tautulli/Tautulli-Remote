@@ -209,7 +209,6 @@
     "error_suggestion_server_version": "Opdatér Tautulli-serveren til v{} eller nyere",
     "error_suggestion_terminate_stream_failed": "Denne stream er muligvis ikke længere aktiv",
     "error_title": "Fejl",
-    "eta_title": "ETA",
     "exit_title": "Afslut",
     "failed_users_fetch_message": "Kunne ikke hente brugerlisten.",
     "failure_title": "Mislykkedes",
@@ -459,5 +458,11 @@
     "wizard_notifications_title": "Push-notifikationer",
     "wizard_notifications_view_privacy_title": "Vis oplysninger om behandling af notifikationsdata",
     "error_message_device_id_unavailable": "Kunne ikke identificere denne enhed",
-    "error_suggestion_device_id_unavailable": "Genstart appen, og prøv igen. Hvis enheden lige er blevet genstartet, skal du låse den op først."
+    "error_suggestion_device_id_unavailable": "Genstart appen, og prøv igen. Hvis enheden lige er blevet genstartet, skal du låse den op først.",
+    "crash_reporting_subtitle": "Hjælp med at rette fejl ved at sende nedbrudsrapporter til Google Firebase",
+    "crash_reporting_title": "Send nedbrudsrapporter",
+    "donate_github_sponsors_title": "GitHub-sponsorer",
+    "donate_web_title": "Web-donationer",
+    "no_app_store_fees": "Ingen appbutik-gebyrer",
+    "donate_web_subtitle": "Engangs- eller tilbagevendende"
 }

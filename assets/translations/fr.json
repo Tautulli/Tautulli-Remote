@@ -274,7 +274,6 @@
     "error_message_terminate_stream_failed": "Échec de l'interruption du flux",
     "error_suggestion_register_server": "Veuillez enregistrer un serveur Tantulli",
     "error_suggestion_terminate_stream_failed": "Ce flux n'est peut-être plus actif",
-    "eta_title": "ETA",
     "filter_recently_added_title": "Filtre récemment ajouté",
     "genres_title": "Genres",
     "go_to_album_title": "Aller à l'Album",

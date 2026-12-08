@@ -217,7 +217,6 @@
     "error_suggestion_plex_connection": "Prüfe deine Verbindungsadresse auf Fehler und stelle sicher dass Tautulli mit Plex kommunizieren kann.",
     "error_suggestion_server_version": "Bitte den Tautulli Server auf v{} oder höher aktualisieren",
     "error_suggestion_terminate_stream_failed": "Dieser Stream ist eventuell nicht mehr aktiv",
-    "eta_title": "ETA",
     "failure_title": "Fehler",
     "feature_not_yet_available_snackbar_message": "Funktion noch nicht verfügbar",
     "filter_history_title": "Verlauf filtern",
