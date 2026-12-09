@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -114,7 +116,7 @@ class _CupertinoStyleTabScaffoldState extends State<CupertinoStyleTabScaffold> {
 
     return CupertinoTabScaffold(
       controller: cupertinoTabController,
-      tabBar: CupertinoTabBar(
+      tabBar: _SideInsetTabBar(
         height: _tabBarHeight,
         iconSize: 20,
         items: [
@@ -276,6 +278,80 @@ class _MoreTabIconState extends State<_MoreTabIcon> {
                 size: 24,
               );
       },
+    );
+  }
+}
+
+class _SideInsetTabBar extends CupertinoTabBar {
+  const _SideInsetTabBar({
+    super.key,
+    required super.items,
+    super.onTap,
+    super.currentIndex,
+    super.backgroundColor,
+    super.activeColor,
+    super.inactiveColor,
+    super.iconSize,
+    super.height,
+    super.border,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    if (padding.left == 0 && padding.right == 0) {
+      return super.build(context);
+    }
+
+    final BorderSide top = border?.top ?? BorderSide.none;
+    Widget side = DecoratedBox(
+      decoration: BoxDecoration(
+        color: CupertinoDynamicColor.resolve(backgroundColor ?? CupertinoTheme.of(context).barBackgroundColor, context),
+        border: Border(top: top.copyWith(color: CupertinoDynamicColor.resolve(top.color, context))),
+      ),
+    );
+    if (!opaque(context)) {
+      side = ClipRect(
+        child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10), child: side),
+      );
+    }
+
+    return Stack(
+      children: [
+        Padding(
+          padding: EdgeInsets.only(left: padding.left, right: padding.right),
+          child: super.build(context),
+        ),
+        Positioned(left: 0, top: 0, bottom: 0, width: padding.left, child: side),
+        Positioned(right: 0, top: 0, bottom: 0, width: padding.right, child: side),
+      ],
+    );
+  }
+
+  @override
+  CupertinoTabBar copyWith({
+    Key? key,
+    List<BottomNavigationBarItem>? items,
+    Color? backgroundColor,
+    Color? activeColor,
+    Color? inactiveColor,
+    double? iconSize,
+    double? height,
+    Border? border,
+    int? currentIndex,
+    ValueChanged<int>? onTap,
+  }) {
+    return _SideInsetTabBar(
+      key: key ?? this.key,
+      items: items ?? this.items,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      activeColor: activeColor ?? this.activeColor,
+      inactiveColor: inactiveColor ?? this.inactiveColor,
+      iconSize: iconSize ?? this.iconSize,
+      height: height ?? this.height,
+      border: border ?? this.border,
+      currentIndex: currentIndex ?? this.currentIndex,
+      onTap: onTap ?? this.onTap,
     );
   }
 }
