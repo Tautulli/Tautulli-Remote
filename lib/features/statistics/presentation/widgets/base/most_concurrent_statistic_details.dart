@@ -33,8 +33,8 @@ class MostConcurrentStatisticDetails extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.streams_title.tr(),
@@ -54,6 +54,7 @@ class MostConcurrentStatisticDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
         BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {

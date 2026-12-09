@@ -10,7 +10,7 @@ class MaterialStyleWizardPreviousButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      heroTag: 'previous',
+      heroTag: null,
       child: const FaIcon(
         FontAwesomeIcons.arrowLeft,
       ),

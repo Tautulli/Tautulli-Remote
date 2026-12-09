@@ -15,7 +15,7 @@ class MaterialStyleWizardNextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      heroTag: 'next',
+      heroTag: null,
       backgroundColor: isDisabled ? Theme.of(context).disabledColor : null,
       foregroundColor: isDisabled ? Theme.of(context).disabledColor : null,
       onPressed: isDisabled

@@ -13,6 +13,7 @@ import '../../../../../../translations/locale_keys.g.dart';
 import '../../../../data/models/media_model.dart';
 import '../../../bloc/metadata_bloc.dart';
 import '../../../pages/cupertino/cupertino_style_media_page.dart';
+import '../../base/parent_album_loader.dart';
 
 class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
   final MediaType? mediaType;
@@ -224,6 +225,28 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
                         },
                 ),
               ],
+            ),
+          //* Photo, Clip & Photo Album
+          if (const [MediaType.photo, MediaType.clip, MediaType.photoAlbum].contains(mediaType) &&
+              media.parentRatingKey != null)
+            ParentAlbumLoader(
+              server: server,
+              ratingKey: media.parentRatingKey!,
+              onOpen: (album) => Navigator.of(context)
+                ..pop()
+                ..push(
+                  CupertinoPageRoute(
+                    builder: (context) => CupertinoStyleMediaPage(
+                      server: server,
+                      media: album,
+                    ),
+                  ),
+                ),
+              builder: (waiting, onTap) => CupertinoStyleNotchedCupertinoListTile(
+                titleText: LocaleKeys.go_to_album_title.tr(),
+                trailing: waiting ? const CupertinoActivityIndicator() : null,
+                onTap: onTap,
+              ),
             ),
         ],
       ),

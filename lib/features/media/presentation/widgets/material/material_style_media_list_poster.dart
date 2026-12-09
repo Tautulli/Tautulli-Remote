@@ -7,7 +7,6 @@ import '../../../../../core/widgets/material/material_style_poster.dart';
 class MaterialStyleMediaListPoster extends StatelessWidget {
   final String? title;
   final int? year;
-  final int? ratingKey;
   final MediaType? mediaType;
   final Uri? posterUri;
   final Function()? onTap;
@@ -16,7 +15,6 @@ class MaterialStyleMediaListPoster extends StatelessWidget {
     super.key,
     this.title,
     this.year,
-    this.ratingKey,
     required this.mediaType,
     this.posterUri,
     this.onTap,
@@ -30,7 +28,6 @@ class MaterialStyleMediaListPoster extends StatelessWidget {
         children: [
           Positioned.fill(
             child: MaterialStylePoster(
-              heroTag: ratingKey,
               mediaType: mediaType,
               uri: Uri.tryParse(posterUri.toString()),
             ),

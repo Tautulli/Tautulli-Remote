@@ -104,8 +104,9 @@ class _MaterialStyleLibrariesViewState extends State<MaterialStyleLibrariesView>
         body: BlocBuilder<LibrariesBloc, LibrariesState>(
           builder: (context, state) {
             return MaterialStylePageBody(
-              loading: state.status == BlocStatus.initial && !state.hasReachedMax,
               child: MaterialStyleRefreshIndicator(
+                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                empty: state.libraries.isEmpty,
                 onRefresh: () {
                   _librariesBloc.add(
                     LibrariesFetched(

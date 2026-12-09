@@ -1,3 +1,4 @@
+import 'package:badges/badges.dart' as badges;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -83,6 +84,14 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
     return BlocListener<SettingsBloc, SettingsState>(
+      listenWhen: (previous, current) {
+        if (previous is SettingsSuccess && current is SettingsSuccess) {
+          if (previous.appSettings.activeServer != current.appSettings.activeServer) {
+            return true;
+          }
+        }
+        return false;
+      },
       listener: (context, state) {
         if (state is SettingsSuccess) {
           _server = state.appSettings.activeServer;
@@ -101,8 +110,9 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
         body: BlocBuilder<RecentlyAddedBloc, RecentlyAddedState>(
           builder: (context, state) {
             return MaterialStylePageBody(
-              loading: state.status == BlocStatus.initial && !state.hasReachedMax,
               child: MaterialStyleRefreshIndicator(
+                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                empty: state.recentlyAdded.isEmpty,
                 onRefresh: () {
                   _recentlyAddedBloc.add(
                     RecentlyAddedFetched(
@@ -206,10 +216,22 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
     return [
       IconButton(
         tooltip: LocaleKeys.filter_recently_added_title.tr(),
-        icon: FaIcon(
-          FontAwesomeIcons.filter,
-          size: 20,
-          color: _mediaTypes.isNotEmpty ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurface,
+        icon: badges.Badge(
+          showBadge: _mediaTypes.isNotEmpty,
+          badgeAnimation: const badges.BadgeAnimation.fade(toAnimate: false),
+          position: badges.BadgePosition.bottomEnd(bottom: -5, end: -5),
+          badgeStyle: badges.BadgeStyle(
+            badgeColor: Theme.of(context).colorScheme.primary,
+            borderSide: BorderSide(
+              width: 2,
+              color: Theme.of(context).colorScheme.surface,
+            ),
+          ),
+          child: FaIcon(
+            FontAwesomeIcons.filter,
+            size: 20,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
         ),
         onPressed: () async {
           final result = await showModalBottomSheet<Set<MediaType>>(

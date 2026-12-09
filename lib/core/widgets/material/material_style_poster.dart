@@ -13,8 +13,6 @@ class MaterialStylePoster extends StatelessWidget {
   final MediaType? mediaType;
   final Uri? uri;
   final PlaybackState? activityState;
-  final Object? heroTag;
-  final bool heroEnabled;
   final bool opaqueBackground;
 
   const MaterialStylePoster({
@@ -22,41 +20,29 @@ class MaterialStylePoster extends StatelessWidget {
     required this.mediaType,
     required this.uri,
     this.activityState,
-    this.heroTag,
-    this.heroEnabled = true,
     this.opaqueBackground = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return HeroMode(
-      enabled: true,
-      child: Hero(
-        tag: heroTag ?? UniqueKey(),
-        child: Builder(
-          builder: (context) {
-            if ([
-              MediaType.album,
-              MediaType.artist,
-              MediaType.track,
-              MediaType.playlist,
-              MediaType.photo,
-              MediaType.photoAlbum,
-            ].contains(mediaType)) {
-              return _PosterSquare(
-                uri: uri,
-                activityState: activityState,
-                opaqueBackground: opaqueBackground,
-              );
-            }
+    if ([
+      MediaType.album,
+      MediaType.artist,
+      MediaType.track,
+      MediaType.playlist,
+      MediaType.photo,
+      MediaType.photoAlbum,
+    ].contains(mediaType)) {
+      return _PosterSquare(
+        uri: uri,
+        activityState: activityState,
+        opaqueBackground: opaqueBackground,
+      );
+    }
 
-            return _PosterRegular(
-              uri: uri,
-              activityState: activityState,
-            );
-          },
-        ),
-      ),
+    return _PosterRegular(
+      uri: uri,
+      activityState: activityState,
     );
   }
 }

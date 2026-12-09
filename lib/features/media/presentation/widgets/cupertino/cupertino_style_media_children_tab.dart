@@ -193,7 +193,6 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
                               mediaType: item.mediaType,
                               title: item.title,
                               year: item.year,
-                              ratingKey: item.ratingKey,
                               posterUri: item.imageUri,
                               onTap: () async {
                                 if (item.mediaType == MediaType.photoAlbum) {

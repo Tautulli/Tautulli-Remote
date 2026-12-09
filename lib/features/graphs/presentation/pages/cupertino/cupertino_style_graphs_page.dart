@@ -190,19 +190,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
                   CupertinoScrollbar(
                     controller: _mediaScrollController,
                     child: CupertinoStyleRefreshPage(
-                      onRefresh: () {
-                        _graphsBloc.add(
-                          GraphsFetched(
-                            server: _server,
-                            userId: _userId,
-                            yAxis: _yAxis,
-                            timeRange: _timeRange,
-                            freshFetch: true,
-                          ),
-                        );
-
-                        return Future.value();
-                      },
+                      onRefresh: _refreshGraphs,
                       scrollController: _mediaScrollController,
                       sliver: const CupertinoStyleMediaTypeGraphsTab(),
                     ),
@@ -210,19 +198,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
                   CupertinoScrollbar(
                     controller: _streamScrollController,
                     child: CupertinoStyleRefreshPage(
-                      onRefresh: () {
-                        _graphsBloc.add(
-                          GraphsFetched(
-                            server: _server,
-                            userId: _userId,
-                            yAxis: _yAxis,
-                            timeRange: _timeRange,
-                            freshFetch: true,
-                          ),
-                        );
-
-                        return Future.value();
-                      },
+                      onRefresh: _refreshGraphs,
                       scrollController: _streamScrollController,
                       sliver: const CupertinoStyleStreamTypeGraphsTab(),
                     ),
@@ -230,19 +206,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
                   CupertinoScrollbar(
                     controller: _totalsScrollController,
                     child: CupertinoStyleRefreshPage(
-                      onRefresh: () {
-                        _graphsBloc.add(
-                          GraphsFetched(
-                            server: _server,
-                            userId: _userId,
-                            yAxis: _yAxis,
-                            timeRange: _timeRange,
-                            freshFetch: true,
-                          ),
-                        );
-
-                        return Future.value();
-                      },
+                      onRefresh: _refreshGraphs,
                       scrollController: _totalsScrollController,
                       sliver: const CupertinoStylePlayTotalsGraphsTab(),
                     ),
@@ -254,6 +218,22 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
         ),
       ),
     );
+  }
+
+  Future<void> _refreshGraphs() async {
+    if (_server.id == null) return;
+
+    _graphsBloc.add(
+      GraphsFetched(
+        server: _server,
+        userId: _userId,
+        yAxis: _yAxis,
+        timeRange: _timeRange,
+        freshFetch: true,
+      ),
+    );
+
+    await _graphsBloc.stream.firstWhere((state) => !state.loading, orElse: () => _graphsBloc.state);
   }
 
   void _onSegmentChanged(int? value) {
@@ -287,6 +267,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
                   context: context,
                   builder: (_) => CupertinoStyleTimeRangeBottomSheet(
                     initialValue: _timeRange,
+                    hint: LocaleKeys.custom_time_range_dialog_content.tr(),
                   ),
                 );
 

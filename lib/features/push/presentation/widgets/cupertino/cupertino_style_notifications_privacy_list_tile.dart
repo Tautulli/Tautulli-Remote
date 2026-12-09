@@ -57,8 +57,8 @@ class CupertinoStyleNotificationsPrivacyListTile extends StatelessWidget {
             },
           ),
           titleText: LocaleKeys.notifications_consent_switch_title.tr(),
-          subtitleWidget: RichText(
-            text: TextSpan(
+          subtitleWidget: Text.rich(
+            TextSpan(
               children: [
                 TextSpan(
                   text: '${LocaleKeys.status_title.tr()}: ',
@@ -84,6 +84,7 @@ class CupertinoStyleNotificationsPrivacyListTile extends StatelessWidget {
                   ),
               ],
             ),
+            style: const TextStyle(fontSize: 14),
           ),
         );
       },

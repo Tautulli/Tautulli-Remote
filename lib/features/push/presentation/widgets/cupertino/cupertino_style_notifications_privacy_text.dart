@@ -55,8 +55,8 @@ class _CupertinoStyleNotificationsPrivacyTextState extends State<CupertinoStyleN
       horizontalPadding: 8,
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: RichText(
-          text: TextSpan(
+        child: Text.rich(
+          TextSpan(
             style: const TextStyle(fontSize: 16),
             children: [
               TextSpan(text: textBlock1[0]),

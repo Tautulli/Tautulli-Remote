@@ -16,6 +16,7 @@ class MaterialStyleWizardFinishButton extends StatelessWidget {
         state as WizardInitial;
 
         return FloatingActionButton(
+          heroTag: null,
           backgroundColor: Colors.green[700],
           foregroundColor: Theme.of(context).colorScheme.onSurface,
           child: const FaIcon(

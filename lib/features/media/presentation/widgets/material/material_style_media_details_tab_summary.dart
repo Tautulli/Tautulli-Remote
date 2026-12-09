@@ -20,17 +20,18 @@ class MaterialStyleMediaDetailsTabSummary extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final tp = TextPainter(
-            text: TextSpan(text: metadata!.summary!),
-            maxLines: 5,
-            textDirection: Directionality.of(context),
-          );
-          tp.layout(maxWidth: constraints.maxWidth);
+      child: MaterialStyleCard(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final tp = TextPainter(
+              text: TextSpan(text: metadata?.summary, style: DefaultTextStyle.of(context).style),
+              maxLines: 5,
+              textDirection: Directionality.of(context),
+              textScaler: MediaQuery.textScalerOf(context),
+            );
+            tp.layout(maxWidth: constraints.maxWidth - 16);
 
-          return MaterialStyleCard(
-            child: InkWell(
+            return InkWell(
               onTap: tp.didExceedMaxLines
                   ? () async {
                       return await showDialog(
@@ -40,6 +41,7 @@ class MaterialStyleMediaDetailsTabSummary extends StatelessWidget {
                           content: SizedBox(
                             width: double.maxFinite,
                             child: ListView(
+                              shrinkWrap: true,
                               children: [
                                 if (isNotBlank(metadata?.tagline))
                                   Text(
@@ -98,9 +100,9 @@ class MaterialStyleMediaDetailsTabSummary extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

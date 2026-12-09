@@ -7,6 +7,7 @@ import '../../../../../../core/types/bloc_status.dart';
 import '../../../../../../core/widgets/material/material_style_bottom_sheet_scaffold.dart';
 import '../../../../../../features/users/presentation/bloc/users_bloc.dart';
 import '../../../../../../translations/locale_keys.g.dart';
+import '../dialogs/material_style_users_load_issue_dialog.dart';
 
 class MaterialStyleHistoryActionsBottomSheet extends StatelessWidget {
   final int? userId;
@@ -33,17 +34,18 @@ class MaterialStyleHistoryActionsBottomSheet extends StatelessWidget {
               children: [
                 BlocBuilder<UsersBloc, UsersState>(
                   builder: (context, state) {
-                    final enabled = state.status == BlocStatus.success;
+                    final loaded = state.status == BlocStatus.success;
                     return _ActionTile(
                       icon: FaIcon(
                         state.status == BlocStatus.failure ? FontAwesomeIcons.userSlash : FontAwesomeIcons.solidUser,
                         size: 18,
-                        color: enabled
+                        color: loaded
                             ? Theme.of(context).colorScheme.onSurface
                             : Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                       title: LocaleKeys.select_user_title.tr(),
-                      enabled: enabled,
+                      titleColor: loaded ? null : Theme.of(context).disabledColor,
+                      enabled: loaded || state.status == BlocStatus.failure,
                       trailing: Builder(
                         builder: (context) {
                           if (userId != null && userId != -1) {
@@ -72,7 +74,16 @@ class MaterialStyleHistoryActionsBottomSheet extends StatelessWidget {
                           return const SizedBox.shrink();
                         },
                       ),
-                      onTap: state.status == BlocStatus.success ? () => Navigator.of(context).pop('user') : null,
+                      onTap: () {
+                        if (state.status == BlocStatus.success) {
+                          Navigator.of(context).pop('user');
+                        } else {
+                          showDialog<void>(
+                            context: context,
+                            builder: (_) => const MaterialStyleUsersLoadIssueDialog(),
+                          );
+                        }
+                      },
                     );
                   },
                 ),
@@ -100,7 +111,7 @@ class MaterialStyleHistoryActionsBottomSheet extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             child: _ActionTile(
               icon: FaIcon(
-                FontAwesomeIcons.xmark,
+                FontAwesomeIcons.solidCircleXmark,
                 size: 18,
                 color: Theme.of(context).colorScheme.error,
               ),

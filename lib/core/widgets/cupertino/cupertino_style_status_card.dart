@@ -28,9 +28,8 @@ class CupertinoStyleStatusCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
+              Text.rich(
+                TextSpan(
                   children: [
                     if (isFailure)
                       TextSpan(
@@ -43,6 +42,7 @@ class CupertinoStyleStatusCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                textAlign: TextAlign.center,
               ),
               if (suggestion != null && suggestion != '')
                 Text(

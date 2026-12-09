@@ -57,6 +57,8 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
     return BlocBuilder<UserHistoryBloc, UserHistoryState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.history.isEmpty,
           onRefresh: () {
             final userId = widget.user.userId;
             if (userId == null) return Future.value();
@@ -72,7 +74,6 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, settingsState) {
                 settingsState as SettingsSuccess;

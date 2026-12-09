@@ -57,6 +57,8 @@ class _MaterialStyleLibraryDetailsHistoryTabState extends State<MaterialStyleLib
     return BlocBuilder<LibraryHistoryBloc, LibraryHistoryState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.history.isEmpty,
           onRefresh: () {
             _libraryHistoryBloc.add(
               LibraryHistoryFetched(
@@ -69,7 +71,6 @@ class _MaterialStyleLibraryDetailsHistoryTabState extends State<MaterialStyleLib
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, settingsState) {
                 settingsState as SettingsSuccess;

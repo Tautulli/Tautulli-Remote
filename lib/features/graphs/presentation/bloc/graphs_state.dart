@@ -13,6 +13,8 @@ class GraphsState extends Equatable {
     this.graphs = const {},
   });
 
+  bool get loading => graphs.values.any((graph) => graph.status == BlocStatus.initial);
+
   GraphsState copyWith({
     int? userId,
     PlayMetricType? yAxis,

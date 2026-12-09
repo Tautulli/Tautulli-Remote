@@ -169,8 +169,8 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
           title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
           subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
             builder: (context, state) {
-              return RichText(
-                text: TextSpan(
+              return Text.rich(
+                TextSpan(
                   children: [
                     TextSpan(
                       text: LocaleKeys.streamed_title.tr(),
@@ -197,6 +197,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
                     ),
                   ],
                 ),
+                style: const TextStyle(fontSize: 14),
               );
             },
           ),

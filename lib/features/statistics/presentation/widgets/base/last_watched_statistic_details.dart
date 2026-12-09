@@ -45,8 +45,8 @@ class LastWatchedStatisticDetails extends StatelessWidget {
             ).sensitive();
           },
         ),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.streamed_title.tr(),
@@ -68,6 +68,7 @@ class LastWatchedStatisticDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
       ],
     );

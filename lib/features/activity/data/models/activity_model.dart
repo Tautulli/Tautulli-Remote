@@ -30,6 +30,8 @@ class ActivityModel extends Equatable {
   final StreamDecision? containerDecision;
   @JsonKey(name: 'duration', fromJson: durationFromJson)
   final Duration? duration;
+  @JsonKey(name: 'extra_type', fromJson: Cast.castToString)
+  final String? extraType;
   @JsonKey(name: 'friendly_name', fromJson: Cast.castToString)
   final String? friendlyName;
   final Uri? grandparentImageUri;
@@ -176,6 +178,7 @@ class ActivityModel extends Equatable {
     this.container,
     this.containerDecision,
     this.duration,
+    this.extraType,
     this.friendlyName,
     this.grandparentImageUri,
     this.grandparentRatingKey,
@@ -257,6 +260,7 @@ class ActivityModel extends Equatable {
     final String? container,
     final StreamDecision? containerDecision,
     final Duration? duration,
+    final String? extraType,
     final String? friendlyName,
     final Uri? grandparentImageUri,
     final int? grandparentRatingKey,
@@ -337,6 +341,7 @@ class ActivityModel extends Equatable {
       container: container ?? this.container,
       containerDecision: containerDecision ?? this.containerDecision,
       duration: duration ?? this.duration,
+      extraType: extraType ?? this.extraType,
       friendlyName: friendlyName ?? this.friendlyName,
       grandparentImageUri: grandparentImageUri ?? this.grandparentImageUri,
       grandparentRatingKey: grandparentRatingKey ?? this.grandparentRatingKey,
@@ -437,6 +442,7 @@ class ActivityModel extends Equatable {
         container,
         containerDecision,
         duration,
+        extraType,
         friendlyName,
         grandparentImageUri,
         grandparentRatingKey,

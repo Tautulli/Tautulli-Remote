@@ -10,6 +10,7 @@ import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
 import '../../widgets/cupertino/cupertino_style_media_details_tab.dart';
+import '../../widgets/cupertino/cupertino_style_media_navigate_button.dart';
 import '../../widgets/cupertino/cupertino_style_view_on_plex_button.dart';
 import 'cupertino_style_tabbed_poster_details_page.dart';
 
@@ -17,6 +18,7 @@ class CupertinoStylePhotoMediaPage extends StatelessWidget {
   final ServerModel server;
   final MediaModel media;
   final bool disableAppBarActions;
+  final bool disableAncestryNavigation;
   final String? previousPageTitle;
 
   const CupertinoStylePhotoMediaPage({
@@ -24,6 +26,7 @@ class CupertinoStylePhotoMediaPage extends StatelessWidget {
     required this.server,
     required this.media,
     this.disableAppBarActions = false,
+    this.disableAncestryNavigation = false,
     required this.previousPageTitle,
   });
 
@@ -33,6 +36,7 @@ class CupertinoStylePhotoMediaPage extends StatelessWidget {
       server: server,
       media: media,
       disableAppBarActions: disableAppBarActions,
+      disableAncestryNavigation: disableAncestryNavigation,
       previousPageTitle: previousPageTitle,
     );
   }
@@ -43,6 +47,7 @@ class CupertinoStylePhotoMediaView extends StatelessWidget {
   final MediaModel media;
   final String? previousPageTitle;
   final bool disableAppBarActions;
+  final bool disableAncestryNavigation;
 
   const CupertinoStylePhotoMediaView({
     super.key,
@@ -50,6 +55,7 @@ class CupertinoStylePhotoMediaView extends StatelessWidget {
     required this.media,
     required this.previousPageTitle,
     this.disableAppBarActions = false,
+    this.disableAncestryNavigation = false,
   });
 
   @override
@@ -70,10 +76,20 @@ class CupertinoStylePhotoMediaView extends StatelessWidget {
           ),
           navBarActions: disableAppBarActions
               ? null
-              : CupertinoStyleViewOnPlexButton(
-                  plexIdentifier: server.plexIdentifier,
-                  ratingKey: media.parentRatingKey,
-                  useLegacy: true,
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CupertinoStyleViewOnPlexButton(
+                      plexIdentifier: server.plexIdentifier,
+                      ratingKey: media.parentRatingKey,
+                      useLegacy: true,
+                    ),
+                    if (!disableAncestryNavigation && media.parentRatingKey != null)
+                      CupertinoStyleMediaNavigateButton(
+                        server: server,
+                        media: media,
+                      ),
+                  ],
                 ),
           poster: CupertinoStylePoster(
             mediaType: media.mediaType,

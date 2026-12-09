@@ -173,8 +173,8 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
             title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
             subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
               builder: (context, state) {
-                return RichText(
-                  text: TextSpan(
+                return Text.rich(
+                  TextSpan(
                     children: [
                       TextSpan(
                         text: LocaleKeys.streamed_title.tr(),

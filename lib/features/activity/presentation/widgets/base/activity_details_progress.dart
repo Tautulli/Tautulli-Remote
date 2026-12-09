@@ -34,7 +34,7 @@ class ActivityDetailsProgress extends StatelessWidget {
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
-                children: [Text('${activity.channelCallSign}')],
+                children: [Text(activity.channelCallSign ?? '')],
               ),
             ),
         ],

@@ -183,7 +183,29 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         title: const Text(LocaleKeys.activity_title).tr(),
         body: BlocBuilder<ActivityBloc, ActivityState>(
           builder: (context, state) {
+            final content = LayoutBuilder(
+              builder: (context, constraints) {
+                if (_multiserver && _serverList.length > 1) {
+                  return _buildMultiserverActivity(
+                    serverActivityModelList: state.serverActivityList,
+                    screenWidth: constraints.maxWidth,
+                  );
+                } else {
+                  return _buildSingleServerActivity(
+                    serverActivityModelList: state.serverActivityList,
+                    freshFetch: state.freshFetch,
+                    screenWidth: constraints.maxWidth,
+                  );
+                }
+              },
+            );
+
             return MaterialStyleRefreshIndicator(
+              loading: _isLoading(state),
+              loadingChild: MaterialStylePageBody(
+                loading: !_multiserver && !state.freshFetch,
+                child: content,
+              ),
               onRefresh: () {
                 _activityBloc.add(
                   ActivityFetched(
@@ -195,38 +217,17 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
 
                 return Future.value();
               },
-              child: MaterialStylePageBody(
-                // any() guard prevents firstWhere from throwing if _activeServerId is cleared
-                // before ActivityBloc processes the deletion (SettingsBloc fires first).
-                loading:
-                    !_multiserver &&
-                        state.serverActivityList.isNotEmpty &&
-                        state.serverActivityList.any((s) => s.tautulliId == _activeServerId) &&
-                        state.serverActivityList.firstWhere((s) => s.tautulliId == _activeServerId).status ==
-                            BlocStatus.inProgress
-                    ? true
-                    : false,
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    if (_multiserver && _serverList.length > 1) {
-                      return _buildMultiserverActivity(
-                        serverActivityModelList: state.serverActivityList,
-                        screenWidth: constraints.maxWidth,
-                      );
-                    } else {
-                      return _buildSingleServerActivity(
-                        serverActivityModelList: state.serverActivityList,
-                        freshFetch: state.freshFetch,
-                        screenWidth: constraints.maxWidth,
-                      );
-                    }
-                  },
-                ),
-              ),
+              child: MaterialStylePageBody(child: content),
             );
           },
         ),
       ),
+    );
+  }
+
+  bool _isLoading(ActivityState state) {
+    return state.serverActivityList.any(
+      (server) => (_multiserver || server.tautulliId == _activeServerId) && server.status == BlocStatus.inProgress,
     );
   }
 
@@ -255,7 +256,11 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         suggestion: firstServer.failureSuggestion ?? '',
       );
     } else if (freshFetch) {
-      return const SizedBox();
+      return Center(
+        child: CircularProgressIndicator(
+          color: Theme.of(context).colorScheme.onSurface,
+        ),
+      );
     } else if (firstServer.activityList.isEmpty) {
       return MaterialStyleStatusPage(
         scrollable: true,

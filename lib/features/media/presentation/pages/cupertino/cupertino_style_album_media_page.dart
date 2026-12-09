@@ -3,18 +3,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
-import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_poster.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
-import '../../bloc/metadata_bloc.dart';
-import '../../widgets/cupertino/bottom_sheets/cupertino_style_media_navigate_bottom_sheet.dart';
 import '../../widgets/cupertino/cupertino_style_media_children_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_details_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_history_tab.dart';
+import '../../widgets/cupertino/cupertino_style_media_navigate_button.dart';
 import '../../widgets/cupertino/cupertino_style_view_on_plex_button.dart';
 import 'cupertino_style_tabbed_poster_details_page.dart';
 
@@ -80,7 +78,7 @@ class CupertinoStyleAlbumMediaView extends StatelessWidget {
           ),
           itemTitle: media.title,
           itemSubtitle: media.parentTitle ?? '',
-          itemDetail: media.year.toString(),
+          itemDetail: media.year?.toString(),
           segments: {
             0: const Text(LocaleKeys.details_title).tr(),
             1: const Text(LocaleKeys.tracks_title).tr(),
@@ -118,23 +116,9 @@ class CupertinoStyleAlbumMediaView extends StatelessWidget {
           ratingKey: media.ratingKey,
         ),
         if (!disableAncestryNavigation)
-          CupertinoButton(
-            padding: const EdgeInsets.all(8),
-            child: const Icon(
-              CupertinoIcons.arrow_turn_left_up,
-              color: ThemeHelper.cupertinoNavigationBarItemColor,
-            ),
-            onPressed: () => showCupertinoModalPopup(
-              context: context,
-              builder: (_) => BlocProvider.value(
-                value: context.read<MetadataBloc>(),
-                child: CupertinoStyleMediaNavigateBottomSheet(
-                  mediaType: media.mediaType,
-                  server: server,
-                  media: media,
-                ),
-              ),
-            ),
+          CupertinoStyleMediaNavigateButton(
+            server: server,
+            media: media,
           ),
       ],
     );

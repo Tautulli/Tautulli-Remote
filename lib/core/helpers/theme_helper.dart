@@ -44,6 +44,7 @@ class ThemeHelper {
     final surfaceColor = enhancement == ThemeEnhancementType.ultraContrastDark
         ? PlexColorPalette.black
         : TautulliColorPalette.midnight;
+    final buttonTextStyle = GoogleFonts.getFont(fontName ?? 'Open Sans', fontWeight: FontWeight.bold);
 
     return ThemeData(
       useMaterial3: true,
@@ -109,15 +110,11 @@ class ThemeHelper {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: TautulliColorPalette.gunmetal,
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: buttonTextStyle,
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        extendedTextStyle: GoogleFonts.openSans(
-          fontWeight: FontWeight.bold,
-        ),
+        extendedTextStyle: buttonTextStyle,
       ),
       navigationDrawerTheme: const NavigationDrawerThemeData(
         backgroundColor: TautulliColorPalette.midnight,
@@ -149,9 +146,7 @@ class ThemeHelper {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: buttonTextStyle,
         ),
       ),
       textTheme: GoogleFonts.getTextTheme(
@@ -175,6 +170,7 @@ class ThemeHelper {
       tones: flexTones,
       primaryKey: color,
     );
+    final buttonTextStyle = GoogleFonts.getFont(fontName ?? 'Open Sans', fontWeight: FontWeight.bold);
 
     return ThemeData(
       useMaterial3: true,
@@ -199,15 +195,11 @@ class ThemeHelper {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: buttonTextStyle,
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        extendedTextStyle: GoogleFonts.openSans(
-          fontWeight: FontWeight.bold,
-        ),
+        extendedTextStyle: buttonTextStyle,
       ),
       navigationDrawerTheme: const NavigationDrawerThemeData(
         elevation: 0,
@@ -220,9 +212,7 @@ class ThemeHelper {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          textStyle: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: buttonTextStyle,
         ),
       ),
       textTheme: GoogleFonts.getTextTheme(

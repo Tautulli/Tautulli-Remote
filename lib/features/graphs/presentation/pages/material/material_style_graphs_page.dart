@@ -145,88 +145,32 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
                 length: 3,
                 child: Column(
                   children: [
+                    TabBar(
+                      labelPadding: const EdgeInsets.symmetric(horizontal: 8),
+                      tabs: [
+                        Tab(text: LocaleKeys.media_type_title.tr()),
+                        Tab(text: LocaleKeys.stream_type_title.tr()),
+                        Tab(text: LocaleKeys.play_totals_title.tr()),
+                      ],
+                    ),
                     Expanded(
                       child: TabBarView(
                         physics: const NeverScrollableScrollPhysics(),
                         children: [
                           MaterialStyleRefreshIndicator(
-                            onRefresh: () {
-                              _graphsBloc.add(
-                                GraphsFetched(
-                                  server: _server,
-                                  userId: _userId,
-                                  yAxis: _yAxis,
-                                  timeRange: _timeRange,
-                                  freshFetch: true,
-                                ),
-                              );
-
-                              return Future.value();
-                            },
+                            onRefresh: _refreshGraphs,
                             child: const MaterialStyleMediaTypeGraphsTab(),
                           ),
                           MaterialStyleRefreshIndicator(
-                            onRefresh: () {
-                              _graphsBloc.add(
-                                GraphsFetched(
-                                  server: _server,
-                                  userId: _userId,
-                                  yAxis: _yAxis,
-                                  timeRange: _timeRange,
-                                  freshFetch: true,
-                                ),
-                              );
-
-                              return Future.value();
-                            },
+                            onRefresh: _refreshGraphs,
                             child: const MaterialStyleStreamTypeGraphsTab(),
                           ),
                           MaterialStyleRefreshIndicator(
-                            onRefresh: () {
-                              _graphsBloc.add(
-                                GraphsFetched(
-                                  server: _server,
-                                  userId: _userId,
-                                  yAxis: _yAxis,
-                                  timeRange: _timeRange,
-                                  freshFetch: true,
-                                ),
-                              );
-
-                              return Future.value();
-                            },
+                            onRefresh: _refreshGraphs,
                             child: const MaterialStylePlayTotalsGraphsTab(),
                           ),
                         ],
                       ),
-                    ),
-                    TabBar(
-                      tabs: [
-                        Tab(
-                          child: const Text(
-                            LocaleKeys.media_type_title,
-                            style: TextStyle(
-                              fontSize: 14,
-                            ),
-                          ).tr(),
-                        ),
-                        Tab(
-                          child: const Text(
-                            LocaleKeys.stream_type_title,
-                            style: TextStyle(
-                              fontSize: 14,
-                            ),
-                          ).tr(),
-                        ),
-                        Tab(
-                          child: const Text(
-                            LocaleKeys.play_totals_title,
-                            style: TextStyle(
-                              fontSize: 14,
-                            ),
-                          ).tr(),
-                        ),
-                      ],
                     ),
                   ],
                 ),
@@ -236,6 +180,20 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
         ),
       ),
     );
+  }
+
+  Future<void> _refreshGraphs() async {
+    _graphsBloc.add(
+      GraphsFetched(
+        server: _server,
+        userId: _userId,
+        yAxis: _yAxis,
+        timeRange: _timeRange,
+        freshFetch: true,
+      ),
+    );
+
+    await _graphsBloc.stream.firstWhere((state) => !state.loading, orElse: () => _graphsBloc.state);
   }
 
   List<Widget> _appBarActions() {

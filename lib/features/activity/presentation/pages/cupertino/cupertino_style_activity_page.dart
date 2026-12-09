@@ -229,7 +229,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
             middle: const Text(LocaleKeys.activity_title).tr(),
             child: BlocConsumer<ActivityBloc, ActivityState>(
               listener: (context, state) {
-                if (state.serverActivityList[0].status != BlocStatus.inProgress) {
+                if (!_isLoading(state)) {
                   _refreshCompleter.complete();
                   _refreshCompleter = Completer();
                 }
@@ -265,6 +265,12 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
           );
         },
       ),
+    );
+  }
+
+  bool _isLoading(ActivityState state) {
+    return state.serverActivityList.any(
+      (server) => (_multiserver || server.tautulliId == _activeServerId) && server.status == BlocStatus.inProgress,
     );
   }
 
@@ -322,16 +328,8 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
         ),
       );
     } else if (freshFetch) {
-      return BlocBuilder<ActivityBloc, ActivityState>(
-        builder: (context, state) {
-          if (state.serverActivityList[0].status == BlocStatus.inProgress) {
-            return const Center(
-              child: CupertinoActivityIndicator(),
-            );
-          }
-
-          return const SizedBox();
-        },
+      return const Center(
+        child: CupertinoActivityIndicator(),
       );
     } else if (firstServer.activityList.isEmpty) {
       return _statusWidget(

@@ -84,12 +84,17 @@ class _TerminateStreamMediaInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dateFormat = context.select(
+      (SettingsBloc bloc) => (bloc.state as SettingsSuccess).appSettings.activeServer.dateFormat,
+    );
     List<Widget> rows = [];
 
     switch (activity.mediaType) {
       case MediaType.clip:
         rows.add(Text(activity.title ?? ''));
-        rows.add(Text('(${StringHelper.capitalize(activity.subType ?? '')})'));
+        if (activity.subType?.isNotEmpty == true) {
+          rows.add(Text('(${StringHelper.capitalize(activity.subType!)})'));
+        }
         break;
       case MediaType.episode:
         rows.add(Text(activity.grandparentTitle ?? ''));
@@ -97,18 +102,22 @@ class _TerminateStreamMediaInfo extends StatelessWidget {
         if (activity.parentMediaIndex != null && activity.mediaIndex != null) {
           rows.add(Text('S${activity.parentMediaIndex} • E${activity.mediaIndex}'));
         } else if (activity.originallyAvailableAt != null && activity.live == true) {
-          rows.add(Text(TimeHelper.cleanDateTime(activity.originallyAvailableAt!)));
+          rows.add(
+            Text(
+              TimeHelper.cleanDateTime(activity.originallyAvailableAt!, dateOnly: true, dateFormat: dateFormat),
+            ),
+          );
         }
         break;
       case MediaType.movie:
         rows.add(Text(activity.title ?? ''));
-        rows.add(Text(activity.year.toString()));
+        if (activity.year != null) rows.add(Text(activity.year.toString()));
         break;
       case MediaType.track:
         rows.add(Text(activity.title ?? ''));
         rows.add(Text(activity.grandparentTitle ?? ''));
         rows.add(Text(activity.parentTitle ?? ''));
-        rows.add(Text(activity.year.toString()));
+        if (activity.year != null) rows.add(Text(activity.year.toString()));
         break;
       default:
     }

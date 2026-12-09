@@ -67,6 +67,8 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
     return BlocBuilder<IndividualHistoryBloc, IndividualHistoryState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.history.isEmpty,
           onRefresh: () {
             _individualHistoryBloc.add(
               IndividualHistoryFetched(
@@ -80,7 +82,6 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {

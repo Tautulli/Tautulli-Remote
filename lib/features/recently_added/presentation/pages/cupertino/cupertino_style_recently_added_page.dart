@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:badges/badges.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -296,11 +297,21 @@ class _CupertinoStyleRecentlyAddedViewState extends State<CupertinoStyleRecently
       children: [
         CupertinoButton(
           padding: const EdgeInsets.all(8),
-          child: Icon(
-            CupertinoIcons.line_horizontal_3_decrease,
-            color: _mediaTypes.isNotEmpty
-                ? CupertinoTheme.of(context).primaryColor
-                : ThemeHelper.cupertinoNavigationBarItemColor,
+          child: Badge(
+            showBadge: _mediaTypes.isNotEmpty,
+            badgeAnimation: const BadgeAnimation.fade(toAnimate: false),
+            position: BadgePosition.bottomEnd(bottom: -3, end: -3),
+            badgeStyle: BadgeStyle(
+              badgeColor: CupertinoTheme.of(context).primaryColor,
+              borderSide: BorderSide(
+                width: 2,
+                color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+              ),
+            ),
+            child: const Icon(
+              CupertinoIcons.line_horizontal_3_decrease,
+              color: ThemeHelper.cupertinoNavigationBarItemColor,
+            ),
           ),
           onPressed: () async {
             final result = await showCupertinoModalPopup<Set<MediaType>>(

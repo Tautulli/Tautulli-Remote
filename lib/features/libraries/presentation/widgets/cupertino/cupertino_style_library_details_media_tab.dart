@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -75,7 +76,12 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
             ),
           );
 
-          //TODO: Add message about full library refresh
+          if (_libraryMediaFullRefresh) {
+            Fluttertoast.showToast(
+              toastLength: Toast.LENGTH_LONG,
+              msg: LocaleKeys.library_media_full_refresh_snackbar_message.tr(),
+            );
+          }
 
           return _refreshCompleter.future;
         },
@@ -135,7 +141,6 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
                               child: CupertinoStyleMediaListPoster(
                                 mediaType: item.mediaType,
                                 title: item.title,
-                                ratingKey: item.ratingKey,
                                 posterUri: item.posterUri,
                                 onTap: () async {
                                   final media = MediaModel(
@@ -159,6 +164,7 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
                                         server: widget.server,
                                         media: media,
                                         disableAppBarActions: item.mediaType == MediaType.photo,
+                                        disableAncestryNavigation: true,
                                         previousPageTitle: widget.currentPageTitle,
                                       ),
                                     ),

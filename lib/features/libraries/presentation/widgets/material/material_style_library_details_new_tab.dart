@@ -40,6 +40,8 @@ class _MaterialStyleLibraryDetailsNewTabState extends State<MaterialStyleLibrary
     return BlocBuilder<LibraryRecentlyAddedBloc, LibraryRecentlyAddedState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.recentlyAdded.isEmpty,
           onRefresh: () {
             context.read<LibraryRecentlyAddedBloc>().add(
               LibraryRecentlyAddedFetched(
@@ -52,7 +54,6 @@ class _MaterialStyleLibraryDetailsNewTabState extends State<MaterialStyleLibrary
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, settingsState) {
                 if (state.recentlyAdded.isEmpty) {

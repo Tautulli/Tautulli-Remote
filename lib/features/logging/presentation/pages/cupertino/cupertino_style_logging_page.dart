@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:badges/badges.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:f_logs/model/flog/log.dart';
+import 'package:f_logs/model/flog/log_level.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -184,9 +186,21 @@ class _CupertinoStyleLoggingViewState extends State<CupertinoStyleLoggingView> {
                     ),
                   ),
                 ),
-                child: const Icon(
-                  CupertinoIcons.line_horizontal_3_decrease,
-                  color: ThemeHelper.cupertinoNavigationBarItemColor,
+                child: Badge(
+                  showBadge: state.level != LogLevel.ALL,
+                  badgeAnimation: const BadgeAnimation.fade(toAnimate: false),
+                  position: BadgePosition.bottomEnd(bottom: -3, end: -3),
+                  badgeStyle: BadgeStyle(
+                    badgeColor: CupertinoTheme.of(context).primaryColor,
+                    borderSide: BorderSide(
+                      width: 2,
+                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                    ),
+                  ),
+                  child: const Icon(
+                    CupertinoIcons.line_horizontal_3_decrease,
+                    color: ThemeHelper.cupertinoNavigationBarItemColor,
+                  ),
                 ),
               );
             }

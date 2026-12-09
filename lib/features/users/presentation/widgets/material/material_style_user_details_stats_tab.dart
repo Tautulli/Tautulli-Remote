@@ -51,6 +51,8 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
     return BlocBuilder<UserStatisticsBloc, UserStatisticsState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.playerStatsStatus == BlocStatus.initial || state.watchTimeStatsStatus == BlocStatus.initial,
+          empty: state.watchTimeStatsList.isEmpty || state.playerStatsList.isEmpty,
           onRefresh: () {
             final userId = widget.user.userId;
             if (userId == null) return Future.value();
@@ -66,7 +68,6 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.playerStatsStatus == BlocStatus.initial || state.watchTimeStatsStatus == BlocStatus.initial,
             child: BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, settingsState) {
                 settingsState as SettingsSuccess;

@@ -121,7 +121,7 @@ class _SubtitleRow extends StatelessWidget {
 
     switch (recentlyAdded.mediaType) {
       case (MediaType.movie):
-        text = recentlyAdded.year.toString();
+        text = recentlyAdded.year?.toString() ?? '';
         break;
       case (MediaType.episode):
       case (MediaType.season):
@@ -132,7 +132,7 @@ class _SubtitleRow extends StatelessWidget {
         text = recentlyAdded.parentTitle;
         break;
       case (MediaType.show):
-        text = '${recentlyAdded.childCount} ${LocaleKeys.seasons.tr()}';
+        text = recentlyAdded.childCount != null ? '${recentlyAdded.childCount} ${LocaleKeys.seasons.tr()}' : '';
         break;
       default:
         text = null;
@@ -164,13 +164,16 @@ class _ItemDetailsRow extends StatelessWidget {
       //   text = '';
       //   break;
       case (MediaType.episode):
-        text = 'S${recentlyAdded.parentMediaIndex} • E${recentlyAdded.mediaIndex}';
+        text = [
+          if (recentlyAdded.parentMediaIndex != null) 'S${recentlyAdded.parentMediaIndex}',
+          if (recentlyAdded.mediaIndex != null) 'E${recentlyAdded.mediaIndex}',
+        ].join(' • ');
         break;
       case (MediaType.track):
         text = recentlyAdded.parentTitle;
         break;
       case (MediaType.album):
-        text = recentlyAdded.year.toString();
+        text = recentlyAdded.year?.toString() ?? '';
         break;
       default:
         text = null;

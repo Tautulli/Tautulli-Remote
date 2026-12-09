@@ -105,8 +105,9 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
         body: BlocBuilder<UsersTableBloc, UsersTableState>(
           builder: (context, state) {
             return MaterialStylePageBody(
-              loading: state.status == BlocStatus.initial && !state.hasReachedMax,
               child: MaterialStyleRefreshIndicator(
+                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                empty: state.users.isEmpty,
                 onRefresh: () {
                   context.read<UsersTableBloc>().add(
                     UsersTableFetched(

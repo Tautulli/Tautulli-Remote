@@ -61,6 +61,8 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
     return BlocBuilder<LibraryMediaBloc, LibraryMediaState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.libraryItems.isEmpty,
           onRefresh: () {
             context.read<LibraryMediaBloc>().add(
               LibraryMediaFetched(
@@ -94,7 +96,6 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {
@@ -140,7 +141,6 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                               child: MaterialStyleMediaListPoster(
                                 mediaType: item.mediaType,
                                 title: item.title,
-                                ratingKey: item.ratingKey,
                                 posterUri: item.posterUri,
                                 onTap: () async {
                                   final media = MediaModel(
@@ -164,6 +164,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                                         builder: (context) => MaterialStyleMediaPage(
                                           server: widget.server,
                                           media: media,
+                                          disableAncestryNavigation: true,
                                         ),
                                       ),
                                     );
@@ -173,6 +174,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                                         builder: (context) => MaterialStyleMediaPage(
                                           server: widget.server,
                                           media: media,
+                                          disableAncestryNavigation: true,
                                           disableAppBarActions: item.mediaType == MediaType.photo,
                                         ),
                                       ),

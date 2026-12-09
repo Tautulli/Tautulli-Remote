@@ -47,6 +47,8 @@ class _MaterialStyleLibraryDetailsStatsTabState extends State<MaterialStyleLibra
     return BlocBuilder<LibraryStatisticsBloc, LibraryStatisticsState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.userStatsStatus == BlocStatus.initial || state.watchTimeStatsStatus == BlocStatus.initial,
+          empty: state.watchTimeStatsList.isEmpty || state.userStatsList.isEmpty,
           onRefresh: () {
             context.read<LibraryStatisticsBloc>().add(
               LibraryStatisticsFetched(
@@ -59,7 +61,6 @@ class _MaterialStyleLibraryDetailsStatsTabState extends State<MaterialStyleLibra
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.userStatsStatus == BlocStatus.initial || state.watchTimeStatsStatus == BlocStatus.initial,
             child: BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, settingsState) {
                 settingsState as SettingsSuccess;
@@ -259,12 +260,12 @@ String _determineWatchTimeStatTitle(LibraryWatchTimeStatModel watchTimeStat) {
   }
 }
 
-RichText _playsRichText({
+Widget _playsRichText({
   required BuildContext context,
   required int totalPlays,
 }) {
-  return RichText(
-    text: TextSpan(
+  return Text.rich(
+    TextSpan(
       children: [
         TextSpan(
           text: LocaleKeys.plays_title.tr(),
@@ -287,7 +288,7 @@ RichText _playsRichText({
   );
 }
 
-RichText _timeRichText({
+Widget _timeRichText({
   required BuildContext context,
   required int totalTime,
 }) {
@@ -295,8 +296,8 @@ RichText _timeRichText({
     Duration(seconds: totalTime),
   );
 
-  return RichText(
-    text: TextSpan(
+  return Text.rich(
+    TextSpan(
       children: [
         TextSpan(
           text: LocaleKeys.time_title.tr(),

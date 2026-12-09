@@ -3,25 +3,27 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
-import '../../../../../core/open_in_plex/open_in_plex.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
-import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
 import '../../widgets/material/material_style_media_children_tab.dart';
+import '../../widgets/material/material_style_media_navigate_button.dart';
+import '../../widgets/material/material_style_view_on_plex_button.dart';
 import 'material_style_tabbed_poster_details_page.dart';
 
 class MaterialStylePhotoAlbumMediaPage extends StatelessWidget {
   final ServerModel server;
   final MediaModel media;
+  final bool disableAncestryNavigation;
 
   const MaterialStylePhotoAlbumMediaPage({
     super.key,
     required this.server,
     required this.media,
+    this.disableAncestryNavigation = false,
   });
 
   @override
@@ -29,6 +31,7 @@ class MaterialStylePhotoAlbumMediaPage extends StatelessWidget {
     return MaterialStylePhotoAlbumMediaView(
       server: server,
       media: media,
+      disableAncestryNavigation: disableAncestryNavigation,
     );
   }
 }
@@ -36,11 +39,13 @@ class MaterialStylePhotoAlbumMediaPage extends StatelessWidget {
 class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
   final ServerModel server;
   final MediaModel media;
+  final bool disableAncestryNavigation;
 
   const MaterialStylePhotoAlbumMediaView({
     super.key,
     required this.server,
     required this.media,
+    this.disableAncestryNavigation = false,
   });
 
   @override
@@ -61,9 +66,19 @@ class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
             );
           },
         ),
-        appBarActions: _appBarActions(context),
+        appBarActions: [
+          MaterialStyleViewOnPlexButton(
+            plexIdentifier: server.plexIdentifier,
+            ratingKey: media.ratingKey,
+            useLegacy: true,
+          ),
+          if (!disableAncestryNavigation && media.parentRatingKey != null)
+            MaterialStyleMediaNavigateButton(
+              server: server,
+              media: media,
+            ),
+        ],
         poster: MaterialStylePoster(
-          heroTag: media.ratingKey,
           mediaType: media.mediaType,
           uri: media.imageUri,
         ),
@@ -84,35 +99,5 @@ class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  List<Widget> _appBarActions(BuildContext context) {
-    return [
-      PopupMenuButton(
-        icon: Icon(
-          Icons.more_vert,
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(12),
-          ),
-        ),
-        itemBuilder: (context) {
-          return [
-            PopupMenuItem(
-              child: const Text(LocaleKeys.view_on_plex_title).tr(),
-              onTap: () async {
-                await di.sl<OpenInPlex>().open(
-                  plexIdentifier: server.plexIdentifier,
-                  ratingKey: media.ratingKey!,
-                  useLegacy: true,
-                );
-              },
-            ),
-          ];
-        },
-      ),
-    ];
   }
 }

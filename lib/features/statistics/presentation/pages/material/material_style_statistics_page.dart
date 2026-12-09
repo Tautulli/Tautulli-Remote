@@ -126,8 +126,9 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
             List<Widget> statsListWidgets = _buildStatListWidgets(state.statList);
 
             return MaterialStylePageBody(
-              loading: state.status == BlocStatus.initial,
               child: MaterialStyleRefreshIndicator(
+                loading: state.status == BlocStatus.initial,
+                empty: statsListWidgets.isEmpty,
                 onRefresh: () {
                   _statisticsBloc.add(
                     StatisticsFetched(

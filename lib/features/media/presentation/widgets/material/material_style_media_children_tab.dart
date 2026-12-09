@@ -52,6 +52,8 @@ class _MaterialStyleMediaChildrenTabState extends State<MaterialStyleMediaChildr
     return BlocBuilder<ChildrenMetadataBloc, ChildrenMetadataState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.children == null,
           onRefresh: () {
             _childrenMetadataBloc.add(
               ChildrenMetadataFetched(
@@ -64,7 +66,6 @@ class _MaterialStyleMediaChildrenTabState extends State<MaterialStyleMediaChildr
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {
@@ -172,7 +173,6 @@ class _MaterialStyleMediaChildrenTabState extends State<MaterialStyleMediaChildr
                                       mediaType: item.mediaType,
                                       title: item.title,
                                       year: item.year,
-                                      ratingKey: item.ratingKey,
                                       posterUri: item.imageUri,
                                       onTap: () async {
                                         if (item.mediaType == MediaType.photoAlbum) {

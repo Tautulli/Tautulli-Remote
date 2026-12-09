@@ -19,8 +19,8 @@ class StatTimeRichText extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     final durationMap = TimeHelper.durationMap(Duration(seconds: totalTime));
 
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(
             text: LocaleKeys.time_title.tr(),
@@ -36,6 +36,7 @@ class StatTimeRichText extends StatelessWidget {
             _timeTextSpan('0 ${LocaleKeys.min.tr()}'),
         ],
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 

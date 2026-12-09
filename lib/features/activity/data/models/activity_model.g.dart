@@ -21,6 +21,7 @@ ActivityModel _$ActivityModelFromJson(Map<String, dynamic> json) =>
         json['container_decision'] as String?,
       ),
       duration: ActivityModel.durationFromJson(json['duration'] as String?),
+      extraType: Cast.castToString(json['extra_type']),
       friendlyName: Cast.castToString(json['friendly_name']),
       grandparentImageUri: json['grandparentImageUri'] == null
           ? null
@@ -134,6 +135,7 @@ Map<String, dynamic> _$ActivityModelToJson(
   'container': instance.container,
   'container_decision': _$StreamDecisionEnumMap[instance.containerDecision],
   'duration': instance.duration?.inMicroseconds,
+  'extra_type': instance.extraType,
   'friendly_name': instance.friendlyName,
   'grandparentImageUri': instance.grandparentImageUri?.toString(),
   'grandparent_rating_key': instance.grandparentRatingKey,

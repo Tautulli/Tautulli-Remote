@@ -29,8 +29,8 @@ class MaterialStyleNotificationsPrivacyListTile extends StatelessWidget {
             title: const Text(LocaleKeys.notifications_consent_switch_title).tr(),
             subtitle: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: RichText(
-                text: TextSpan(
+              child: Text.rich(
+                TextSpan(
                   children: [
                     TextSpan(
                       text: '${LocaleKeys.status_title.tr()}: ',

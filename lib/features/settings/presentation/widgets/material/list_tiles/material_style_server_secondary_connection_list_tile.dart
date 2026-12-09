@@ -23,11 +23,10 @@ class MaterialStyleServerSecondaryConnectionListTile extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     final bool inactive = isBlank(server.secondaryConnectionAddress);
     return MaterialStyleListTile(
-      inactive: inactive,
       sensitive: true,
       leading: FaIcon(
         FontAwesomeIcons.networkWired,
-        color: inactive ? Theme.of(context).colorScheme.onSurfaceVariant : Theme.of(context).colorScheme.onSurface,
+        color: Theme.of(context).colorScheme.onSurface,
       ),
       title: LocaleKeys.secondary_connection_title.tr(),
       subtitle: inactive ? LocaleKeys.not_configured_message.tr() : server.secondaryConnectionAddress,

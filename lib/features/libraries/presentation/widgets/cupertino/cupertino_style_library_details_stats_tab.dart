@@ -289,12 +289,12 @@ String _determineWatchTimeStatTitle(LibraryWatchTimeStatModel watchTimeStat) {
   }
 }
 
-RichText _playsRichText({
+Widget _playsRichText({
   required BuildContext context,
   required int totalPlays,
 }) {
-  return RichText(
-    text: TextSpan(
+  return Text.rich(
+    TextSpan(
       children: [
         TextSpan(
           text: LocaleKeys.plays_title.tr(),
@@ -311,10 +311,11 @@ RichText _playsRichText({
         ),
       ],
     ),
+    style: const TextStyle(fontSize: 14),
   );
 }
 
-RichText _timeRichText({
+Widget _timeRichText({
   required BuildContext context,
   required int totalTime,
 }) {
@@ -322,8 +323,8 @@ RichText _timeRichText({
     Duration(seconds: totalTime),
   );
 
-  return RichText(
-    text: TextSpan(
+  return Text.rich(
+    TextSpan(
       children: [
         TextSpan(
           text: LocaleKeys.time_title.tr(),
@@ -341,6 +342,7 @@ RichText _timeRichText({
           _timeTextSpan(text: '0 ${LocaleKeys.min.tr()}'),
       ],
     ),
+    style: const TextStyle(fontSize: 14),
   );
 }
 

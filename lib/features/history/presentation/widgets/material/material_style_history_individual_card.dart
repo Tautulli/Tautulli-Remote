@@ -42,7 +42,6 @@ class MaterialStyleHistoryIndividualCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     MaterialStyleUserIcon(
-                      disableHero: true,
                       user: UserModel(
                         userId: history.userId,
                         userThumb: history.userThumb,

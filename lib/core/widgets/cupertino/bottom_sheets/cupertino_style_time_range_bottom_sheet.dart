@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../translations/locale_keys.g.dart';
+import '../../../helpers/theme_helper.dart';
 import '../cupertino_style_modal_popup_scaffold.dart';
 import '../cupertino_style_list_section.dart';
 import '../cupertino_style_notched_cupertino_list_tile.dart';
@@ -12,10 +13,12 @@ import '../buttons/cupertino_style_bottom_sheet_save_button.dart';
 
 class CupertinoStyleTimeRangeBottomSheet extends StatefulWidget {
   final int initialValue;
+  final String? hint;
 
   const CupertinoStyleTimeRangeBottomSheet({
     super.key,
     required this.initialValue,
+    this.hint,
   });
 
   @override
@@ -23,7 +26,8 @@ class CupertinoStyleTimeRangeBottomSheet extends StatefulWidget {
 }
 
 class _CupertinoStyleTimeRangeBottomSheetState extends State<CupertinoStyleTimeRangeBottomSheet> {
-  late int _value;
+  // Null while the custom value is blank or below 2.
+  int? _value;
   final _focusNode = FocusNode();
   final _textController = TextEditingController();
 
@@ -47,11 +51,10 @@ class _CupertinoStyleTimeRangeBottomSheetState extends State<CupertinoStyleTimeR
       middleText: LocaleKeys.time_range_title.tr(),
       leading: const CupertinoStyleBottomSheetCancelButton(),
       trailing: CupertinoStyleBottomSheetSaveButton(
-        onPressed: () {
-          Navigator.of(context).pop(_value);
-        },
+        onPressed: _value == null ? null : () => Navigator.of(context).pop(_value),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CupertinoStyleListSection(
             hasLeading: false,
@@ -129,6 +132,17 @@ class _CupertinoStyleTimeRangeBottomSheetState extends State<CupertinoStyleTimeR
               ),
             ],
           ),
+          if (widget.hint != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: Text(
+                widget.hint!,
+                style: const TextStyle(
+                  color: ThemeHelper.cupertinoBottomSheetHeadingColor,
+                  fontSize: 13,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -136,11 +150,9 @@ class _CupertinoStyleTimeRangeBottomSheetState extends State<CupertinoStyleTimeR
 
   void _selectCustom() {
     final int? parsed = int.tryParse(_textController.text);
-    if (parsed != null) {
-      setState(() {
-        _value = parsed;
-      });
-    }
+    setState(() {
+      _value = parsed != null && parsed > 1 ? parsed : null;
+    });
   }
 
   @override

@@ -164,8 +164,9 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
         body: BlocBuilder<HistoryBloc, HistoryState>(
           builder: (context, state) {
             return MaterialStylePageBody(
-              loading: state.status == BlocStatus.initial && !state.hasReachedMax,
               child: MaterialStyleRefreshIndicator(
+                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                empty: state.history.isEmpty,
                 onRefresh: () {
                   _historyBloc.add(
                     HistoryFetched(

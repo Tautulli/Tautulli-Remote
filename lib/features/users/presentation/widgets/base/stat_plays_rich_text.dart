@@ -16,8 +16,8 @@ class StatPlaysRichText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(
             text: LocaleKeys.plays_title.tr(),
@@ -31,6 +31,7 @@ class StatPlaysRichText extends StatelessWidget {
         ],
         style: textColor != null ? TextStyle(color: textColor) : null,
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 }

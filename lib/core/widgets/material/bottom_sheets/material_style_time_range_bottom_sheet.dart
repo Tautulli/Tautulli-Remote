@@ -20,7 +20,8 @@ class MaterialStyleTimeRangeBottomSheet extends StatefulWidget {
 }
 
 class _MaterialStyleTimeRangeBottomSheetState extends State<MaterialStyleTimeRangeBottomSheet> {
-  late int _value;
+  // Null while the custom value is blank or below 2.
+  int? _value;
   final _focusNode = FocusNode();
   final _textController = TextEditingController();
 
@@ -33,11 +34,9 @@ class _MaterialStyleTimeRangeBottomSheetState extends State<MaterialStyleTimeRan
 
   void _selectCustom() {
     final int? parsed = int.tryParse(_textController.text);
-    if (parsed != null && parsed > 1) {
-      setState(() {
-        _value = parsed;
-      });
-    }
+    setState(() {
+      _value = parsed != null && parsed > 1 ? parsed : null;
+    });
   }
 
   @override
@@ -50,7 +49,7 @@ class _MaterialStyleTimeRangeBottomSheetState extends State<MaterialStyleTimeRan
         child: const Text(LocaleKeys.cancel_title).tr(),
       ),
       trailing: TextButton(
-        onPressed: () => Navigator.of(context).pop(_value),
+        onPressed: _value == null ? null : () => Navigator.of(context).pop(_value),
         child: const Text(LocaleKeys.save_title).tr(),
       ),
       child: Column(

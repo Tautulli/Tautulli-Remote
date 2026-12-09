@@ -35,6 +35,8 @@ class UserDetails extends StatelessWidget {
 
             return Text(
               user.friendlyName ?? LocaleKeys.name_missing.tr(),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -43,8 +45,8 @@ class UserDetails extends StatelessWidget {
           },
         ),
         if (showLastStreamed)
-          RichText(
-            text: TextSpan(
+          Text.rich(
+            TextSpan(
               children: [
                 TextSpan(
                   text: LocaleKeys.streamed_title.tr(),
@@ -66,6 +68,7 @@ class UserDetails extends StatelessWidget {
                 color: textColor,
               ),
             ),
+            style: const TextStyle(fontSize: 14, height: 1.2),
           ),
         _playsAndDuration(context),
       ],
@@ -79,8 +82,8 @@ class UserDetails extends StatelessWidget {
         Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            RichText(
-              text: TextSpan(
+            Text.rich(
+              TextSpan(
                 children: [
                   TextSpan(
                     text: LocaleKeys.plays_title.tr(),
@@ -100,6 +103,7 @@ class UserDetails extends StatelessWidget {
                   color: textColor,
                 ),
               ),
+              style: const TextStyle(fontSize: 14, height: 1.2),
             ),
           ],
         ),

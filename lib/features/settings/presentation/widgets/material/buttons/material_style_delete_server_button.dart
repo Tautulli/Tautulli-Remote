@@ -25,7 +25,8 @@ class MaterialStyleDeleteServerButton extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return IconButton(
       icon: FaIcon(
-        FontAwesomeIcons.trash,
+        FontAwesomeIcons.solidTrashCan,
+        size: 20,
         color: Theme.of(context).colorScheme.onSurface,
       ),
       onPressed: () async {

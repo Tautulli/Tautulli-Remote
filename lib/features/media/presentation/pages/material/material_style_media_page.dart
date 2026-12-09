@@ -171,6 +171,7 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
       case MediaType.clip:
         return MaterialStyleClipMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
         );
       case MediaType.episode:
@@ -183,12 +184,14 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
       case MediaType.photo:
         return MaterialStylePhotoMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
           disableAppBarActions: widget.disableAppBarActions,
         );
       case MediaType.photoAlbum:
         return MaterialStylePhotoAlbumMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
         );
       case MediaType.season:

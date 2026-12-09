@@ -132,8 +132,8 @@ class _CupertinoStyleLibraryDetailsViewState extends State<CupertinoStyleLibrary
           title: widget.libraryTableModel.sectionName ?? '',
           subtitle: widget.libraryTableModel.sectionType == SectionType.photo
               ? const Text('')
-              : RichText(
-                  text: TextSpan(
+              : Text.rich(
+                  TextSpan(
                     children: [
                       TextSpan(text: LocaleKeys.last_streamed_title.tr()),
                       const TextSpan(text: ' '),
@@ -148,6 +148,7 @@ class _CupertinoStyleLibraryDetailsViewState extends State<CupertinoStyleLibrary
                       ),
                     ],
                   ),
+                  style: const TextStyle(fontSize: 14),
                 ),
           segments: {
             if (widget.libraryTableModel.sectionType != SectionType.photo) 0: const Text(LocaleKeys.stats_title).tr(),

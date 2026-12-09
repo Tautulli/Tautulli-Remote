@@ -86,9 +86,16 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
       body: BlocBuilder<SearchHistoryBloc, SearchHistoryState>(
         builder: (context, searchState) {
           return MaterialStylePageBody(
-            loading: searchState.status == BlocStatus.inProgress,
             child: Builder(
               builder: (context) {
+                if (searchState.status == BlocStatus.inProgress) {
+                  return Center(
+                    child: CircularProgressIndicator(
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  );
+                }
+
                 if (searchState.history.isEmpty) {
                   if (searchState.status == BlocStatus.failure) {
                     return MaterialStyleStatusPage(
@@ -108,10 +115,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
                 return ListView.separated(
                   controller: _scrollController,
                   padding: const EdgeInsets.all(8),
-                  itemCount:
-                      searchState.hasReachedMax ||
-                          searchState.status == BlocStatus.initial ||
-                          searchState.status == BlocStatus.inProgress
+                  itemCount: searchState.hasReachedMax || searchState.status == BlocStatus.initial
                       ? searchState.history.length
                       : searchState.history.length + 1,
                   separatorBuilder: (context, index) => const Gap(8),

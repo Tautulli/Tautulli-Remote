@@ -96,7 +96,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
       case (MediaType.episode):
         return _activity.title;
       case (MediaType.clip):
-        return _activity.subType != null ? '(${_activity.subType})' : null;
+        return _activity.subType?.isNotEmpty == true ? '(${_activity.subType})' : null;
       case (MediaType.track):
         return _activity.grandparentTitle;
       default:
@@ -104,7 +104,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
     }
   }
 
-  String? _getItemDetail() {
+  String? _getItemDetail(String? dateFormat) {
     final mediaType = _activity.mediaType;
 
     if (mediaType == MediaType.movie && _activity.year != null) {
@@ -115,7 +115,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
         _activity.live == true &&
         _activity.mediaIndex == null &&
         _activity.originallyAvailableAt != null) {
-      return TimeHelper.cleanDateTime(_activity.originallyAvailableAt!, dateOnly: true);
+      return TimeHelper.cleanDateTime(_activity.originallyAvailableAt!, dateOnly: true, dateFormat: dateFormat);
     }
 
     if (mediaType == MediaType.episode && (_activity.parentMediaIndex != null || _activity.mediaIndex != null)) {
@@ -133,6 +133,9 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
     final textColor = Theme.of(context).colorScheme.onSurface;
+    final dateFormat = context.select(
+      (SettingsBloc bloc) => (bloc.state as SettingsSuccess).appSettings.activeServer.dateFormat,
+    );
 
     return MultiBlocListener(
       listeners: [
@@ -186,7 +189,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
       child: MaterialStylePosterDetailsPage(
         itemTitle: _getItemTitle(),
         itemSubtitle: _getItemSubtitle(),
-        itemDetail: _getItemDetail(),
+        itemDetail: _getItemDetail(dateFormat),
         posterUri: _posterUri,
         mediaType: _activity.mediaType,
         activityState: _activity.state,
@@ -265,6 +268,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
         onPressed: canViewMedia
             ? () {
                 final media = MediaModel(
+                  extraType: _activity.extraType,
                   grandparentRatingKey: _activity.grandparentRatingKey,
                   grandparentTitle: _activity.grandparentTitle,
                   imageUri: _posterUri,

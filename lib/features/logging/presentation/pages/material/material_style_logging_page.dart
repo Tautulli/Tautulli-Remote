@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:badges/badges.dart' as badges;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:f_logs/model/flog/log.dart';
 import 'package:f_logs/model/flog/log_level.dart';
@@ -146,12 +147,22 @@ class _MaterialStyleLoggingViewState extends State<MaterialStyleLoggingView> {
         builder: (context, state) {
           if (state is LoggingSuccess) {
             return IconButton(
-              icon: FaIcon(
-                FontAwesomeIcons.filter,
-                size: 20,
-                color: state.level != LogLevel.ALL
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.onSurface,
+              icon: badges.Badge(
+                showBadge: state.level != LogLevel.ALL,
+                badgeAnimation: const badges.BadgeAnimation.fade(toAnimate: false),
+                position: badges.BadgePosition.bottomEnd(bottom: -5, end: -5),
+                badgeStyle: badges.BadgeStyle(
+                  badgeColor: Theme.of(context).colorScheme.primary,
+                  borderSide: BorderSide(
+                    width: 2,
+                    color: Theme.of(context).colorScheme.surface,
+                  ),
+                ),
+                child: FaIcon(
+                  FontAwesomeIcons.filter,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
               ),
               onPressed: () => showModalBottomSheet<void>(
                 context: context,

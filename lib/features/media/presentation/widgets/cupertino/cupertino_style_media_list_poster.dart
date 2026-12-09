@@ -8,7 +8,6 @@ import '../../../../../core/widgets/cupertino/cupertino_style_poster.dart';
 class CupertinoStyleMediaListPoster extends StatelessWidget {
   final String? title;
   final int? year;
-  final int? ratingKey;
   final MediaType? mediaType;
   final Uri? posterUri;
   final Function()? onTap;
@@ -17,7 +16,6 @@ class CupertinoStyleMediaListPoster extends StatelessWidget {
     super.key,
     this.title,
     this.year,
-    this.ratingKey,
     required this.mediaType,
     this.posterUri,
     this.onTap,

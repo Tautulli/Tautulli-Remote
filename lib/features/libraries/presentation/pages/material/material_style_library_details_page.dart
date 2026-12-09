@@ -135,8 +135,8 @@ class _MaterialStyleLibraryDetailsViewState extends State<MaterialStyleLibraryDe
         title: widget.libraryTableModel.sectionName ?? '',
         subtitle: widget.libraryTableModel.sectionType == SectionType.photo
             ? const Text('')
-            : RichText(
-                text: TextSpan(
+            : Text.rich(
+                TextSpan(
                   children: [
                     TextSpan(text: LocaleKeys.last_streamed_title.tr()),
                     const TextSpan(text: ' '),

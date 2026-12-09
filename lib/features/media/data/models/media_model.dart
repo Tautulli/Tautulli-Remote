@@ -23,6 +23,8 @@ class MediaModel extends Equatable {
   final List<String>? directors;
   @JsonKey(name: 'duration', fromJson: durationFromMilliseconds)
   final Duration? duration;
+  @JsonKey(name: 'extra_type', fromJson: Cast.castToString)
+  final String? extraType;
   @JsonKey(name: 'full_title', fromJson: Cast.castToString)
   final String? fullTitle;
   @JsonKey(name: 'genres', fromJson: stringListfromList)
@@ -99,6 +101,7 @@ class MediaModel extends Equatable {
     this.contentRating,
     this.directors,
     this.duration,
+    this.extraType,
     this.fullTitle,
     this.genres,
     this.grandparentRatingKey,
@@ -144,6 +147,7 @@ class MediaModel extends Equatable {
     final String? contentRating,
     final List<String>? directors,
     final Duration? duration,
+    final String? extraType,
     final String? fullTitle,
     final List<String>? genres,
     final int? grandparentRatingKey,
@@ -188,6 +192,7 @@ class MediaModel extends Equatable {
       contentRating: contentRating ?? this.contentRating,
       directors: directors ?? this.directors,
       duration: duration ?? this.duration,
+      extraType: extraType ?? this.extraType,
       fullTitle: fullTitle ?? this.fullTitle,
       genres: genres ?? this.genres,
       grandparentRatingKey: grandparentRatingKey ?? this.grandparentRatingKey,
@@ -273,6 +278,7 @@ class MediaModel extends Equatable {
         contentRating,
         directors,
         duration,
+        extraType,
         fullTitle,
         genres,
         grandparentRatingKey,

@@ -166,7 +166,7 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
           builder: (context, state) {
             List<Widget> statsListWidgets = _buildStatListWidgets(state.statList);
 
-            if (state.statList.isEmpty) {
+            if (statsListWidgets.isEmpty) {
               if (state.status == BlocStatus.failure) {
                 return _statusWidget(
                   child: CupertinoStyleStatusPage(

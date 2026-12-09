@@ -63,6 +63,7 @@ class _MaterialStyleServerRegistrationViewState extends State<MaterialStyleServe
       floatingActionButton: BlocBuilder<RegistrationHeadersBloc, RegistrationHeadersState>(
         builder: (context, state) {
           return FloatingActionButton.extended(
+            heroTag: null,
             icon: const FaIcon(
               FontAwesomeIcons.solidClipboard,
               size: 20,

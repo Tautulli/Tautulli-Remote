@@ -170,7 +170,7 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
 
     emit(
       state.copyWith(
-        status: BlocStatus.initial,
+        status: BlocStatus.inProgress,
       ),
     );
 

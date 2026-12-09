@@ -298,6 +298,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
           onPressed: canViewMedia
               ? () {
                   final media = MediaModel(
+                    extraType: activity.extraType,
                     grandparentRatingKey: activity.grandparentRatingKey,
                     grandparentTitle: activity.grandparentTitle,
                     imageUri: posterUri,

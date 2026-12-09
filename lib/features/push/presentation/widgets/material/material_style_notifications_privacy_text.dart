@@ -54,8 +54,8 @@ class _MaterialStyleNotificationsPrivacyTextState extends State<MaterialStyleNot
     return MaterialStyleCard(
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: RichText(
-          text: TextSpan(
+        child: Text.rich(
+          TextSpan(
             style: TextStyle(
               fontSize: 16,
               color: Theme.of(context).colorScheme.onSurface,

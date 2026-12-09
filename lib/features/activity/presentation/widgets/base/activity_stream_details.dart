@@ -68,8 +68,8 @@ class ActivityStreamContainerItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(LocaleKeys.converting_title).tr(),
-          RichText(
-            text: TextSpan(
+          Text.rich(
+            TextSpan(
               children: [
                 TextSpan(text: '${activity.container?.toUpperCase()}'),
                 WidgetSpan(
@@ -134,8 +134,8 @@ class ActivityStreamVideoItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(LocaleKeys.transcode_title).tr(),
-            RichText(
-              text: TextSpan(
+            Text.rich(
+              TextSpan(
                 children: [
                   TextSpan(
                     text: '${activity.videoCodec?.toUpperCase()}$hwD ${activity.videoFullResolution}$videoDynamicRange',
@@ -197,8 +197,8 @@ class ActivityStreamAudioItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(LocaleKeys.transcode_title).tr(),
-          RichText(
-            text: TextSpan(
+          Text.rich(
+            TextSpan(
               children: [
                 if (activity.audioChannelLayout != null)
                   TextSpan(
@@ -263,8 +263,8 @@ class ActivityStreamSubtitleItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(LocaleKeys.transcode_title).tr(),
-            RichText(
-              text: TextSpan(
+            Text.rich(
+              TextSpan(
                 children: [
                   TextSpan(
                     text:

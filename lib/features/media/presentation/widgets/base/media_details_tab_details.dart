@@ -111,7 +111,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   ),
                   titleColor: titleColor,
                 ),
-              if (isNotBlank(metadata!.mediaInfo?.videoFullResolution) && isNotBlank(metadata!.mediaInfo?.videoCodec))
+              if (isNotBlank(metadata!.mediaInfo?.videoResolution) && isNotBlank(metadata!.mediaInfo?.videoCodec))
                 _ItemRow(
                   title: LocaleKeys.video_title.tr(),
                   item: Text(

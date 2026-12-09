@@ -125,6 +125,7 @@ class _SliverTabbedIconDetailsStatePage extends State<MaterialStyleTabbedIconDet
                                   ),
                                   Positioned(
                                     left: 96,
+                                    right: 8,
                                     bottom: 15,
                                     child: Opacity(
                                       opacity: detailsOpacity,

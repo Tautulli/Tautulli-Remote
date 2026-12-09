@@ -20,7 +20,7 @@ class MaterialStyleWizardSkipButton extends StatelessWidget {
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
     return FloatingActionButton(
-      heroTag: 'skip',
+      heroTag: null,
       child: const FaIcon(FontAwesomeIcons.forward),
       onPressed: () async {
         final bool? result = await showDialog(

@@ -31,8 +31,8 @@ class TopLibrariesStatisticDetails extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.plays_title.tr(),
@@ -52,6 +52,7 @@ class TopLibrariesStatisticDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
         StatisticDurationRichText(
           duration: statData.totalDuration ?? const Duration(seconds: 0),

@@ -48,10 +48,7 @@ class MaterialStyleLibraryCard extends StatelessWidget {
           ),
         ],
       ),
-      icon: Hero(
-        tag: ValueKey(library.sectionId),
-        child: MaterialStyleLibraryIcon(library: library),
-      ),
+      icon: MaterialStyleLibraryIcon(library: library),
       details: details,
       onTap: () async {
         await Navigator.of(context).push(

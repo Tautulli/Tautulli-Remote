@@ -27,11 +27,9 @@ class MaterialStyleMediaDetailsTab extends StatefulWidget {
 }
 
 class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetailsTab> {
-
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -39,6 +37,8 @@ class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetails
     return BlocBuilder<MetadataBloc, MetadataState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(
+          loading: state.status == BlocStatus.initial,
+          empty: state.metadata == null,
           onRefresh: () {
             context.read<MetadataBloc>().add(
               MetadataFetched(
@@ -51,7 +51,6 @@ class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetails
             return Future.value();
           },
           child: MaterialStylePageBody(
-            loading: state.status == BlocStatus.initial,
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {

@@ -31,8 +31,8 @@ class PopularStatisticDetails extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.users_title.tr(),
@@ -52,9 +52,10 @@ class PopularStatisticDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.streamed_title.tr(),
@@ -76,6 +77,7 @@ class PopularStatisticDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
       ],
     );

@@ -178,6 +178,7 @@ class _CupertinoStyleMediaViewState extends State<CupertinoStyleMediaView> {
       case MediaType.clip:
         return CupertinoStyleClipMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
           previousPageTitle: widget.previousPageTitle,
         );
@@ -192,6 +193,7 @@ class _CupertinoStyleMediaViewState extends State<CupertinoStyleMediaView> {
       case MediaType.photo:
         return CupertinoStylePhotoMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
           disableAppBarActions: widget.disableAppBarActions,
           previousPageTitle: widget.previousPageTitle,
@@ -199,6 +201,7 @@ class _CupertinoStyleMediaViewState extends State<CupertinoStyleMediaView> {
       case MediaType.photoAlbum:
         return CupertinoStylePhotoAlbumMediaPage(
           server: widget.server,
+          disableAncestryNavigation: widget.disableAncestryNavigation,
           media: widget.media,
           previousPageTitle: widget.previousPageTitle,
         );

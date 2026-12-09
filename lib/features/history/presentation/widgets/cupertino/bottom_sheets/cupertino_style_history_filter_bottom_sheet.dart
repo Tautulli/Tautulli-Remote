@@ -76,7 +76,7 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
                 ),
                 CupertinoStyleNotchedCupertinoListTile(
                   onTap: () => changeValue(key: 'episode'),
-                  titleText: LocaleKeys.tv_title.tr(),
+                  titleText: LocaleKeys.tv_shows_title.tr(),
                   trailing: _filterMap['episode'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
                 ),
                 CupertinoStyleNotchedCupertinoListTile(

@@ -66,11 +66,11 @@ class SubtitleRow extends StatelessWidget {
         break;
       case (MediaType.movie):
         lines = 1;
-        text = activity.year.toString();
+        text = activity.year?.toString() ?? '';
         break;
       case (MediaType.clip):
         lines = 1;
-        text = '(${activity.subType})';
+        text = activity.subType?.isNotEmpty == true ? '(${activity.subType})' : '';
         break;
       default:
         lines = 1;

@@ -27,9 +27,8 @@ class MaterialStyleStatusCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              RichText(
-                textAlign: TextAlign.center,
-                text: TextSpan(
+              Text.rich(
+                TextSpan(
                   children: [
                     if (isFailure)
                       TextSpan(
@@ -48,6 +47,7 @@ class MaterialStyleStatusCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                textAlign: TextAlign.center,
               ),
               if (suggestion != null && suggestion != '')
                 Text(

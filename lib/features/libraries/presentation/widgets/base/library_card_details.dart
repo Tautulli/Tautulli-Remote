@@ -42,8 +42,8 @@ class LibraryCardDetails extends StatelessWidget {
   }
 
   Widget _artistMediaCount(BuildContext context) {
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: LocaleKeys.artists_title.tr()),
           const TextSpan(
@@ -89,12 +89,13 @@ class LibraryCardDetails extends StatelessWidget {
           color: textColor,
         ),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 
   Widget _movieMediaCount(BuildContext context) {
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: LocaleKeys.movies_title.tr()),
           const TextSpan(
@@ -112,12 +113,13 @@ class LibraryCardDetails extends StatelessWidget {
           color: textColor,
         ),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 
   Widget _photoMediaCount(BuildContext context) {
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: LocaleKeys.albums_title.tr()),
           const TextSpan(
@@ -163,12 +165,13 @@ class LibraryCardDetails extends StatelessWidget {
           color: textColor,
         ),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 
   Widget _showMediaCount(BuildContext context) {
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: LocaleKeys.shows_title.tr()),
           const TextSpan(
@@ -214,12 +217,13 @@ class LibraryCardDetails extends StatelessWidget {
           color: textColor,
         ),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 
   Widget _videoMediaCount(BuildContext context) {
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: LocaleKeys.videos_title.tr()),
           const TextSpan(
@@ -237,6 +241,7 @@ class LibraryCardDetails extends StatelessWidget {
           color: textColor,
         ),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
     );
   }
 
@@ -248,8 +253,8 @@ class LibraryCardDetails extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RichText(
-          text: TextSpan(
+        Text.rich(
+          TextSpan(
             children: [
               TextSpan(
                 text: LocaleKeys.plays_title.tr(),
@@ -269,15 +274,15 @@ class LibraryCardDetails extends StatelessWidget {
               color: textColor,
             ),
           ),
+          style: const TextStyle(fontSize: 14, height: 1.2),
         ),
         const Gap(6),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              RichText(
-                overflow: TextOverflow.ellipsis,
-                text: TextSpan(
+              Text.rich(
+                TextSpan(
                   children: [
                     if (durationMap['day']! > 1 ||
                         durationMap['hour']! > 1 ||
@@ -371,6 +376,8 @@ class LibraryCardDetails extends StatelessWidget {
                     color: textColor,
                   ),
                 ),
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 14, height: 1.2),
               ),
             ],
           ),

@@ -3,19 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
-import '../../../../../core/open_in_plex/open_in_plex.dart';
-import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
-import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
-import '../../bloc/metadata_bloc.dart';
 import '../../widgets/material/material_style_media_details_tab.dart';
 import '../../widgets/material/material_style_media_history_tab.dart';
-import 'material_style_media_page.dart';
+import '../../widgets/material/material_style_media_navigate_button.dart';
+import '../../widgets/material/material_style_view_on_plex_button.dart';
 import 'material_style_tabbed_poster_details_page.dart';
 
 class MaterialStyleTrackMediaPage extends StatelessWidget {
@@ -70,9 +67,18 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
             );
           },
         ),
-        appBarActions: _appBarActions(),
+        appBarActions: [
+          MaterialStyleViewOnPlexButton(
+            plexIdentifier: server.plexIdentifier,
+            ratingKey: media.parentRatingKey,
+          ),
+          if (!disableAncestryNavigation)
+            MaterialStyleMediaNavigateButton(
+              server: server,
+              media: media,
+            ),
+        ],
         poster: MaterialStylePoster(
-          heroTag: media.ratingKey,
           mediaType: media.mediaType,
           uri: media.imageUri,
         ),
@@ -98,84 +104,5 @@ class MaterialStyleTrackMediaView extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  List<Widget> _appBarActions() {
-    return [
-      BlocBuilder<MetadataBloc, MetadataState>(
-        builder: (context, state) {
-          final metadata = state.metadata;
-          return PopupMenuButton(
-            icon: Icon(
-              Icons.more_vert,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(12),
-              ),
-            ),
-            onSelected: (value) async {
-              if (metadata == null) return;
-              if (value == MediaType.artist) {
-                await Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => MaterialStyleMediaPage(
-                      server: server,
-                      media: media.copyWith(
-                        title: metadata.grandparentTitle,
-                        mediaType: MediaType.artist,
-                        ratingKey: metadata.grandparentRatingKey,
-                        imageUri: metadata.grandparentImageUri,
-                      ),
-                    ),
-                  ),
-                );
-              } else if (value == MediaType.album) {
-                await Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => MaterialStyleMediaPage(
-                      server: server,
-                      media: media.copyWith(
-                        parentTitle: metadata.grandparentTitle,
-                        title: metadata.parentTitle,
-                        mediaType: MediaType.album,
-                        ratingKey: metadata.parentRatingKey,
-                        imageUri: metadata.parentImageUri,
-                        year: metadata.year,
-                      ),
-                    ),
-                  ),
-                );
-              }
-            },
-            itemBuilder: (context) {
-              return [
-                PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata?.grandparentRatingKey != null,
-                  value: MediaType.artist,
-                  child: const Text(LocaleKeys.go_to_artist_title).tr(),
-                ),
-                PopupMenuItem(
-                  enabled: !disableAncestryNavigation && metadata?.parentRatingKey != null,
-                  value: MediaType.album,
-                  child: const Text(LocaleKeys.go_to_album_title).tr(),
-                ),
-                PopupMenuItem(
-                  enabled: media.parentRatingKey != null,
-                  child: const Text(LocaleKeys.view_on_plex_title).tr(),
-                  onTap: () async {
-                    await di.sl<OpenInPlex>().open(
-                      plexIdentifier: server.plexIdentifier,
-                      ratingKey: media.parentRatingKey!,
-                    );
-                  },
-                ),
-              ];
-            },
-          );
-        },
-      ),
-    ];
   }
 }

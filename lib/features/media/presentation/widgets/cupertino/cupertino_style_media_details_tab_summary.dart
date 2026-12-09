@@ -20,18 +20,19 @@ class CupertinoStyleMediaDetailsTabSummary extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final tp = TextPainter(
-            text: TextSpan(text: metadata!.summary!),
-            maxLines: 5,
-            textDirection: Directionality.of(context),
-          );
-          tp.layout(maxWidth: constraints.maxWidth);
+      child: CupertinoStyleCard(
+        horizontalPadding: 8,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final tp = TextPainter(
+              text: TextSpan(text: metadata?.summary, style: DefaultTextStyle.of(context).style),
+              maxLines: 5,
+              textDirection: Directionality.of(context),
+              textScaler: MediaQuery.textScalerOf(context),
+            );
+            tp.layout(maxWidth: constraints.maxWidth - 20);
 
-          return CupertinoStyleCard(
-            horizontalPadding: 8,
-            child: GestureDetector(
+            return GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: tp.didExceedMaxLines
                   ? () async {
@@ -92,9 +93,9 @@ class CupertinoStyleMediaDetailsTabSummary extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

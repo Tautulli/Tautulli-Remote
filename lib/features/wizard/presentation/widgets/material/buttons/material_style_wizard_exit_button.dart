@@ -7,7 +7,7 @@ class MaterialStyleWizardExitButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      heroTag: 'exit',
+      heroTag: null,
       backgroundColor: Theme.of(context).colorScheme.errorContainer,
       foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
       child: const FaIcon(FontAwesomeIcons.xmark),

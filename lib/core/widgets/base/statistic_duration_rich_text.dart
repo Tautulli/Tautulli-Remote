@@ -19,8 +19,8 @@ class StatisticDurationRichText extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     final Map<String, int> durationMap = TimeHelper.durationMap(duration);
 
-    return RichText(
-      text: TextSpan(
+    return Text.rich(
+      TextSpan(
         children: [
           if (durationMap['day']! > 1 || durationMap['hour']! > 1 || durationMap['min']! > 1 || durationMap['sec']! > 1)
             TextSpan(
@@ -105,6 +105,9 @@ class StatisticDurationRichText extends StatelessWidget {
         ],
         style: TextStyle(color: textColor),
       ),
+      style: const TextStyle(fontSize: 14, height: 1.2),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }
