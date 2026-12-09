@@ -135,8 +135,10 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
       },
       listener: (ctx, state) {
         if (state is SettingsSuccess) {
-          _server = state.appSettings.activeServer;
-          _userId = null;
+          setState(() {
+            _server = state.appSettings.activeServer;
+            _userId = null;
+          });
 
           _historyBloc.add(
             HistoryFetched(

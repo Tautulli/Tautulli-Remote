@@ -1,12 +1,11 @@
 import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/media_type.dart';
 import '../../../logging/domain/usecases/logging.dart';
@@ -20,14 +19,7 @@ part 'individual_history_state.dart';
 Map<String, List<HistoryModel>> individualHistoryCache = {};
 Map<String, bool> hasReachedMaxCache = {};
 
-const throttleDuration = Duration(milliseconds: 100);
 const length = 25;
-
-EventTransformer<E> throttleDroppable<E>(Duration duration) {
-  return (events, mapper) {
-    return droppable<E>().call(events.throttle(duration), mapper);
-  };
-}
 
 class IndividualHistoryBloc extends Bloc<IndividualHistoryEvent, IndividualHistoryState> {
   final History history;
@@ -41,7 +33,7 @@ class IndividualHistoryBloc extends Bloc<IndividualHistoryEvent, IndividualHisto
   }) : super(const IndividualHistoryState()) {
     on<IndividualHistoryFetched>(
       _onIndividualHistoryFetched,
-      transformer: throttleDroppable(throttleDuration),
+      transformer: fetchTransformer((event) => event.freshFetch),
     );
   }
 
@@ -209,6 +201,9 @@ class IndividualHistoryBloc extends Bloc<IndividualHistoryEvent, IndividualHisto
             primaryActive: history.value2,
           ),
         );
+
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
 
         individualHistoryCache[cacheKey] = individualHistoryCache[cacheKey]! + history.value1;
         hasReachedMaxCache[cacheKey] = history.value1.length < length;

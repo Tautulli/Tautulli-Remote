@@ -1,12 +1,11 @@
 import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../logging/domain/usecases/logging.dart';
 import '../../../settings/presentation/bloc/settings_bloc.dart';
@@ -20,14 +19,7 @@ String? tautulliIdCache;
 Map<String, List<UserTableModel>> usersCache = {};
 bool hasReachedMaxCache = false;
 
-const throttleDuration = Duration(milliseconds: 100);
 const length = 25;
-
-EventTransformer<E> throttleDroppable<E>(Duration duration) {
-  return (events, mapper) {
-    return droppable<E>().call(events.throttle(duration), mapper);
-  };
-}
 
 class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
   final Users users;
@@ -46,7 +38,7 @@ class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
         ) {
     on<UsersTableFetched>(
       _onUsersTableFetched,
-      transformer: throttleDroppable(throttleDuration),
+      transformer: fetchTransformer((event) => event.freshFetch || event.server.tautulliId != tautulliIdCache),
     );
   }
 
@@ -167,6 +159,9 @@ class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
             primaryActive: usersTable.value2,
           ),
         );
+
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
 
         usersCache[event.server.tautulliId] = usersCache[event.server.tautulliId]! + usersTable.value1;
         hasReachedMaxCache = usersTable.value1.length < length;

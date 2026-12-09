@@ -1,12 +1,11 @@
 import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
 import '../../../logging/domain/usecases/logging.dart';
@@ -21,14 +20,7 @@ part 'library_history_state.dart';
 Map<String, List<HistoryModel>> libraryHistoryCache = {};
 Map<String, bool> hasReachedMaxCache = {};
 
-const throttleDuration = Duration(milliseconds: 100);
 const length = 25;
-
-EventTransformer<E> throttleDroppable<E>(Duration duration) {
-  return (events, mapper) {
-    return droppable<E>().call(events.throttle(duration), mapper);
-  };
-}
 
 class LibraryHistoryBloc extends Bloc<LibraryHistoryEvent, LibraryHistoryState> {
   final History history;
@@ -44,7 +36,7 @@ class LibraryHistoryBloc extends Bloc<LibraryHistoryEvent, LibraryHistoryState> 
   }) : super(const LibraryHistoryState()) {
     on<LibraryHistoryFetched>(
       _onLibraryHistoryFetched,
-      transformer: throttleDroppable(throttleDuration),
+      transformer: fetchTransformer((event) => event.freshFetch),
     );
   }
 
@@ -199,6 +191,9 @@ class LibraryHistoryBloc extends Bloc<LibraryHistoryEvent, LibraryHistoryState> 
           settingsBloc: settingsBloc,
           logging: logging,
         );
+
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
 
         libraryHistoryCache[cacheKey] = libraryHistoryCache[cacheKey]! + historyListWithUris;
         hasReachedMaxCache[cacheKey] = historyListWithUris.length < length;

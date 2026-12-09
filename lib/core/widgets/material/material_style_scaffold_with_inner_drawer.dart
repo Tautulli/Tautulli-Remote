@@ -240,12 +240,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.activity_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.activity_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -255,12 +250,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.history_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.history_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -270,12 +260,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.recently_added_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.recently_added_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -286,12 +271,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         size: 20,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.libraries_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.libraries_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -302,12 +282,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         size: 20,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.users_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.users_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -317,12 +292,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.statistics_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.statistics_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -332,12 +302,7 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.graphs_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: const _DrawerLabel(LocaleKeys.graphs_title),
                   ),
                   const Divider(
                     indent: 8,
@@ -351,49 +316,22 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            LocaleKeys.announcements_title,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
-                          ).tr(),
-                          BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
-                            builder: (context, state) {
-                              if (state is AnnouncementsSuccess && state.unread) {
-                                return Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                                  child: FaIcon(
-                                    FontAwesomeIcons.solidCircle,
-                                    size: 12,
-                                    color: Theme.of(context).colorScheme.primary,
-                                  ),
-                                );
-                              }
-                              return const SizedBox();
-                            },
-                          ),
-                        ],
+                    label: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
+                      builder: (context, state) => _DrawerLabel(
+                        LocaleKeys.announcements_title,
+                        showDot: state is AnnouncementsSuccess && state.unread,
                       ),
                     ),
                   ),
-                  NavigationDrawerDestination(
-                    icon: const SizedBox(
+                  const NavigationDrawerDestination(
+                    icon: SizedBox(
                       width: 25,
                       child: FaIcon(
                         FontAwesomeIcons.solidHeart,
                         color: Colors.red,
                       ),
                     ),
-                    label: Text(
-                      LocaleKeys.donate_title,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ).tr(),
+                    label: _DrawerLabel(LocaleKeys.donate_title),
                   ),
                   NavigationDrawerDestination(
                     icon: SizedBox(
@@ -404,32 +342,10 @@ class _AppDrawerState extends State<_AppDrawer> {
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
-                    label: Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            LocaleKeys.settings_title,
-                            style: TextStyle(
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
-                          ).tr(),
-                          BlocBuilder<SettingsBloc, SettingsState>(
-                            builder: (context, state) {
-                              if (state is SettingsSuccess && state.appSettings.appUpdateAvailable) {
-                                return Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                                  child: FaIcon(
-                                    FontAwesomeIcons.solidCircle,
-                                    size: 12,
-                                    color: Theme.of(context).colorScheme.primary,
-                                  ),
-                                );
-                              }
-                              return const SizedBox();
-                            },
-                          ),
-                        ],
+                    label: BlocBuilder<SettingsBloc, SettingsState>(
+                      builder: (context, state) => _DrawerLabel(
+                        LocaleKeys.settings_title,
+                        showDot: state is SettingsSuccess && state.appSettings.appUpdateAvailable,
                       ),
                     ),
                   ),
@@ -438,6 +354,40 @@ class _AppDrawerState extends State<_AppDrawer> {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DrawerLabel extends StatelessWidget {
+  final String text;
+  final bool showDot;
+
+  const _DrawerLabel(this.text, {this.showDot = false});
+
+  @override
+  Widget build(BuildContext context) {
+    context.locale; // Re-run translations in place on a language change.
+    return Expanded(
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              text.tr(),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+            ),
+          ),
+          if (showDot)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FaIcon(
+                FontAwesomeIcons.solidCircle,
+                size: 12,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
         ],
       ),
     );

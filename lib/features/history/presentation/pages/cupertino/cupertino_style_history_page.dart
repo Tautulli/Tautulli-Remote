@@ -166,9 +166,11 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
       },
       listener: (context, state) {
         if (state is SettingsSuccess) {
-          _server = state.appSettings.activeServer;
-          _userId = -1;
-          _filterRefresh = true;
+          setState(() {
+            _server = state.appSettings.activeServer;
+            _userId = -1;
+            _filterRefresh = true;
+          });
 
           _historyBloc.add(
             HistoryFetched(

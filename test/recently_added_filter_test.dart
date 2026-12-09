@@ -162,7 +162,7 @@ void main() {
 
       Future<void> fetch(RecentlyAddedBloc bloc) async {
         bloc.add(RecentlyAddedFetched(server: _server('unused'), mediaTypes: mediaTypes));
-        await Future<void>.delayed(throttleDuration * 2);
+        await Future<void>.delayed(const Duration(milliseconds: 200));
       }
 
       await fetch(openPage());

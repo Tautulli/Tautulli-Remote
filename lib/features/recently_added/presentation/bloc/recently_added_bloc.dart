@@ -1,12 +1,11 @@
 import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/media_type.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
@@ -22,14 +21,7 @@ String? tautulliIdCache;
 Map<String, List<RecentlyAddedModel>> recentlyAddedCache = {};
 bool hasReachedMaxCache = false;
 
-const throttleDuration = Duration(milliseconds: 100);
 const count = 25;
-
-EventTransformer<E> throttleDroppable<E>(Duration duration) {
-  return (events, mapper) {
-    return droppable<E>().call(events.throttle(duration), mapper);
-  };
-}
 
 class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
   final RecentlyAdded recentlyAdded;
@@ -50,7 +42,7 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
        ) {
     on<RecentlyAddedFetched>(
       _onRecentlyAddedFetched,
-      transformer: throttleDroppable(throttleDuration),
+      transformer: fetchTransformer((event) => event.freshFetch || event.server.tautulliId != tautulliIdCache),
     );
   }
 
@@ -175,6 +167,9 @@ class RecentlyAddedBloc extends Bloc<RecentlyAddedEvent, RecentlyAddedState> {
         List<RecentlyAddedModel> recentlyAddedListWithUris = await _recentlyAddedModelsWithPosterUris(
           recentlyAddedList: recentlyAdded.value1,
         );
+
+        // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+        if (emit.isDone) return;
 
         recentlyAddedCache[event.server.tautulliId] =
             recentlyAddedCache[event.server.tautulliId]! + recentlyAddedListWithUris;
