@@ -1,11 +1,10 @@
 import 'package:bloc/bloc.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
-import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/tautulli_types.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
@@ -24,14 +23,7 @@ Map<StatIdType, bool> hasReachedMaxCache = {};
 PlayMetricType? statsTypeCache;
 int? timeRangeCache;
 
-const throttleDuration = Duration(milliseconds: 100);
 const count = 20;
-
-EventTransformer<E> throttleDroppable<E>(Duration duration) {
-  return (events, mapper) {
-    return droppable<E>().call(events.throttle(duration), mapper);
-  };
-}
 
 class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
   final Statistics statistics;
@@ -52,14 +44,17 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
             timeRange: timeRangeCache ?? 30,
           ),
         ) {
-    on<StatisticsFetched>(_onStatisticsFetched);
-    on<StatisticsFetchMore>(
-      _onStatisticsFetchMore,
-      transformer: throttleDroppable(throttleDuration),
+    on<StatisticsEvent>(
+      (event, emit) => event is StatisticsFetched
+          ? _onStatisticsFetched(event, emit)
+          : _onStatisticsFetchMore(event as StatisticsFetchMore, emit),
+      transformer: fetchTransformer(
+        (event) => event is StatisticsFetched && (event.freshFetch || event.server.tautulliId != tautulliIdCache),
+      ),
     );
   }
 
-  void _onStatisticsFetched(
+  Future<void> _onStatisticsFetched(
     StatisticsFetched event,
     Emitter<StatisticsState> emit,
   ) async {
@@ -143,6 +138,8 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
             statList: statistics.value1,
           );
 
+          if (emit.isDone) return;
+
           statCache[event.server.tautulliId] = statListWithUris;
 
           return emit(
@@ -156,7 +153,7 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
     }
   }
 
-  void _onStatisticsFetchMore(
+  Future<void> _onStatisticsFetchMore(
     StatisticsFetchMore event,
     Emitter<StatisticsState> emit,
   ) async {
@@ -209,6 +206,8 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
         List<StatisticModel> statListWithUris = await _statisticModelsWithPosterUris(
           statList: statistics.value1,
         );
+
+        if (emit.isDone) return;
 
         // Get StatisticModel index in statCache
         final int index =
