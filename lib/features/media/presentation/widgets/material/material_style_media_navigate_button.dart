@@ -32,6 +32,7 @@ class MaterialStyleMediaNavigateButton extends StatelessWidget {
       onPressed: () => showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         builder: (_) => BlocProvider.value(
           value: context.read<MetadataBloc>(),
           child: MaterialStyleMediaNavigateBottomSheet(

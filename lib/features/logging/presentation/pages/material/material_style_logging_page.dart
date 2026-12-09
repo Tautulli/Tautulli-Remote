@@ -167,6 +167,7 @@ class _MaterialStyleLoggingViewState extends State<MaterialStyleLoggingView> {
               onPressed: () => showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
+                useSafeArea: true,
                 builder: (_) => BlocProvider.value(
                   value: context.read<LoggingBloc>(),
                   child: MaterialStyleLoggingFilterBottomSheet(
@@ -195,6 +196,7 @@ class _MaterialStyleLoggingViewState extends State<MaterialStyleLoggingView> {
         onPressed: () => showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
+          useSafeArea: true,
           builder: (_) => MultiBlocProvider(
             providers: [
               BlocProvider.value(value: context.read<LoggingBloc>()),

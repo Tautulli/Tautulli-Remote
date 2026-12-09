@@ -39,6 +39,7 @@ class MaterialStyleAppSettingsGroup extends StatelessWidget {
               onTap: () async => await showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
+                useSafeArea: true,
                 builder: (_) => MaterialStyleServerTimeoutBottomSheet(
                   initialValue: serverTimeout,
                 ),
@@ -61,6 +62,7 @@ class MaterialStyleAppSettingsGroup extends StatelessWidget {
               onTap: () async => await showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
+                useSafeArea: true,
                 builder: (_) => MaterialStyleActivityRefreshRateBottomSheet(
                   initialValue: refreshRate,
                 ),

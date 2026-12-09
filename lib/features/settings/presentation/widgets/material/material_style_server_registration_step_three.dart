@@ -38,6 +38,7 @@ class MaterialStyleServerRegistrationStepThree extends StatelessWidget {
                   onPressed: () async => await showModalBottomSheet<void>(
                     context: context,
                     isScrollControlled: true,
+                    useSafeArea: true,
                     builder: (_) => MaterialStyleCustomHttpHeaderBottomSheet(
                       forRegistration: true,
                       currentHeaders: state is RegistrationHeadersLoaded

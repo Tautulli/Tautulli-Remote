@@ -188,6 +188,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
           final result = await showModalBottomSheet<PlayMetricType>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleStatisticTypeBottomSheet(
               initialValue: _statsType,
             ),
@@ -244,6 +245,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
           final result = await showModalBottomSheet<int>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleTimeRangeBottomSheet(
               initialValue: _timeRange,
             ),

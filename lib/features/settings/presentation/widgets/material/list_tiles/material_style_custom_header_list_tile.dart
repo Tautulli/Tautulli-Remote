@@ -105,6 +105,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
               await showModalBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
+                useSafeArea: true,
                 builder: (_) => MaterialStyleEditCustomHttpHeaderBottomSheet(
                   tautulliId: tautulliId,
                   forRegistration: forRegistration,

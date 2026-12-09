@@ -300,6 +300,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
           final result = await showModalBottomSheet<String>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => BlocProvider.value(
               value: context.read<UsersBloc>(),
               child: MaterialStyleHistoryActionsBottomSheet(
@@ -315,6 +316,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
             final newUserId = await showModalBottomSheet<int>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => BlocProvider.value(
                 value: context.read<UsersBloc>(),
                 child: MaterialStyleUserFilterBottomSheet(
@@ -351,6 +353,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
             final updatedMap = await showModalBottomSheet<Map<String, bool>>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => MaterialStyleHistoryFilterBottomSheet(
                 filterMap: {
                   'movie': _movieMediaType,

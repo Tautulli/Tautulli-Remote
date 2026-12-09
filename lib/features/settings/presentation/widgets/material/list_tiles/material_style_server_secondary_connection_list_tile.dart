@@ -35,6 +35,7 @@ class MaterialStyleServerSecondaryConnectionListTile extends StatelessWidget {
         showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
+          useSafeArea: true,
           builder: (_) => MaterialStyleServerConnectionAddressBottomSheet(
             primary: false,
             server: server,

@@ -307,6 +307,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
                 final bool? confirm = await showModalBottomSheet<bool>(
                   context: context,
                   isScrollControlled: true,
+                  useSafeArea: true,
                   builder: (_) => MaterialStyleTerminateStreamBottomSheet(
                     activity: _activity,
                     controller: controller,

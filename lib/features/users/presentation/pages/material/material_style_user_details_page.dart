@@ -252,6 +252,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
               ? () => showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
+                  useSafeArea: true,
                   builder: (context) => MaterialStyleUserInfoBottomSheet(user: user),
                 )
               : null,

@@ -161,6 +161,7 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
                 await showModalBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
+                  useSafeArea: true,
                   builder: (_) => MaterialStyleHomePageBottomSheet(
                     initialValue: homePageSetting,
                   ),
@@ -180,6 +181,7 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
             await showModalBottomSheet<void>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (sheetContext) => BlocProvider(
                 create: (_) => di.sl<TranslationBloc>(),
                 child: MaterialStyleLanguageBottomSheet(

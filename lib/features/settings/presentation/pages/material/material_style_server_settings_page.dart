@@ -158,6 +158,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                     onPressed: () async => await showModalBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
+                      useSafeArea: true,
                       builder: (_) => MaterialStyleCustomHttpHeaderBottomSheet(
                         forRegistration: false,
                         tautulliId: server.tautulliId,

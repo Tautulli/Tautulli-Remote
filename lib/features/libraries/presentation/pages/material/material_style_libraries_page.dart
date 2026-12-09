@@ -225,6 +225,7 @@ class _MaterialStyleLibrariesViewState extends State<MaterialStyleLibrariesView>
           final result = await showModalBottomSheet<Map<String, String>>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleLibrariesSortBottomSheet(
               orderColumn: _orderColumn,
               orderDir: _orderDir,

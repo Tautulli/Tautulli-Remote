@@ -226,6 +226,7 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
           final result = await showModalBottomSheet<Map<String, String>>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleUsersSortBottomSheet(
               orderColumn: _orderColumn,
               orderDir: _orderDir,

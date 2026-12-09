@@ -333,6 +333,7 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
           final result = await showModalBottomSheet<String>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => BlocProvider.value(
               value: context.read<UsersBloc>(),
               child: MaterialStyleHistoryActionsBottomSheet(
@@ -348,6 +349,7 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
             final newUserId = await showModalBottomSheet<int>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => BlocProvider.value(
                 value: context.read<UsersBloc>(),
                 child: MaterialStyleUserFilterBottomSheet(
@@ -382,6 +384,7 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
             final updatedMap = await showModalBottomSheet<Map<String, bool>>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => MaterialStyleHistoryFilterBottomSheet(
                 filterMap: _filterMap,
               ),

@@ -237,6 +237,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
           final result = await showModalBottomSheet<Set<MediaType>>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleRecentlyAddedFilterBottomSheet(
               mediaTypes: _mediaTypes,
             ),

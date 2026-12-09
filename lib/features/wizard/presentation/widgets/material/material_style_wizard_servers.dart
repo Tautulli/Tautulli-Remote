@@ -86,6 +86,7 @@ class MaterialStyleWizardServers extends StatelessWidget {
                     await showModalBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
+                      useSafeArea: true,
                       builder: (sheetContext) => BlocProvider(
                         create: (_) => di.sl<TranslationBloc>(),
                         child: MaterialStyleLanguageBottomSheet(

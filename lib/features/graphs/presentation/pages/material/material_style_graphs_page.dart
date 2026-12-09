@@ -229,6 +229,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
           final result = await showModalBottomSheet<int>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => MaterialStyleTimeRangeBottomSheet(
               initialValue: _timeRange,
               hint: LocaleKeys.custom_time_range_dialog_content.tr(),
@@ -279,6 +280,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
           final String? result = await showModalBottomSheet<String>(
             context: context,
             isScrollControlled: true,
+            useSafeArea: true,
             builder: (_) => BlocProvider.value(
               value: _usersBloc,
               child: MaterialStyleGraphsActionsBottomSheet(
@@ -294,6 +296,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
             final int? newUserId = await showModalBottomSheet<int>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => BlocProvider.value(
                 value: _usersBloc,
                 child: MaterialStyleUserFilterBottomSheet(
@@ -327,6 +330,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
             final PlayMetricType? yAxis = await showModalBottomSheet<PlayMetricType>(
               context: context,
               isScrollControlled: true,
+              useSafeArea: true,
               builder: (_) => MaterialStyleYAxisTypeBottomSheet(
                 initialValue: _yAxis,
               ),

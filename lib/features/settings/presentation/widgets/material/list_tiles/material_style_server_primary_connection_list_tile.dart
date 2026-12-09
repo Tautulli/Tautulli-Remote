@@ -33,6 +33,7 @@ class MaterialStyleServerPrimaryConnectionListTile extends StatelessWidget {
         await showModalBottomSheet<void>(
           context: context,
           isScrollControlled: true,
+          useSafeArea: true,
           builder: (_) => MaterialStyleServerConnectionAddressBottomSheet(
             primary: true,
             server: server,
