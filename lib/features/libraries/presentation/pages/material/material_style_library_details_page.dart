@@ -112,7 +112,7 @@ class _MaterialStyleLibraryDetailsViewState extends State<MaterialStyleLibraryDe
     context.locale; // Re-run translations in place on a language change.
     return Scaffold(
       body: MaterialStyleTabbedIconDetailsPage(
-        background: BlocBuilder<SettingsBloc, SettingsState>(
+        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
             state as SettingsSuccess;
 
@@ -122,6 +122,7 @@ class _MaterialStyleLibraryDetailsViewState extends State<MaterialStyleLibraryDe
                 for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
                   headerModel.key: headerModel.value,
               },
+              meshHeight: meshHeight,
             );
           },
         ),

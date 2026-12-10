@@ -128,7 +128,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
           return MaterialStyleTabbedIconDetailsPage(
             sensitive: settingsState.appSettings.maskSensitiveInfo,
             appBarActions: [_infoButton()],
-            background: widget.backgroundColor != null
+            backgroundBuilder: (_) => widget.backgroundColor != null
                 ? DecoratedBox(
                     decoration: BoxDecoration(
                       color: Color.alphaBlend(
@@ -140,7 +140,9 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
                 : BlocBuilder<UserIndividualBloc, UserIndividualState>(
                     builder: (context, state) {
                       return FutureBuilder(
-                        future: hasNetworkImage && !widget.fetchUser ? getColorFuture : getDominantColor(state.user.userThumb),
+                        future: hasNetworkImage && !widget.fetchUser
+                            ? getColorFuture
+                            : getDominantColor(state.user.userThumb),
                         builder: (context, snapshot) {
                           Color? color;
 

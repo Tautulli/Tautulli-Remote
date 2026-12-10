@@ -30,24 +30,14 @@ class MaterialStyleUserDetailsHistoryTab extends StatefulWidget {
 }
 
 class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDetailsHistoryTab> {
-  ScrollController? _scrollController;
+  final ScrollController _scrollController = ScrollController();
   late UserHistoryBloc _userHistoryBloc;
 
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     _userHistoryBloc = context.read<UserHistoryBloc>();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final newController = PrimaryScrollController.of(context);
-    if (newController != _scrollController) {
-      _scrollController?.removeListener(_onScroll);
-      _scrollController = newController;
-      _scrollController!.addListener(_onScroll);
-    }
   }
 
   @override
@@ -94,6 +84,7 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
                 }
 
                 return ListView.separated(
+                  controller: _scrollController,
                   padding: const EdgeInsets.all(8),
                   itemCount: state.hasReachedMax || state.status == BlocStatus.initial
                       ? state.history.length
@@ -140,7 +131,7 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
 
   @override
   void dispose() {
-    _scrollController?.removeListener(_onScroll);
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -159,10 +150,9 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
   }
 
   bool get _isBottom {
-    if (!_scrollController!.hasClients) return false;
-    if (_scrollController!.positions.length != 1) return false;
-    final maxScroll = _scrollController!.position.maxScrollExtent;
-    final currentScroll = _scrollController!.offset;
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
     return currentScroll >= (maxScroll * 0.95);
   }
 }
