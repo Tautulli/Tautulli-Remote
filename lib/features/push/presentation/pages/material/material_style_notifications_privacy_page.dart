@@ -41,7 +41,7 @@ class MaterialStyleNotificationsPrivacyView extends StatelessWidget {
       ),
       body: MaterialStylePageBody(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(8.0),
+          padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

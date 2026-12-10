@@ -59,7 +59,7 @@ class _MaterialStyleAnnouncementsViewState extends State<MaterialStyleAnnounceme
           if (state is AnnouncementsSuccess) {
             return MaterialStylePageBody(
               child: ListView.separated(
-                padding: const EdgeInsets.all(8),
+                padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                 itemCount: state.filteredList.length,
                 separatorBuilder: (context, index) => const Gap(8),
                 itemBuilder: (context, index) {

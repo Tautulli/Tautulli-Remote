@@ -84,7 +84,7 @@ class _MaterialStyleMediaChildrenTabState extends State<MaterialStyleMediaChildr
                       if (widget.mediaType == MediaType.album) {
                         return ListView.separated(
                           itemCount: state.children?.length ?? 0,
-                          padding: const EdgeInsets.all(4),
+                          padding: EdgeInsets.fromLTRB(8, 4, 8, 4 + MediaQuery.paddingOf(context).bottom),
                           separatorBuilder: (context, index) => const Gap(8),
                           itemBuilder: (context, index) {
                             final track = state.children?[index];
@@ -128,6 +128,7 @@ class _MaterialStyleMediaChildrenTabState extends State<MaterialStyleMediaChildr
                       }
 
                       return GridView.count(
+                        padding: EdgeInsets.fromLTRB(8, 0, 8, MediaQuery.paddingOf(context).bottom),
                         crossAxisCount: crossAxistCount,
                         childAspectRatio:
                             [

@@ -141,7 +141,7 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
                     return ListView.separated(
                       controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(8),
+                      padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                       itemCount: state.hasReachedMax || state.status == BlocStatus.initial
                           ? state.users.length
                           : state.users.length + 1,

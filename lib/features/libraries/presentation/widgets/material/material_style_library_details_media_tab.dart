@@ -118,6 +118,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                     minThumbLength: 48,
                     timeToFade: const Duration(seconds: 1),
                     child: GridView.count(
+                      padding: EdgeInsets.fromLTRB(8, 0, 8, MediaQuery.paddingOf(context).bottom),
                       controller: scrollController,
                       // Bouncing physics let a drag on the thumb scroll far past the ends.
                       physics: const ClampingScrollPhysics(),

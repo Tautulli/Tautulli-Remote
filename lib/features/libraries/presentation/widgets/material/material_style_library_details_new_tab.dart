@@ -74,7 +74,7 @@ class _MaterialStyleLibraryDetailsNewTabState extends State<MaterialStyleLibrary
 
                 return ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(8),
+                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   itemCount: state.recentlyAdded.length,
                   separatorBuilder: (context, index) => const Gap(8),
                   itemBuilder: (context, index) {

@@ -153,7 +153,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Column(
         children: [
           const MaterialStyleDonateHeadingCard(),
@@ -377,6 +377,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
                           ).tr(),
                         ),
                       ),
+                      Gap(8 + MediaQuery.paddingOf(context).bottom),
                     ],
                   )
                 else

@@ -84,13 +84,14 @@ class _MaterialStyleIndividualStatisticViewState extends State<MaterialStyleIndi
         child: BlocBuilder<StatisticsBloc, StatisticsState>(
           builder: (context, state) {
             final int statIndex = state.statList.indexWhere((e) => e.statIdType == widget.statIdType);
-            final List<Widget> statsListWidgets =
-                statIndex < 0 ? const [] : _buildStatListWidgets(state.statList[statIndex]);
+            final List<Widget> statsListWidgets = statIndex < 0
+                ? const []
+                : _buildStatListWidgets(state.statList[statIndex]);
 
             return ListView.separated(
               controller: _scrollController,
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
               itemCount: statIndex >= 0 && state.hasReachedMaxMap[widget.statIdType] == true
                   ? statsListWidgets.length
                   : statsListWidgets.length + 1,

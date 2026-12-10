@@ -21,7 +21,7 @@ class MaterialStyleStreamTypeGraphsTab extends StatelessWidget {
       builder: (context, state) {
         return ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(8),
+          padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
           children: [
             MaterialStyleGraphHeading(
               text: state.yAxis == PlayMetricType.plays

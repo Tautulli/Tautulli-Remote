@@ -114,7 +114,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
 
                 return ListView.separated(
                   controller: _scrollController,
-                  padding: const EdgeInsets.all(8),
+                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   itemCount: searchState.hasReachedMax || searchState.status == BlocStatus.initial
                       ? searchState.history.length
                       : searchState.history.length + 1,

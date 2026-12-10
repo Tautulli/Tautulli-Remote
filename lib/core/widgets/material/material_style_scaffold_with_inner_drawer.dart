@@ -129,6 +129,7 @@ class _MaterialStyleScaffoldWithInnerDrawerState extends State<MaterialStyleScaf
             actions: widget.actions,
           ),
           body: SafeArea(
+            bottom: false,
             child: DoubleBackToExit(
               innerDrawerKey: innerDrawerKey,
               child: widget.body,

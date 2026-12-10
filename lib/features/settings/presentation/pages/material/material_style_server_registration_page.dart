@@ -158,11 +158,11 @@ class _MaterialStyleServerRegistrationViewState extends State<MaterialStyleServe
             child: Form(
               key: _formKey,
               child: ListView(
-                padding: const EdgeInsets.only(
+                padding: EdgeInsets.only(
                   left: 8,
                   top: 8,
                   right: 8,
-                  bottom: kFloatingActionButtonMargin + 48,
+                  bottom: kFloatingActionButtonMargin + 48 + MediaQuery.paddingOf(context).bottom,
                 ),
                 children: [
                   const MaterialStyleServerRegistrationStepOne(),

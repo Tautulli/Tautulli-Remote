@@ -310,7 +310,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               ),
             ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+            padding: EdgeInsets.fromLTRB(8, 0, 8, 8 + MediaQuery.paddingOf(context).bottom),
             sliver: SliverGrid.count(
               crossAxisCount: crossAxisCount,
               childAspectRatio:
@@ -407,7 +407,10 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
       }
 
       return CustomScrollView(
-        slivers: activityServerList,
+        slivers: [
+          ...activityServerList,
+          SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
+        ],
       );
     }
 

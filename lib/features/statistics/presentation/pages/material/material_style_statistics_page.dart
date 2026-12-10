@@ -162,7 +162,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
                     return ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       // Customized padding due to stat list widgets
-                      padding: const EdgeInsets.only(top: 4, left: 8, right: 8),
+                      padding: EdgeInsets.only(top: 4, left: 8, right: 8, bottom: MediaQuery.paddingOf(context).bottom),
                       children: statsListWidgets,
                     );
                   },

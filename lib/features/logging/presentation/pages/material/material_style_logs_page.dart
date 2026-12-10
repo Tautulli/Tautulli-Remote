@@ -23,7 +23,7 @@ class MaterialStyleLogsPage extends StatelessWidget {
       ),
       body: MaterialStylePageBody(
         child: ListView(
-          padding: const EdgeInsets.all(8.0),
+          padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
           children: [
             MaterialStyleListTileGroup(
               heading: LocaleKeys.device_logs_title.tr(),

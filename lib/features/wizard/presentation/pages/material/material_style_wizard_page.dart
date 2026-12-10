@@ -63,6 +63,7 @@ class MaterialStyleWizardView extends StatelessWidget {
             }
           },
           child: MaterialStylePageBody(
+            bottom: true,
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(

@@ -38,11 +38,9 @@ class MaterialStyleUserDetailsStatsTab extends StatefulWidget {
 }
 
 class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDetailsStatsTab> {
-
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -81,7 +79,7 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
                 }
 
                 return ListView(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   children: _buildUserStatList(
                     context: context,
                     state: state,

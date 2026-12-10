@@ -145,7 +145,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
                     return ListView.separated(
                       controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(8),
+                      padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
                       itemCount: state.hasReachedMax || state.status == BlocStatus.initial
                           ? state.recentlyAdded.length
                           : state.recentlyAdded.length + 1,

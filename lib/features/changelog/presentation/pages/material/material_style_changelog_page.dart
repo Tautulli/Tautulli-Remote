@@ -71,7 +71,7 @@ class _MaterialStyleChangelogViewState extends State<MaterialStyleChangelogView>
           controller: _scrollController,
           child: SingleChildScrollView(
             controller: _scrollController,
-            padding: const EdgeInsets.all(8.0),
+            padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
             child: Column(
               children: _buildChangelogEntries(changelog['data']),
             ),

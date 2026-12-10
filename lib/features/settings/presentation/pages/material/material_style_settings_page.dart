@@ -47,7 +47,7 @@ class _MaterialStyleSettingsViewState extends State<MaterialStyleSettingsView> {
     return MaterialStyleScaffoldWithInnerDrawer(
       title: const Text(LocaleKeys.settings_title).tr(),
       body: ListView(
-        padding: const EdgeInsets.all(8.0),
+        padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
         children: [
           BlocBuilder<SettingsBloc, SettingsState>(
             builder: (context, state) {
