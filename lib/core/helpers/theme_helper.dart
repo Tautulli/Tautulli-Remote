@@ -271,8 +271,8 @@ class ThemeHelper {
   }
 
   /// Fills a details page's background area behind its image, and in place of it when image backgrounds are off or
-  /// the image fails to load, a step lighter than [panelColor] so the two areas stay distinct.
+  /// the image fails to load, a step darker than [panelColor] so it stays distinct from the panel and the cards on it.
   static Color detailsBackgroundColor(Color panelColor) {
-    return Color.alphaBlend(const Color(0x0AFFFFFF), panelColor);
+    return Color.alphaBlend(const Color(0x59000000), panelColor);
   }
 }
