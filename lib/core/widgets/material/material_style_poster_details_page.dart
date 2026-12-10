@@ -7,6 +7,7 @@ import '../base/image_gradient_background.dart';
 import '../../../features/settings/data/models/custom_header_model.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import 'material_style_poster.dart';
+import '../../helpers/theme_helper.dart';
 
 const double _panelRadius = 16;
 
@@ -66,7 +67,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
 
                 return ClipRect(
                   child: ColoredBox(
-                    color: Theme.of(context).colorScheme.surface,
+                    color: ThemeHelper.detailsBackgroundColor(Theme.of(context).colorScheme.surface),
                     child: !settingsState.appSettings.disableImageBackgrounds
                         ? ImageGradientBackground(
                             imageUri: posterUri,

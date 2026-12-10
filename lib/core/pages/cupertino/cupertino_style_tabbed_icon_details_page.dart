@@ -74,7 +74,7 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
 
                 return ClipRect(
                   child: ColoredBox(
-                    color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                    color: ThemeHelper.detailsBackgroundColor(CupertinoTheme.of(context).scaffoldBackgroundColor),
                     child: !state.appSettings.disableImageBackgrounds
                         ? widget.backgroundBuilder?.call(backgroundHeight)
                         : null,

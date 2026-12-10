@@ -102,15 +102,10 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
 
                     return ClipRect(
                       child: ColoredBox(
-                        color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                        color: ThemeHelper.detailsBackgroundColor(CupertinoTheme.of(context).scaffoldBackgroundColor),
                         child: !state.appSettings.disableImageBackgrounds
                             ? widget.backgroundBuilder?.call(backgroundHeight)
-                            : DecoratedBox(
-                                position: DecorationPosition.foreground,
-                                decoration: BoxDecoration(
-                                  color: CupertinoColors.black.withValues(alpha: 0.2),
-                                ),
-                              ),
+                            : null,
                       ),
                     );
                   },

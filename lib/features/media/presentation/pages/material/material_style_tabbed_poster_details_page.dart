@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
+import '../../../../../core/helpers/theme_helper.dart';
 
 const double _panelRadius = 16;
 
@@ -77,7 +78,7 @@ class MaterialStyleTabbedPosterDetailsPage extends StatelessWidget {
 
                     return ClipRect(
                       child: ColoredBox(
-                        color: Theme.of(context).colorScheme.surface,
+                        color: ThemeHelper.detailsBackgroundColor(Theme.of(context).colorScheme.surface),
                         child: !state.appSettings.disableImageBackgrounds
                             ? backgroundBuilder?.call(backgroundHeight)
                             : null,

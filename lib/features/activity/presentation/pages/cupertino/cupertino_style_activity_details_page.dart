@@ -168,8 +168,8 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                   bottom: hasSideInset ? 0 : null,
                   child: ClipRect(
                     child: ColoredBox(
-                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                      child: (!settingsState.appSettings.disableImageBackgrounds && activity.imageUri != null)
+                      color: ThemeHelper.detailsBackgroundColor(CupertinoTheme.of(context).scaffoldBackgroundColor),
+                      child: !settingsState.appSettings.disableImageBackgrounds
                           ? ImageGradientBackground(
                               imageUri: posterUri,
                               httpHeaders: {

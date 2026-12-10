@@ -269,4 +269,10 @@ class ThemeHelper {
   static Color darkenedColor(Color color) {
     return HSLColor.fromColor(color).withLightness(0.08).toColor();
   }
+
+  /// Fills a details page's background area behind its image, and in place of it when image backgrounds are off or
+  /// the image fails to load, a step lighter than [panelColor] so the two areas stay distinct.
+  static Color detailsBackgroundColor(Color panelColor) {
+    return Color.alphaBlend(const Color(0x0AFFFFFF), panelColor);
+  }
 }

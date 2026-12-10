@@ -95,24 +95,18 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
                 bottom: hasSideInset ? 0 : null,
                 child: ClipRect(
                   child: ColoredBox(
-                    color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                    child: DecoratedBox(
-                      position: DecorationPosition.foreground,
-                      decoration: BoxDecoration(
-                        color: CupertinoColors.black.withValues(alpha: 0.2),
-                      ),
-                      child: !settingsState.appSettings.disableImageBackgrounds
-                          ? ImageGradientBackground(
-                              imageUri: history.posterUri,
-                              httpHeaders: {
-                                for (CustomHeaderModel headerModel
-                                    in settingsState.appSettings.activeServer.customHeaders)
-                                  headerModel.key: headerModel.value,
-                              },
-                              meshHeight: backgroundHeight,
-                            )
-                          : null,
-                    ),
+                    color: ThemeHelper.detailsBackgroundColor(CupertinoTheme.of(context).scaffoldBackgroundColor),
+                    child: !settingsState.appSettings.disableImageBackgrounds
+                        ? ImageGradientBackground(
+                            imageUri: history.posterUri,
+                            httpHeaders: {
+                              for (CustomHeaderModel headerModel
+                                  in settingsState.appSettings.activeServer.customHeaders)
+                                headerModel.key: headerModel.value,
+                            },
+                            meshHeight: backgroundHeight,
+                          )
+                        : null,
                   ),
                 ),
               ),
