@@ -465,5 +465,12 @@
     "donate_web_title": "Web-donationer",
     "no_app_store_fees": "Ingen appbutik-gebyrer",
     "donate_web_subtitle": "Engangs- eller tilbagevendende",
-    "email_title": "Email"
+    "email_title": "Email",
+    "archived": "Arkiveret",
+    "ends_at_title": "Slutter",
+    "error_message_no_password": "Tautulli afviste forbindelsen",
+    "error_suggestion_no_password": "Der er ikke angivet en adgangskode for administratoren, så Tautulli accepterer kun forbindelser fra sit lokale netværk. Angiv en adgangskode i Tautulli under Indstillinger > Webbrugerflade.",
+    "show_archived_data_subtitle": "Medtag arkiverede brugere og biblioteker",
+    "show_archived_data_title": "Vis arkiverede data",
+    "user_info_title": "Brugeroplysninger"
 }
