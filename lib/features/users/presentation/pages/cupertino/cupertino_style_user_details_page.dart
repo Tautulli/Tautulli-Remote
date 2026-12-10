@@ -230,6 +230,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
 
   Widget _infoButton() {
     return BlocBuilder<UserIndividualBloc, UserIndividualState>(
+      bloc: context.read<UserIndividualBloc>(),
       builder: (context, state) {
         final user = _loadedUser(state);
         final canViewInfo = user != null && isNotBlank(user.username);
