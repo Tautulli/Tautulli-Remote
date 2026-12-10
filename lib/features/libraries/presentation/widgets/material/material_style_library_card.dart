@@ -22,31 +22,18 @@ class MaterialStyleLibraryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialStyleIconCard(
-      background: Stack(
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-              ),
-            ),
-          ),
-          Positioned.fill(
-            child: BlocBuilder<SettingsBloc, SettingsState>(
-              builder: (context, state) {
-                state as SettingsSuccess;
+      background: BlocBuilder<SettingsBloc, SettingsState>(
+        builder: (context, state) {
+          state as SettingsSuccess;
 
-                return ImageGradientBackground(
-                  imageUri: library.backgroundUri,
-                  httpHeaders: {
-                    for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                      headerModel.key: headerModel.value,
-                  },
-                );
-              },
-            ),
-          ),
-        ],
+          return ImageGradientBackground(
+            imageUri: library.backgroundUri,
+            httpHeaders: {
+              for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
+                headerModel.key: headerModel.value,
+            },
+          );
+        },
       ),
       icon: MaterialStyleLibraryIcon(library: library),
       details: details,

@@ -24,7 +24,6 @@ class MaterialStyleIconCard extends StatelessWidget {
     return SizedBox(
       height: MediaQuery.of(context).textScaler.scale(1) > 1 ? 100 * MediaQuery.of(context).textScaler.scale(1) : 100,
       child: MaterialStyleCard(
-        color: background != null ? Colors.transparent : null,
         child: BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
             state as SettingsSuccess;
