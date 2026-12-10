@@ -53,7 +53,7 @@ class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return Scaffold(
       body: MaterialStyleTabbedPosterDetailsPage(
-        background: BlocBuilder<SettingsBloc, SettingsState>(
+        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
             state as SettingsSuccess;
 
@@ -63,6 +63,7 @@ class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
                 for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
                   headerModel.key: headerModel.value,
               },
+              meshHeight: meshHeight,
             );
           },
         ),
@@ -82,7 +83,6 @@ class MaterialStylePhotoAlbumMediaView extends StatelessWidget {
           mediaType: media.mediaType,
           uri: media.imageUri,
         ),
-        pageTitle: media.title,
         itemTitle: media.title,
         tabs: [
           Tab(

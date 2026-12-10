@@ -59,7 +59,7 @@ class MaterialStyleEpisodeMediaView extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return Scaffold(
       body: MaterialStyleTabbedPosterDetailsPage(
-        background: BlocBuilder<SettingsBloc, SettingsState>(
+        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
           builder: (context, state) {
             state as SettingsSuccess;
 
@@ -69,6 +69,7 @@ class MaterialStyleEpisodeMediaView extends StatelessWidget {
                 for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
                   headerModel.key: headerModel.value,
               },
+              meshHeight: meshHeight,
             );
           },
         ),
@@ -87,7 +88,6 @@ class MaterialStyleEpisodeMediaView extends StatelessWidget {
           mediaType: media.mediaType,
           uri: parentPosterUri ?? media.imageUri,
         ),
-        pageTitle: media.title,
         itemTitle: media.grandparentTitle,
         itemSubtitle: media.title ?? '',
         itemDetail: media.parentMediaIndex != null && media.mediaIndex != null

@@ -33,30 +33,20 @@ class MaterialStyleMediaHistoryTab extends StatefulWidget {
 }
 
 class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistoryTab> {
-  ScrollController? _scrollController;
+  final ScrollController _scrollController = ScrollController();
   late IndividualHistoryBloc _individualHistoryBloc;
 
   @override
   void initState() {
     super.initState();
 
+    _scrollController.addListener(_onScroll);
     _individualHistoryBloc = context.read<IndividualHistoryBloc>();
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final newController = PrimaryScrollController.of(context);
-    if (newController != _scrollController) {
-      _scrollController?.removeListener(_onScroll);
-      _scrollController = newController;
-      _scrollController!.addListener(_onScroll);
-    }
-  }
-
-  @override
   void dispose() {
-    _scrollController?.removeListener(_onScroll);
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -100,6 +90,7 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
                 }
 
                 return ListView.separated(
+                  controller: _scrollController,
                   padding: const EdgeInsets.all(8),
                   itemCount: state.hasReachedMax || state.status == BlocStatus.initial
                       ? state.history.length
@@ -153,10 +144,9 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
   }
 
   bool get _isBottom {
-    if (!_scrollController!.hasClients) return false;
-    if (_scrollController!.positions.length != 1) return false;
-    final maxScroll = _scrollController!.position.maxScrollExtent;
-    final currentScroll = _scrollController!.offset;
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
     return currentScroll >= (maxScroll * 0.95);
   }
 }
