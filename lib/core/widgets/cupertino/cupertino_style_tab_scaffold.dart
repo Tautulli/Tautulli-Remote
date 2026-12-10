@@ -1,5 +1,3 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -117,6 +115,8 @@ class _CupertinoStyleTabScaffoldState extends State<CupertinoStyleTabScaffold> {
     return CupertinoTabScaffold(
       controller: cupertinoTabController,
       tabBar: _SideInsetTabBar(
+        // Just short of opaque, so pages still lay out behind the bar and show beside it in side insets.
+        backgroundColor: const Color(0xFC1D1D1D),
         height: _tabBarHeight,
         iconSize: 20,
         items: [
@@ -303,28 +303,15 @@ class _SideInsetTabBar extends CupertinoTabBar {
       return super.build(context);
     }
 
-    final BorderSide top = border?.top ?? BorderSide.none;
-    Widget side = DecoratedBox(
-      decoration: BoxDecoration(
-        color: CupertinoDynamicColor.resolve(backgroundColor ?? CupertinoTheme.of(context).barBackgroundColor, context),
-        border: Border(top: top.copyWith(color: CupertinoDynamicColor.resolve(top.color, context))),
-      ),
-    );
-    if (!opaque(context)) {
-      side = ClipRect(
-        child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10), child: side),
-      );
-    }
-
-    return Stack(
-      children: [
-        Padding(
-          padding: EdgeInsets.only(left: padding.left, right: padding.right),
-          child: super.build(context),
+    return Padding(
+      padding: EdgeInsets.only(left: padding.left, right: padding.right),
+      child: ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: padding.left > 0 ? const Radius.circular(12) : Radius.zero,
+          topRight: padding.right > 0 ? const Radius.circular(12) : Radius.zero,
         ),
-        Positioned(left: 0, top: 0, bottom: 0, width: padding.left, child: side),
-        Positioned(right: 0, top: 0, bottom: 0, width: padding.right, child: side),
-      ],
+        child: super.build(context),
+      ),
     );
   }
 
