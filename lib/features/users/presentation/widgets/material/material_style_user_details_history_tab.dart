@@ -85,7 +85,7 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
 
                 return ListView.separated(
                   controller: _scrollController,
-                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                  padding: EdgeInsets.fromLTRB(8, 0, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   itemCount: state.hasReachedMax || state.status == BlocStatus.initial
                       ? state.history.length
                       : state.history.length + 1,

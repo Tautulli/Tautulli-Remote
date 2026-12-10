@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/widgets/base/sensitive_text.dart';
@@ -143,6 +144,7 @@ class MaterialStyleTabbedPosterDetailsPage extends StatelessWidget {
                               labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                               tabs: tabs,
                             ),
+                            const Gap(8),
                             //* Tabs
                             Expanded(
                               child: MediaQuery.removePadding(

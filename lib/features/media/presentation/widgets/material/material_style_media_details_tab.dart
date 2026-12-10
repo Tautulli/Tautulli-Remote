@@ -63,7 +63,7 @@ class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetails
 
                 if (state.metadata != null) {
                   return ListView(
-                    padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                    padding: EdgeInsets.fromLTRB(8, 0, 8, 8 + MediaQuery.paddingOf(context).bottom),
                     children: [
                       if (isNotBlank(state.metadata?.tagline) || isNotBlank(state.metadata?.summary))
                         MaterialStyleMediaDetailsTabSummary(metadata: state.metadata),

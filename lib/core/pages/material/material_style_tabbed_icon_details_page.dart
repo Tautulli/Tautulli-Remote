@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
@@ -109,6 +110,7 @@ class MaterialStyleTabbedIconDetailsPage extends StatelessWidget {
                           labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                           tabs: tabs,
                         ),
+                        const Gap(8),
                         //* Tabs
                         Expanded(
                           child: MediaQuery.removePadding(

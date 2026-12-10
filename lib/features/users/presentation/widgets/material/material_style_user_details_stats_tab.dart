@@ -79,7 +79,7 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
                 }
 
                 return ListView(
-                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                  padding: EdgeInsets.fromLTRB(8, 0, 8, 8 + MediaQuery.paddingOf(context).bottom),
                   children: _buildUserStatList(
                     context: context,
                     state: state,
