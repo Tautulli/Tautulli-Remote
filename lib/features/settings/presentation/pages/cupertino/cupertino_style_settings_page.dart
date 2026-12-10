@@ -71,7 +71,10 @@ class _CupertinoStyleSettingsViewState extends State<CupertinoStyleSettingsView>
               state as SettingsSuccess;
 
               if (state.appSettings.appUpdateAvailable) {
-                return const CupertinoStyleAppUpdateAlertCard();
+                return const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: CupertinoStyleAppUpdateAlertCard(),
+                );
               }
 
               return const SizedBox.shrink();

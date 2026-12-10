@@ -136,6 +136,7 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
         child: Column(
           children: [
             const CupertinoStyleDonateHeadingCard(),
+            const Gap(8),
             Expanded(
               child: CustomScrollView(
                 slivers: [

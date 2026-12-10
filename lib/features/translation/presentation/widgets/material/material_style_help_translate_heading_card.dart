@@ -13,6 +13,7 @@ class MaterialStyleHelpTranslateHeadingCard extends StatelessWidget {
     context.locale; // Re-run translations in place on a language change.
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         MaterialStyleCard(
           child: Padding(

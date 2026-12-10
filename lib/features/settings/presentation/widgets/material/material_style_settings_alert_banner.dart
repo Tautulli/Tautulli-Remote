@@ -201,32 +201,39 @@ class _SettingsAlertBannerContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialBanner(
-      forceActionsBelow: true,
-      backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.errorContainer,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      leading: const FaIcon(
-        FontAwesomeIcons.triangleExclamation,
-        size: 30,
-        color: TautulliColorPalette.notWhite,
-      ),
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: TautulliColorPalette.notWhite,
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: MaterialBanner(
+          margin: EdgeInsets.zero,
+          forceActionsBelow: true,
+          backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.errorContainer,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          leading: const FaIcon(
+            FontAwesomeIcons.triangleExclamation,
+            size: 30,
+            color: TautulliColorPalette.notWhite,
           ),
-          ?message,
-        ],
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: TautulliColorPalette.notWhite,
+                ),
+              ),
+              ?message,
+            ],
+          ),
+          actions: [
+            ?buttonOne,
+            ?buttonTwo,
+          ],
+        ),
       ),
-      actions: [
-        ?buttonOne,
-        ?buttonTwo,
-      ],
     );
   }
 }

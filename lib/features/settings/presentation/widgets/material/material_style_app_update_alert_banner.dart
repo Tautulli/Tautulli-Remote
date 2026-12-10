@@ -14,44 +14,51 @@ class MaterialStyleAppUpdateAlertBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
-    return MaterialBanner(
-      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-      leading: const FaIcon(
-        FontAwesomeIcons.download,
-        size: 30,
-        color: TautulliColorPalette.notWhite,
-      ),
-      content: const Text(
-        LocaleKeys.app_update_available_message,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color: TautulliColorPalette.notWhite,
-        ),
-      ).tr(),
-      actions: [
-        TextButton(
-          style: TextButton.styleFrom(
-            foregroundColor: TautulliColorPalette.notWhite,
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: MaterialBanner(
+          margin: EdgeInsets.zero,
+          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+          leading: const FaIcon(
+            FontAwesomeIcons.download,
+            size: 30,
+            color: TautulliColorPalette.notWhite,
           ),
-          onPressed: () async {
-            String platform = di.sl<DeviceInfo>().platform;
+          content: const Text(
+            LocaleKeys.app_update_available_message,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: TautulliColorPalette.notWhite,
+            ),
+          ).tr(),
+          actions: [
+            TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: TautulliColorPalette.notWhite,
+              ),
+              onPressed: () async {
+                String platform = di.sl<DeviceInfo>().platform;
 
-            if (platform == 'ios') {
-              await launchUrlString(
-                'https://apps.apple.com/us/app/tautulli-remote/id1570909086',
-                mode: LaunchMode.externalApplication,
-              );
-            } else if (platform == 'android') {
-              await launchUrlString(
-                'https://play.google.com/store/apps/details?id=com.tautulli.tautulli_remote',
-                mode: LaunchMode.externalApplication,
-              );
-            }
-          },
-          child: const Text(LocaleKeys.update_title).tr(),
+                if (platform == 'ios') {
+                  await launchUrlString(
+                    'https://apps.apple.com/us/app/tautulli-remote/id1570909086',
+                    mode: LaunchMode.externalApplication,
+                  );
+                } else if (platform == 'android') {
+                  await launchUrlString(
+                    'https://play.google.com/store/apps/details?id=com.tautulli.tautulli_remote',
+                    mode: LaunchMode.externalApplication,
+                  );
+                }
+              },
+              child: const Text(LocaleKeys.update_title).tr(),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

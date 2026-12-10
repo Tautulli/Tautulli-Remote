@@ -155,6 +155,7 @@ class _MaterialStyleDonateViewState extends State<MaterialStyleDonateView> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const MaterialStyleDonateHeadingCard(),
           const Gap(8),
