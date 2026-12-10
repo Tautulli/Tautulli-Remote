@@ -16,8 +16,6 @@ import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/search_history_bloc.dart';
-import '../../../../../core/widgets/material/bottom_sheets/material_style_user_filter_bottom_sheet.dart';
-import '../../widgets/material/bottom_sheets/material_style_history_actions_bottom_sheet.dart';
 import '../../widgets/material/bottom_sheets/material_style_history_filter_bottom_sheet.dart';
 import '../../widgets/material/material_style_history_card.dart';
 
@@ -278,7 +276,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
   List<Widget> _appBarActions() {
     return [
       IconButton(
-        tooltip: LocaleKeys.history_actions_title.tr(),
+        tooltip: LocaleKeys.filter_history_title.tr(),
         icon: badges.Badge(
           showBadge: _userId != -1 || _filterOptionSelected(),
           badgeAnimation: const badges.BadgeAnimation.fade(toAnimate: false),
@@ -297,134 +295,60 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
           ),
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<String>(
+          final filterMap = {
+            'movie': _movieMediaType,
+            'episode': _episodeMediaType,
+            'track': _trackMediaType,
+            'live': _liveMediaType,
+            'directPlay': _directPlayDecision,
+            'directStream': _directStreamDecision,
+            'transcode': _transcodeDecision,
+          };
+
+          final result = await showModalBottomSheet<({int userId, Map<String, bool> filterMap})>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,
             builder: (_) => BlocProvider.value(
               value: context.read<UsersBloc>(),
-              child: MaterialStyleHistoryActionsBottomSheet(
+              child: MaterialStyleHistoryFilterBottomSheet(
                 userId: _userId,
-                filterApplied: _filterOptionSelected(),
+                filterMap: filterMap,
               ),
             ),
           );
 
-          if (!mounted) return;
+          if (!mounted || result == null) return;
 
-          if (result == 'user') {
-            final newUserId = await showModalBottomSheet<int>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => BlocProvider.value(
-                value: context.read<UsersBloc>(),
-                child: MaterialStyleUserFilterBottomSheet(
-                  initialValue: _userId,
-                ),
+          final filterChanged = result.filterMap.keys.any((key) => result.filterMap[key] != filterMap[key]);
+          if (result.userId == _userId && !filterChanged) return;
+
+          setState(() {
+            _userId = result.userId;
+            _movieMediaType = result.filterMap['movie'] ?? true;
+            _episodeMediaType = result.filterMap['episode'] ?? true;
+            _trackMediaType = result.filterMap['track'] ?? true;
+            _liveMediaType = result.filterMap['live'] ?? true;
+            _directPlayDecision = result.filterMap['directPlay'] ?? true;
+            _directStreamDecision = result.filterMap['directStream'] ?? true;
+            _transcodeDecision = result.filterMap['transcode'] ?? true;
+          });
+
+          if (isNotBlank(_textController.text)) {
+            _searchHistoryBloc.add(
+              SearchHistoryFetched(
+                server: _server,
+                userId: _userId,
+                movieMediaType: _movieMediaType,
+                episodeMediaType: _episodeMediaType,
+                trackMediaType: _trackMediaType,
+                liveMediaType: _liveMediaType,
+                directPlayDecision: _directPlayDecision,
+                directStreamDecision: _directStreamDecision,
+                transcodeDecision: _transcodeDecision,
+                freshFetch: true,
               ),
             );
-
-            if (!mounted) return;
-
-            if (newUserId != null && newUserId != _userId) {
-              setState(() {
-                _userId = newUserId;
-              });
-
-              if (isNotBlank(_textController.text)) {
-                _searchHistoryBloc.add(
-                  SearchHistoryFetched(
-                    server: _server,
-                    userId: _userId,
-                    movieMediaType: _movieMediaType,
-                    episodeMediaType: _episodeMediaType,
-                    trackMediaType: _trackMediaType,
-                    liveMediaType: _liveMediaType,
-                    directPlayDecision: _directPlayDecision,
-                    directStreamDecision: _directStreamDecision,
-                    transcodeDecision: _transcodeDecision,
-                    freshFetch: true,
-                  ),
-                );
-              }
-            }
-          } else if (result == 'filter') {
-            final updatedMap = await showModalBottomSheet<Map<String, bool>>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => MaterialStyleHistoryFilterBottomSheet(
-                filterMap: {
-                  'movie': _movieMediaType,
-                  'episode': _episodeMediaType,
-                  'track': _trackMediaType,
-                  'live': _liveMediaType,
-                  'directPlay': _directPlayDecision,
-                  'directStream': _directStreamDecision,
-                  'transcode': _transcodeDecision,
-                },
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (updatedMap != null) {
-              setState(() {
-                _movieMediaType = updatedMap['movie'] ?? true;
-                _episodeMediaType = updatedMap['episode'] ?? true;
-                _trackMediaType = updatedMap['track'] ?? true;
-                _liveMediaType = updatedMap['live'] ?? true;
-                _directPlayDecision = updatedMap['directPlay'] ?? true;
-                _directStreamDecision = updatedMap['directStream'] ?? true;
-                _transcodeDecision = updatedMap['transcode'] ?? true;
-              });
-
-              if (isNotBlank(_textController.text)) {
-                _searchHistoryBloc.add(
-                  SearchHistoryFetched(
-                    server: _server,
-                    userId: _userId,
-                    movieMediaType: _movieMediaType,
-                    episodeMediaType: _episodeMediaType,
-                    trackMediaType: _trackMediaType,
-                    liveMediaType: _liveMediaType,
-                    directPlayDecision: _directPlayDecision,
-                    directStreamDecision: _directStreamDecision,
-                    transcodeDecision: _transcodeDecision,
-                    freshFetch: true,
-                  ),
-                );
-              }
-            }
-          } else if (result == 'clear') {
-            setState(() {
-              _userId = -1;
-              _movieMediaType = true;
-              _episodeMediaType = true;
-              _trackMediaType = true;
-              _liveMediaType = true;
-              _directPlayDecision = true;
-              _directStreamDecision = true;
-              _transcodeDecision = true;
-            });
-
-            if (isNotBlank(_textController.text)) {
-              _searchHistoryBloc.add(
-                SearchHistoryFetched(
-                  server: _server,
-                  userId: _userId,
-                  movieMediaType: _movieMediaType,
-                  episodeMediaType: _episodeMediaType,
-                  trackMediaType: _trackMediaType,
-                  liveMediaType: _liveMediaType,
-                  directPlayDecision: _directPlayDecision,
-                  directStreamDecision: _directStreamDecision,
-                  transcodeDecision: _transcodeDecision,
-                  freshFetch: true,
-                ),
-              );
-            }
           }
         },
       ),

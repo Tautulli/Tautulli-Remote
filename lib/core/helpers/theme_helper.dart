@@ -107,6 +107,10 @@ class ThemeHelper {
         elevation: 0,
         margin: const EdgeInsets.all(0),
       ),
+      chipTheme: const ChipThemeData(
+        selectedColor: Color(0xff4a3800),
+        checkmarkColor: TautulliColorPalette.notWhite,
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: TautulliColorPalette.gunmetal,

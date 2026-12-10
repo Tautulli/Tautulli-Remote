@@ -17,8 +17,6 @@ import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/history_bloc.dart';
-import '../../../../../core/widgets/material/bottom_sheets/material_style_user_filter_bottom_sheet.dart';
-import '../../widgets/material/bottom_sheets/material_style_history_actions_bottom_sheet.dart';
 import '../../widgets/material/bottom_sheets/material_style_history_filter_bottom_sheet.dart';
 import '../../widgets/material/material_style_history_card.dart';
 import 'material_style_history_search_page.dart';
@@ -311,7 +309,7 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
         },
       ),
       IconButton(
-        tooltip: LocaleKeys.history_actions_title.tr(),
+        tooltip: LocaleKeys.filter_history_title.tr(),
         icon: badges.Badge(
           showBadge: (_userId != null && _userId != -1) || _filterOptionSelected(),
           badgeAnimation: const badges.BadgeAnimation.fade(toAnimate: false),
@@ -329,137 +327,7 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
             color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
-        onPressed: () async {
-          final result = await showModalBottomSheet<String>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            builder: (_) => BlocProvider.value(
-              value: context.read<UsersBloc>(),
-              child: MaterialStyleHistoryActionsBottomSheet(
-                userId: _userId,
-                filterApplied: _filterOptionSelected(),
-              ),
-            ),
-          );
-
-          if (!mounted) return;
-
-          if (result == 'user') {
-            final newUserId = await showModalBottomSheet<int>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => BlocProvider.value(
-                value: context.read<UsersBloc>(),
-                child: MaterialStyleUserFilterBottomSheet(
-                  initialValue: _userId ?? -1,
-                ),
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (newUserId != null && newUserId != _userId) {
-              setState(() {
-                _userId = newUserId;
-              });
-
-              _historyBloc.add(
-                HistoryFetched(
-                  server: _server,
-                  userId: _userId,
-                  movieMediaType: _movieMediaType,
-                  episodeMediaType: _episodeMediaType,
-                  trackMediaType: _trackMediaType,
-                  liveMediaType: _liveMediaType,
-                  directPlayDecision: _directPlayDecision,
-                  directStreamDecision: _directStreamDecision,
-                  transcodeDecision: _transcodeDecision,
-                  freshFetch: true,
-                ),
-              );
-            }
-          } else if (result == 'filter') {
-            final updatedMap = await showModalBottomSheet<Map<String, bool>>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => MaterialStyleHistoryFilterBottomSheet(
-                filterMap: _filterMap,
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (updatedMap != null) {
-              setState(() {
-                _filterMap = updatedMap;
-                _movieMediaType = updatedMap['movie'] ?? true;
-                _episodeMediaType = updatedMap['episode'] ?? true;
-                _trackMediaType = updatedMap['track'] ?? true;
-                _liveMediaType = updatedMap['live'] ?? true;
-                _directPlayDecision = updatedMap['directPlay'] ?? true;
-                _directStreamDecision = updatedMap['directStream'] ?? true;
-                _transcodeDecision = updatedMap['transcode'] ?? true;
-              });
-
-              _settingsBloc.add(SettingsUpdateHistoryFilter(updatedMap));
-
-              _historyBloc.add(
-                HistoryFetched(
-                  server: _server,
-                  userId: _userId,
-                  movieMediaType: _movieMediaType,
-                  episodeMediaType: _episodeMediaType,
-                  trackMediaType: _trackMediaType,
-                  liveMediaType: _liveMediaType,
-                  directPlayDecision: _directPlayDecision,
-                  directStreamDecision: _directStreamDecision,
-                  transcodeDecision: _transcodeDecision,
-                  freshFetch: true,
-                ),
-              );
-            }
-          } else if (result == 'clear') {
-            setState(() {
-              _userId = -1;
-              _movieMediaType = true;
-              _episodeMediaType = true;
-              _trackMediaType = true;
-              _liveMediaType = true;
-              _directPlayDecision = true;
-              _directStreamDecision = true;
-              _transcodeDecision = true;
-              _filterMap = {
-                'movie': true,
-                'episode': true,
-                'track': true,
-                'live': true,
-                'directPlay': true,
-                'directStream': true,
-                'transcode': true,
-              };
-            });
-
-            _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
-
-            _historyBloc.add(
-              HistoryFetched(
-                server: _server,
-                userId: _userId,
-                movieMediaType: _movieMediaType,
-                episodeMediaType: _episodeMediaType,
-                trackMediaType: _trackMediaType,
-                liveMediaType: _liveMediaType,
-                directPlayDecision: _directPlayDecision,
-                directStreamDecision: _directStreamDecision,
-                transcodeDecision: _transcodeDecision,
-                freshFetch: true,
-              ),
-            );
-          }
-        },
+        onPressed: _openFilterSheet,
       ),
     ];
   }
@@ -472,5 +340,54 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
         !_directPlayDecision ||
         !_directStreamDecision ||
         !_transcodeDecision;
+  }
+
+  Future<void> _openFilterSheet() async {
+    final result = await showModalBottomSheet<({int userId, Map<String, bool> filterMap})>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => BlocProvider.value(
+        value: _usersBloc,
+        child: MaterialStyleHistoryFilterBottomSheet(
+          userId: _userId ?? -1,
+          filterMap: _filterMap,
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+
+    final filterChanged = result.filterMap.keys.any((key) => result.filterMap[key] != (_filterMap[key] ?? true));
+    if (result.userId == (_userId ?? -1) && !filterChanged) return;
+
+    setState(() {
+      _userId = result.userId;
+      _filterMap = result.filterMap;
+      _movieMediaType = result.filterMap['movie'] ?? true;
+      _episodeMediaType = result.filterMap['episode'] ?? true;
+      _trackMediaType = result.filterMap['track'] ?? true;
+      _liveMediaType = result.filterMap['live'] ?? true;
+      _directPlayDecision = result.filterMap['directPlay'] ?? true;
+      _directStreamDecision = result.filterMap['directStream'] ?? true;
+      _transcodeDecision = result.filterMap['transcode'] ?? true;
+    });
+
+    if (filterChanged) _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
+
+    _historyBloc.add(
+      HistoryFetched(
+        server: _server,
+        userId: _userId,
+        movieMediaType: _movieMediaType,
+        episodeMediaType: _episodeMediaType,
+        trackMediaType: _trackMediaType,
+        liveMediaType: _liveMediaType,
+        directPlayDecision: _directPlayDecision,
+        directStreamDecision: _directStreamDecision,
+        transcodeDecision: _transcodeDecision,
+        freshFetch: true,
+      ),
+    );
   }
 }

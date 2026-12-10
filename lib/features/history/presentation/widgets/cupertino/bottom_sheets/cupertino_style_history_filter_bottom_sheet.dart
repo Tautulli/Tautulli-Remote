@@ -1,18 +1,24 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/buttons/cupertino_style_bottom_sheet_cancel_button.dart';
 import '../../../../../../core/widgets/cupertino/buttons/cupertino_style_bottom_sheet_save_button.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_modal_popup_scaffold.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
+import '../../../../../../core/widgets/cupertino/cupertino_style_user_filter_tile.dart';
+import '../../../../../../core/widgets/cupertino/cupertino_style_user_picker.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 
+/// Every History filter in one sheet. Pops the new user ID and filter map, or null on Cancel.
 class CupertinoStyleHistoryFilterBottomSheet extends StatefulWidget {
+  final int userId;
   final Map<String, bool> filterMap;
 
   const CupertinoStyleHistoryFilterBottomSheet({
     super.key,
+    required this.userId,
     required this.filterMap,
   });
 
@@ -21,99 +27,109 @@ class CupertinoStyleHistoryFilterBottomSheet extends StatefulWidget {
 }
 
 class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleHistoryFilterBottomSheet> {
-  late Map<String, bool> _unalteredFilterMap;
-  late Map<String, bool> _filterMap;
+  late int _userId = widget.userId;
+  late final Map<String, bool> _filterMap = Map<String, bool>.from(widget.filterMap);
+  bool _pickingUser = false;
 
-  @override
-  void initState() {
-    super.initState();
-
-    _unalteredFilterMap = Map.from(widget.filterMap);
-    // A copy, so toggles left by Cancel or a dismissal never reach the caller's map.
-    _filterMap = Map<String, bool>.from(widget.filterMap);
-  }
-
-  void changeValue({required String key}) {
+  void _toggle(String key) {
     setState(() {
-      if (_filterMap[key] == null) {
-        _filterMap[key] = false;
-      } else {
-        _filterMap[key] = !_filterMap[key]!;
-      }
+      _filterMap[key] = !(_filterMap[key] ?? true);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
+    if (_pickingUser) {
+      return CupertinoStyleModalPopupScaffold(
+        middleText: LocaleKeys.select_user_title.tr(),
+        leading: CupertinoButton(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          onPressed: () => setState(() => _pickingUser = false),
+          child: const Icon(
+            CupertinoIcons.back,
+            color: ThemeHelper.cupertinoNavigationBarItemColor,
+          ),
+        ),
+        child: CupertinoStyleUserPicker(
+          selectedUserId: _userId,
+          onSelected: (userId) => setState(() {
+            _userId = userId;
+            _pickingUser = false;
+          }),
+        ),
+      );
+    }
+
     return CupertinoStyleModalPopupScaffold(
       middleText: LocaleKeys.filter_history_title.tr(),
       leading: const CupertinoStyleBottomSheetCancelButton(),
       trailing: CupertinoStyleBottomSheetSaveButton(
-        onPressed: () {
-          final bool filterMapUnchanged =
-              (_unalteredFilterMap['movie'] == _filterMap['movie']) &&
-              (_unalteredFilterMap['episode'] == _filterMap['episode']) &&
-              (_unalteredFilterMap['track'] == _filterMap['track']) &&
-              (_unalteredFilterMap['live'] == _filterMap['live']) &&
-              (_unalteredFilterMap['directPlay'] == _filterMap['directPlay']) &&
-              (_unalteredFilterMap['directStream'] == _filterMap['directStream']) &&
-              (_unalteredFilterMap['transcode'] == _filterMap['transcode']);
+        onPressed: () => Navigator.of(context).pop((userId: _userId, filterMap: _filterMap)),
+      ),
+      child: Column(
+        children: [
+          CupertinoStyleListSection(
+            hasLeading: false,
+            children: [
+              CupertinoStyleUserFilterTile(
+                userId: _userId,
+                onOpen: () => setState(() => _pickingUser = true),
+              ),
+            ],
+          ),
+          CupertinoStyleListSection(
+            headerText: LocaleKeys.media_type_title.tr(),
+            hasLeading: false,
+            children: [
+              _tile('movie', LocaleKeys.movies_title.tr()),
+              _tile('episode', LocaleKeys.tv_shows_title.tr()),
+              _tile('track', LocaleKeys.music_title.tr()),
+              _tile('live', LocaleKeys.live_tv_title.tr()),
+            ],
+          ),
+          CupertinoStyleListSection(
+            headerText: LocaleKeys.stream_type_title.tr(),
+            hasLeading: false,
+            children: [
+              _tile('directPlay', LocaleKeys.direct_play_title.tr()),
+              _tile('directStream', LocaleKeys.direct_stream_title.tr()),
+              _tile('transcode', LocaleKeys.transcode_title.tr()),
+            ],
+          ),
+          CupertinoStyleListSection(
+            hasLeading: false,
+            children: [
+              CupertinoStyleNotchedCupertinoListTile(
+                isDestructive: true,
+                titleText: LocaleKeys.clear_filters_title.tr(),
+                onTap: () => Navigator.of(context).pop(
+                  (
+                    userId: -1,
+                    filterMap: {
+                      'movie': true,
+                      'episode': true,
+                      'track': true,
+                      'live': true,
+                      'directPlay': true,
+                      'directStream': true,
+                      'transcode': true,
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
-          Navigator.of(context).pop(filterMapUnchanged ? null : Map<String, bool>.from(_filterMap));
-        },
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            CupertinoStyleListSection(
-              hasLeading: false,
-              children: [
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'movie'),
-                  titleText: LocaleKeys.movies_title.tr(),
-                  trailing: _filterMap['movie'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'episode'),
-                  titleText: LocaleKeys.tv_shows_title.tr(),
-                  trailing: _filterMap['episode'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'track'),
-                  titleText: LocaleKeys.music_title.tr(),
-                  trailing: _filterMap['track'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'live'),
-                  titleText: LocaleKeys.live_tv_title.tr(),
-                  trailing: _filterMap['live'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-              ],
-            ),
-            CupertinoStyleListSection(
-              hasLeading: false,
-              children: [
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'directPlay'),
-                  titleText: LocaleKeys.direct_play_title.tr(),
-                  trailing: _filterMap['directPlay'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'directStream'),
-                  titleText: LocaleKeys.direct_stream_title.tr(),
-                  trailing: _filterMap['directStream'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-                CupertinoStyleNotchedCupertinoListTile(
-                  onTap: () => changeValue(key: 'transcode'),
-                  titleText: LocaleKeys.transcode_title.tr(),
-                  trailing: _filterMap['transcode'] != false ? const Icon(CupertinoIcons.checkmark_alt) : null,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+  Widget _tile(String key, String title) {
+    return CupertinoStyleNotchedCupertinoListTile(
+      onTap: () => _toggle(key),
+      titleText: title,
+      trailing: _filterMap[key] ?? true ? const Icon(CupertinoIcons.checkmark_alt) : null,
     );
   }
 }

@@ -14,14 +14,12 @@ import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_bottom_loader.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
-import '../../../../../core/widgets/cupertino/bottom_sheets/cupertino_style_user_filter_bottom_sheet.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/history_bloc.dart';
-import '../../widgets/cupertino/bottom_sheets/cupertino_style_history_actions_bottom_sheet.dart';
 import '../../widgets/cupertino/bottom_sheets/cupertino_style_history_filter_bottom_sheet.dart';
 import '../../widgets/cupertino/cupertino_style_history_card.dart';
 import 'cupertino_style_history_search_page.dart';
@@ -434,6 +432,7 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
         ),
         CupertinoButton(
           padding: const EdgeInsets.all(8),
+          onPressed: _openFilterSheet,
           child: Badge(
             showBadge: _userId != -1 || _filterOptionSelected(),
             badgeAnimation: const BadgeAnimation.fade(toAnimate: false),
@@ -450,143 +449,57 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
               color: ThemeHelper.cupertinoNavigationBarItemColor,
             ),
           ),
-          onPressed: () async {
-            String? result = await showCupertinoModalPopup(
-              context: context,
-              builder: (_) => BlocProvider.value(
-                value: context.read<UsersBloc>(),
-                child: CupertinoStyleHistoryActionsBottomSheet(
-                  userId: _userId,
-                  filterApplied: _filterOptionSelected(),
-                ),
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (result == 'user') {
-              int? newUserId = await showCupertinoModalPopup(
-                context: context,
-                builder: (_) => BlocProvider.value(
-                  value: context.read<UsersBloc>(),
-                  child: CupertinoStyleUserFilterBottomSheet(
-                    initialValue: _userId!,
-                  ),
-                ),
-              );
-
-              if (!mounted) return;
-
-              if (newUserId != null && newUserId != _userId) {
-                setState(() {
-                  _userId = newUserId;
-
-                  _filterRefresh = true;
-
-                  _historyBloc.add(
-                    HistoryFetched(
-                      server: _server,
-                      userId: _userId,
-                      movieMediaType: _movieMediaType,
-                      episodeMediaType: _episodeMediaType,
-                      trackMediaType: _trackMediaType,
-                      liveMediaType: _liveMediaType,
-                      directPlayDecision: _directPlayDecision,
-                      directStreamDecision: _directStreamDecision,
-                      transcodeDecision: _transcodeDecision,
-                      freshFetch: true,
-                    ),
-                  );
-                });
-              }
-            }
-            if (result == 'filter') {
-              final Map<String, bool>? updatedMap = await showCupertinoModalPopup<Map<String, bool>>(
-                context: context,
-                builder: (_) => CupertinoStyleHistoryFilterBottomSheet(
-                  filterMap: _filterMap,
-                ),
-              );
-
-              if (!mounted) return;
-
-              if (updatedMap != null) {
-                _filterMap = updatedMap;
-                _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
-
-                setState(() {
-                  _movieMediaType = _filterMap['movie'] ?? true;
-                  _episodeMediaType = _filterMap['episode'] ?? true;
-                  _trackMediaType = _filterMap['track'] ?? true;
-                  _liveMediaType = _filterMap['live'] ?? true;
-                  _directPlayDecision = _filterMap['directPlay'] ?? true;
-                  _directStreamDecision = _filterMap['directStream'] ?? true;
-                  _transcodeDecision = _filterMap['transcode'] ?? true;
-
-                  _filterRefresh = true;
-                });
-
-                _historyBloc.add(
-                  HistoryFetched(
-                    server: _server,
-                    userId: _userId,
-                    movieMediaType: _movieMediaType,
-                    episodeMediaType: _episodeMediaType,
-                    trackMediaType: _trackMediaType,
-                    liveMediaType: _liveMediaType,
-                    directPlayDecision: _directPlayDecision,
-                    directStreamDecision: _directStreamDecision,
-                    transcodeDecision: _transcodeDecision,
-                    freshFetch: true,
-                  ),
-                );
-              }
-            }
-            if (result == 'clear') {
-              setState(() {
-                _userId = -1;
-
-                _movieMediaType = true;
-                _episodeMediaType = true;
-                _trackMediaType = true;
-                _liveMediaType = true;
-                _directPlayDecision = true;
-                _directStreamDecision = true;
-                _transcodeDecision = true;
-
-                _filterMap = {
-                  'movie': _movieMediaType,
-                  'episode': _episodeMediaType,
-                  'track': _trackMediaType,
-                  'live': _liveMediaType,
-                  'directPlay': _directPlayDecision,
-                  'directStream': _directStreamDecision,
-                  'transcode': _transcodeDecision,
-                };
-
-                _filterRefresh = true;
-              });
-
-              _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
-
-              _historyBloc.add(
-                HistoryFetched(
-                  server: _server,
-                  userId: _userId,
-                  movieMediaType: _movieMediaType,
-                  episodeMediaType: _episodeMediaType,
-                  trackMediaType: _trackMediaType,
-                  liveMediaType: _liveMediaType,
-                  directPlayDecision: _directPlayDecision,
-                  directStreamDecision: _directStreamDecision,
-                  transcodeDecision: _transcodeDecision,
-                  freshFetch: true,
-                ),
-              );
-            }
-          },
         ),
       ],
+    );
+  }
+
+  Future<void> _openFilterSheet() async {
+    final result = await showCupertinoModalPopup<({int userId, Map<String, bool> filterMap})>(
+      context: context,
+      builder: (_) => BlocProvider.value(
+        value: _usersBloc,
+        child: CupertinoStyleHistoryFilterBottomSheet(
+          userId: _userId ?? -1,
+          filterMap: _filterMap,
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+
+    final filterChanged = result.filterMap.keys.any((key) => result.filterMap[key] != (_filterMap[key] ?? true));
+    if (result.userId == (_userId ?? -1) && !filterChanged) return;
+
+    setState(() {
+      _userId = result.userId;
+      _filterMap = result.filterMap;
+      _movieMediaType = result.filterMap['movie'] ?? true;
+      _episodeMediaType = result.filterMap['episode'] ?? true;
+      _trackMediaType = result.filterMap['track'] ?? true;
+      _liveMediaType = result.filterMap['live'] ?? true;
+      _directPlayDecision = result.filterMap['directPlay'] ?? true;
+      _directStreamDecision = result.filterMap['directStream'] ?? true;
+      _transcodeDecision = result.filterMap['transcode'] ?? true;
+
+      _filterRefresh = true;
+    });
+
+    if (filterChanged) _settingsBloc.add(SettingsUpdateHistoryFilter(_filterMap));
+
+    _historyBloc.add(
+      HistoryFetched(
+        server: _server,
+        userId: _userId,
+        movieMediaType: _movieMediaType,
+        episodeMediaType: _episodeMediaType,
+        trackMediaType: _trackMediaType,
+        liveMediaType: _liveMediaType,
+        directPlayDecision: _directPlayDecision,
+        directStreamDecision: _directStreamDecision,
+        transcodeDecision: _transcodeDecision,
+        freshFetch: true,
+      ),
     );
   }
 }

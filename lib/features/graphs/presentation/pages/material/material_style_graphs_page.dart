@@ -8,7 +8,6 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/tautulli_types.dart';
 import '../../../../../core/widgets/material/bottom_sheets/material_style_time_range_bottom_sheet.dart';
-import '../../../../../core/widgets/material/bottom_sheets/material_style_user_filter_bottom_sheet.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_refresh_indicator.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
@@ -17,8 +16,7 @@ import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/graphs_bloc.dart';
-import '../../widgets/material/bottom_sheets/material_style_graphs_actions_bottom_sheet.dart';
-import '../../widgets/material/bottom_sheets/material_style_y_axis_type_bottom_sheet.dart';
+import '../../widgets/material/bottom_sheets/material_style_graphs_options_bottom_sheet.dart';
 import '../../widgets/material/material_style_graph_tips_dialog.dart';
 import '../../widgets/material/material_style_media_type_graphs_tab.dart';
 import '../../widgets/material/material_style_play_totals_graphs_tab.dart';
@@ -115,7 +113,10 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
       },
       listener: (ctx, state) {
         if (state is SettingsSuccess) {
-          _server = state.appSettings.activeServer;
+          setState(() {
+            _server = state.appSettings.activeServer;
+            _userId = -1;
+          });
 
           _graphsBloc.add(
             GraphsFetched(
@@ -123,6 +124,11 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
               userId: _userId,
               yAxis: _yAxis,
               timeRange: _timeRange,
+            ),
+          );
+          _usersBloc.add(
+            UsersFetched(
+              server: _server,
             ),
           );
         }
@@ -258,7 +264,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
         },
       ),
       IconButton(
-        tooltip: LocaleKeys.graphs_action_title.tr(),
+        tooltip: LocaleKeys.graphs_options_title.tr(),
         icon: badges.Badge(
           showBadge: _userId != -1,
           badgeAnimation: const badges.BadgeAnimation.fade(toAnimate: false),
@@ -276,88 +282,43 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
             size: 20,
           ),
         ),
-        onPressed: () async {
-          final String? result = await showModalBottomSheet<String>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            builder: (_) => BlocProvider.value(
-              value: _usersBloc,
-              child: MaterialStyleGraphsActionsBottomSheet(
-                userId: _userId,
-                yAxis: _yAxis,
-              ),
-            ),
-          );
-
-          if (!mounted) return;
-
-          if (result == 'user') {
-            final int? newUserId = await showModalBottomSheet<int>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => BlocProvider.value(
-                value: _usersBloc,
-                child: MaterialStyleUserFilterBottomSheet(
-                  initialValue: _userId!,
-                ),
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (newUserId != null && newUserId != _userId) {
-              setState(() {
-                _userId = newUserId;
-              });
-
-              _graphsBloc.add(
-                GraphsFetched(
-                  server: _server,
-                  yAxis: _yAxis,
-                  timeRange: _timeRange,
-                  userId: _userId,
-                  freshFetch: true,
-                ),
-              );
-            }
-          }
-
-          if (!mounted) return;
-
-          if (result == 'yAxis') {
-            final PlayMetricType? yAxis = await showModalBottomSheet<PlayMetricType>(
-              context: context,
-              isScrollControlled: true,
-              useSafeArea: true,
-              builder: (_) => MaterialStyleYAxisTypeBottomSheet(
-                initialValue: _yAxis,
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (yAxis != null && yAxis != _yAxis) {
-              setState(() {
-                _yAxis = yAxis;
-              });
-
-              _settingsBloc.add(SettingsUpdateGraphYAxis(_yAxis));
-
-              _graphsBloc.add(
-                GraphsFetched(
-                  server: _server,
-                  yAxis: _yAxis,
-                  timeRange: _timeRange,
-                  userId: _userId,
-                  freshFetch: true,
-                ),
-              );
-            }
-          }
-        },
+        onPressed: _openOptionsSheet,
       ),
     ];
+  }
+
+  Future<void> _openOptionsSheet() async {
+    final result = await showModalBottomSheet<({int userId, PlayMetricType yAxis})>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => BlocProvider.value(
+        value: _usersBloc,
+        child: MaterialStyleGraphsOptionsBottomSheet(
+          userId: _userId ?? -1,
+          yAxis: _yAxis,
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+    if (result.userId == _userId && result.yAxis == _yAxis) return;
+
+    if (result.yAxis != _yAxis) _settingsBloc.add(SettingsUpdateGraphYAxis(result.yAxis));
+
+    setState(() {
+      _userId = result.userId;
+      _yAxis = result.yAxis;
+    });
+
+    _graphsBloc.add(
+      GraphsFetched(
+        server: _server,
+        yAxis: _yAxis,
+        timeRange: _timeRange,
+        userId: _userId,
+        freshFetch: true,
+      ),
+    );
   }
 }

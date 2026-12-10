@@ -178,7 +178,6 @@ abstract class  LocaleKeys {
   static const filter_history_title = 'filter_history_title';
   static const filter_logs_title = 'filter_logs_title';
   static const filter_recently_added_title = 'filter_recently_added_title';
-  static const filter_user_title = 'filter_user_title';
   static const finish_title = 'finish_title';
   static const font_title = 'font_title';
   static const genres_title = 'genres_title';
@@ -188,7 +187,7 @@ abstract class  LocaleKeys {
   static const go_to_season_title = 'go_to_season_title';
   static const go_to_settings_title = 'go_to_settings_title';
   static const go_to_show_title = 'go_to_show_title';
-  static const graphs_action_title = 'graphs_action_title';
+  static const graphs_options_title = 'graphs_options_title';
   static const graphs_tips_dialog_content = 'graphs_tips_dialog_content';
   static const graphs_title = 'graphs_title';
   static const header_key_title = 'header_key_title';
@@ -198,7 +197,6 @@ abstract class  LocaleKeys {
   static const help_translate_heading_card_content = 'help_translate_heading_card_content';
   static const help_translate_title = 'help_translate_title';
   static const high_contrast_title = 'high_contrast_title';
-  static const history_actions_title = 'history_actions_title';
   static const history_empty_message = 'history_empty_message';
   static const history_title = 'history_title';
   static const home_page_title = 'home_page_title';
@@ -345,6 +343,7 @@ abstract class  LocaleKeys {
   static const save_title = 'save_title';
   static const scan_qr_code_title = 'scan_qr_code_title';
   static const search_history_title = 'search_history_title';
+  static const search_users_hint = 'search_users_hint';
   static const seasons = 'seasons';
   static const seasons_title = 'seasons_title';
   static const sec = 'sec';

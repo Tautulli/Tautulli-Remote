@@ -11,18 +11,16 @@ import '../../../../../core/types/play_metric_type.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../core/widgets/cupertino/bottom_sheets/cupertino_style_time_range_bottom_sheet.dart';
-import '../../../../../core/widgets/cupertino/bottom_sheets/cupertino_style_user_filter_bottom_sheet.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/graphs_bloc.dart';
 import '../../widgets/cupertino/dialogs/cupertino_style_graph_tips_dialog.dart';
-import '../../widgets/cupertino/bottom_sheets/cupertino_style_graphs_actions_bottom_sheet.dart';
+import '../../widgets/cupertino/bottom_sheets/cupertino_style_graphs_options_bottom_sheet.dart';
 import '../../widgets/cupertino/cupertino_style_media_type_graphs_tab.dart';
 import '../../widgets/cupertino/cupertino_style_play_totals_graphs_tab.dart';
 import '../../widgets/cupertino/cupertino_style_stream_type_graphs_tab.dart';
-import '../../widgets/cupertino/bottom_sheets/cupertino_style_y_axis_type_bottom_sheet.dart';
 
 class CupertinoStyleGraphsPage extends StatelessWidget {
   final bool showBackButton;
@@ -146,7 +144,10 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
       },
       listener: (context, state) {
         if (state is SettingsSuccess) {
-          _server = state.appSettings.activeServer;
+          setState(() {
+            _server = state.appSettings.activeServer;
+            _userId = -1;
+          });
 
           _graphsBloc.add(
             GraphsFetched(
@@ -155,6 +156,11 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
               yAxis: _yAxis,
               timeRange: _timeRange,
               freshFetch: true,
+            ),
+          );
+          _usersBloc.add(
+            UsersFetched(
+              server: _server,
             ),
           );
         }
@@ -326,6 +332,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
         ),
         CupertinoButton(
           padding: const EdgeInsets.all(8),
+          onPressed: _openOptionsSheet,
           child: Badge(
             showBadge: _userId != -1,
             badgeAnimation: const BadgeAnimation.fade(toAnimate: false),
@@ -342,82 +349,41 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
               color: ThemeHelper.cupertinoNavigationBarItemColor,
             ),
           ),
-          onPressed: () async {
-            String? result = await showCupertinoModalPopup(
-              context: context,
-              builder: (_) => BlocProvider.value(
-                value: context.read<UsersBloc>(),
-                child: CupertinoStyleGraphsActionsBottomSheet(
-                  userId: _userId,
-                  yAxis: _yAxis,
-                ),
-              ),
-            );
-
-            if (!mounted) return;
-
-            if (result == 'user') {
-              int? newUserId = await showCupertinoModalPopup(
-                context: context,
-                builder: (_) => BlocProvider.value(
-                  value: context.read<UsersBloc>(),
-                  child: CupertinoStyleUserFilterBottomSheet(
-                    initialValue: _userId!,
-                  ),
-                ),
-              );
-
-              if (!mounted) return;
-
-              if (newUserId != null && newUserId != _userId) {
-                setState(() {
-                  _userId = newUserId;
-
-                  _graphsBloc.add(
-                    GraphsFetched(
-                      server: _server,
-                      yAxis: _yAxis,
-                      timeRange: _timeRange,
-                      userId: _userId,
-                      freshFetch: true,
-                    ),
-                  );
-                });
-              }
-            }
-            if (result == 'yAxis') {
-              final PlayMetricType? yAxis = await showCupertinoModalPopup(
-                context: context,
-                builder: (_) => CupertinoStyleYAxisTypeBottomSheet(
-                  initialValue: _yAxis,
-                ),
-              );
-
-              if (!mounted) return;
-
-              if (yAxis != null && yAxis != _yAxis) {
-                setState(() {
-                  _yAxis = yAxis;
-                });
-
-                _settingsBloc.add(
-                  SettingsUpdateGraphYAxis(_yAxis),
-                );
-
-                _graphsBloc.add(
-                  GraphsFetched(
-                    server: _server,
-                    yAxis: _yAxis,
-                    timeRange: _timeRange,
-                    userId: _userId,
-                    freshFetch: true,
-                  ),
-                );
-              }
-            }
-          },
         ),
       ],
+    );
+  }
+
+  Future<void> _openOptionsSheet() async {
+    final result = await showCupertinoModalPopup<({int userId, PlayMetricType yAxis})>(
+      context: context,
+      builder: (_) => BlocProvider.value(
+        value: _usersBloc,
+        child: CupertinoStyleGraphsOptionsBottomSheet(
+          userId: _userId ?? -1,
+          yAxis: _yAxis,
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+    if (result.userId == _userId && result.yAxis == _yAxis) return;
+
+    if (result.yAxis != _yAxis) _settingsBloc.add(SettingsUpdateGraphYAxis(result.yAxis));
+
+    setState(() {
+      _userId = result.userId;
+      _yAxis = result.yAxis;
+    });
+
+    _graphsBloc.add(
+      GraphsFetched(
+        server: _server,
+        yAxis: _yAxis,
+        timeRange: _timeRange,
+        userId: _userId,
+        freshFetch: true,
+      ),
     );
   }
 }
