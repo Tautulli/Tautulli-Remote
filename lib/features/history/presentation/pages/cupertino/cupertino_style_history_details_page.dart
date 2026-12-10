@@ -64,7 +64,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final EdgeInsets padding = MediaQuery.paddingOf(context);
     final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
-    final double backgroundHeight = topAreaHeight + 60;
+    final double backgroundHeight = topAreaHeight + 50;
     final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return CupertinoPageScaffold(
@@ -136,7 +136,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              constraints: const BoxConstraints(minHeight: 97),
+                              constraints: const BoxConstraints(minHeight: 107),
                               padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
                               //* Item Info
                               child: HistoryDetailsInfo(

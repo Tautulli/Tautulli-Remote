@@ -93,7 +93,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
     context.locale; // Re-run translations in place on a language change.
     final EdgeInsets padding = MediaQuery.paddingOf(context);
     final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
-    final double backgroundHeight = topAreaHeight + 60;
+    final double backgroundHeight = topAreaHeight + 50;
     final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return MultiBlocListener(
@@ -203,7 +203,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                constraints: const BoxConstraints(minHeight: 97),
+                                constraints: const BoxConstraints(minHeight: 107),
                                 padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4, bottom: 8),
                                 //* Item Info
                                 child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
