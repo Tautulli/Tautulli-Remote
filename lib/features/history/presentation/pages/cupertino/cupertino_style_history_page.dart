@@ -15,6 +15,7 @@ import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart'
 import '../../../../../core/widgets/cupertino/cupertino_style_bottom_loader.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../core/widgets/cupertino/bottom_sheets/cupertino_style_user_filter_bottom_sheet.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
@@ -335,7 +336,7 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
 
         return _refreshCompleter.future;
       },
-      sliver: SliverFillRemaining(child: child),
+      sliver: CupertinoStyleSliverFillRemaining(child: child),
     );
   }
 

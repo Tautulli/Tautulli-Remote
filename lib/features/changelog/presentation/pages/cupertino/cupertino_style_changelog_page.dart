@@ -92,6 +92,7 @@ class _CupertinoStyleChangelogViewState extends State<CupertinoStyleChangelogVie
         controller: _scrollController,
         child: SingleChildScrollView(
           controller: _scrollController,
+          padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
           child: Column(
             children: _buildChangelogEntries(changelog['data']),
           ),

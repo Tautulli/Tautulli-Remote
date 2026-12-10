@@ -10,6 +10,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../bloc/metadata_bloc.dart';
@@ -77,7 +78,7 @@ class _CupertinoStyleMediaDetailsTabState extends State<CupertinoStyleMediaDetai
                 settingsState as SettingsSuccess;
 
                 if (state.status == BlocStatus.initial && state.metadata == null) {
-                  return const SliverFillRemaining(
+                  return const CupertinoStyleSliverFillRemaining(
                     child: Center(
                       child: CupertinoActivityIndicator(),
                     ),
@@ -85,7 +86,7 @@ class _CupertinoStyleMediaDetailsTabState extends State<CupertinoStyleMediaDetai
                 }
 
                 if (state.status == BlocStatus.failure) {
-                  return SliverFillRemaining(
+                  return CupertinoStyleSliverFillRemaining(
                     child: CupertinoStyleStatusPage(
                       message: state.message ?? LocaleKeys.error_message_generic.tr(),
                       suggestion: state.suggestion,

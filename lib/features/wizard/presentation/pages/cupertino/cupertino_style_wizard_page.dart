@@ -81,6 +81,7 @@ class _CupertinoStyleWizardViewState extends State<CupertinoStyleWizardView> {
             controller: _scrollController,
             child: SingleChildScrollView(
               controller: _scrollController,
+              padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 8),

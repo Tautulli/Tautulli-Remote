@@ -80,7 +80,7 @@ class CupertinoStyleDataDumpView extends StatelessWidget {
       previousPageTitle: previousPageTitle,
       middle: const Text(LocaleKeys.data_dump_title).tr(),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: EdgeInsets.only(left: 8, right: 8, bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           children: [
             const CupertinoStyleDataDumpWarningCard(),

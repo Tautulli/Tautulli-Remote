@@ -18,6 +18,7 @@ import '../base/stat_plays_rich_text.dart';
 import '../base/stat_time_rich_text.dart';
 import '../base/watch_time_stat_title_text.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_status_card.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
@@ -91,7 +92,7 @@ class _CupertinoStyleUserDetailsStatsTabState extends State<CupertinoStyleUserDe
 
                   if ((state.watchTimeStatsStatus == BlocStatus.initial && state.watchTimeStatsList.isEmpty) ||
                       (state.playerStatsStatus == BlocStatus.initial && state.playerStatsList.isEmpty)) {
-                    return const SliverFillRemaining(
+                    return const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
                       ),
@@ -100,7 +101,7 @@ class _CupertinoStyleUserDetailsStatsTabState extends State<CupertinoStyleUserDe
 
                   if (state.watchTimeStatsStatus == BlocStatus.failure &&
                       state.playerStatsStatus == BlocStatus.failure) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: state.message ?? 'Unknown failure.',
                         suggestion: state.suggestion,

@@ -12,6 +12,7 @@ import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_icon_card.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_status_card.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
@@ -85,7 +86,7 @@ class _CupertinoStyleLibraryDetailsStatsTabState extends State<CupertinoStyleLib
 
                   if ((state.watchTimeStatsStatus == BlocStatus.initial && state.watchTimeStatsList.isEmpty) ||
                       (state.userStatsStatus == BlocStatus.initial && state.userStatsList.isEmpty)) {
-                    return const SliverFillRemaining(
+                    return const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
                       ),
@@ -93,7 +94,7 @@ class _CupertinoStyleLibraryDetailsStatsTabState extends State<CupertinoStyleLib
                   }
 
                   if (state.watchTimeStatsStatus == BlocStatus.failure && state.userStatsStatus == BlocStatus.failure) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: state.message ?? LocaleKeys.error_message_generic.tr(),
                         suggestion: state.suggestion,

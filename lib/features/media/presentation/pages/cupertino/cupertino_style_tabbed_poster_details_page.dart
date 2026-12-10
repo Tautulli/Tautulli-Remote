@@ -183,11 +183,10 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
                               ),
                             if (widget.segments.keys.length >= 2) const Gap(8),
                             Expanded(
-                              // PageView starts partway down the screen inside the SafeArea, so remove all padding to keep the scrollbar from offsetting for it.
+                              // PageView starts partway down the screen inside the SafeArea, so remove the top and side padding to keep the scrollbar from offsetting for it.
                               child: MediaQuery.removePadding(
                                 context: context,
                                 removeTop: true,
-                                removeBottom: true,
                                 removeLeft: true,
                                 removeRight: true,
                                 child: PageView(
@@ -196,10 +195,6 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
                                   children: widget.segmentChildren,
                                 ),
                               ),
-                            ),
-                            // Leaves space for the tab bar and below
-                            SizedBox(
-                              height: MediaQuery.paddingOf(context).bottom,
                             ),
                           ],
                         ),

@@ -88,6 +88,7 @@ class _CupertinoStyleRefreshPageState extends State<CupertinoStyleRefreshPage> {
             ),
           ?widget.sliver,
           ...?widget.slivers,
+          SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
         ],
       ),
     );

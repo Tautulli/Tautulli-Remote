@@ -93,7 +93,7 @@ class _CupertinoStyleIndividualStatisticViewState extends State<CupertinoStyleIn
             child: ListView.separated(
               controller: _scrollController,
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
               itemCount: statIndex >= 0 && state.hasReachedMaxMap[widget.statIdType] == true
                   ? statsListWidgets.length
                   : statsListWidgets.length + 1,

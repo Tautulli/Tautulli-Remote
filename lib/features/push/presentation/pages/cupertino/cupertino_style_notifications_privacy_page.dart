@@ -51,6 +51,7 @@ class CupertinoStyleNotificationsPrivacyView extends StatelessWidget {
       previousPageTitle: previousPageTitle,
       middle: const Text(LocaleKeys.notifications_data_privacy_title).tr(),
       child: SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

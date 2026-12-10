@@ -10,6 +10,7 @@ import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_status_card.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -289,7 +290,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
 
         return _refreshCompleter.future;
       },
-      sliver: SliverFillRemaining(child: child),
+      sliver: CupertinoStyleSliverFillRemaining(child: child),
     );
   }
 

@@ -51,6 +51,7 @@ class CupertinoStyleHelpTranslateView extends StatelessWidget {
       previousPageTitle: previousPageTitle,
       middle: const Text(LocaleKeys.help_translate_title).tr(),
       child: SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

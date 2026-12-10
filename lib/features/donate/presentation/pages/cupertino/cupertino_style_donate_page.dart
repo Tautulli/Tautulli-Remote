@@ -17,6 +17,7 @@ import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart'
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section_heading.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../widgets/cupertino/cupertino_style_donate_heading_card.dart';
 import '../../widgets/cupertino/cupertino_style_donate_web_group.dart';
@@ -140,8 +141,7 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
                 slivers: [
                   if (_showWebDonations) const SliverToBoxAdapter(child: CupertinoStyleDonateWebGroup()),
                   if (_offerings == null)
-                    const SliverFillRemaining(
-                      hasScrollBody: false,
+                    const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
                       ),
@@ -351,11 +351,12 @@ class _CupertinoStyleDonateViewState extends State<CupertinoStyleDonateView> {
                       ],
                     )
                   else
-                    SliverFillRemaining(
+                    CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: LocaleKeys.donate_load_failed_message.tr(),
                       ),
                     ),
+                  SliverPadding(padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom)),
                 ],
               ),
             ),

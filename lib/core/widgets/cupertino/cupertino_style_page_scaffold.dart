@@ -118,6 +118,7 @@ class _CupertinoStylePageScaffoldState extends State<CupertinoStylePageScaffold>
         trailing: widget.trailing,
       ),
       child: SafeArea(
+        bottom: false,
         child: widget.child,
       ),
     );

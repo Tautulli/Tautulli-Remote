@@ -8,6 +8,7 @@ import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../bloc/notification_logs_bloc.dart';
@@ -111,7 +112,7 @@ class _CupertinoStyleNotificationLogsViewState extends State<CupertinoStyleNotif
           if (state is NotificationLogsFailure) {
             return CupertinoStyleRefreshPage(
               onRefresh: onRefresh,
-              sliver: SliverFillRemaining(
+              sliver: CupertinoStyleSliverFillRemaining(
                 child: CupertinoStyleStatusPage(
                   message: LocaleKeys.logs_failed_to_load_message.tr(),
                 ),
@@ -122,7 +123,7 @@ class _CupertinoStyleNotificationLogsViewState extends State<CupertinoStyleNotif
             if (state.logs.isEmpty) {
               return CupertinoStyleRefreshPage(
                 onRefresh: onRefresh,
-                sliver: SliverFillRemaining(
+                sliver: CupertinoStyleSliverFillRemaining(
                   child: CupertinoStyleStatusPage(
                     message: LocaleKeys.logs_empty_message.tr(),
                   ),

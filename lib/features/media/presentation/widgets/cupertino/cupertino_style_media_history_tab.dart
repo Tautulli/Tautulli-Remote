@@ -11,6 +11,7 @@ import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_bottom_loader.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../history/presentation/bloc/individual_history_bloc.dart';
 import '../../../../history/presentation/widgets/cupertino/cupertino_style_history_individual_card.dart';
@@ -81,7 +82,7 @@ class _CupertinoStyleMediaHistoryTabState extends State<CupertinoStyleMediaHisto
                   settingsState as SettingsSuccess;
 
                   if (state.status == BlocStatus.initial && state.history.isEmpty) {
-                    return const SliverFillRemaining(
+                    return const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
                       ),
@@ -89,7 +90,7 @@ class _CupertinoStyleMediaHistoryTabState extends State<CupertinoStyleMediaHisto
                   }
 
                   if (state.status == BlocStatus.failure) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: state.message ?? LocaleKeys.error_message_generic.tr(),
                         suggestion: state.suggestion,
@@ -98,7 +99,7 @@ class _CupertinoStyleMediaHistoryTabState extends State<CupertinoStyleMediaHisto
                   }
 
                   if (state.history.isEmpty) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: LocaleKeys.history_empty_message.tr(),
                       ),

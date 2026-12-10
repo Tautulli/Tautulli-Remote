@@ -9,6 +9,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../recently_added/presentation/bloc/library_recently_added_bloc.dart';
 import '../../../../recently_added/presentation/widgets/cupertino/cupertino_style_recently_added_card.dart';
@@ -78,7 +79,7 @@ class _CupertinoStyleLibraryDetailsNewTabState extends State<CupertinoStyleLibra
                   settingsState as SettingsSuccess;
 
                   if (state.status == BlocStatus.initial && state.recentlyAdded.isEmpty) {
-                    return const SliverFillRemaining(
+                    return const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
                       ),
@@ -86,7 +87,7 @@ class _CupertinoStyleLibraryDetailsNewTabState extends State<CupertinoStyleLibra
                   }
 
                   if (state.status == BlocStatus.failure) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: state.message ?? LocaleKeys.error_message_generic.tr(),
                         suggestion: state.suggestion,
@@ -95,7 +96,7 @@ class _CupertinoStyleLibraryDetailsNewTabState extends State<CupertinoStyleLibra
                   }
 
                   if (state.recentlyAdded.isEmpty) {
-                    return SliverFillRemaining(
+                    return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
                         message: LocaleKeys.recently_added_empty_message.tr(),
                       ),
