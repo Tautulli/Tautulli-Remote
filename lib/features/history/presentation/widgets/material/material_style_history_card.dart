@@ -6,7 +6,6 @@ import '../../../../../core/widgets/material/material_style_poster_card.dart';
 import '../../../data/models/history_model.dart';
 import '../../pages/material/material_style_history_details_page.dart';
 import '../base/history_card_details.dart';
-import '../base/history_details_title_row.dart';
 
 class MaterialStyleHistoryCard extends StatelessWidget {
   final ServerModel server;
@@ -37,11 +36,6 @@ class MaterialStyleHistoryCard extends StatelessWidget {
           color: Theme.of(context).colorScheme.onSurface,
           size: 15,
         ),
-        titleRow: HistoryDetailsTitleRow(
-          history: history,
-          fontSize: 17,
-        ),
-
         showUser: showUser,
       ),
       onTap: () => Navigator.of(context).push(

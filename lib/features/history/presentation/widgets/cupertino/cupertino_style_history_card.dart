@@ -6,7 +6,6 @@ import '../../../../../core/widgets/cupertino/cupertino_style_poster_card.dart';
 import '../../../data/models/history_model.dart';
 import '../../pages/cupertino/cupertino_style_history_details_page.dart';
 import '../base/history_card_details.dart';
-import '../base/history_details_title_row.dart';
 
 class CupertinoStyleHistoryCard extends StatelessWidget {
   final ServerModel server;
@@ -38,10 +37,6 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
           CupertinoIcons.archivebox_fill,
           color: ThemeHelper.cupertinoCardIconColor,
           size: 18,
-        ),
-        titleRow: HistoryDetailsTitleRow(
-          history: history,
-          fontSize: 16,
         ),
         showUser: showUser,
       ),

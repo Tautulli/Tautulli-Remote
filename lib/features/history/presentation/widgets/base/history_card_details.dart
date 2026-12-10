@@ -12,12 +12,12 @@ import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/history_model.dart';
 import 'history_details_item_details_row.dart';
 import 'history_details_subtitle_row.dart';
+import 'history_details_title_row.dart';
 
 class HistoryCardDetails extends StatelessWidget {
   final HistoryModel history;
   final Color iconColor;
   final Widget archivedIcon;
-  final Widget titleRow;
   final bool showUser;
 
   const HistoryCardDetails({
@@ -25,7 +25,6 @@ class HistoryCardDetails extends StatelessWidget {
     required this.history,
     required this.iconColor,
     required this.archivedIcon,
-    required this.titleRow,
     this.showUser = true,
   });
 
@@ -59,7 +58,12 @@ class HistoryCardDetails extends StatelessWidget {
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
-                  if (!showUser) titleRow,
+                  if (!showUser)
+                    HistoryDetailsTitleRow(
+                      history: history,
+                      fontSize: 16,
+                      maxLines: history.mediaType == MediaType.movie ? 2 : 1,
+                    ),
                   if (!showUser && history.mediaType != MediaType.movie)
                     HistoryDetailsSubtitleRow(
                       history,
