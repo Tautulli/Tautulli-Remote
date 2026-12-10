@@ -76,6 +76,7 @@ class _MaterialStyleHistoryFilterBottomSheetState extends State<MaterialStyleHis
             userId: _userId,
             onOpen: () => setState(() => _pickingUser = true),
           ),
+          const Gap(16),
           MaterialStyleBottomSheetSectionLabel(LocaleKeys.media_type_title.tr()),
           Wrap(
             spacing: 8,
@@ -87,6 +88,7 @@ class _MaterialStyleHistoryFilterBottomSheetState extends State<MaterialStyleHis
               _chip('live', LocaleKeys.live_tv_title.tr()),
             ],
           ),
+          const Gap(16),
           MaterialStyleBottomSheetSectionLabel(LocaleKeys.stream_type_title.tr()),
           Wrap(
             spacing: 8,

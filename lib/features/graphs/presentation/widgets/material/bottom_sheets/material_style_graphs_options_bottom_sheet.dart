@@ -70,6 +70,7 @@ class _MaterialStyleGraphsOptionsBottomSheetState extends State<MaterialStyleGra
             userId: _userId,
             onOpen: () => setState(() => _pickingUser = true),
           ),
+          const SizedBox(height: 16),
           MaterialStyleBottomSheetSectionLabel(LocaleKeys.y_axis_title.tr()),
           SegmentedButton<PlayMetricType>(
             segments: [

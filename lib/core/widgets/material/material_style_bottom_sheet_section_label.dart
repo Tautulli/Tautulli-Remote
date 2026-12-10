@@ -8,7 +8,7 @@ class MaterialStyleBottomSheetSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
       child: Text(
         text,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
