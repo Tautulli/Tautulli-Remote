@@ -45,6 +45,7 @@ class CupertinoStyleModalPopupScaffold extends StatelessWidget {
         ),
         constraints: BoxConstraints(
           maxHeight: maxHeight,
+          maxWidth: 640,
         ),
         child: SafeArea(
           top: false,
