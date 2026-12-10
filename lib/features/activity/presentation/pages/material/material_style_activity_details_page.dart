@@ -195,7 +195,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
         activityState: _activity.state,
         appBarActions: _buildAppBarActions(context),
         bodyTopPadding: 0,
-        body: Column(
+        header: Column(
           children: [
             ProgressBar(
               activity: _activity,
@@ -205,29 +205,29 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
             ),
             ActivityDetailsProgress(activity: _activity),
             const Gap(8),
-            ActivityDetailsPageDetails(
-              server: widget.server,
-              activity: _activity,
-              arrowIcon: FaIcon(FontAwesomeIcons.rightLong, size: 16, color: textColor),
-              iconColor: textColor,
-              titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
-              lockIcon: FaIcon(
-                _activity.secure == true ? FontAwesomeIcons.lock : FontAwesomeIcons.lockOpen,
-                size: 14,
+          ],
+        ),
+        body: ActivityDetailsPageDetails(
+          server: widget.server,
+          activity: _activity,
+          arrowIcon: FaIcon(FontAwesomeIcons.rightLong, size: 16, color: textColor),
+          iconColor: textColor,
+          titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
+          lockIcon: FaIcon(
+            _activity.secure == true ? FontAwesomeIcons.lock : FontAwesomeIcons.lockOpen,
+            size: 14,
+            color: textColor,
+          ),
+          loadingIndicator: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: SizedBox(
+              width: 130,
+              child: LinearProgressIndicator(
                 color: textColor,
-              ),
-              loadingIndicator: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: SizedBox(
-                  width: 130,
-                  child: LinearProgressIndicator(
-                    color: textColor,
-                    backgroundColor: Colors.transparent,
-                  ),
-                ),
+                backgroundColor: Colors.transparent,
               ),
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -18,6 +18,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
   final MediaType? mediaType;
   final PlaybackState? activityState;
   final List<Widget> appBarActions;
+  final Widget? header;
   final Widget body;
   final double bodyTopPadding;
 
@@ -30,6 +31,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
     this.mediaType,
     this.activityState,
     required this.appBarActions,
+    this.header,
     required this.body,
     this.bodyTopPadding = 8,
   });
@@ -119,7 +121,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
 
                             return Container(
                               constraints: const BoxConstraints(minHeight: 100),
-                              padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 3),
+                              padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 3, bottom: 8),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -146,6 +148,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
                             );
                           },
                         ),
+                        ?header,
                         //* Body
                         Expanded(
                           child: SingleChildScrollView(

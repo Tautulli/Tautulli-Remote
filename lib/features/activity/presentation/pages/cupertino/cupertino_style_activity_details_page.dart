@@ -204,7 +204,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                             children: [
                               Container(
                                 constraints: const BoxConstraints(minHeight: 97),
-                                padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
+                                padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4, bottom: 8),
                                 //* Item Info
                                 child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
                               ),
