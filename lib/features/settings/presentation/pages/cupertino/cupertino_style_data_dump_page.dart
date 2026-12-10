@@ -391,7 +391,7 @@ class _AppSettings extends StatelessWidget {
                           );
                         }
 
-                        return Text(e.value);
+                        return Text(e.value, textAlign: TextAlign.end);
                       },
                     ),
                   ),
