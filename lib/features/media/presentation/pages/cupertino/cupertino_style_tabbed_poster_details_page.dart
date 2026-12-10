@@ -11,7 +11,7 @@ import '../../../../settings/presentation/bloc/settings_bloc.dart';
 class CupertinoStyleTabbedPosterDetailsPage extends StatefulWidget {
   final String? previousPageTitle;
   final bool sensitive;
-  final Widget? background;
+  final Widget Function(double meshHeight)? backgroundBuilder;
   final Widget? navBarActions;
   final CupertinoStylePoster? poster;
   final String? itemTitle;
@@ -24,7 +24,7 @@ class CupertinoStyleTabbedPosterDetailsPage extends StatefulWidget {
     super.key,
     this.previousPageTitle,
     this.sensitive = false,
-    this.background,
+    this.backgroundBuilder,
     this.navBarActions,
     this.poster,
     required this.itemTitle,
@@ -50,7 +50,10 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
 
   @override
   Widget build(BuildContext context) {
-    final double topAreaHeight = MediaQuery.paddingOf(context).top + kMinInteractiveDimensionCupertino + 10;
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
+    final double backgroundHeight = topAreaHeight + 60;
+    final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -86,39 +89,49 @@ class _CupertinoStyleTabbedPosterDetailsPageState extends State<CupertinoStyleTa
           ),
           child: Stack(
             children: [
+              //* Background
+              Positioned(
+                left: 0,
+                top: 0,
+                right: 0,
+                height: hasSideInset ? null : backgroundHeight,
+                bottom: hasSideInset ? 0 : null,
+                child: BlocBuilder<SettingsBloc, SettingsState>(
+                  builder: (context, state) {
+                    state as SettingsSuccess;
+
+                    return ClipRect(
+                      child: ColoredBox(
+                        color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                        child: !state.appSettings.disableImageBackgrounds
+                            ? widget.backgroundBuilder?.call(backgroundHeight)
+                            : DecoratedBox(
+                                position: DecorationPosition.foreground,
+                                decoration: BoxDecoration(
+                                  color: CupertinoColors.black.withValues(alpha: 0.2),
+                                ),
+                              ),
+                      ),
+                    );
+                  },
+                ),
+              ),
               Column(
                 children: [
-                  //* Background
-                  BlocBuilder<SettingsBloc, SettingsState>(
-                    builder: (context, state) {
-                      state as SettingsSuccess;
-
-                      return SizedBox(
-                        height: topAreaHeight + 60,
+                  SizedBox(height: backgroundHeight),
+                  Expanded(
+                    child: SafeArea(
+                      top: false,
+                      bottom: false,
+                      child: Container(
                         width: double.infinity,
-                        child: ClipRect(
-                          child: ColoredBox(
-                            color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                            child: !state.appSettings.disableImageBackgrounds
-                                ? widget.background
-                                : DecoratedBox(
-                                    position: DecorationPosition.foreground,
-                                    decoration: BoxDecoration(
-                                      color: CupertinoColors.black.withValues(alpha: 0.2),
-                                    ),
-                                  ),
+                        decoration: BoxDecoration(
+                          color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                          borderRadius: BorderRadius.only(
+                            topLeft: padding.left > 0 ? const Radius.circular(12) : Radius.zero,
+                            topRight: padding.right > 0 ? const Radius.circular(12) : Radius.zero,
                           ),
                         ),
-                      );
-                    },
-                  ),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

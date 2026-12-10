@@ -91,7 +91,10 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
   @override
   Widget build(BuildContext context) {
     context.locale; // Re-run translations in place on a language change.
-    final double topAreaHeight = MediaQuery.paddingOf(context).top + kMinInteractiveDimensionCupertino + 10;
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
+    final double backgroundHeight = topAreaHeight + 60;
+    final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return MultiBlocListener(
       listeners: [
@@ -156,35 +159,46 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
 
             return Stack(
               children: [
+                //* Background
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  right: 0,
+                  height: hasSideInset ? null : backgroundHeight,
+                  bottom: hasSideInset ? 0 : null,
+                  child: ClipRect(
+                    child: ColoredBox(
+                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                      child: (!settingsState.appSettings.disableImageBackgrounds && activity.imageUri != null)
+                          ? ImageGradientBackground(
+                              imageUri: posterUri,
+                              httpHeaders: {
+                                for (CustomHeaderModel headerModel
+                                    in settingsState.appSettings.activeServer.customHeaders)
+                                  headerModel.key: headerModel.value,
+                              },
+                              meshHeight: backgroundHeight,
+                            )
+                          : null,
+                    ),
+                  ),
+                ),
                 Column(
                   children: [
-                    //* Background
-                    SizedBox(
-                      height: topAreaHeight + 60,
-                      width: double.infinity,
-                      child: ClipRect(
-                        child: ColoredBox(
-                          color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                          child: (!settingsState.appSettings.disableImageBackgrounds && activity.imageUri != null)
-                              ? ImageGradientBackground(
-                                  imageUri: posterUri,
-                                  httpHeaders: {
-                                    for (CustomHeaderModel headerModel
-                                        in settingsState.appSettings.activeServer.customHeaders)
-                                      headerModel.key: headerModel.value,
-                                  },
-                                )
-                              : null,
-                        ),
-                      ),
-                    ),
+                    SizedBox(height: backgroundHeight),
                     Expanded(
-                      child: Container(
-                        width: double.infinity,
-                        color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                        child: SafeArea(
-                          top: false,
-                          bottom: false,
+                      child: SafeArea(
+                        top: false,
+                        bottom: false,
+                        child: Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                            borderRadius: BorderRadius.only(
+                              topLeft: padding.left > 0 ? const Radius.circular(12) : Radius.zero,
+                              topRight: padding.right > 0 ? const Radius.circular(12) : Radius.zero,
+                            ),
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

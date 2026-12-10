@@ -62,7 +62,10 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double topAreaHeight = MediaQuery.paddingOf(context).top + kMinInteractiveDimensionCupertino + 10;
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
+    final double backgroundHeight = topAreaHeight + 60;
+    final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return CupertinoPageScaffold(
       backgroundColor: CupertinoColors.transparent,
@@ -83,41 +86,52 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
 
           return Stack(
             children: [
-              Column(
-                children: [
-                  //* Background
-                  SizedBox(
-                    height: topAreaHeight + 60,
-                    width: double.infinity,
-                    child: ClipRect(
-                      child: ColoredBox(
-                        color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                        child: DecoratedBox(
-                          position: DecorationPosition.foreground,
-                          decoration: BoxDecoration(
-                            color: CupertinoColors.black.withValues(alpha: 0.2),
-                          ),
-                          child: !settingsState.appSettings.disableImageBackgrounds
-                              ? ImageGradientBackground(
-                                  imageUri: history.posterUri,
-                                  httpHeaders: {
-                                    for (CustomHeaderModel headerModel
-                                        in settingsState.appSettings.activeServer.customHeaders)
-                                      headerModel.key: headerModel.value,
-                                  },
-                                )
-                              : null,
-                        ),
+              //* Background
+              Positioned(
+                left: 0,
+                top: 0,
+                right: 0,
+                height: hasSideInset ? null : backgroundHeight,
+                bottom: hasSideInset ? 0 : null,
+                child: ClipRect(
+                  child: ColoredBox(
+                    color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                    child: DecoratedBox(
+                      position: DecorationPosition.foreground,
+                      decoration: BoxDecoration(
+                        color: CupertinoColors.black.withValues(alpha: 0.2),
                       ),
+                      child: !settingsState.appSettings.disableImageBackgrounds
+                          ? ImageGradientBackground(
+                              imageUri: history.posterUri,
+                              httpHeaders: {
+                                for (CustomHeaderModel headerModel
+                                    in settingsState.appSettings.activeServer.customHeaders)
+                                  headerModel.key: headerModel.value,
+                              },
+                              meshHeight: backgroundHeight,
+                            )
+                          : null,
                     ),
                   ),
+                ),
+              ),
+              Column(
+                children: [
+                  SizedBox(height: backgroundHeight),
                   Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
+                    child: SafeArea(
+                      top: false,
+                      bottom: false,
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                          borderRadius: BorderRadius.only(
+                            topLeft: padding.left > 0 ? const Radius.circular(12) : Radius.zero,
+                            topRight: padding.right > 0 ? const Radius.circular(12) : Radius.zero,
+                          ),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

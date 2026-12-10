@@ -67,12 +67,13 @@ class CupertinoStylePhotoMediaView extends StatelessWidget {
 
         return CupertinoStyleTabbedPosterDetailsPage(
           previousPageTitle: previousPageTitle,
-          background: ImageGradientBackground(
+          backgroundBuilder: (meshHeight) => ImageGradientBackground(
             imageUri: media.imageUri,
             httpHeaders: {
               for (CustomHeaderModel headerModel in settingsState.appSettings.activeServer.customHeaders)
                 headerModel.key: headerModel.value,
             },
+            meshHeight: meshHeight,
           ),
           navBarActions: disableAppBarActions
               ? null

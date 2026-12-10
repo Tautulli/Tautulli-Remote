@@ -11,7 +11,7 @@ class CupertinoStyleTabbedIconDetailsPage extends StatefulWidget {
   final String? previousPageTitle;
   final Widget? navBarActions;
   final bool sensitive;
-  final Widget? background;
+  final Widget Function(double meshHeight)? backgroundBuilder;
   final Widget? icon;
   final String title;
   final Widget subtitle;
@@ -23,7 +23,7 @@ class CupertinoStyleTabbedIconDetailsPage extends StatefulWidget {
     this.previousPageTitle,
     this.navBarActions,
     this.sensitive = false,
-    this.background,
+    this.backgroundBuilder,
     this.icon,
     required this.title,
     required this.subtitle,
@@ -41,7 +41,10 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
 
   @override
   Widget build(BuildContext context) {
-    final double topAreaHeight = MediaQuery.paddingOf(context).top + kMinInteractiveDimensionCupertino + 10;
+    final EdgeInsets padding = MediaQuery.paddingOf(context);
+    final double topAreaHeight = padding.top + kMinInteractiveDimensionCupertino + 10;
+    final double backgroundHeight = topAreaHeight + 35;
+    final bool hasSideInset = padding.left > 0 || padding.right > 0;
 
     return CupertinoPageScaffold(
       backgroundColor: CupertinoColors.transparent,
@@ -59,31 +62,43 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
       child: Stack(
         children: [
           //* Background
+          Positioned(
+            left: 0,
+            top: 0,
+            right: 0,
+            height: hasSideInset ? null : backgroundHeight,
+            bottom: hasSideInset ? 0 : null,
+            child: BlocBuilder<SettingsBloc, SettingsState>(
+              builder: (context, state) {
+                state as SettingsSuccess;
+
+                return ClipRect(
+                  child: ColoredBox(
+                    color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                    child: !state.appSettings.disableImageBackgrounds
+                        ? widget.backgroundBuilder?.call(backgroundHeight)
+                        : null,
+                  ),
+                );
+              },
+            ),
+          ),
           Column(
             children: [
-              BlocBuilder<SettingsBloc, SettingsState>(
-                builder: (context, state) {
-                  state as SettingsSuccess;
-
-                  return SizedBox(
-                    height: topAreaHeight + 35,
+              SizedBox(height: backgroundHeight),
+              Expanded(
+                child: SafeArea(
+                  top: false,
+                  bottom: false,
+                  child: Container(
                     width: double.infinity,
-                    child: ClipRect(
-                      child: ColoredBox(
-                        color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                        child: !state.appSettings.disableImageBackgrounds ? widget.background : null,
+                    decoration: BoxDecoration(
+                      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
+                      borderRadius: BorderRadius.only(
+                        topLeft: padding.left > 0 ? const Radius.circular(12) : Radius.zero,
+                        topRight: padding.right > 0 ? const Radius.circular(12) : Radius.zero,
                       ),
                     ),
-                  );
-                },
-              ),
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-                  child: SafeArea(
-                    top: false,
-                    bottom: false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

@@ -133,7 +133,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
           previousPageTitle: widget.previousPageTitle,
           navBarActions: _infoButton(),
           sensitive: settingsState.appSettings.maskSensitiveInfo,
-          background: widget.backgroundColor != null
+          backgroundBuilder: (_) => widget.backgroundColor != null
               ? Container(
                   color: Color.alphaBlend(
                     CupertinoColors.black.withValues(alpha: 0.6),

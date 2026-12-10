@@ -117,12 +117,13 @@ class _CupertinoStyleLibraryDetailsViewState extends State<CupertinoStyleLibrary
 
         return CupertinoStyleTabbedIconDetailsPage(
           previousPageTitle: LocaleKeys.libraries_title.tr(),
-          background: ImageGradientBackground(
+          backgroundBuilder: (meshHeight) => ImageGradientBackground(
             imageUri: widget.libraryTableModel.backgroundUri,
             httpHeaders: {
               for (CustomHeaderModel headerModel in settingsState.appSettings.activeServer.customHeaders)
                 headerModel.key: headerModel.value,
             },
+            meshHeight: meshHeight,
           ),
           icon: LibraryDetailsIcon(
             libraryTableModel: widget.libraryTableModel,

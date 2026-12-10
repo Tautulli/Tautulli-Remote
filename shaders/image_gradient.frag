@@ -42,7 +42,12 @@ float coverage(float t, float extent) {
 void main() {
   vec2 position = FlutterFragCoord().xy;
   float x = clamp(position.x / uSize.x, 0.0, 1.0);
-  float y = clamp(position.y / uMeshHeight, 0.0, 1.0);
+  // The top and middle rows sit at 0 and 0.5 of uMeshHeight; the bottom row sits at the canvas bottom when the canvas
+  // is taller.
+  float middle = uMeshHeight * 0.5;
+  float y = position.y < middle
+      ? position.y / uMeshHeight
+      : 0.5 + 0.5 * min((position.y - middle) / (max(uSize.y, uMeshHeight) - middle), 1.0);
 
   vec3 meanLeft = (uTopLeft + uCenterLeft + uBottomLeft) / 3.0;
   vec3 meanCenter = (uTopCenter + uCenterCenter + uBottomCenter) / 3.0;

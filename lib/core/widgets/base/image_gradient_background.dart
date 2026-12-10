@@ -86,9 +86,9 @@ import 'package:palette_generator_master/palette_generator_master.dart';
 // gradient for text contrast covers the faded edges too. Last, the shader adds
 // +/-1 level of triangular dither so the 8-bit output doesn't band.
 //
-// The anchors sit at 0, 0.5 and 1 of the width and of meshHeight (the full
-// height by default). Below meshHeight the bottom row's colors continue
-// unchanged to the bottom of the canvas.
+// The anchors sit at 0, 0.5 and 1 of the width. Down the height, the top and
+// middle rows sit at 0 and 0.5 of meshHeight (the full height by default),
+// and the bottom row sits at the bottom of the canvas.
 //
 // =============================================================================
 
@@ -135,7 +135,8 @@ class ImageGradientBackground extends StatefulWidget {
   final Uri? imageUri;
   final Map<String, String> httpHeaders;
 
-  /// Height of the mesh. Below it the bottom row's colors continue to the bottom. Defaults to the full height.
+  /// Height the top and middle anchor rows are placed against; the bottom row stays at the bottom. Defaults to the full
+  /// height.
   final double? meshHeight;
 
   const ImageGradientBackground({
