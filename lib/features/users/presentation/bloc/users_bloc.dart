@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
@@ -25,7 +26,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     required this.logging,
     required this.settingsBloc,
   }) : super(const UsersState(users: [])) {
-    on<UsersFetched>(_onUsersFetched);
+    on<UsersFetched>(_onUsersFetched, transformer: restartable());
   }
 
   Future<void> _onUsersFetched(
@@ -73,7 +74,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
             ),
           );
 
-          // The page was closed mid-fetch, so the cache may have been cleared or be in use by a newer fetch.
+          // The page was closed or a newer fetch replaced this one, so the cache may have been cleared or be in use.
           if (emit.isDone) return;
 
           users.value1.sort(
