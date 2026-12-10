@@ -153,3 +153,5 @@ flutter:
     - assets/fonts/google_fonts/
     - assets/translations/
     - shorebird.yaml
+  shaders:
+    - shaders/image_gradient.frag
