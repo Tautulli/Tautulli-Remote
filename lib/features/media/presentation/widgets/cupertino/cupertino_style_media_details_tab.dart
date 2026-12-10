@@ -100,9 +100,12 @@ class _CupertinoStyleMediaDetailsTabState extends State<CupertinoStyleMediaDetai
                       if (isNotBlank(state.metadata?.tagline) || isNotBlank(state.metadata?.summary))
                         CupertinoStyleMediaDetailsTabSummary(metadata: state.metadata),
                       const Gap(8),
-                      MediaDetailsTabDetails(
-                        metadata: state.metadata,
-                        titleColor: CupertinoColors.systemGrey2,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: MediaDetailsTabDetails(
+                          metadata: state.metadata,
+                          titleColor: CupertinoColors.systemGrey2,
+                        ),
                       ),
                     ],
                   ),

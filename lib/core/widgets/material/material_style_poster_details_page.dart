@@ -152,7 +152,7 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
                         //* Body
                         Expanded(
                           child: SingleChildScrollView(
-                            padding: EdgeInsets.only(top: bodyTopPadding, bottom: padding.bottom),
+                            padding: EdgeInsets.fromLTRB(8, bodyTopPadding, 8, padding.bottom),
                             child: body,
                           ),
                         ),

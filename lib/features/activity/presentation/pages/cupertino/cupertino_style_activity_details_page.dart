@@ -219,7 +219,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                               const Gap(8),
                               Expanded(
                                 child: SingleChildScrollView(
-                                  padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+                                  padding: EdgeInsets.fromLTRB(8, 0, 8, MediaQuery.paddingOf(context).bottom),
                                   child: ActivityDetailsPageDetails(
                                     server: widget.server,
                                     activity: activity,

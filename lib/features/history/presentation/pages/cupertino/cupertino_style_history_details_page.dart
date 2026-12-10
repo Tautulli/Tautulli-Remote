@@ -147,7 +147,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
                             //* Details
                             Expanded(
                               child: SingleChildScrollView(
-                                padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+                                padding: EdgeInsets.fromLTRB(8, 0, 8, MediaQuery.paddingOf(context).bottom),
                                 child: HistoryDetailsPageDetails(
                                   server: server,
                                   history: history,
