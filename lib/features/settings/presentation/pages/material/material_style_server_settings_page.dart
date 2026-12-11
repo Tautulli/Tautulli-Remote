@@ -146,11 +146,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                         .toList(),
                   ),
                   if (sortedHeaders.isNotEmpty) const Gap(8),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                      foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
+                  FilledButton(
                     child: const Text(
                       LocaleKeys.add_custom_http_header_title,
                     ).tr(),

@@ -54,11 +54,7 @@ class MaterialStyleServerRegistrationStepTwoState extends State<MaterialStyleSer
           const Gap(8),
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
-              ),
+            child: FilledButton(
               child: const Text(LocaleKeys.scan_qr_code_title).tr(),
               onPressed: () async {
                 try {

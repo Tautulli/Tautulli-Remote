@@ -110,6 +110,11 @@ class ThemeHelper {
           textStyle: buttonTextStyle,
         ),
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          textStyle: buttonTextStyle,
+        ),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         extendedTextStyle: buttonTextStyle,
       ),
@@ -193,6 +198,11 @@ class ThemeHelper {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
+          textStyle: buttonTextStyle,
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
           textStyle: buttonTextStyle,
         ),
       ),
