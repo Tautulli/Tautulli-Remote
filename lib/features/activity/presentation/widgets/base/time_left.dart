@@ -22,7 +22,7 @@ class TimeLeft extends StatelessWidget {
     if (activity.duration != null) {
       return Text(
         LocaleKeys.time_left_format.tr(
-          args: [TimeHelper.timeLeft(activity.duration, activity.progressPercent)],
+          args: [TimeHelper.timeLeft(activity.duration, activity.progressPercent, context.locale)],
         ),
       );
     }

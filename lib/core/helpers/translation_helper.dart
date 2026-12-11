@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:duration/locale.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -59,6 +60,10 @@ class TranslationHelper {
         return 'en';
     }
   }
+
+  /// The `duration` package's words for [locale], or English where it has none.
+  static DurationLocale durationLocale(Locale locale) =>
+      DurationLocale.fromLanguageCode(locale.languageCode) ?? const EnglishDurationLocale();
 
   static void registerTimeagoLocales() {
     timeago.setLocaleMessages('ca', timeago.CaMessages());

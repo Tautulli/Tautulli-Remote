@@ -164,13 +164,13 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
               if (widget.history.pausedCounter != null)
                 DetailsItemRow(
                   title: LocaleKeys.paused_title.tr(),
-                  item: Text(TimeHelper.simple(widget.history.pausedCounter!)),
+                  item: Text(TimeHelper.simple(widget.history.pausedCounter!, context.locale)),
                   titleColor: widget.titleColor,
                 ),
               if (widget.history.duration != null)
                 DetailsItemRow(
                   title: LocaleKeys.duration_title.tr(),
-                  item: Text(TimeHelper.simple(widget.history.duration!)),
+                  item: Text(TimeHelper.simple(widget.history.duration!, context.locale)),
                   titleColor: widget.titleColor,
                 ),
               DetailsItemRow(

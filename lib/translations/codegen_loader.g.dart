@@ -2861,7 +2861,6 @@ static const Map<String,dynamic> _en = {
   "details_title": "Details",
   "device_logs_title": "Device Logs",
   "device_token_edit_snackbar_message": "Device tokens cannot be edited",
-  "decision_title": "Decision",
   "device_token_title": "Device Token",
   "device_token_validation": "Must be 32 characters long (current: {})",
   "direct_play_title": "Direct Play",

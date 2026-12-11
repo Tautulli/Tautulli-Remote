@@ -87,7 +87,6 @@ abstract class  LocaleKeys {
   static const details_title = 'details_title';
   static const device_logs_title = 'device_logs_title';
   static const device_token_edit_snackbar_message = 'device_token_edit_snackbar_message';
-  static const decision_title = 'decision_title';
   static const device_token_title = 'device_token_title';
   static const device_token_validation = 'device_token_validation';
   static const direct_play_title = 'direct_play_title';

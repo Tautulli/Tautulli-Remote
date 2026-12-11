@@ -1,9 +1,11 @@
 import 'dart:ui' show Locale;
 
 import 'package:duration/duration.dart';
+import 'package:easy_localization/easy_localization.dart' show StringTranslateExtension;
 import 'package:intl/intl.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
+import '../../translations/locale_keys.g.dart';
 import 'translation_helper.dart';
 
 class TimeHelper {
@@ -79,44 +81,31 @@ class TimeHelper {
   }
 
   static String relativeTime(DateTime? dateTime, [Locale? locale]) {
-    if (dateTime == null) return 'Unknown';
+    if (dateTime == null) return LocaleKeys.unknown_title.tr();
 
     return timeago.format(dateTime, locale: TranslationHelper.timeagoLocale(locale));
   }
 
-  static String simple(Duration duration) {
-    String hours = '';
-    String minutes = '';
-    String seconds = '';
-    if (duration.inMinutes > 59) {
-      if (duration.inHours == 1) {
-        hours = '${duration.inHours.toString()} hour ';
-      } else {
-        hours = '${duration.inHours.toString()} hours ';
-      }
-    }
-    if (duration.inMinutes > 0) {
-      if (duration.inMinutes == 1) {
-        minutes = '${duration.inMinutes.remainder(60).toString()} minute ';
-      } else {
-        minutes = '${duration.inMinutes.remainder(60).toString()} minutes ';
-      }
-    }
-    if (duration.inMinutes < 1) {
-      if (duration.inSeconds == 1) {
-        seconds = '${duration.inSeconds.toString()} second';
-      } else {
-        seconds = '${duration.inSeconds.toString()} seconds';
-      }
+  /// Hours and minutes, or seconds under a minute, in [locale]'s words: `1 hour 6 minutes`.
+  static String simple(Duration duration, Locale locale) {
+    final words = TranslationHelper.durationLocale(locale);
+    if (duration.inSeconds == 0) {
+      final sameWordAs = Intl.pluralLogic(0, locale: locale.languageCode, one: 1, few: 2, many: 5, other: 5);
+      return '0${words.defaultSpacer}${words.second(sameWordAs, false)}';
     }
 
-    return '$hours$minutes$seconds';
+    return prettyDuration(
+      duration,
+      tersity: duration.inMinutes < 1 ? DurationTersity.second : DurationTersity.minute,
+      upperTersity: DurationTersity.hour,
+      locale: words,
+    );
   }
 
   /// Returns a cleaner version of [Duration].
   ///
   /// Example: `1h, 6m` or `10m, 5s`.
-  static String timeLeft(Duration? duration, int? progressPercent) {
+  static String timeLeft(Duration? duration, int? progressPercent, Locale locale) {
     Duration time = Duration(
       milliseconds: ((duration?.inMilliseconds ?? 0) * (1 - ((progressPercent ?? 0) / 100))).round(),
     );
@@ -126,12 +115,14 @@ class TimeHelper {
         time,
         abbreviated: true,
         tersity: DurationTersity.second,
+        locale: TranslationHelper.durationLocale(locale),
       );
     } else {
       return prettyDuration(
         time,
         abbreviated: true,
         tersity: DurationTersity.minute,
+        locale: TranslationHelper.durationLocale(locale),
       );
     }
   }

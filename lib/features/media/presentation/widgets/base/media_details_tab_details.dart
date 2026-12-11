@@ -51,7 +51,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                 DetailsItemRow(
                   title: LocaleKeys.runtime_title.tr(),
                   item: Text(
-                    TimeHelper.simple(metadata!.duration!),
+                    TimeHelper.simple(metadata!.duration!, context.locale),
                   ),
                   titleColor: titleColor,
                 ),
