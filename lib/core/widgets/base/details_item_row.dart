@@ -1,10 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:gap/gap.dart';
 
+import 'details_item_column.dart';
+
 class DetailsItemRow extends StatelessWidget {
   final String title;
   final Widget item;
   final Color titleColor;
+
+  static const titleStyle = TextStyle(fontWeight: FontWeight.w300);
 
   const DetailsItemRow({
     super.key,
@@ -22,13 +26,10 @@ class DetailsItemRow extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           SizedBox(
-            width: 90,
+            width: DetailsItemColumn.titleWidthOf(context),
             child: Text(
               title,
-              style: TextStyle(
-                fontWeight: FontWeight.w300,
-                color: titleColor,
-              ),
+              style: titleStyle.copyWith(color: titleColor),
               textAlign: TextAlign.end,
             ),
           ),

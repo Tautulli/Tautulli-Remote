@@ -6,6 +6,7 @@ import 'package:quiver/strings.dart';
 import '../../../../../core/helpers/data_unit_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/media_model.dart';
@@ -26,7 +27,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
       return SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
-          child: Column(
+          child: DetailsItemColumn(
             children: [
               if (isNotBlank(metadata!.studio))
                 DetailsItemRow(

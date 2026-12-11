@@ -7,6 +7,7 @@ import '../../../../../core/types/bloc_status.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/history_model.dart';
 import '../../bloc/stream_data_bloc.dart';
+import 'history_details_page_details.dart';
 import 'stream_data_details.dart';
 
 class HistoryDetailsPageStream extends StatelessWidget {
@@ -39,6 +40,7 @@ class HistoryDetailsPageStream extends StatelessWidget {
           mediaType: history.mediaType,
           streamDecision: StringHelper.mapStreamDecisionToString(history.transcodeDecision),
           titleColor: titleColor,
+          alignWith: HistoryDetailsPageDetails.tabTitles(),
         );
       },
     );

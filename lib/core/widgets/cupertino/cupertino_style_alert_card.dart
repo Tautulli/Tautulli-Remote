@@ -51,8 +51,8 @@ class CupertinoStyleAlertCard extends StatelessWidget {
               ],
             ),
             if (actions != null && actions!.isNotEmpty)
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              Wrap(
+                alignment: WrapAlignment.end,
                 children: actions!,
               ),
           ],

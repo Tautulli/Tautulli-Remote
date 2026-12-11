@@ -7,6 +7,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/ip_address_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../translations/locale_keys.g.dart';
@@ -14,12 +15,33 @@ import '../../../../geo_ip/data/models/geo_ip_model.dart';
 import '../../../../geo_ip/presentation/bloc/geo_ip_bloc.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/history_model.dart';
+import 'stream_data_details.dart';
 
 class HistoryDetailsPageDetails extends StatefulWidget {
   final ServerModel server;
   final HistoryModel history;
   final Color titleColor;
   final Widget loadingIndicator;
+
+  static const titleKeys = [
+    LocaleKeys.user_title,
+    LocaleKeys.platform_title,
+    LocaleKeys.product_title,
+    LocaleKeys.player_title,
+    LocaleKeys.ip_address_title,
+    LocaleKeys.location_title,
+    LocaleKeys.date_title,
+    LocaleKeys.started_title,
+    LocaleKeys.stopped_title,
+    LocaleKeys.paused_title,
+    LocaleKeys.duration_title,
+    LocaleKeys.progress_title,
+  ];
+
+  /// Every title either History details tab can show, so both tabs line up.
+  static List<String> tabTitles() => [
+    for (final key in [...titleKeys, ...StreamDataDetails.titleKeys]) key.tr(),
+  ];
 
   const HistoryDetailsPageDetails({
     super.key,
@@ -53,7 +75,8 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Column(
+          child: DetailsItemColumn(
+            alignWith: HistoryDetailsPageDetails.tabTitles(),
             children: [
               DetailsItemRow(
                 title: LocaleKeys.user_title.tr(),

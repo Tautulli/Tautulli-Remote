@@ -7,6 +7,7 @@ import '../../../../../core/helpers/data_unit_helper.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/types/stream_decision.dart';
 import '../../../../../core/types/subtitle_decision.dart';
+import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/stream_data_model.dart';
@@ -16,6 +17,24 @@ class StreamDataDetails extends StatelessWidget {
   final MediaType? mediaType;
   final String streamDecision;
   final Color titleColor;
+  final List<String> alignWith;
+
+  static const titleKeys = [
+    LocaleKeys.quality_title,
+    LocaleKeys.optimized_title,
+    LocaleKeys.stream_title,
+    LocaleKeys.video_title,
+    LocaleKeys.codec_title,
+    LocaleKeys.resolution_title,
+    LocaleKeys.bitrate_title,
+    LocaleKeys.dynamic_range_title,
+    LocaleKeys.audio_title,
+    LocaleKeys.channels_title,
+    LocaleKeys.language_title,
+    LocaleKeys.container_title,
+    LocaleKeys.format_title,
+    LocaleKeys.subtitle_title,
+  ];
 
   const StreamDataDetails({
     super.key,
@@ -23,6 +42,7 @@ class StreamDataDetails extends StatelessWidget {
     required this.mediaType,
     required this.streamDecision,
     required this.titleColor,
+    this.alignWith = const [],
   });
 
   @override
@@ -37,7 +57,8 @@ class StreamDataDetails extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
+      child: DetailsItemColumn(
+        alignWith: alignWith,
         children: [
           ?row(LocaleKeys.quality_title.tr(), _quality(data)),
           if (data.optimizedVersion == true)

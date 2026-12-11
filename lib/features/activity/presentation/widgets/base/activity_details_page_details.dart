@@ -9,6 +9,7 @@ import '../../../../../core/helpers/ip_address_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../translations/locale_keys.g.dart';
@@ -62,7 +63,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Column(
+          child: DetailsItemColumn(
             children: [
               DetailsItemRow(
                 title: LocaleKeys.user_title.tr(),
