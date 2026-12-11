@@ -289,7 +289,7 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
                             server: _server,
                             history: history,
                             viewMediaEnabled: history.live != true,
-                            currentPageTitle: LocaleKeys.history_title.tr(),
+                            currentPageTitle: () => LocaleKeys.history_title.tr(),
                           );
                         } else {
                           return const Gap(8);

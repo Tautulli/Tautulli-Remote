@@ -13,7 +13,7 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
   final bool showUser;
   final bool viewUserEnabled;
   final bool viewMediaEnabled;
-  final String? currentPageTitle;
+  final ValueGetter<String>? currentPageTitle;
 
   const CupertinoStyleHistoryCard({
     super.key,
@@ -47,7 +47,7 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
             history: history,
             viewUserEnabled: viewUserEnabled,
             viewMediaEnabled: viewMediaEnabled,
-            previousPageTitle: currentPageTitle,
+            previousPageTitle: currentPageTitle?.call(),
           ),
         ),
       ),

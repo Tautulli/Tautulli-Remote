@@ -208,7 +208,7 @@ class _CupertinoStyleUsersViewState extends State<CupertinoStyleUsersView> {
                             server: _server,
                             user: user,
                             details: UserDetails(user: user),
-                            currentPageTitle: LocaleKeys.users_title.tr(),
+                            currentPageTitle: () => LocaleKeys.users_title.tr(),
                           );
                         } else {
                           return const Gap(8);

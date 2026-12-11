@@ -18,7 +18,7 @@ class CupertinoStyleUserCard extends StatefulWidget {
   final UserTableModel user;
   final Widget details;
   final bool fetchUser;
-  final String? currentPageTitle;
+  final ValueGetter<String>? currentPageTitle;
 
   const CupertinoStyleUserCard({
     super.key,
@@ -78,7 +78,7 @@ class _CupertinoStyleUserCardState extends State<CupertinoStyleUserCard> {
                   user: user,
                   backgroundColor: color,
                   fetchUser: widget.fetchUser,
-                  previousPageTitle: widget.currentPageTitle,
+                  previousPageTitle: widget.currentPageTitle?.call(),
                 ),
               ),
             ),
