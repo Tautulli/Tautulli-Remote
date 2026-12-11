@@ -92,6 +92,7 @@ class ThemeHelper {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surfaceColor,
         modalBarrierColor: Colors.black54,
+        showDragHandle: true,
       ),
       dialogTheme: const DialogThemeData(
         barrierColor: Colors.black54,
@@ -182,6 +183,7 @@ class ThemeHelper {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: colorScheme.surface,
         modalBarrierColor: Colors.black54,
+        showDragHandle: true,
       ),
       dialogTheme: const DialogThemeData(
         barrierColor: Colors.black54,

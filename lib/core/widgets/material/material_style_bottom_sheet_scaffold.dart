@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'material_style_gesture_pill.dart';
-
 class MaterialStyleBottomSheetScaffold extends StatelessWidget {
   final String? title;
   final Widget? leading;
@@ -27,10 +25,6 @@ class MaterialStyleBottomSheetScaffold extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
-              padding: EdgeInsets.only(top: 12),
-              child: MaterialStyleGesturePill(),
-            ),
             if (title != null || leading != null || trailing != null)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
