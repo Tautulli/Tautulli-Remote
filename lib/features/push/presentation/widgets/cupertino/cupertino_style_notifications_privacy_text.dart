@@ -45,7 +45,6 @@ class _CupertinoStyleNotificationsPrivacyTextState extends State<CupertinoStyleN
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final textBlock1 = LocaleKeys.notifications_data_privacy_text_block_1.tr().split('%');
     final textBlock2 = LocaleKeys.notifications_data_privacy_text_block_2.tr().split('%');
     final textBlock3 = LocaleKeys.notifications_data_privacy_text_block_3.tr();

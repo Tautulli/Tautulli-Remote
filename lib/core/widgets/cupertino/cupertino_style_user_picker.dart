@@ -28,7 +28,6 @@ class _CupertinoStyleUserPickerState extends State<CupertinoStyleUserPicker> {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [

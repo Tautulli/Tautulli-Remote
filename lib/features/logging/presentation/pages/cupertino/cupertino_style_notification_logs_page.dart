@@ -68,7 +68,6 @@ class _CupertinoStyleNotificationLogsViewState extends State<CupertinoStyleNotif
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     onRefresh() async {
       context.read<NotificationLogsBloc>().add(NotificationLogsLoad());
       return _refreshCompleter.future;

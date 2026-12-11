@@ -103,15 +103,6 @@ class _CupertinoStyleTabScaffoldState extends State<CupertinoStyleTabScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    // Subscribe to locale changes so the tab bar labels below re-run their
-    // `.tr()` calls when the language is switched at runtime. The tab scaffold
-    // is the const `home` of CupertinoApp and reads nothing else that changes on
-    // a locale switch, so without this dependency its build never re-runs and the
-    // labels stay stale. Deliberately not a ValueKey on CupertinoTabScaffold —
-    // that would recreate the inner tab navigators and reset their stacks; we
-    // only need this build to re-run, which the dependency does in place.
-    context.locale;
-
     return CupertinoTabScaffold(
       controller: cupertinoTabController,
       tabBar: _SideInsetTabBar(

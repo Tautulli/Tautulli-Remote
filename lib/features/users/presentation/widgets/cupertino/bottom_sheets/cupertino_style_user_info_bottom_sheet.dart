@@ -21,7 +21,6 @@ class CupertinoStyleUserInfoBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return CupertinoStyleModalPopupScaffold(
       leading: CupertinoButton(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -62,7 +61,6 @@ class _InfoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return CupertinoStyleNotchedCupertinoListTile(
       sensitive: true,
       leading: Icon(

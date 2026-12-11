@@ -16,7 +16,6 @@ class MaterialStyleHomePageBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     void valueChanged(String value) {
       context.read<SettingsBloc>().add(SettingsUpdateHomePage(value));
       Navigator.of(context).pop();

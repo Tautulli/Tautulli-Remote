@@ -21,7 +21,6 @@ class MaterialStyleUserInfoBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return MaterialStyleBottomSheetScaffold(
       title: LocaleKeys.user_info_title.tr(),
       child: MaterialStyleListTileGroup(
@@ -57,7 +56,6 @@ class _InfoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return MaterialStyleListTile(
       sensitive: true,
       leading: FaIcon(

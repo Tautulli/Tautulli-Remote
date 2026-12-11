@@ -82,7 +82,6 @@ class _CupertinoStyleLoggingViewState extends State<CupertinoStyleLoggingView> {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     onRefresh() async {
       context.read<LoggingBloc>().add(LoggingLoad());
 

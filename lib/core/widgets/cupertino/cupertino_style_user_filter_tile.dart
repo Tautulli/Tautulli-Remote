@@ -36,7 +36,6 @@ class _CupertinoStyleUserFilterTileState extends State<CupertinoStyleUserFilterT
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return BlocConsumer<UsersBloc, UsersState>(
       listenWhen: (previous, current) => _waiting && previous.status != current.status,
       listener: (context, state) {

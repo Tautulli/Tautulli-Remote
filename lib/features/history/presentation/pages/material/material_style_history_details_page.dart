@@ -112,7 +112,6 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final itemTitle = _getItemTitle();
     final itemSubtitle = _getItemSubtitle();
 

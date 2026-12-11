@@ -15,7 +15,6 @@ class MaterialStylePlayTotalsGraphsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return BlocBuilder<GraphsBloc, GraphsState>(
       builder: (context, state) {
         return ListView(

@@ -53,7 +53,6 @@ class _CupertinoStyleServerConnectionAddressBottomSheetState
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return Form(
       key: _formKey,
       child: CupertinoStyleModalPopupScaffold(

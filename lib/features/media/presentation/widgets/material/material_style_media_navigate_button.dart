@@ -21,7 +21,6 @@ class MaterialStyleMediaNavigateButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return IconButton(
       tooltip: LocaleKeys.navigate_title.tr(),
       color: Theme.of(context).colorScheme.onSurface,

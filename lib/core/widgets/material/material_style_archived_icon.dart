@@ -15,7 +15,6 @@ class MaterialStyleArchivedIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return Stack(
       children: [
         // Fills the handle slot, which is cut out of the icon.

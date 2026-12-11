@@ -40,7 +40,6 @@ class CupertinoStyleMediaNavigateBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final loadedMetadata = context.watch<MetadataBloc>().state.metadata;
     // copyWith keeps the current ratingKey when given null, so a missing key would open this item again.
     bool keyMissing(int? Function(MediaModel metadata) key) => loadedMetadata != null && key(loadedMetadata) == null;

@@ -39,7 +39,6 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     if (_pickingUser) {
       return CupertinoStyleModalPopupScaffold(
         middleText: LocaleKeys.select_user_title.tr(),

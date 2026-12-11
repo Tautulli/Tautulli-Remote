@@ -14,6 +14,7 @@ import 'core/helpers/theme_helper.dart';
 import 'core/types/app_style.dart';
 import 'core/types/theme_enhancement_type.dart';
 import 'core/types/theme_type.dart';
+import 'core/widgets/base/locale_rebuilder.dart';
 import 'core/widgets/cupertino/cupertino_style_settings_not_loaded.dart';
 import 'core/widgets/cupertino/cupertino_style_tab_scaffold.dart';
 import 'core/widgets/material/material_style_settings_not_loaded.dart';
@@ -262,16 +263,18 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
         ),
         builder: (context, child) {
           return MaterialUiCompatibilityBridge(
-            child: BlocBuilder<SettingsBloc, SettingsState>(
-              builder: (context, state) {
-                if (state is SettingsSuccess) {
-                  return _withMinimumTopPadding(context, child!);
-                }
+            child: LocaleRebuilder(
+              child: BlocBuilder<SettingsBloc, SettingsState>(
+                builder: (context, state) {
+                  if (state is SettingsSuccess) {
+                    return _withMinimumTopPadding(context, child!);
+                  }
 
-                return const Scaffold(
-                  body: MaterialStyleSettingsNotLoaded(),
-                );
-              },
+                  return const Scaffold(
+                    body: MaterialStyleSettingsNotLoaded(),
+                  );
+                },
+              ),
             ),
           );
         },
@@ -346,16 +349,18 @@ class _CupertinoFramework extends StatelessWidget {
           child: DefaultTextStyle(
             style: cupertinoTheme.textTheme.textStyle,
             child: CupertinoUiCompatibilityBridge(
-              child: BlocBuilder<SettingsBloc, SettingsState>(
-                builder: (context, state) {
-                  if (state is SettingsSuccess) {
-                    return _withMinimumTopPadding(context, child!);
-                  }
+              child: LocaleRebuilder(
+                child: BlocBuilder<SettingsBloc, SettingsState>(
+                  builder: (context, state) {
+                    if (state is SettingsSuccess) {
+                      return _withMinimumTopPadding(context, child!);
+                    }
 
-                  return const Scaffold(
-                    body: CupertinoStyleSettingsNotLoaded(),
-                  );
-                },
+                    return const Scaffold(
+                      body: CupertinoStyleSettingsNotLoaded(),
+                    );
+                  },
+                ),
               ),
             ),
           ),

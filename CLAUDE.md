@@ -30,13 +30,6 @@ dart run easy_localization:generate -S assets/translations -s en.json -O lib/tra
 # Shorebird code push (production updates without app store review)
 shorebird release android
 shorebird release ios
-
-# After editing tools/tautulli_lints source — the analysis server only recompiles
-# the plugin AOT when it detects a pubspec change, not source file changes.
-# To force a reload after editing plugin Dart files:
-#   1. Bump version in tools/tautulli_lints/pubspec.yaml
-#   2. Delete the stale AOT: find ~/.dartServer/.plugin_manager -name "plugin.aot" -delete
-#   3. Restart the Dart Analysis Server in VS Code (Cmd+Shift+P → "Dart: Restart Analysis Server")
 ```
 
 There are a few small tests in `test/`; the repository has no broader test suite.
@@ -185,4 +178,4 @@ These are non-obvious issues that have caused real bugs in this codebase. Check 
 
 **Renaming a manifest-declared Android component breaks the previous version's running processes.** `minifyEnabled true` means R8 keeps an Android component class only because the merged manifest names it — there is no blanket `-keep` for Activity or Service subclasses. So version N's dex does not contain a component name that version N+1's manifest introduces. When a package is replaced in place and the old process survives, Android resolves the launch against the **new** manifest but loads the class through the old process's `LoadedApk` class loader, which is built once over the original APK and never rebuilt (`updateApplicationInfo` can only append paths). The result is `ClassNotFoundException` for a class that exists perfectly well in the installed build. This really happened: `d0195a60` renamed the launcher from `io.flutter.embedding.android.FlutterActivity` to `.MainActivity`, and a 3.5.2 process that outlived the update to 3.6.x crashed on launch (Crashlytics `ca8f7f21`). The rule is not "never rename" — it has happened twice — but **ship one release carrying both names**: an `<activity-alias>`, or retain the outgoing class as a thin subclass, or add an explicit `-keep` for it, and drop the alias only in the release after. This applies to **every** manifest-declared component, not just the launcher; the same commit introduced `.PushMessagingService`, which is the identical trap for a straddling process that receives a push.
 
-**`context.locale;` in every `build` that calls `.tr()`.** `String.tr()` reads a global singleton and creates no locale dependency — text does not update at runtime when the language changes unless the widget rebuilds. Add `context.locale;` (unassigned) at the top of every `Widget build(BuildContext context)` method that contains any `.tr()` call. This registers the widget as a direct dependent of easy_localization's `InheritedWidget`; on a locale change the framework marks it dirty and its `build` re-runs, re-evaluating all `.tr()` calls in place. Do not rely on a parent rebuild to propagate this: Flutter skips rebuilding const children when the parent produces an identical widget instance (`identical(oldWidget, newWidget)` short-circuit in `Element.updateChild`), so each widget that calls `.tr()` must subscribe independently. The rule is per-`build`, not per-subtree — a widget that only instantiates const children with their own `.tr()` calls does not need `context.locale;` itself.
+**Language changes rebuild the whole tree.** `LocaleRebuilder` (`lib/core/widgets/base/locale_rebuilder.dart`) sits in both app builders and rebuilds every widget below it when the language changes, so `.tr()` text updates in place and widgets need no `context.locale;` line. It cannot refresh translated text computed once and kept, such as a string set in `initState` or stored in bloc state (failure messages); that stays in the old language until it is computed again.

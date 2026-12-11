@@ -131,7 +131,6 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final textColor = Theme.of(context).colorScheme.onSurface;
     final dateFormat = context.select(
       (SettingsBloc bloc) => (bloc.state as SettingsSuccess).appSettings.activeServer.dateFormat,

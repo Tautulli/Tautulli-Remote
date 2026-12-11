@@ -27,7 +27,6 @@ class StreamDataDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final data = streamData;
     final bool hasVideo = mediaType != MediaType.track && mediaType != MediaType.photo;
     final bool hasAudio = mediaType != MediaType.photo;

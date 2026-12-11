@@ -36,7 +36,6 @@ class _MaterialStyleLibraryDetailsNewTabState extends State<MaterialStyleLibrary
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return BlocBuilder<LibraryRecentlyAddedBloc, LibraryRecentlyAddedState>(
       builder: (context, state) {
         return MaterialStyleRefreshIndicator(

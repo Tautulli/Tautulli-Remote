@@ -38,7 +38,6 @@ class _MaterialStyleRecentlyAddedFilterBottomSheetState extends State<MaterialSt
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return MaterialStyleBottomSheetScaffold(
       title: LocaleKeys.filter_recently_added_title.tr(),
       leading: TextButton(

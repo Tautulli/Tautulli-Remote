@@ -30,7 +30,6 @@ class _MaterialStyleGraphsOptionsBottomSheetState extends State<MaterialStyleGra
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     if (_pickingUser) {
       return MaterialStyleBottomSheetScaffold(
         title: LocaleKeys.select_user_title.tr(),

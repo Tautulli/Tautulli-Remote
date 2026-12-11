@@ -16,7 +16,6 @@ class StatTimeRichText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final durationMap = TimeHelper.durationMap(Duration(seconds: totalTime));
 
     return Text.rich(

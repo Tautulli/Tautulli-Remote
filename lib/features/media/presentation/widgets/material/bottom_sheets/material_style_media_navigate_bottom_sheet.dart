@@ -24,7 +24,6 @@ class MaterialStyleMediaNavigateBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     final metadata = context.select((MetadataBloc bloc) => bloc.state.metadata);
 
     return MaterialStyleBottomSheetScaffold(

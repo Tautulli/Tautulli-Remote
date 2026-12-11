@@ -20,7 +20,6 @@ class CupertinoStyleLoggingFilterBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     void logLevelChanged(LogLevel value) {
       context.read<LoggingBloc>().add(
         LoggingSetLevel(value),

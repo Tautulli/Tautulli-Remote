@@ -42,7 +42,6 @@ class _CupertinoStyleRecentlyAddedFilterBottomSheetState extends State<Cupertino
 
   @override
   Widget build(BuildContext context) {
-    context.locale; // Re-run translations in place on a language change.
     return CupertinoStyleModalPopupScaffold(
       middleText: LocaleKeys.filter_recently_added_title.tr(),
       leading: const CupertinoStyleBottomSheetCancelButton(),
