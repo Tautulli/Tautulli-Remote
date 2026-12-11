@@ -6,6 +6,7 @@ import 'package:quiver/strings.dart';
 import '../../../../../core/helpers/data_unit_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/media_model.dart';
 
@@ -29,7 +30,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
           child: Column(
             children: [
               if (isNotBlank(metadata!.studio))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.studio_title.tr(),
                   item: Text(
                     metadata!.studio!,
@@ -37,7 +38,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.originallyAvailableAt != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: [MediaType.photo, MediaType.clip].contains(metadata!.mediaType)
                       ? LocaleKeys.taken_title.tr()
                       : LocaleKeys.aired_title.tr(),
@@ -47,7 +48,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.duration != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.runtime_title.tr(),
                   item: Text(
                     TimeHelper.simple(metadata!.duration!),
@@ -55,7 +56,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (isNotBlank(metadata!.contentRating))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.rated_title.tr(),
                   item: Text(
                     metadata!.contentRating!,
@@ -63,7 +64,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.genres != null && metadata!.genres!.isNotEmpty)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.genres_title.tr(),
                   item: Text(
                     metadata!.genres!.length > 8
@@ -73,7 +74,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.directors != null && metadata!.directors!.isNotEmpty)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.directed_by_title.tr(),
                   item: Text(
                     metadata!.directors!.length > 8
@@ -83,7 +84,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.writers != null && metadata!.writers!.isNotEmpty)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.written_by_title.tr(),
                   item: Text(
                     metadata!.writers!.length > 8
@@ -93,7 +94,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.actors != null && metadata!.actors!.isNotEmpty)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.starring_title.tr(),
                   item: Text(
                     metadata!.actors!.length > 8
@@ -104,7 +105,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                 ),
               const Gap(16),
               if (isNotBlank(metadata!.mediaInfo?.container))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.container_title.tr(),
                   item: Text(
                     metadata!.mediaInfo!.container!.toUpperCase(),
@@ -112,7 +113,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (isNotBlank(metadata!.mediaInfo?.videoResolution) && isNotBlank(metadata!.mediaInfo?.videoCodec))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.video_title.tr(),
                   item: Text(
                     '${metadata!.mediaInfo!.videoResolution!.toUpperCase()} (${metadata!.mediaInfo!.videoCodec!.toUpperCase()})',
@@ -120,7 +121,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.mediaInfo?.audioChannelLayout != null && isNotBlank(metadata!.mediaInfo?.audioCodec))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.audio_title.tr(),
                   item: Text(
                     '${metadata!.mediaInfo!.audioChannelLayout} (${metadata!.mediaInfo!.audioCodec!.toUpperCase()})',
@@ -128,7 +129,7 @@ class MediaDetailsTabDetails extends StatelessWidget {
                   titleColor: titleColor,
                 ),
               if (metadata!.mediaInfo?.bitrate != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.bitrate_title.tr(),
                   item: Text(
                     DataUnitHelper.bitrate(metadata!.mediaInfo!.bitrate!),
@@ -142,46 +143,5 @@ class MediaDetailsTabDetails extends StatelessWidget {
     }
 
     return const SizedBox();
-  }
-}
-
-class _ItemRow extends StatelessWidget {
-  final String title;
-  final Widget item;
-  final Color titleColor;
-
-  const _ItemRow({
-    required this.title,
-    required this.item,
-    required this.titleColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          SizedBox(
-            width: 90,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w300,
-                fontSize: 13,
-                color: titleColor,
-              ),
-              textAlign: TextAlign.end,
-            ),
-          ),
-          const Gap(8),
-          Expanded(
-            child: item,
-          ),
-        ],
-      ),
-    );
   }
 }
