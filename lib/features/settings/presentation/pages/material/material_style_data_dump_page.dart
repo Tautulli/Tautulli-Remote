@@ -73,7 +73,7 @@ class MaterialStyleDataDumpView extends StatelessWidget {
                     children: [
                       FaIcon(
                         FontAwesomeIcons.triangleExclamation,
-                        color: Theme.of(context).colorScheme.onSurface,
+                        color: Theme.of(context).colorScheme.onErrorContainer,
                       ),
                       const Gap(16),
                       Expanded(
@@ -85,13 +85,13 @@ class MaterialStyleDataDumpView extends StatelessWidget {
                               LocaleKeys.data_dump_warning_line_1,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.onErrorContainer,
                               ),
                             ).tr(),
                             Text(
                               LocaleKeys.data_dump_warning_line_2,
                               style: TextStyle(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.onErrorContainer,
                               ),
                             ).tr(),
                           ],

@@ -59,17 +59,20 @@ class MaterialStyleSettingsAlertBanner extends StatelessWidget {
           builder: (context, healthState) {
             // If the push relay is not reachable
             if (healthState is PushHealthFailure) {
+              final foregroundColor = Theme.of(context).colorScheme.onErrorContainer;
+
               return _SettingsAlertBannerContent(
+                foregroundColor: foregroundColor,
                 title: LocaleKeys.notifications_unreachable_title.tr(),
-                message: const Text(
+                message: Text(
                   LocaleKeys.notifications_unreachable_content,
                   style: TextStyle(
-                    color: TautulliColorPalette.notWhite,
+                    color: foregroundColor,
                   ),
                 ).tr(),
                 buttonOne: TextButton(
                   style: TextButton.styleFrom(
-                    foregroundColor: TautulliColorPalette.notWhite,
+                    foregroundColor: foregroundColor,
                   ),
                   onPressed: () => context.read<PushHealthBloc>().add(
                     PushHealthCheck(),
@@ -185,6 +188,7 @@ List<ServerModel> _serversWithoutPush(SettingsState settingsState) {
 
 class _SettingsAlertBannerContent extends StatelessWidget {
   final Color? backgroundColor;
+  final Color foregroundColor;
   final String title;
   final Widget? message;
   final TextButton? buttonOne;
@@ -192,6 +196,7 @@ class _SettingsAlertBannerContent extends StatelessWidget {
 
   const _SettingsAlertBannerContent({
     this.backgroundColor,
+    this.foregroundColor = TautulliColorPalette.notWhite,
     required this.title,
     this.message,
     this.buttonOne,
@@ -209,19 +214,19 @@ class _SettingsAlertBannerContent extends StatelessWidget {
           forceActionsBelow: true,
           backgroundColor: backgroundColor ?? Theme.of(context).colorScheme.errorContainer,
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-          leading: const FaIcon(
+          leading: FaIcon(
             FontAwesomeIcons.triangleExclamation,
             size: 30,
-            color: TautulliColorPalette.notWhite,
+            color: foregroundColor,
           ),
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: TautulliColorPalette.notWhite,
+                  color: foregroundColor,
                 ),
               ),
               ?message,

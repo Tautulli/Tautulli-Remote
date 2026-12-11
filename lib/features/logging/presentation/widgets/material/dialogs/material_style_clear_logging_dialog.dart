@@ -29,7 +29,7 @@ class MaterialStyleClearLoggingDialog extends StatelessWidget {
           },
           style: TextButton.styleFrom(
             backgroundColor: Theme.of(context).colorScheme.errorContainer,
-            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
           ),
           child: const Text(LocaleKeys.clear_title).tr(),
         ),

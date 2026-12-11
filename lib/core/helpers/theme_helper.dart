@@ -54,32 +54,24 @@ class ThemeHelper {
         secondaryKey: PlexColorPalette.blue,
         tertiaryKey: PlexColorPalette.orange,
         primary: PlexColorPalette.primaryGold,
-        onPrimary: enhancement == ThemeEnhancementType.ultraContrastDark ? Colors.black : TautulliColorPalette.notWhite,
+        onPrimary: Colors.black,
         primaryContainer: const Color(0xffd5950c),
-        onPrimaryContainer: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
-            : TautulliColorPalette.notWhite,
+        onPrimaryContainer: Colors.black,
         secondary: PlexColorPalette.blue,
-        onSecondary: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
-            : TautulliColorPalette.notWhite,
+        onSecondary: Colors.black,
         secondaryContainer: PlexColorPalette.blue,
         onSecondaryContainer: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
+            ? Colors.white
             : TautulliColorPalette.notWhite,
         tertiary: PlexColorPalette.orange,
-        onTertiary: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
-            : TautulliColorPalette.notWhite,
+        onTertiary: Colors.white,
         tertiaryContainer: PlexColorPalette.orange,
-        onTertiaryContainer: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
-            : TautulliColorPalette.notWhite,
+        onTertiaryContainer: Colors.white,
         error: Colors.red,
-        onError: enhancement == ThemeEnhancementType.ultraContrastDark ? Colors.white : TautulliColorPalette.notWhite,
-        errorContainer: Colors.red,
+        onError: Colors.black,
+        errorContainer: Colors.red[900],
         onErrorContainer: enhancement == ThemeEnhancementType.ultraContrastDark
-            ? Colors.black
+            ? Colors.white
             : TautulliColorPalette.notWhite,
         surface: surfaceColor,
         onSurface: enhancement == ThemeEnhancementType.ultraContrastDark ? Colors.white : TautulliColorPalette.notWhite,

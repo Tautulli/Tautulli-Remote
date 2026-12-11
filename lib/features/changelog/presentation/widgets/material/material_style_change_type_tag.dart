@@ -27,8 +27,8 @@ class MaterialStyleChangeTypeTag extends StatelessWidget {
         break;
       case 'improvement':
         text = 'IMPR';
-        color = Theme.of(context).colorScheme.secondaryContainer;
-        textColor = Theme.of(context).colorScheme.onSecondaryContainer;
+        color = Theme.of(context).colorScheme.secondary;
+        textColor = Theme.of(context).colorScheme.onSecondary;
         break;
       case 'fix':
         text = 'FIX';
