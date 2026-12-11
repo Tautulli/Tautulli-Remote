@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,13 +7,18 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/material/material_style_poster_details_page.dart';
+import '../../../../../core/widgets/material/material_style_status_card.dart';
+import '../../../../../dependency_injection.dart' as di;
+import '../../../../../translations/locale_keys.g.dart';
 import '../../../../media/data/models/media_model.dart';
 import '../../../../media/presentation/pages/material/material_style_media_page.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../../users/data/models/user_model.dart';
 import '../../../../users/presentation/pages/material/material_style_user_details_page.dart';
 import '../../../data/models/history_model.dart';
+import '../../bloc/stream_data_bloc.dart';
 import '../../widgets/base/history_details_page_details.dart';
+import '../../widgets/base/history_details_page_stream.dart';
 
 class MaterialStyleHistoryDetailsPage extends StatelessWidget {
   final ServerModel server;
@@ -30,11 +36,17 @@ class MaterialStyleHistoryDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialStyleHistoryDetailsView(
-      server: server,
-      history: history,
-      viewUserEnabled: viewUserEnabled,
-      viewMediaEnabled: viewMediaEnabled,
+    return BlocProvider(
+      lazy: false,
+      create: (context) =>
+          di.sl<StreamDataBloc>(param1: context.read<SettingsBloc>())
+            ..add(StreamDataFetched(server: server, rowId: history.rowId)),
+      child: MaterialStyleHistoryDetailsView(
+        server: server,
+        history: history,
+        viewUserEnabled: viewUserEnabled,
+        viewMediaEnabled: viewMediaEnabled,
+      ),
     );
   }
 }
@@ -100,6 +112,7 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale; // Re-run translations in place on a language change.
     final itemTitle = _getItemTitle();
     final itemSubtitle = _getItemSubtitle();
 
@@ -116,21 +129,40 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
           posterUri: history.posterUri,
           mediaType: history.mediaType,
           appBarActions: _buildAppBarActions(context),
-          body: HistoryDetailsPageDetails(
-            server: server,
-            history: history,
-            titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
-            loadingIndicator: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: SizedBox(
-                width: 130,
-                child: LinearProgressIndicator(
-                  color: textColor,
-                  backgroundColor: Colors.transparent,
+          tabs: [
+            Tab(child: const Text(LocaleKeys.details_title).tr()),
+            Tab(child: const Text(LocaleKeys.stream_title).tr()),
+          ],
+          tabChildren: [
+            HistoryDetailsPageDetails(
+              server: server,
+              history: history,
+              titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              loadingIndicator: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: SizedBox(
+                  width: 130,
+                  child: LinearProgressIndicator(
+                    color: textColor,
+                    backgroundColor: Colors.transparent,
+                  ),
                 ),
               ),
             ),
-          ),
+            HistoryDetailsPageStream(
+              history: history,
+              titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              loadingIndicator: Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Center(child: CircularProgressIndicator(color: textColor)),
+              ),
+              failureBuilder: (message, suggestion) => MaterialStyleStatusCard(
+                isFailure: true,
+                message: message,
+                suggestion: suggestion,
+              ),
+            ),
+          ],
         );
       },
     );

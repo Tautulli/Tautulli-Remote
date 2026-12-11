@@ -70,7 +70,7 @@ class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetails
                       const Gap(8),
                       MediaDetailsTabDetails(
                         metadata: state.metadata,
-                        titleColor: Colors.grey[500]!,
+                        titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ],
                   );

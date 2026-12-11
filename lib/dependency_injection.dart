@@ -49,6 +49,7 @@ import 'features/history/presentation/bloc/history_bloc.dart';
 import 'features/history/presentation/bloc/individual_history_bloc.dart';
 import 'features/history/presentation/bloc/library_history_bloc.dart';
 import 'features/history/presentation/bloc/search_history_bloc.dart';
+import 'features/history/presentation/bloc/stream_data_bloc.dart';
 import 'features/history/presentation/bloc/user_history_bloc.dart';
 import 'features/image_url/data/datasources/image_url_data_source.dart';
 import 'features/image_url/data/repositories/image_url_repository_impl.dart';
@@ -329,6 +330,13 @@ Future<void> init() async {
     (settingsBloc, _) => LibraryHistoryBloc(
       history: sl(),
       imageUrl: sl(),
+      logging: sl(),
+      settingsBloc: settingsBloc,
+    ),
+  );
+  sl.registerFactoryParam<StreamDataBloc, SettingsBloc, void>(
+    (settingsBloc, _) => StreamDataBloc(
+      history: sl(),
       logging: sl(),
       settingsBloc: settingsBloc,
     ),

@@ -7,6 +7,7 @@ import 'package:gap/gap.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
@@ -104,7 +105,7 @@ class _CupertinoStyleMediaDetailsTabState extends State<CupertinoStyleMediaDetai
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: MediaDetailsTabDetails(
                           metadata: state.metadata,
-                          titleColor: CupertinoColors.systemGrey2,
+                          titleColor: ThemeHelper.cupertinoBottomSheetHeadingColor,
                         ),
                       ),
                     ],

@@ -40,6 +40,7 @@ abstract class  LocaleKeys {
   static const certificate_verification_failed_title = 'certificate_verification_failed_title';
   static const change_language_title = 'change_language_title';
   static const changelog_title = 'changelog_title';
+  static const channels_title = 'channels_title';
   static const check_again_title = 'check_again_title';
   static const clear_app_image_cache_dialog_content = 'clear_app_image_cache_dialog_content';
   static const clear_app_image_cache_success_snackbar_message = 'clear_app_image_cache_success_snackbar_message';
@@ -53,6 +54,7 @@ abstract class  LocaleKeys {
   static const clear_tautulli_image_cache_title = 'clear_tautulli_image_cache_title';
   static const clear_title = 'clear_title';
   static const close_title = 'close_title';
+  static const codec_title = 'codec_title';
   static const connection_details_title = 'connection_details_title';
   static const contact_support_title = 'contact_support_title';
   static const container_title = 'container_title';
@@ -123,6 +125,7 @@ abstract class  LocaleKeys {
   static const double_back_to_exit_title = 'double_back_to_exit_title';
   static const duration_title = 'duration_title';
   static const dynamic_color_title = 'dynamic_color_title';
+  static const dynamic_range_title = 'dynamic_range_title';
   static const dynamic_title = 'dynamic_title';
   static const dynamic_theme_subtitle = 'dynamic_theme_subtitle';
   static const edit_basic_authentication_header_title = 'edit_basic_authentication_header_title';
@@ -180,6 +183,7 @@ abstract class  LocaleKeys {
   static const filter_recently_added_title = 'filter_recently_added_title';
   static const finish_title = 'finish_title';
   static const font_title = 'font_title';
+  static const format_title = 'format_title';
   static const genres_title = 'genres_title';
   static const global_stats_title = 'global_stats_title';
   static const go_to_album_title = 'go_to_album_title';
@@ -338,6 +342,7 @@ abstract class  LocaleKeys {
   static const register_a_tautulli_server_title = 'register_a_tautulli_server_title';
   static const register_server_title = 'register_server_title';
   static const request_a_new_language_title = 'request_a_new_language_title';
+  static const resolution_title = 'resolution_title';
   static const review_title = 'review_title';
   static const runtime_title = 'runtime_title';
   static const save_title = 'save_title';

@@ -5,9 +5,9 @@ import 'package:gap/gap.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/ip_address_helper.dart';
-import '../../../../../core/helpers/string_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../geo_ip/data/models/geo_ip_model.dart';
@@ -18,14 +18,14 @@ import '../../../data/models/history_model.dart';
 class HistoryDetailsPageDetails extends StatefulWidget {
   final ServerModel server;
   final HistoryModel history;
-  final Color? titleColor;
+  final Color titleColor;
   final Widget loadingIndicator;
 
   const HistoryDetailsPageDetails({
     super.key,
     required this.server,
     required this.history,
-    this.titleColor,
+    required this.titleColor,
     required this.loadingIndicator,
   });
 
@@ -56,38 +56,33 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
           padding: const EdgeInsets.only(bottom: 8),
           child: Column(
             children: [
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.user_title.tr(),
                 item: Text(widget.history.friendlyName ?? '').sensitive(),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.platform_title.tr(),
                 item: Text(widget.history.platform ?? ''),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.product_title.tr(),
                 item: Text(widget.history.product ?? ''),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.player_title.tr(),
                 item: Text(widget.history.player ?? ''),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
-                title: LocaleKeys.decision_title.tr(),
-                item: Text(StringHelper.mapStreamDecisionToString(widget.history.transcodeDecision)),
-                titleColor: widget.titleColor,
-              ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.ip_address_title.tr(),
                 item: Text(widget.history.ipAddress ?? '').sensitive(),
                 titleColor: widget.titleColor,
               ),
               if (widget.history.ipAddress != null && IpAddressHelper.isPublic(widget.history.ipAddress!))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.location_title.tr(),
                   item: BlocBuilder<GeoIpBloc, GeoIpState>(
                     builder: (context, geoIpState) {
@@ -109,7 +104,7 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
                 ),
               const Gap(8),
               if (widget.history.date != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.date_title.tr(),
                   item: Text(
                     TimeHelper.cleanDateTime(
@@ -121,7 +116,7 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
                   titleColor: widget.titleColor,
                 ),
               if (widget.history.started != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.started_title.tr(),
                   item: Text(
                     TimeHelper.cleanDateTime(
@@ -133,7 +128,7 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
                   titleColor: widget.titleColor,
                 ),
               if (widget.history.stopped != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.stopped_title.tr(),
                   item: Text(
                     TimeHelper.cleanDateTime(
@@ -145,18 +140,18 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
                   titleColor: widget.titleColor,
                 ),
               if (widget.history.pausedCounter != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.paused_title.tr(),
                   item: Text(TimeHelper.simple(widget.history.pausedCounter!)),
                   titleColor: widget.titleColor,
                 ),
               if (widget.history.duration != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.duration_title.tr(),
                   item: Text(TimeHelper.simple(widget.history.duration!)),
                   titleColor: widget.titleColor,
                 ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.progress_title.tr(),
                 item: Text('${widget.history.percentComplete}%'),
                 titleColor: widget.titleColor,
@@ -165,44 +160,6 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
           ),
         );
       },
-    );
-  }
-}
-
-class _ItemRow extends StatelessWidget {
-  final String title;
-  final Widget item;
-  final Color? titleColor;
-
-  const _ItemRow({
-    required this.title,
-    required this.item,
-    this.titleColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          SizedBox(
-            width: 90,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w300,
-                color: titleColor,
-              ),
-              textAlign: TextAlign.end,
-            ),
-          ),
-          const Gap(8),
-          Expanded(child: item),
-        ],
-      ),
     );
   }
 }

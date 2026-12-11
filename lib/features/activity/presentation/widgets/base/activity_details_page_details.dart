@@ -9,6 +9,7 @@ import '../../../../../core/helpers/ip_address_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../geo_ip/data/models/geo_ip_model.dart';
@@ -64,7 +65,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
           padding: const EdgeInsets.only(bottom: 8),
           child: Column(
             children: [
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.user_title.tr(),
                 item: Text(widget.activity.friendlyName ?? '').sensitive(),
                 titleColor: widget.titleColor,
@@ -72,7 +73,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
               if (widget.activity.live != true &&
                   widget.activity.duration != null &&
                   widget.activity.viewOffset != null)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.ends_at_title.tr(),
                   item: Text(
                     TimeHelper.eta(
@@ -84,23 +85,23 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   titleColor: widget.titleColor,
                 ),
               const Gap(8),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.product_title.tr(),
                 item: Text(widget.activity.product ?? ''),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.player_title.tr(),
                 item: Text(widget.activity.player ?? '').sensitive(),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.quality_title.tr(),
                 item: Text(activityQualityText(widget.activity)),
                 titleColor: widget.titleColor,
               ),
               if (widget.activity.optimizedVersion == true)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.optimized_title.tr(),
                   item: Text(
                     '${widget.activity.optimizedVersionProfile} ${widget.activity.optimizedVersionTitle}',
@@ -108,12 +109,12 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   titleColor: widget.titleColor,
                 ),
               const Gap(8),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.stream_title.tr(),
                 item: Text(activityStreamDecisionText(widget.activity)),
                 titleColor: widget.titleColor,
               ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.container_title.tr(),
                 item: ActivityStreamContainerItem(
                   activity: widget.activity,
@@ -123,7 +124,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                 titleColor: widget.titleColor,
               ),
               if (widget.activity.mediaType != MediaType.track)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.video_title.tr(),
                   item: ActivityStreamVideoItem(
                     activity: widget.activity,
@@ -133,7 +134,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   titleColor: widget.titleColor,
                 ),
               if (widget.activity.mediaType != MediaType.photo)
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.audio_title.tr(),
                   item: ActivityStreamAudioItem(
                     activity: widget.activity,
@@ -143,7 +144,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   titleColor: widget.titleColor,
                 ),
               if (![MediaType.track, MediaType.photo].contains(widget.activity.mediaType))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.subtitle_title.tr(),
                   item: ActivityStreamSubtitleItem(
                     activity: widget.activity,
@@ -153,7 +154,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   titleColor: widget.titleColor,
                 ),
               const Gap(8),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.ip_address_title.tr(),
                 item: Row(
                   children: [
@@ -171,7 +172,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                 titleColor: widget.titleColor,
               ),
               if (widget.activity.ipAddress != null && IpAddressHelper.isPublic(widget.activity.ipAddress!))
-                _ItemRow(
+                DetailsItemRow(
                   title: LocaleKeys.location_title.tr(),
                   item: BlocBuilder<GeoIpBloc, GeoIpState>(
                     builder: (context, geoIpState) {
@@ -193,7 +194,7 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                   ),
                   titleColor: widget.titleColor,
                 ),
-              _ItemRow(
+              DetailsItemRow(
                 title: LocaleKeys.bandwidth_title.tr(),
                 item: widget.activity.mediaType != MediaType.photo
                     ? Text(DataUnitHelper.bitrate(widget.activity.bandwidth ?? 0))
@@ -204,44 +205,6 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
           ),
         );
       },
-    );
-  }
-}
-
-class _ItemRow extends StatelessWidget {
-  final String title;
-  final Widget item;
-  final Color titleColor;
-
-  const _ItemRow({
-    required this.title,
-    required this.item,
-    required this.titleColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          SizedBox(
-            width: 90,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontWeight: FontWeight.w300,
-                color: titleColor,
-              ),
-              textAlign: TextAlign.end,
-            ),
-          ),
-          const Gap(8),
-          Expanded(child: item),
-        ],
-      ),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../data/models/history_model.dart';
+import '../../data/models/stream_data_model.dart';
 
 abstract class HistoryRepository {
   Future<Either<Failure, Tuple2<List<HistoryModel>, bool>>> getHistory({
@@ -25,5 +26,10 @@ abstract class HistoryRepository {
     int? start,
     int? length,
     String? search,
+  });
+
+  Future<Either<Failure, Tuple2<StreamDataModel, bool>>> getStreamData({
+    required String tautulliId,
+    required int? rowId,
   });
 }

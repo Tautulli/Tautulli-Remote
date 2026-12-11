@@ -6,6 +6,7 @@ import '../../../../core/network_info/network_info.dart';
 import '../../domain/repositories/history_repository.dart';
 import '../datasources/history_data_source.dart';
 import '../models/history_model.dart';
+import '../models/stream_data_model.dart';
 
 class HistoryRepositoryImpl implements HistoryRepository {
   final HistoryDataSource dataSource;
@@ -68,6 +69,22 @@ class HistoryRepositoryImpl implements HistoryRepository {
       } catch (e) {
         final failure = FailureHelper.castToFailure(e);
         return Left(failure);
+      }
+    } else {
+      return Left(ConnectionFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Tuple2<StreamDataModel, bool>>> getStreamData({
+    required String tautulliId,
+    required int? rowId,
+  }) async {
+    if (await networkInfo.isConnected) {
+      try {
+        return Right(await dataSource.getStreamData(tautulliId: tautulliId, rowId: rowId));
+      } catch (e) {
+        return Left(FailureHelper.castToFailure(e));
       }
     } else {
       return Left(ConnectionFailure());

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../data/models/history_model.dart';
+import '../../data/models/stream_data_model.dart';
 import '../repositories/history_repository.dart';
 
 class History {
@@ -54,5 +55,13 @@ class History {
       length: length,
       search: search,
     );
+  }
+
+  /// Returns the source and stream details of a history item.
+  Future<Either<Failure, Tuple2<StreamDataModel, bool>>> getStreamData({
+    required String tautulliId,
+    required int? rowId,
+  }) async {
+    return await repository.getStreamData(tautulliId: tautulliId, rowId: rowId);
   }
 }

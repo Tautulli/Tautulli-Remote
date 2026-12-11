@@ -10,7 +10,7 @@ class DataUnitHelper {
     int fractionDigits = 2,
   }) {
     if (kiloBitsPerSecond < 1000) {
-      return '${kiloBitsPerSecond.toStringAsFixed(fractionDigits)} kbps';
+      return '$kiloBitsPerSecond kbps';
     }
 
     return '${(kiloBitsPerSecond / 1000).toStringAsFixed(fractionDigits)} Mbps';

@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 
 import '../../../features/settings/data/models/custom_header_model.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
@@ -10,7 +11,7 @@ import '../../types/playback_state.dart';
 import '../base/image_gradient_background.dart';
 import 'cupertino_style_poster.dart';
 
-class CupertinoStylePosterDetailsPage extends StatelessWidget {
+class CupertinoStylePosterDetailsPage extends StatefulWidget {
   final Uri? posterUri;
   final MediaType? mediaType;
   final PlaybackState? activityState;
@@ -18,7 +19,9 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
   final List<Widget> navBarActions;
   final Widget info;
   final Widget? header;
-  final Widget body;
+  final Widget? body;
+  final Map<int, Widget> segments;
+  final List<Widget> segmentChildren;
 
   const CupertinoStylePosterDetailsPage({
     super.key,
@@ -29,8 +32,38 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
     required this.navBarActions,
     required this.info,
     this.header,
-    required this.body,
+    this.body,
+    this.segments = const {},
+    this.segmentChildren = const [],
   });
+
+  @override
+  State<CupertinoStylePosterDetailsPage> createState() => _CupertinoStylePosterDetailsPageState();
+}
+
+class _CupertinoStylePosterDetailsPageState extends State<CupertinoStylePosterDetailsPage> {
+  final PageController _pageController = PageController();
+  int _selectedIndex = 0;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onSegmentChanged(int? value) {
+    if (value == null) return;
+
+    setState(() {
+      _selectedIndex = value;
+    });
+
+    _pageController.animateToPage(
+      value,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +79,13 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
         enableBackgroundFilterBlur: false,
         backgroundColor: CupertinoColors.transparent,
         leading: CupertinoNavigationBarBackButton(
-          previousPageTitle: previousPageTitle,
+          previousPageTitle: widget.previousPageTitle,
           color: ThemeHelper.cupertinoNavigationBarItemColor,
           onPressed: () => Navigator.pop(context),
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
-          children: navBarActions,
+          children: widget.navBarActions,
         ),
       ),
       child: Stack(
@@ -73,7 +106,7 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
                     color: ThemeHelper.detailsBackgroundColor(CupertinoTheme.of(context).scaffoldBackgroundColor),
                     child: !settingsState.appSettings.disableImageBackgrounds
                         ? ImageGradientBackground(
-                            imageUri: posterUri,
+                            imageUri: widget.posterUri,
                             httpHeaders: {
                               for (CustomHeaderModel headerModel
                                   in settingsState.appSettings.activeServer.customHeaders)
@@ -110,16 +143,45 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
                         Container(
                           constraints: const BoxConstraints(minHeight: 107),
                           padding: const EdgeInsets.only(left: 8 + 100 + 8, right: 8, top: 4),
-                          child: info,
+                          child: widget.info,
                         ),
-                        ?header,
-                        //* Body
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: EdgeInsets.fromLTRB(8, 0, 8, padding.bottom),
-                            child: body,
+                        ?widget.header,
+                        if (widget.segments.isEmpty)
+                          //* Body
+                          Expanded(
+                            child: SingleChildScrollView(
+                              padding: EdgeInsets.fromLTRB(8, 0, 8, padding.bottom),
+                              child: widget.body,
+                            ),
+                          )
+                        else ...[
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: CupertinoSlidingSegmentedControl(
+                                groupValue: _selectedIndex,
+                                onValueChanged: _onSegmentChanged,
+                                children: widget.segments,
+                              ),
+                            ),
                           ),
-                        ),
+                          const Gap(8),
+                          //* Tabs
+                          Expanded(
+                            child: PageView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              controller: _pageController,
+                              children: [
+                                for (final Widget segmentChild in widget.segmentChildren)
+                                  SingleChildScrollView(
+                                    padding: EdgeInsets.fromLTRB(8, 0, 8, padding.bottom),
+                                    child: segmentChild,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -134,9 +196,9 @@ class CupertinoStylePosterDetailsPage extends StatelessWidget {
             child: SizedBox(
               height: 150,
               child: CupertinoStylePoster(
-                mediaType: mediaType,
-                uri: posterUri,
-                activityState: activityState,
+                mediaType: widget.mediaType,
+                uri: widget.posterUri,
+                activityState: widget.activityState,
                 opaqueBackground: true,
               ),
             ),

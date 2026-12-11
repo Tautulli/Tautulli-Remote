@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/api/tautulli_connection_adapter.dart';
 import '../models/history_model.dart';
+import '../models/stream_data_model.dart';
 
 abstract class HistoryDataSource {
   Future<Tuple2<List<HistoryModel>, bool>> getHistory({
@@ -27,6 +28,11 @@ abstract class HistoryDataSource {
     int? start,
     int? length,
     String? search,
+  });
+
+  Future<Tuple2<StreamDataModel, bool>> getStreamData({
+    required String tautulliId,
+    required int? rowId,
   });
 }
 
@@ -89,6 +95,21 @@ class HistoryDataSourceImpl implements HistoryDataSource {
         .toList();
 
     return Tuple2(historyList, result.primaryActive);
+  }
+
+  @override
+  Future<Tuple2<StreamDataModel, bool>> getStreamData({
+    required String tautulliId,
+    required int? rowId,
+  }) async {
+    final result = await adapter.call(
+      tautulliId: tautulliId,
+      action: (client) => client.execute('get_stream_data', params: {
+        if (rowId != null) 'row_id': rowId,
+      }),
+    );
+
+    return Tuple2(StreamDataModel.fromJson(result.data['data']), result.primaryActive);
   }
 
   static String _formatDate(DateTime date) =>
