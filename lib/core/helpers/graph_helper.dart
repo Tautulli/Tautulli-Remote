@@ -213,11 +213,10 @@ class GraphHelper {
     String dateString, {
     bool includeWeekDay = false,
   }) {
-    final dateFormat = includeWeekDay ? 'E MMM d' : 'MMM d';
     final parsedDateTime = DateTime.tryParse(dateString);
     if (parsedDateTime == null) return dateString;
 
-    return DateFormat(dateFormat).format(parsedDateTime);
+    return (includeWeekDay ? DateFormat.MMMEd() : DateFormat.MMMd()).format(parsedDateTime);
   }
 
   static String graphDuration(int durationInSeconds, {bool useDays = true}) {

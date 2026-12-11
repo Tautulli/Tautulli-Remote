@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tautulli_remote/core/widgets/base/locale_rebuilder.dart';
@@ -16,10 +17,11 @@ class _Label extends StatelessWidget {
 }
 
 void main() {
-  testWidgets('a language change updates const text on every page and keeps state', (tester) async {
+  testWidgets('a language change updates const text and dates on every page and keeps state', (tester) async {
     SharedPreferences.setMockInitialValues({});
     EasyLocalization.logger.enableBuildModes = [];
     await EasyLocalization.ensureInitialized();
+    await initializeDateFormatting();
     final navigator = GlobalKey<NavigatorState>();
 
     await tester.pumpWidget(
@@ -57,5 +59,6 @@ void main() {
     expect(find.text('top Schließen'), findsOneWidget);
     expect(find.text('behind Schließen', skipOffstage: false), findsOneWidget);
     expect(find.text('typed'), findsOneWidget);
+    expect(DateFormat('yMMMMd').format(DateTime(2014, 10, 29)), '29. Oktober 2014');
   });
 }
