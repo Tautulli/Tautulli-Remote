@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/widgets/material/material_style_bottom_sheet_scaffold.dart';
+import '../../../../../../core/widgets/material/material_style_radio_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/logging_bloc.dart';
 
@@ -22,72 +23,39 @@ class MaterialStyleLoggingFilterBottomSheet extends StatelessWidget {
       Navigator.of(context).pop();
     }
 
-    Widget checkIfSelected(LogLevel value) => initialValue == value
-        ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary)
-        : const SizedBox.shrink();
-
     return MaterialStyleBottomSheetScaffold(
       title: LocaleKeys.filter_logs_title.tr(),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _FilterTile(
-              title: LocaleKeys.all_title.tr(),
-              trailing: checkIfSelected(LogLevel.ALL),
-              onTap: () => logLevelChanged(LogLevel.ALL),
-            ),
-            _FilterTile(
-              title: LocaleKeys.debug_title.tr(),
-              trailing: checkIfSelected(LogLevel.DEBUG),
-              onTap: () => logLevelChanged(LogLevel.DEBUG),
-            ),
-            _FilterTile(
-              title: LocaleKeys.info_title.tr(),
-              trailing: checkIfSelected(LogLevel.INFO),
-              onTap: () => logLevelChanged(LogLevel.INFO),
-            ),
-            _FilterTile(
-              title: LocaleKeys.warning_title.tr(),
-              trailing: checkIfSelected(LogLevel.WARNING),
-              onTap: () => logLevelChanged(LogLevel.WARNING),
-            ),
-            _FilterTile(
-              title: LocaleKeys.error_title.tr(),
-              trailing: checkIfSelected(LogLevel.ERROR),
-              onTap: () => logLevelChanged(LogLevel.ERROR),
-            ),
-          ],
+        child: RadioGroup<LogLevel>(
+          groupValue: initialValue,
+          onChanged: (value) => logLevelChanged(value!),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MaterialStyleRadioListTile(
+                value: LogLevel.ALL,
+                title: Text(LocaleKeys.all_title.tr()),
+              ),
+              MaterialStyleRadioListTile(
+                value: LogLevel.DEBUG,
+                title: Text(LocaleKeys.debug_title.tr()),
+              ),
+              MaterialStyleRadioListTile(
+                value: LogLevel.INFO,
+                title: Text(LocaleKeys.info_title.tr()),
+              ),
+              MaterialStyleRadioListTile(
+                value: LogLevel.WARNING,
+                title: Text(LocaleKeys.warning_title.tr()),
+              ),
+              MaterialStyleRadioListTile(
+                value: LogLevel.ERROR,
+                title: Text(LocaleKeys.error_title.tr()),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
-  }
-}
-
-class _FilterTile extends StatelessWidget {
-  final String title;
-  final Widget trailing;
-  final VoidCallback onTap;
-
-  const _FilterTile({
-    required this.title,
-    required this.trailing,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: ElevationOverlay.applySurfaceTint(
-        Theme.of(context).colorScheme.surface,
-        Theme.of(context).colorScheme.surfaceTint,
-        1,
-      ),
-      child: ListTile(
-        title: Text(title),
-        trailing: trailing,
-        onTap: onTap,
       ),
     );
   }

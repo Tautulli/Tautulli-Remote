@@ -80,6 +80,7 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
           CupertinoStyleListSection(
             headerText: LocaleKeys.media_type_title.tr(),
             hasLeading: false,
+            prominentHeader: false,
             children: [
               _tile('movie', LocaleKeys.movies_title.tr()),
               _tile('episode', LocaleKeys.tv_shows_title.tr()),
@@ -90,6 +91,7 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
           CupertinoStyleListSection(
             headerText: LocaleKeys.stream_type_title.tr(),
             hasLeading: false,
+            prominentHeader: false,
             children: [
               _tile('directPlay', LocaleKeys.direct_play_title.tr()),
               _tile('directStream', LocaleKeys.direct_stream_title.tr()),

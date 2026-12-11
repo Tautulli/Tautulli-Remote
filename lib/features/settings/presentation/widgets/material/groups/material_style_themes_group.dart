@@ -5,8 +5,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../../core/types/theme_type.dart';
-import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_group.dart';
+import '../../../../../../core/widgets/material/material_style_radio_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/settings_bloc.dart';
 
@@ -18,40 +18,37 @@ class MaterialStyleThemesGroup extends StatelessWidget {
     return BlocBuilder<SettingsBloc, SettingsState>(
       builder: (context, state) {
         state as SettingsSuccess;
-        final theme = state.appSettings.theme;
 
-        return MaterialStyleListTileGroup(
-          heading: LocaleKeys.themes_title.tr(),
-          listTiles: [
-            MaterialStyleListTile(
-              leading: SvgPicture.asset(
-                'assets/logos/logo_flat.svg',
-                colorFilter: ColorFilter.mode(
-                  Theme.of(context).colorScheme.onSurface,
-                  BlendMode.srcIn,
+        return RadioGroup<ThemeType>(
+          groupValue: state.appSettings.theme,
+          onChanged: (value) => context.read<SettingsBloc>().add(SettingsUpdateTheme(value!)),
+          child: MaterialStyleListTileGroup(
+            heading: LocaleKeys.themes_title.tr(),
+            listTiles: [
+              MaterialStyleRadioListTile(
+                value: ThemeType.tautulli,
+                leading: SvgPicture.asset(
+                  'assets/logos/logo_flat.svg',
+                  colorFilter: ColorFilter.mode(
+                    Theme.of(context).colorScheme.onSurface,
+                    BlendMode.srcIn,
+                  ),
+                  height: 35,
                 ),
-                height: 35,
+                title: const Text('Tautulli'),
+                subtitle: Text(LocaleKeys.tautulli_theme_subtitle.tr()),
               ),
-              title: 'Tautulli',
-              subtitle: LocaleKeys.tautulli_theme_subtitle.tr(),
-              trailing: theme == ThemeType.tautulli
-                  ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary)
-                  : null,
-              onTap: () => context.read<SettingsBloc>().add(const SettingsUpdateTheme(ThemeType.tautulli)),
-            ),
-            MaterialStyleListTile(
-              leading: FaIcon(
-                FontAwesomeIcons.swatchbook,
-                color: Theme.of(context).colorScheme.onSurface,
+              MaterialStyleRadioListTile(
+                value: ThemeType.dynamic,
+                leading: FaIcon(
+                  FontAwesomeIcons.swatchbook,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+                title: Text(LocaleKeys.dynamic_title.tr()),
+                subtitle: Text(LocaleKeys.dynamic_theme_subtitle.tr()),
               ),
-              title: LocaleKeys.dynamic_title.tr(),
-              subtitle: LocaleKeys.dynamic_theme_subtitle.tr(),
-              trailing: theme == ThemeType.dynamic
-                  ? Icon(Icons.check_rounded, color: Theme.of(context).colorScheme.primary)
-                  : null,
-              onTap: () => context.read<SettingsBloc>().add(const SettingsUpdateTheme(ThemeType.dynamic)),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

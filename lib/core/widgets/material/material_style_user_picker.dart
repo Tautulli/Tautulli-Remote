@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../features/users/presentation/bloc/users_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../base/sensitive_text.dart';
+import 'material_style_radio_list_tile.dart';
 
 /// All Users and the server's users, narrowed by a search field. Reports the chosen user ID, -1 for All Users.
 class MaterialStyleUserPicker extends StatefulWidget {
@@ -58,67 +59,37 @@ class _MaterialStyleUserPickerState extends State<MaterialStyleUserPicker> {
 
             return ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _UserTile(
-                    title: LocaleKeys.all_users_title.tr(),
-                    selected: widget.selectedUserId == -1,
-                    onTap: () => widget.onSelected(-1),
-                  ),
-                  ...users.map(
-                    (user) => _UserTile(
-                      title: user.friendlyName ?? '',
-                      sensitive: true,
-                      selected: widget.selectedUserId == user.userId,
-                      onTap: () => widget.onSelected(user.userId ?? -1),
+              child: RadioGroup<int>(
+                groupValue: widget.selectedUserId,
+                onChanged: (value) => widget.onSelected(value!),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    MaterialStyleRadioListTile(
+                      value: -1,
+                      title: Text(
+                        LocaleKeys.all_users_title.tr(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                ],
+                    ...users.map(
+                      (user) => MaterialStyleRadioListTile(
+                        value: user.userId ?? -1,
+                        title: Text(
+                          user.friendlyName ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ).sensitive(),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             );
           },
         ),
       ],
-    );
-  }
-}
-
-class _UserTile extends StatelessWidget {
-  final String title;
-  final bool sensitive;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _UserTile({
-    required this.title,
-    this.sensitive = false,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: ElevationOverlay.applySurfaceTint(
-        Theme.of(context).colorScheme.surface,
-        Theme.of(context).colorScheme.surfaceTint,
-        1,
-      ),
-      child: ListTile(
-        title: Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ).sensitive(enabled: sensitive),
-        trailing: selected
-            ? Icon(
-                Icons.check_rounded,
-                color: Theme.of(context).colorScheme.primary,
-              )
-            : null,
-        onTap: onTap,
-      ),
     );
   }
 }

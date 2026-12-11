@@ -7,6 +7,7 @@ class CupertinoStyleListSection extends StatelessWidget {
   final List<Widget>? children;
   final BoxDecoration? decoration;
   final bool hasLeading;
+  final bool prominentHeader;
   final EdgeInsetsGeometry? margin;
 
   const CupertinoStyleListSection({
@@ -15,6 +16,7 @@ class CupertinoStyleListSection extends StatelessWidget {
     this.children,
     this.decoration,
     this.hasLeading = true,
+    this.prominentHeader = true,
     this.margin,
   });
 
@@ -27,9 +29,13 @@ class CupertinoStyleListSection extends StatelessWidget {
       header: headerText != null
           ? Text(
               headerText!,
-              style: TextStyle(
-                color: CupertinoTheme.of(context).primaryColor,
-              ),
+              style: prominentHeader
+                  ? TextStyle(color: CupertinoTheme.of(context).primaryColor)
+                  : TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                    ),
             )
           : null,
       backgroundColor: CupertinoColors.transparent,

@@ -49,7 +49,9 @@ class _CupertinoStyleRecentlyAddedFilterBottomSheetState extends State<Cupertino
         onPressed: () => Navigator.of(context).pop(RecentlyAddedFilterHelper.normalize(_selected)),
       ),
       child: CupertinoStyleListSection(
+        headerText: LocaleKeys.media_type_title.tr(),
         hasLeading: false,
+        prominentHeader: false,
         children: [
           for (final MapEntry(key: mediaType, value: title) in RecentlyAddedFilterHelper.mediaTypes.entries)
             CupertinoStyleNotchedCupertinoListTile(

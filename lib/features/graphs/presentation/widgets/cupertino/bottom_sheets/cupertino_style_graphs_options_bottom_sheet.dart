@@ -74,6 +74,7 @@ class _CupertinoStyleGraphsOptionsBottomSheetState extends State<CupertinoStyleG
           CupertinoStyleListSection(
             headerText: LocaleKeys.y_axis_title.tr(),
             hasLeading: false,
+            prominentHeader: false,
             decoration: const BoxDecoration(),
             children: [
               SizedBox(
