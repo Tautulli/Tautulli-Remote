@@ -51,15 +51,15 @@ class MaterialStyleWizardView extends StatelessWidget {
             if (didPop) return;
 
             final NavigatorState navigator = Navigator.of(context);
-            final bool? shouldPop = await showDialog(
+            final bool? shouldQuit = await showDialog(
               context: context,
               builder: (_) {
                 return const MaterialStyleWizardQuitDialog();
               },
             );
 
-            if (shouldPop ?? false) {
-              navigator.pop();
+            if (shouldQuit ?? false) {
+              navigator.pushNamedAndRemoveUntil('/activity', (route) => false);
             }
           },
           child: MaterialStylePageBody(
