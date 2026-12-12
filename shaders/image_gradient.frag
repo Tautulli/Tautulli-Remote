@@ -4,6 +4,7 @@
 
 uniform vec2 uSize;
 uniform float uMeshHeight;
+// Anchor colors in OKLab.
 uniform vec3 uTopLeft;
 uniform vec3 uTopCenter;
 uniform vec3 uTopRight;
@@ -27,6 +28,21 @@ vec3 blend(vec3 start, vec3 middle, vec3 end, float t) {
   return t < 0.5
       ? mix(start, middle, smoothstep(0.0, 1.0, t * 2.0))
       : mix(middle, end, smoothstep(0.0, 1.0, t * 2.0 - 1.0));
+}
+
+vec3 srgbFromOklab(vec3 lab) {
+  vec3 lms = vec3(
+    lab.x + 0.3963377774 * lab.y + 0.2158037573 * lab.z,
+    lab.x - 0.1055613458 * lab.y - 0.0638541728 * lab.z,
+    lab.x - 0.0894841775 * lab.y - 1.2914855480 * lab.z
+  );
+  lms = lms * lms * lms;
+  vec3 rgb = clamp(vec3(
+    4.0767416621 * lms.x - 3.3077115913 * lms.y + 0.2309699292 * lms.z,
+    -1.2684380046 * lms.x + 2.6097574011 * lms.y - 0.3413193965 * lms.z,
+    -0.0041960863 * lms.x - 0.7034186147 * lms.y + 1.7076147010 * lms.z
+  ), 0.0, 1.0);
+  return mix(12.92 * rgb, 1.055 * pow(rgb, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, rgb));
 }
 
 float hash(vec2 p) {
@@ -53,12 +69,14 @@ void main() {
   vec3 meanCenter = (uTopCenter + uCenterCenter + uBottomCenter) / 3.0;
   vec3 meanRight = (uTopRight + uCenterRight + uBottomRight) / 3.0;
 
-  vec3 color = blend(
+  // The anchors arrive in OKLab, so blends between different hues stay clean instead of passing through gray or brown.
+  vec3 lab = blend(
     blend(mix(uTopLeft, meanLeft, kSoften), mix(uTopCenter, meanCenter, kSoften), mix(uTopRight, meanRight, kSoften), x),
     blend(mix(uCenterLeft, meanLeft, kSoften), mix(uCenterCenter, meanCenter, kSoften), mix(uCenterRight, meanRight, kSoften), x),
     blend(mix(uBottomLeft, meanLeft, kSoften), mix(uBottomCenter, meanCenter, kSoften), mix(uBottomRight, meanRight, kSoften), x),
     y
   );
+  vec3 color = srgbFromOklab(lab);
 
   float alpha = coverage(position.x, uSize.x) * coverage(position.y, uSize.y);
 

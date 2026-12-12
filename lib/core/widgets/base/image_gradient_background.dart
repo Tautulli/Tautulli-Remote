@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -13,10 +14,11 @@ import 'package:palette_generator_master/palette_generator_master.dart';
 // OVERVIEW
 // --------
 // Produces an image-derived gradient background. The image is divided into a
-// 3x3 grid of nine regions. The most prominent color from each region becomes
-// the color anchor for that cell. The center row may use the most vivid color
-// instead when the top and bottom rows are both dark. A fragment shader blends
-// the nine anchors smoothly, darkens them, and dithers the result.
+// 3x3 grid of nine regions. The most prominent color from each region, weighted
+// toward colorful ones, becomes the color anchor for that cell. The center row
+// may use the most vivid color instead when the top and bottom rows are both
+// dark. A fragment shader blends the nine anchors smoothly in OKLab, darkens
+// them, and dithers the result.
 //
 // DATA FLOW
 // ---------
@@ -30,9 +32,9 @@ import 'package:palette_generator_master/palette_generator_master.dart';
 //
 // 3. _fetch             Fires 9 parallel PaletteGeneratorMaster calls, one per
 //                       grid region in row-major order (TL, TC, TR, CL, CC, CR,
-//                       BL, BC, BR). All calls use ColorSpace.lab (perceptually
-//                       uniform) and filters: const [] (bypasses the default
-//                       exclusion filter so blacks/whites/grays are included).
+//                       BL, BC, BR). All calls use filters: const [] (bypasses
+//                       the default exclusion filter so blacks/whites/grays are
+//                       included).
 //                       Average lightness is computed by folding across all nine
 //                       region palettes combined, which tile the whole image and
 //                       avoid the need for a separate full-image palette call.
@@ -40,8 +42,9 @@ import 'package:palette_generator_master/palette_generator_master.dart';
 // 4. Color selection    Per-region colors are selected in two passes:
 //
 //                       Pass 1 - Top and bottom rows are processed first using
-//                       _colorFromPalette, which picks the most-populous color
-//                       that passes the usability test (_isUsableColor).
+//                       _colorFromPalette, which picks the color that passes
+//                       the usability test (_isUsableColor) with the highest
+//                       population weighted by colorfulness.
 //
 //                       Pass 2 - If both the top AND bottom row averages fall
 //                       below _surroundingDarkThreshold, the center row switches
@@ -75,6 +78,10 @@ import 'package:palette_generator_master/palette_generator_master.dart';
 // ---------------
 // Each anchor first moves halfway toward the average of its column, which
 // softens the contrast between the top, center and bottom rows.
+//
+// The painter passes the anchors in OKLab, a perceptual color space, so a blend
+// between two different hues stays clean instead of passing through gray or
+// brown. The shader converts each blended pixel back to sRGB.
 //
 // For each pixel the shader blends the nine anchors in two passes: along each
 // row by x, then between the three row results by y. Each pass eases between
@@ -112,6 +119,10 @@ const _maxBoostedLightness = 0.80;
 /// most-populous one, creating visual separation between the rows.
 const _surroundingDarkThreshold = 0.35;
 
+/// Added to each color's colorfulness before it weights the color's population. Keeps population in charge when nothing
+/// in a region is colorful; lower values favor colorful colors more strongly.
+const _colorfulnessFloor = 0.1;
+
 // ─── Cache ───────────────────────────────────────────────────────────────────
 
 final Map<String, List<Color>> _colorCache = {};
@@ -128,9 +139,9 @@ final Future<FragmentProgram?> _programFuture = FragmentProgram.fromAsset(
 
 // ─── Widget ───────────────────────────────────────────────────────────────────
 
-/// Splits the poster into nine regions (3 columns x 3 rows), picks the most
-/// prominent saturated color from each, and maps them to a smooth gradient drawn
-/// by a fragment shader.
+/// Splits the poster into nine regions (3 columns x 3 rows), picks a prominent
+/// color from each, favoring colorful ones, and maps them to a smooth gradient
+/// drawn by a fragment shader.
 class ImageGradientBackground extends StatefulWidget {
   final Uri? imageUri;
   final Map<String, String> httpHeaders;
@@ -238,7 +249,6 @@ Future<List<Color>?> _fetch(String cacheKey, Map<String, String> headers) async 
               imageWidth / 3,
               imageHeight / 3,
             ),
-            colorSpace: ColorSpace.lab,
             filters: const [],
           ),
     ]);
@@ -333,16 +343,18 @@ Color _applyBoost(Color original, HSLColor hslColor, double avgLightness) {
   return original;
 }
 
-// Returns the most-populous usable color in the region, with boost applied if needed.
-Color _colorFromPalette(PaletteGeneratorMaster palette, double avgLightness) {
-  for (final paletteColor in palette.paletteColors) {
-    final hslColor = HSLColor.fromColor(paletteColor.color);
-    if (_isUsableColor(hslColor)) {
-      return _applyBoost(paletteColor.color, hslColor, avgLightness);
-    }
-  }
-  return _fallbackColor;
-}
+// Returns the usable color with the highest population weighted by colorfulness, with boost applied if needed, so a
+// smaller vivid area can win over a larger dull one.
+Color _colorFromPalette(PaletteGeneratorMaster palette, double avgLightness) => _bestColorFromPalette(
+  palette,
+  avgLightness,
+  (paletteColor, _) => paletteColor.population * (_colorfulnessFloor + _colorfulness(paletteColor.color)),
+);
+
+// The gap between the strongest and weakest channel: 0 for grays, near 1 for vivid colors. Unlike HSL saturation, it
+// stays small for near-black colors.
+double _colorfulness(Color color) =>
+    math.max(color.r, math.max(color.g, color.b)) - math.min(color.r, math.min(color.g, color.b));
 
 // Returns the average HSL lightness across the three colors in a row.
 double _rowLightnessAvg(List<Color> row) =>
@@ -354,31 +366,53 @@ double _rowLightnessAvg(List<Color> row) =>
 // Selects the color furthest from black by scoring lightness x saturation,
 // rewarding vivid bright colors over pale washed-out ones or dark vivid ones.
 // Used for the center row when surrounding rows are dark.
-Color _lighterColorFromPalette(PaletteGeneratorMaster palette, double avgLightness) {
-  Color? bestColor;
+Color _lighterColorFromPalette(PaletteGeneratorMaster palette, double avgLightness) =>
+    _bestColorFromPalette(palette, avgLightness, (_, hslColor) => hslColor.lightness * hslColor.saturation);
+
+// Returns the usable color with the highest score, with boost applied if needed. Ties go to the more populous color.
+Color _bestColorFromPalette(
+  PaletteGeneratorMaster palette,
+  double avgLightness,
+  double Function(PaletteColorMaster paletteColor, HSLColor hslColor) score,
+) {
+  PaletteColorMaster? bestColor;
   HSLColor? bestHslColor;
   double bestColorScore = -1;
 
   for (final paletteColor in palette.paletteColors) {
     final hslColor = HSLColor.fromColor(paletteColor.color);
     if (_isUsableColor(hslColor)) {
-      final colorScore = hslColor.lightness * hslColor.saturation;
+      final colorScore = score(paletteColor, hslColor);
       if (colorScore > bestColorScore) {
         bestColorScore = colorScore;
-        bestColor = paletteColor.color;
+        bestColor = paletteColor;
         bestHslColor = hslColor;
       }
     }
   }
 
   if (bestColor == null) return _fallbackColor;
-  return _applyBoost(bestColor, bestHslColor!, avgLightness);
+  return _applyBoost(bestColor.color, bestHslColor!, avgLightness);
 }
 
 // ─── Painter ──────────────────────────────────────────────────────────────────
 
+// Converts an sRGB color to OKLab (lightness, green-red, blue-yellow), the space the shader blends in.
+List<double> _oklab(Color color) {
+  double linear(double c) => c <= 0.04045 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
+  final r = linear(color.r), g = linear(color.g), b = linear(color.b);
+  final l = math.pow(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b, 1 / 3);
+  final m = math.pow(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b, 1 / 3);
+  final s = math.pow(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b, 1 / 3);
+  return [
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  ];
+}
+
 // Fills the canvas with the image_gradient fragment shader. Uniform order must match the shader:
-// size, meshHeight, then the nine anchor colors in row-major order (TL to BR).
+// size, meshHeight, then the nine anchor colors in OKLab, in row-major order (TL to BR).
 class _GradientPainter extends CustomPainter {
   final FragmentProgram program;
   final List<Color> colors;
@@ -398,10 +432,9 @@ class _GradientPainter extends CustomPainter {
       ..setFloat(2, meshHeight ?? size.height);
     var index = 3;
     for (final color in colors) {
-      shader
-        ..setFloat(index++, color.r)
-        ..setFloat(index++, color.g)
-        ..setFloat(index++, color.b);
+      for (final component in _oklab(color)) {
+        shader.setFloat(index++, component);
+      }
     }
 
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
