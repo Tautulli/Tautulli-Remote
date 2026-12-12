@@ -19,10 +19,10 @@ class TimeLeft extends StatelessWidget {
       return Text(activity.channelCallSign!);
     }
 
-    if (activity.duration != null) {
+    if (activity.timeRemaining case final timeRemaining?) {
       return Text(
         LocaleKeys.time_left_format.tr(
-          args: [TimeHelper.timeLeft(activity.duration, activity.progressPercent, context.locale)],
+          args: [TimeHelper.timeLeft(timeRemaining, context.locale)],
         ),
       );
     }

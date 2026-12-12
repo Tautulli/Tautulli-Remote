@@ -70,17 +70,11 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                 item: Text(widget.activity.friendlyName ?? '').sensitive(),
                 titleColor: widget.titleColor,
               ),
-              if (widget.activity.live != true &&
-                  widget.activity.duration != null &&
-                  widget.activity.viewOffset != null)
+              if (widget.activity.timeRemaining case final timeRemaining? when widget.activity.live != true)
                 DetailsItemRow(
                   title: LocaleKeys.ends_at_title.tr(),
                   item: Text(
-                    TimeHelper.eta(
-                      widget.activity.duration!,
-                      widget.activity.progressPercent,
-                      settingsState.appSettings.activeServer.timeFormat,
-                    ),
+                    TimeHelper.eta(timeRemaining, settingsState.appSettings.activeServer.timeFormat),
                   ),
                   titleColor: widget.titleColor,
                 ),

@@ -33,16 +33,8 @@ class TimeHelper {
     };
   }
 
-  static String eta(
-    Duration? duration,
-    int? progressPercent,
-    String? timeFormat,
-  ) {
-    Duration time = Duration(
-      milliseconds: ((duration?.inMilliseconds ?? 0) * (1 - ((progressPercent ?? 0) / 100))).round(),
-    );
-
-    DateTime eta = DateTime.now().add(time);
+  static String eta(Duration timeRemaining, String? timeFormat) {
+    DateTime eta = DateTime.now().add(timeRemaining);
 
     final String parsedTimeFormat = timeFormat != null ? _parseTimeFormat(timeFormat) : 'HH:mm';
 
@@ -105,11 +97,7 @@ class TimeHelper {
   /// Returns a cleaner version of [Duration].
   ///
   /// Example: `1h, 6m` or `10m, 5s`.
-  static String timeLeft(Duration? duration, int? progressPercent, Locale locale) {
-    Duration time = Duration(
-      milliseconds: ((duration?.inMilliseconds ?? 0) * (1 - ((progressPercent ?? 0) / 100))).round(),
-    );
-
+  static String timeLeft(Duration time, Locale locale) {
     if (time.inMinutes < 1) {
       return prettyDuration(
         time,

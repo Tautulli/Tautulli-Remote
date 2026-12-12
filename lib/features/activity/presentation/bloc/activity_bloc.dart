@@ -434,16 +434,10 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
       activity.state == PlaybackState.playing &&
       activity.live != true &&
       activity.viewOffset != null &&
-      _length(activity) > 0;
-
-  /// The length progress counts against: the stream's, as Tautulli uses, or else the item's.
-  int _length(ActivityModel activity) {
-    final streamDuration = activity.streamDuration?.inMilliseconds ?? 0;
-    return streamDuration > 0 ? streamDuration : activity.duration?.inMilliseconds ?? 0;
-  }
+      (activity.playbackDuration?.inMilliseconds ?? 0) > 0;
 
   ActivityModel _withViewOffset(ActivityModel activity, int viewOffset) {
-    final length = _length(activity);
+    final length = activity.playbackDuration!.inMilliseconds;
     final clampedOffset = min(viewOffset, length);
 
     return activity.copyWith(

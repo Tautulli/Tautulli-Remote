@@ -28,11 +28,11 @@ class ProgressBar extends StatelessWidget {
     } else {
       // This is a more accurate way to identify transcode progress as Plex does some weird stuff with transcodeProgress
       // Only use transcodeProgress as a fall back
-      if (activity.transcodeMaxOffsetAvailable != null &&
-          activity.progressPercent != null &&
-          activity.duration != null) {
-        transcodeProgress = (((activity.transcodeMaxOffsetAvailable! * 1000) / activity.duration!.inMilliseconds) * 100)
-            .floor();
+      if ((activity.transcodeMaxOffsetAvailable, activity.playbackDuration) case (
+        final maxOffsetAvailable?,
+        final length?,
+      ) when activity.progressPercent != null && length > Duration.zero) {
+        transcodeProgress = (maxOffsetAvailable * 1000 / length.inMilliseconds * 100).floor();
       } else {
         if (activity.transcodeProgress != null && activity.transcodeProgress!.isNegative) {
           transcodeProgress = activity.transcodeProgress! * -1;

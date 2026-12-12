@@ -423,6 +423,18 @@ class ActivityModel extends Equatable {
 
   Map<String, dynamic> toJson() => _$ActivityModelToJson(this);
 
+  /// The length progress counts against: the stream's, as Tautulli uses, or else the item's.
+  Duration? get playbackDuration => (streamDuration?.inMilliseconds ?? 0) > 0 ? streamDuration : duration;
+
+  Duration? get timeRemaining {
+    final length = playbackDuration;
+    final offset = viewOffset;
+    if (length == null || offset == null) return null;
+
+    final remaining = length - Duration(milliseconds: offset);
+    return remaining.isNegative ? Duration.zero : remaining;
+  }
+
   static DateTime? dateTimeFromString(String? date) {
     if (date == null) return null;
     return DateTime.tryParse(date);
