@@ -7,6 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/color_palette_helper.dart';
@@ -149,72 +152,77 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
           );
         }
       },
-      child: CupertinoStylePageScaffold(
-        showBackButton: widget.showBackButton,
-        previousPageTitle: widget.previousPageTitle,
-        showServerSelect: true,
-        trailing: _navBarActions(),
-        middle: const Text(LocaleKeys.statistics_title).tr(),
-        child: BlocConsumer<StatisticsBloc, StatisticsState>(
-          listener: (context, state) {
-            if (state.status != BlocStatus.initial) {
-              _refreshCompleter.complete();
-              _refreshCompleter = Completer();
-              _filterRefresh = false;
-            }
-          },
-          builder: (context, state) {
-            List<Widget> statsListWidgets = _buildStatListWidgets(state.statList);
-
-            if (statsListWidgets.isEmpty) {
-              if (state.status == BlocStatus.failure) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  ),
-                );
+      child: ListDetailLayout(
+        dividerColor: CupertinoColors.separator.resolveFrom(context),
+        routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+        placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.list_number),
+        list: CupertinoStylePageScaffold(
+          showBackButton: widget.showBackButton,
+          previousPageTitle: widget.previousPageTitle,
+          showServerSelect: true,
+          trailing: _navBarActions(),
+          middle: const Text(LocaleKeys.statistics_title).tr(),
+          child: BlocConsumer<StatisticsBloc, StatisticsState>(
+            listener: (context, state) {
+              if (state.status != BlocStatus.initial) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                _filterRefresh = false;
               }
-              if (state.status == BlocStatus.success) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: LocaleKeys.statistics_empty_message.tr(),
-                  ),
-                );
-              }
-            }
+            },
+            builder: (context, state) {
+              List<Widget> statsListWidgets = _buildStatListWidgets(context, state.statList);
 
-            if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
-              return const Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-
-            return CupertinoScrollbar(
-              controller: _scrollController,
-              child: CupertinoStyleRefreshPage(
-                scrollController: _scrollController,
-                onRefresh: () {
-                  _statisticsBloc.add(
-                    StatisticsFetched(
-                      server: _server,
-                      timeRange: _timeRange,
-                      statsType: _statsType,
-                      freshFetch: true,
+              if (statsListWidgets.isEmpty) {
+                if (state.status == BlocStatus.failure) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: state.message ?? '',
+                      suggestion: state.suggestion ?? '',
                     ),
                   );
+                }
+                if (state.status == BlocStatus.success) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: LocaleKeys.statistics_empty_message.tr(),
+                    ),
+                  );
+                }
+              }
 
-                  return _refreshCompleter.future;
-                },
-                sliver: SliverPadding(
-                  padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate(statsListWidgets),
+              if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
+                return const Center(
+                  child: CupertinoActivityIndicator(),
+                );
+              }
+
+              return CupertinoScrollbar(
+                controller: _scrollController,
+                child: CupertinoStyleRefreshPage(
+                  scrollController: _scrollController,
+                  onRefresh: () {
+                    _statisticsBloc.add(
+                      StatisticsFetched(
+                        server: _server,
+                        timeRange: _timeRange,
+                        statsType: _statsType,
+                        freshFetch: true,
+                      ),
+                    );
+
+                    return _refreshCompleter.future;
+                  },
+                  sliver: SliverPadding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                    sliver: SliverList(
+                      delegate: SliverChildListDelegate(statsListWidgets),
+                    ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -242,7 +250,7 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
     );
   }
 
-  List<Widget> _buildStatListWidgets(List<StatisticModel> statList) {
+  List<Widget> _buildStatListWidgets(BuildContext context, List<StatisticModel> statList) {
     List<Widget> widgetList = [];
 
     for (var i = 0; i < statList.length; i++) {
@@ -257,16 +265,17 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
               stat: stat,
               onTap: stat.stats.length > displayCount
                   ? () {
-                      Navigator.of(context).push(
-                        CupertinoPageRoute(
-                          builder: (context) => BlocProvider.value(
-                            value: _statisticsBloc,
-                            child: CupertinoStyleIndividualStatisticPage(
-                              server: _server,
-                              statIdType: stat.statIdType,
-                            ),
+                      openDetail(
+                        context,
+                        builder: (context) => BlocProvider.value(
+                          value: _statisticsBloc,
+                          child: CupertinoStyleIndividualStatisticPage(
+                            server: _server,
+                            statIdType: stat.statIdType,
                           ),
                         ),
+                        selectionKey: ('stat', stat.statIdType),
+                        fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
                       );
                     }
                   : null,
@@ -318,20 +327,23 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
             StatIdType.topMusic,
           ].contains(stat.statIdType)) {
             widgetList.add(
-              CupertinoStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: TopStatisticDetails(statData: statData),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    CupertinoPageRoute(
-                      builder: (context) => CupertinoStyleMediaPage(
-                        server: _server,
-                        media: media,
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: CupertinoTheme.of(context).primaryColor,
+                child: CupertinoStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: TopStatisticDetails(statData: statData),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => CupertinoStyleMediaPage(
+                      server: _server,
+                      media: media,
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }
@@ -342,40 +354,46 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
             StatIdType.popularMusic,
           ].contains(stat.statIdType)) {
             widgetList.add(
-              CupertinoStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: PopularStatisticDetails(statData: statData),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    CupertinoPageRoute(
-                      builder: (context) => CupertinoStyleMediaPage(
-                        server: _server,
-                        media: media,
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: CupertinoTheme.of(context).primaryColor,
+                child: CupertinoStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: PopularStatisticDetails(statData: statData),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => CupertinoStyleMediaPage(
+                      server: _server,
+                      media: media,
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }
 
           if (stat.statIdType == StatIdType.lastWatched) {
             widgetList.add(
-              CupertinoStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: LastWatchedStatisticDetails(statData: statData),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    CupertinoPageRoute(
-                      builder: (context) => CupertinoStyleMediaPage(
-                        server: _server,
-                        media: media.copyWith(mediaType: statData.mediaType),
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: CupertinoTheme.of(context).primaryColor,
+                child: CupertinoStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: LastWatchedStatisticDetails(statData: statData),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => CupertinoStyleMediaPage(
+                      server: _server,
+                      media: media.copyWith(mediaType: statData.mediaType),
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }
@@ -470,7 +488,7 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
             color: ThemeHelper.cupertinoNavigationBarItemColor,
           ),
           onPressed: () async {
-            final result = await showCupertinoModalPopup(
+            final result = await showCupertinoStylePopup(
               context: context,
               builder: (_) => CupertinoStyleStatisticTypeBottomSheet(
                 initialValue: _statsType,
@@ -510,7 +528,7 @@ class _CupertinoStyleStatisticsViewState extends State<CupertinoStyleStatisticsV
                 color: ThemeHelper.cupertinoNavigationBarItemColor,
               ),
               onPressed: () async {
-                final result = await showCupertinoModalPopup(
+                final result = await showCupertinoStylePopup(
                   context: context,
                   builder: (_) => CupertinoStyleTimeRangeBottomSheet(
                     initialValue: _timeRange,

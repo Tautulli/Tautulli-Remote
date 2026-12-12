@@ -42,6 +42,9 @@ import '../../widgets/material/material_style_statistics_heading.dart';
 import '../../widgets/base/top_libraries_statistic_details.dart';
 import '../../widgets/base/top_platforms_statistic_details.dart';
 import 'material_style_individual_statistic_page.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
 
 class MaterialStyleStatisticsPage extends StatelessWidget {
   const MaterialStyleStatisticsPage({super.key});
@@ -120,55 +123,65 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
       child: MaterialStyleScaffoldWithInnerDrawer(
         title: const Text(LocaleKeys.statistics_title).tr(),
         actions: _server.id != null ? _appBarActions() : [],
-        body: BlocBuilder<StatisticsBloc, StatisticsState>(
-          builder: (context, state) {
-            List<Widget> statsListWidgets = _buildStatListWidgets(state.statList);
+        body: ListDetailLayout(
+          dividerColor: Theme.of(context).dividerColor,
+          routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+          placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.listOl),
+          list: BlocBuilder<StatisticsBloc, StatisticsState>(
+            builder: (context, state) {
+              List<Widget> statsListWidgets = _buildStatListWidgets(context, state.statList);
 
-            return MaterialStylePageBody(
-              child: MaterialStyleRefreshIndicator(
-                loading: state.status == BlocStatus.initial,
-                empty: statsListWidgets.isEmpty,
-                onRefresh: () {
-                  _statisticsBloc.add(
-                    StatisticsFetched(
-                      server: _server,
-                      timeRange: _timeRange,
-                      statsType: _statsType,
-                      freshFetch: true,
-                    ),
-                  );
-
-                  return Future.value(null);
-                },
-                child: Builder(
-                  builder: (context) {
-                    if (statsListWidgets.isEmpty) {
-                      if (state.status == BlocStatus.failure) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: state.message ?? '',
-                          suggestion: state.suggestion ?? '',
-                        );
-                      }
-                      if (state.status == BlocStatus.success) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: LocaleKeys.statistics_empty_message.tr(),
-                        );
-                      }
-                    }
-
-                    return ListView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      // Customized padding due to stat list widgets
-                      padding: EdgeInsets.only(top: 4, left: 8, right: 8, bottom: MediaQuery.paddingOf(context).bottom),
-                      children: statsListWidgets,
+              return MaterialStylePageBody(
+                child: MaterialStyleRefreshIndicator(
+                  loading: state.status == BlocStatus.initial,
+                  empty: statsListWidgets.isEmpty,
+                  onRefresh: () {
+                    _statisticsBloc.add(
+                      StatisticsFetched(
+                        server: _server,
+                        timeRange: _timeRange,
+                        statsType: _statsType,
+                        freshFetch: true,
+                      ),
                     );
+
+                    return Future.value(null);
                   },
+                  child: Builder(
+                    builder: (context) {
+                      if (statsListWidgets.isEmpty) {
+                        if (state.status == BlocStatus.failure) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: state.message ?? '',
+                            suggestion: state.suggestion ?? '',
+                          );
+                        }
+                        if (state.status == BlocStatus.success) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: LocaleKeys.statistics_empty_message.tr(),
+                          );
+                        }
+                      }
+
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        // Customized padding due to stat list widgets
+                        padding: EdgeInsets.only(
+                          top: 4,
+                          left: 8,
+                          right: 8,
+                          bottom: MediaQuery.paddingOf(context).bottom,
+                        ),
+                        children: statsListWidgets,
+                      );
+                    },
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -184,7 +197,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
           size: 20,
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<PlayMetricType>(
+          final result = await showMaterialStyleBottomSheet<PlayMetricType>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,
@@ -241,7 +254,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
           ),
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<int>(
+          final result = await showMaterialStyleBottomSheet<int>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,
@@ -273,7 +286,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
     ];
   }
 
-  List<Widget> _buildStatListWidgets(List<StatisticModel> statList) {
+  List<Widget> _buildStatListWidgets(BuildContext context, List<StatisticModel> statList) {
     List<Widget> widgetList = [];
 
     for (var i = 0; i < statList.length; i++) {
@@ -288,16 +301,17 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
               stat: stat,
               onTap: stat.stats.length > displayCount
                   ? () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => BlocProvider.value(
-                            value: _statisticsBloc,
-                            child: MaterialStyleIndividualStatisticPage(
-                              server: _server,
-                              statIdType: stat.statIdType,
-                            ),
+                      openDetail(
+                        context,
+                        builder: (context) => BlocProvider.value(
+                          value: _statisticsBloc,
+                          child: MaterialStyleIndividualStatisticPage(
+                            server: _server,
+                            statIdType: stat.statIdType,
                           ),
                         ),
+                        selectionKey: ('stat', stat.statIdType),
+                        fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
                       );
                     }
                   : null,
@@ -349,23 +363,26 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
             StatIdType.topMusic,
           ].contains(stat.statIdType)) {
             widgetList.add(
-              MaterialStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: TopStatisticDetails(
-                  statData: statData,
-                  textColor: Theme.of(context).colorScheme.onSurface,
-                ),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => MaterialStyleMediaPage(
-                        server: _server,
-                        media: media,
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: Theme.of(context).colorScheme.primary,
+                child: MaterialStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: TopStatisticDetails(
+                    statData: statData,
+                    textColor: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => MaterialStyleMediaPage(
+                      server: _server,
+                      media: media,
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }
@@ -376,46 +393,52 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
             StatIdType.popularMusic,
           ].contains(stat.statIdType)) {
             widgetList.add(
-              MaterialStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: PopularStatisticDetails(
-                  statData: statData,
-                  textColor: Theme.of(context).colorScheme.onSurface,
-                ),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => MaterialStyleMediaPage(
-                        server: _server,
-                        media: media,
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: Theme.of(context).colorScheme.primary,
+                child: MaterialStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: PopularStatisticDetails(
+                    statData: statData,
+                    textColor: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => MaterialStyleMediaPage(
+                      server: _server,
+                      media: media,
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }
 
           if (stat.statIdType == StatIdType.lastWatched) {
             widgetList.add(
-              MaterialStylePosterCard(
-                mediaType: statData.mediaType,
-                uri: statData.posterUri,
-                details: LastWatchedStatisticDetails(
-                  statData: statData,
-                  textColor: Theme.of(context).colorScheme.onSurface,
-                ),
-                onTap: () async {
-                  await Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) => MaterialStyleMediaPage(
-                        server: _server,
-                        media: media.copyWith(mediaType: statData.mediaType),
-                      ),
+              SelectedCardBorder(
+                selected: ListDetailLayout.isSelected(context, ('stat', stat.statIdType, statData.ratingKey)),
+                color: Theme.of(context).colorScheme.primary,
+                child: MaterialStylePosterCard(
+                  mediaType: statData.mediaType,
+                  uri: statData.posterUri,
+                  details: LastWatchedStatisticDetails(
+                    statData: statData,
+                    textColor: Theme.of(context).colorScheme.onSurface,
+                  ),
+                  onTap: () => openDetail(
+                    context,
+                    builder: (context) => MaterialStyleMediaPage(
+                      server: _server,
+                      media: media.copyWith(mediaType: statData.mediaType),
                     ),
-                  );
-                },
+                    selectionKey: ('stat', stat.statIdType, statData.ratingKey),
+                    fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
+                  ),
+                ),
               ),
             );
           }

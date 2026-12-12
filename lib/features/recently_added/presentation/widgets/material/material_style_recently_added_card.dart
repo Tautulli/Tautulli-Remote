@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/material/material_style_poster_card.dart';
@@ -33,38 +34,43 @@ class MaterialStyleRecentlyAddedCard extends StatelessWidget {
         posterUri = recentlyAdded.posterUri;
     }
 
-    return MaterialStylePosterCard(
-      onTap: () async {
-        final media = MediaModel(
-          grandparentImageUri: recentlyAdded.grandparentPosterUri,
-          grandparentRatingKey: recentlyAdded.grandparentRatingKey,
-          grandparentTitle: recentlyAdded.grandparentTitle,
-          imageUri: recentlyAdded.posterUri,
-          // live: recentlyAdded.live,
-          mediaIndex: recentlyAdded.mediaIndex,
-          mediaType: recentlyAdded.mediaType,
-          parentImageUri: recentlyAdded.parentPosterUri,
-          parentMediaIndex: recentlyAdded.parentMediaIndex,
-          parentRatingKey: recentlyAdded.parentRatingKey,
-          parentTitle: recentlyAdded.parentTitle,
-          ratingKey: recentlyAdded.ratingKey,
-          title: recentlyAdded.title,
-          year: recentlyAdded.year,
-        );
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('recent', recentlyAdded.ratingKey, recentlyAdded.sectionId)),
+      color: Theme.of(context).colorScheme.primary,
+      child: MaterialStylePosterCard(
+        onTap: () async {
+          final media = MediaModel(
+            grandparentImageUri: recentlyAdded.grandparentPosterUri,
+            grandparentRatingKey: recentlyAdded.grandparentRatingKey,
+            grandparentTitle: recentlyAdded.grandparentTitle,
+            imageUri: recentlyAdded.posterUri,
+            // live: recentlyAdded.live,
+            mediaIndex: recentlyAdded.mediaIndex,
+            mediaType: recentlyAdded.mediaType,
+            parentImageUri: recentlyAdded.parentPosterUri,
+            parentMediaIndex: recentlyAdded.parentMediaIndex,
+            parentRatingKey: recentlyAdded.parentRatingKey,
+            parentTitle: recentlyAdded.parentTitle,
+            ratingKey: recentlyAdded.ratingKey,
+            title: recentlyAdded.title,
+            year: recentlyAdded.year,
+          );
 
-        await Navigator.of(context).push(
-          MaterialPageRoute(
+          await openDetail(
+            context,
             builder: (context) => MaterialStyleMediaPage(
               server: server,
               media: media,
               parentPosterUri: media.parentImageUri,
             ),
-          ),
-        );
-      },
-      mediaType: recentlyAdded.mediaType,
-      uri: posterUri,
-      details: RecentlyAddedCardDetails(recentlyAdded: recentlyAdded),
+            selectionKey: ('recent', recentlyAdded.ratingKey, recentlyAdded.sectionId),
+            fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
+          );
+        },
+        mediaType: recentlyAdded.mediaType,
+        uri: posterUri,
+        details: RecentlyAddedCardDetails(recentlyAdded: recentlyAdded),
+      ),
     );
   }
 }

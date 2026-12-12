@@ -5,6 +5,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -223,47 +225,52 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
           return null;
         },
         builder: (context, multiserverEnabled) {
-          return CupertinoStylePageScaffold(
-            showBackButton: widget.showBackButton,
-            previousPageTitle: widget.previousPageTitle,
-            showServerSelect: multiserverEnabled == false,
-            middle: const Text(LocaleKeys.activity_title).tr(),
-            child: BlocConsumer<ActivityBloc, ActivityState>(
-              listener: (context, state) {
-                if (!_isLoading(state)) {
-                  _refreshCompleter.complete();
-                  _refreshCompleter = Completer();
-                }
+          return ListDetailLayout(
+            dividerColor: CupertinoColors.separator.resolveFrom(context),
+            routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+            placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.tv),
+            list: CupertinoStylePageScaffold(
+              showBackButton: widget.showBackButton,
+              previousPageTitle: widget.previousPageTitle,
+              showServerSelect: multiserverEnabled == false,
+              middle: const Text(LocaleKeys.activity_title).tr(),
+              child: BlocConsumer<ActivityBloc, ActivityState>(
+                listener: (context, state) {
+                  if (!_isLoading(state)) {
+                    _refreshCompleter.complete();
+                    _refreshCompleter = Completer();
+                  }
 
-                if (state.lastAutoRefresh != _lastAutoRefresh) {
-                  _lastAutoRefresh = state.lastAutoRefresh;
-                }
-              },
-              builder: (context, state) {
-                return FreezeWhenHidden(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => BlocBuilder<SettingsBloc, SettingsState>(
-                      builder: (context, settingsState) {
-                        settingsState as SettingsSuccess;
+                  if (state.lastAutoRefresh != _lastAutoRefresh) {
+                    _lastAutoRefresh = state.lastAutoRefresh;
+                  }
+                },
+                builder: (context, state) {
+                  return FreezeWhenHidden(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => BlocBuilder<SettingsBloc, SettingsState>(
+                        builder: (context, settingsState) {
+                          settingsState as SettingsSuccess;
 
-                        if (_multiserver && _serverList.length > 1) {
-                          return _buildMultiserverActivity(
-                            serverActivityModelList: state.serverActivityList,
-                            screenWidth: constraints.maxWidth,
-                          );
-                        } else {
-                          return _buildSingleServerActivity(
-                            serverActivityModelList: state.serverActivityList,
-                            freshFetch: state.freshFetch,
-                            wizardComplete: settingsState.appSettings.wizardComplete,
-                            screenWidth: constraints.maxWidth,
-                          );
-                        }
-                      },
+                          if (_multiserver && _serverList.length > 1) {
+                            return _buildMultiserverActivity(
+                              serverActivityModelList: state.serverActivityList,
+                              screenWidth: constraints.maxWidth,
+                            );
+                          } else {
+                            return _buildSingleServerActivity(
+                              serverActivityModelList: state.serverActivityList,
+                              freshFetch: state.freshFetch,
+                              wizardComplete: settingsState.appSettings.wizardComplete,
+                              screenWidth: constraints.maxWidth,
+                            );
+                          }
+                        },
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           );
         },

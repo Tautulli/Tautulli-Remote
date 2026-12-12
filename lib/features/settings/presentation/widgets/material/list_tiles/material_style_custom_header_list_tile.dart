@@ -9,6 +9,7 @@ import '../../../bloc/registration_headers_bloc.dart';
 import '../../../bloc/settings_bloc.dart';
 import '../bottom_sheets/material_style_edit_custom_http_header_bottom_sheet.dart';
 import '../dialogs/material_style_delete_dialog.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleCustomHeaderListTile extends StatelessWidget {
   final bool forRegistration;
@@ -72,7 +73,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
                 ),
               ),
               onTap: () async {
-                final bool? result = await showDialog<bool>(
+                final bool? result = await showMaterialStyleDialog<bool>(
                   context: context,
                   builder: (_) => MaterialStyleDeleteDialog(
                     title: const Text(
@@ -101,7 +102,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
               },
             ),
             onTap: () async {
-              await showModalBottomSheet<void>(
+              await showMaterialStyleBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 useSafeArea: true,

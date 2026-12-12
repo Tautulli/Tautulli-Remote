@@ -16,6 +16,7 @@ class CupertinoStyleNotchedCupertinoListTile extends StatelessWidget {
   final Function()? onLongPress;
   final bool sensitive;
   final bool isDestructive;
+  final bool selected;
 
   const CupertinoStyleNotchedCupertinoListTile({
     super.key,
@@ -30,43 +31,51 @@ class CupertinoStyleNotchedCupertinoListTile extends StatelessWidget {
     this.onLongPress,
     this.sensitive = false,
     this.isDestructive = false,
+    this.selected = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onLongPress: onLongPress,
-      child: CupertinoListTile.notched(
-        // Padding ensures proper layout inside ReorderableColumn, no change to the look with these values
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        backgroundColor: Color.alphaBlend(
-          TautulliColorPalette.smoke.withAlpha(22),
-          CupertinoTheme.of(context).scaffoldBackgroundColor,
-        ),
-        title: Text(
-          titleText,
-          style: TextStyle(
-            color: inactive
-                ? CupertinoColors.inactiveGray
-                : isDestructive
-                ? CupertinoColors.destructiveRed
-                : null,
-            fontWeight: FontWeight.bold,
+    final baseColor = Color.alphaBlend(
+      TautulliColorPalette.smoke.withAlpha(22),
+      CupertinoTheme.of(context).scaffoldBackgroundColor,
+    );
+
+    return Semantics(
+      selected: selected,
+      child: GestureDetector(
+        onLongPress: onLongPress,
+        child: CupertinoListTile.notched(
+          // Padding ensures proper layout inside ReorderableColumn, no change to the look with these values
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          backgroundColor: selected
+              ? Color.alphaBlend(CupertinoTheme.of(context).primaryColor.withAlpha(46), baseColor)
+              : baseColor,
+          title: Text(
+            titleText,
+            style: TextStyle(
+              color: inactive
+                  ? CupertinoColors.inactiveGray
+                  : isDestructive
+                  ? CupertinoColors.destructiveRed
+                  : null,
+              fontWeight: FontWeight.bold,
+            ),
           ),
+          subtitle:
+              subtitleWidget ??
+              (isNotBlank(subtitleText)
+                  ? Text(
+                      subtitleText!,
+                      maxLines: 2,
+                      overflow: TextOverflow.visible,
+                    ).sensitive(enabled: sensitive)
+                  : null),
+          leading: leading,
+          additionalInfo: additionalInfo,
+          trailing: trailing,
+          onTap: onTap,
         ),
-        subtitle:
-            subtitleWidget ??
-            (isNotBlank(subtitleText)
-                ? Text(
-                    subtitleText!,
-                    maxLines: 2,
-                    overflow: TextOverflow.visible,
-                  ).sensitive(enabled: sensitive)
-                : null),
-        leading: leading,
-        additionalInfo: additionalInfo,
-        trailing: trailing,
-        onTap: onTap,
       ),
     );
   }

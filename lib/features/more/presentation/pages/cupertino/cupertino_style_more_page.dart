@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/helpers/theme_helper.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
@@ -34,7 +36,13 @@ class CupertinoStyleMoreView extends StatefulWidget {
 }
 
 class _CupertinoStyleMoreViewState extends State<CupertinoStyleMoreView> {
-  String? _currentRoute;
+  static const _settingsKey = ('more', 'settings');
+
+  /// Context inside the list pane's [ListDetailLayout], used to open Settings from a navigation request.
+  BuildContext? _listContext;
+
+  /// Whether a full-screen Settings route (not the detail pane) is open.
+  bool _settingsPushed = false;
 
   @override
   void initState() {
@@ -64,19 +72,30 @@ class _CupertinoStyleMoreViewState extends State<CupertinoStyleMoreView> {
 
     switch (page) {
       case 'settings':
-        if (_currentRoute == 'settings') return;
-        _currentRoute = 'settings';
-        Navigator.of(context)
-            .push(
-              CupertinoPageRoute(
-                builder: (context) => CupertinoStyleSettingsPage(
-                  showBackButton: true,
-                  previousPageTitle: LocaleKeys.more_title.tr(),
-                ),
-              ),
-            )
-            .then((_) => _currentRoute = null);
+        final listContext = _listContext;
+        if (_settingsPushed || listContext == null || !listContext.mounted) return;
+        if (ListDetailLayout.isSelected(listContext, _settingsKey)) return;
+        _openSettings(listContext);
     }
+  }
+
+  /// Opens Settings in the detail pane when the layout is split, otherwise pushes it full screen.
+  void _openSettings(BuildContext listContext) {
+    // `openDetail` returns immediately when it fills the pane, so only a pushed route is tracked.
+    final pushed = !useListDetail(context);
+    if (pushed) _settingsPushed = true;
+
+    final result = openDetail(
+      listContext,
+      selectionKey: _settingsKey,
+      builder: (context) => CupertinoStyleSettingsPage(
+        showBackButton: true,
+        previousPageTitle: LocaleKeys.more_title.tr(),
+      ),
+      fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+    );
+
+    if (pushed) result.then((_) => _settingsPushed = false);
   }
 
   @override
@@ -85,139 +104,144 @@ class _CupertinoStyleMoreViewState extends State<CupertinoStyleMoreView> {
       builder: (context, state) {
         state as SettingsSuccess;
 
-        return CupertinoStylePageScaffold(
-          showBackButton: false,
-          middle: const Text(LocaleKeys.more_title).tr(),
-          child: Column(
-            children: [
-              CupertinoStyleListSection(
-                children: [
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.person_2_fill,
-                      color: ThemeHelper.cupertinoListTileIconColor,
-                    ),
-                    trailing: const CupertinoListTileChevron(),
-                    titleText: LocaleKeys.users_title.tr(),
-                    onTap: () => Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleUsersPage(
-                          showBackButton: true,
-                          previousPageTitle: LocaleKeys.more_title.tr(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.list_number,
-                      color: ThemeHelper.cupertinoListTileIconColor,
-                    ),
-                    trailing: const CupertinoListTileChevron(),
-                    titleText: LocaleKeys.statistics_title.tr(),
-                    onTap: () => Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleStatisticsPage(
-                          showBackButton: true,
-                          previousPageTitle: LocaleKeys.more_title.tr(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.chart_bar_alt_fill,
-                      color: ThemeHelper.cupertinoListTileIconColor,
-                    ),
-                    trailing: const CupertinoListTileChevron(),
-                    titleText: LocaleKeys.graphs_title.tr(),
-                    onTap: () => Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleGraphsPage(
-                          showBackButton: true,
-                          previousPageTitle: LocaleKeys.more_title.tr(),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              CupertinoStyleListSection(
-                children: [
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.bell_fill,
-                      color: ThemeHelper.cupertinoListTileIconColor,
-                    ),
-                    trailing: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
-                      builder: (context, state) {
-                        return Row(
-                          children: [
-                            if (state is AnnouncementsSuccess && state.unread)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8),
-                                child: Icon(
-                                  CupertinoIcons.circle_fill,
-                                  size: 12,
-                                  color: CupertinoTheme.of(context).primaryColor,
-                                ),
-                              ),
-                            const CupertinoListTileChevron(),
-                          ],
-                        );
-                      },
-                    ),
-                    titleText: LocaleKeys.announcements_title.tr(),
-                    onTap: () => Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleAnnouncementsPage(
-                          showBackButton: true,
-                          previousPageTitle: LocaleKeys.more_title.tr(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.heart_fill,
-                      color: CupertinoColors.systemRed,
-                    ),
-                    trailing: const CupertinoListTileChevron(),
-                    titleText: LocaleKeys.donate_title.tr(),
-                    onTap: () => Navigator.of(context).push(
-                      CupertinoPageRoute(
-                        builder: (context) => CupertinoStyleDonatePage(
-                          showBackButton: true,
-                          previousPageTitle: LocaleKeys.more_title.tr(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  CupertinoStyleNotchedCupertinoListTile(
-                    leading: const Icon(
-                      CupertinoIcons.gear_alt_fill,
-                      color: ThemeHelper.cupertinoListTileIconColor,
-                    ),
-                    trailing: const CupertinoListTileChevron(),
-                    titleText: LocaleKeys.settings_title.tr(),
-                    onTap: () {
-                      _currentRoute = 'settings';
+        return ListDetailLayout(
+          dividerColor: CupertinoColors.separator.resolveFrom(context),
+          routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+          placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.ellipsis),
+          list: Builder(
+            builder: (context) {
+              _listContext = context;
 
-                      return Navigator.of(context)
-                          .push(
+              return CupertinoStylePageScaffold(
+                showBackButton: false,
+                middle: const Text(LocaleKeys.more_title).tr(),
+                child: Column(
+                  children: [
+                    CupertinoStyleListSection(
+                      children: [
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.person_2_fill,
+                            color: ThemeHelper.cupertinoListTileIconColor,
+                          ),
+                          trailing: const CupertinoListTileChevron(),
+                          titleText: LocaleKeys.users_title.tr(),
+                          onTap: () => Navigator.of(context).push(
                             CupertinoPageRoute(
-                              builder: (context) => CupertinoStyleSettingsPage(
+                              builder: (context) => CupertinoStyleUsersPage(
                                 showBackButton: true,
                                 previousPageTitle: LocaleKeys.more_title.tr(),
                               ),
                             ),
-                          )
-                          .then((_) => _currentRoute = null);
-                    },
-                  ),
-                ],
-              ),
-            ],
+                          ),
+                        ),
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.list_number,
+                            color: ThemeHelper.cupertinoListTileIconColor,
+                          ),
+                          trailing: const CupertinoListTileChevron(),
+                          titleText: LocaleKeys.statistics_title.tr(),
+                          onTap: () => Navigator.of(context).push(
+                            CupertinoPageRoute(
+                              builder: (context) => CupertinoStyleStatisticsPage(
+                                showBackButton: true,
+                                previousPageTitle: LocaleKeys.more_title.tr(),
+                              ),
+                            ),
+                          ),
+                        ),
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.chart_bar_alt_fill,
+                            color: ThemeHelper.cupertinoListTileIconColor,
+                          ),
+                          trailing: const CupertinoListTileChevron(),
+                          titleText: LocaleKeys.graphs_title.tr(),
+                          selected: ListDetailLayout.isSelected(context, const ('more', 'graphs')),
+                          onTap: () => openDetail(
+                            context,
+                            selectionKey: const ('more', 'graphs'),
+                            builder: (context) => CupertinoStyleGraphsPage(
+                              showBackButton: true,
+                              previousPageTitle: LocaleKeys.more_title.tr(),
+                            ),
+                            fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                          ),
+                        ),
+                      ],
+                    ),
+                    CupertinoStyleListSection(
+                      children: [
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.bell_fill,
+                            color: ThemeHelper.cupertinoListTileIconColor,
+                          ),
+                          trailing: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
+                            builder: (context, state) {
+                              return Row(
+                                children: [
+                                  if (state is AnnouncementsSuccess && state.unread)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                                      child: Icon(
+                                        CupertinoIcons.circle_fill,
+                                        size: 12,
+                                        color: CupertinoTheme.of(context).primaryColor,
+                                      ),
+                                    ),
+                                  const CupertinoListTileChevron(),
+                                ],
+                              );
+                            },
+                          ),
+                          titleText: LocaleKeys.announcements_title.tr(),
+                          selected: ListDetailLayout.isSelected(context, const ('more', 'announcements')),
+                          onTap: () => openDetail(
+                            context,
+                            selectionKey: const ('more', 'announcements'),
+                            builder: (context) => CupertinoStyleAnnouncementsPage(
+                              showBackButton: true,
+                              previousPageTitle: LocaleKeys.more_title.tr(),
+                            ),
+                            fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                          ),
+                        ),
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.heart_fill,
+                            color: CupertinoColors.systemRed,
+                          ),
+                          trailing: const CupertinoListTileChevron(),
+                          titleText: LocaleKeys.donate_title.tr(),
+                          selected: ListDetailLayout.isSelected(context, const ('more', 'donate')),
+                          onTap: () => openDetail(
+                            context,
+                            selectionKey: const ('more', 'donate'),
+                            builder: (context) => CupertinoStyleDonatePage(
+                              showBackButton: true,
+                              previousPageTitle: LocaleKeys.more_title.tr(),
+                            ),
+                            fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                          ),
+                        ),
+                        CupertinoStyleNotchedCupertinoListTile(
+                          leading: const Icon(
+                            CupertinoIcons.gear_alt_fill,
+                            color: ThemeHelper.cupertinoListTileIconColor,
+                          ),
+                          trailing: const CupertinoListTileChevron(),
+                          titleText: LocaleKeys.settings_title.tr(),
+                          selected: ListDetailLayout.isSelected(context, _settingsKey),
+                          onTap: () => _openSettings(context),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         );
       },

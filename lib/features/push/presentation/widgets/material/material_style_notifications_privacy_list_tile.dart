@@ -8,6 +8,7 @@ import '../../../../../core/widgets/material/dialogs/material_style_permission_s
 import '../../../../../translations/locale_keys.g.dart';
 import '../../bloc/push_health_bloc.dart';
 import '../../bloc/push_privacy_bloc.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleNotificationsPrivacyListTile extends StatelessWidget {
   const MaterialStyleNotificationsPrivacyListTile({super.key});
@@ -75,7 +76,7 @@ class MaterialStyleNotificationsPrivacyListTile extends StatelessWidget {
                 } else {
                   if (!context.mounted) return;
 
-                  await showDialog(
+                  await showMaterialStyleDialog(
                     context: context,
                     builder: (context) => MaterialStylePermissionSettingDialog(
                       title: LocaleKeys.notification_permission_dialog_title.tr(),

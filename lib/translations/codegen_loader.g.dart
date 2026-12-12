@@ -2983,6 +2983,7 @@ static const Map<String,dynamic> _en = {
   "library_media_full_refresh_title": "Library Media Full Refresh",
   "library_media_full_refresh_snackbar_message": "Performing a full refresh of library media",
   "library_media_full_refresh_subtitle": "Update library media in Tautulli on refresh",
+  "list_detail_empty_message": "Select an item to see its details",
   "live_title": "Live",
   "live_tv_title": "Live TV",
   "location_lookup_failed_message": "Failed to lookup location",

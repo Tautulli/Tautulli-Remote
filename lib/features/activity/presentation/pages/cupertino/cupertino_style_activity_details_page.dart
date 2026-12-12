@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/media_type.dart';
@@ -105,9 +107,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
                 activity = item;
               });
             } catch (_) {
-              if (mounted && Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
+              if (mounted) closeDetail(context);
             }
           },
         ),
@@ -115,9 +115,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
           listener: (context, state) {
             if (state is TerminateStreamSuccess) {
               context.read<ActivityBloc>().add(ActivityTerminationSent());
-              if (mounted && Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
+              if (mounted) closeDetail(context);
               Fluttertoast.showToast(
                 toastLength: Toast.LENGTH_LONG,
                 msg: LocaleKeys.termination_request_sent_message.tr(),
@@ -260,7 +258,7 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
           onPressed: () async {
             final TextEditingController controller = TextEditingController();
 
-            final bool? confirm = await showCupertinoModalPopup(
+            final bool? confirm = await showCupertinoStylePopup(
               context: context,
               builder: (context) => CupertinoStyleTerminateStreamBottomSheet(
                 activity: activity,

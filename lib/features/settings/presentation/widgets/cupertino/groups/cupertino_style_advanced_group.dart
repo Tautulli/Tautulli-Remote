@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../../core/helpers/string_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/helpers/translation_helper.dart';
@@ -127,7 +128,7 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
                 ),
                 titleText: LocaleKeys.home_page_title.tr(),
                 subtitleText: StringHelper.mapHomePageSettingToTitle(homePageSetting),
-                onTap: () => showCupertinoModalPopup(
+                onTap: () => showCupertinoStylePopup(
                   context: context,
                   builder: (context) => CupertinoStyleHomePageBottomSheet(
                     initialValue: homePageSetting,
@@ -142,7 +143,7 @@ class CupertinoStyleAdvancedGroup extends StatelessWidget {
               ),
               titleText: LocaleKeys.language_title.tr(),
               subtitleText: TranslationHelper.localeToString(context.locale),
-              onTap: () => showCupertinoModalPopup(
+              onTap: () => showCupertinoStylePopup(
                 context: context,
                 builder: (context) => BlocProvider(
                   create: (context) => di.sl<TranslationBloc>(),

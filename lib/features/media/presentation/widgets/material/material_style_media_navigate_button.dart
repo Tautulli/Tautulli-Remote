@@ -8,6 +8,7 @@ import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/media_model.dart';
 import '../../bloc/metadata_bloc.dart';
 import 'bottom_sheets/material_style_media_navigate_bottom_sheet.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleMediaNavigateButton extends StatelessWidget {
   final ServerModel server;
@@ -28,7 +29,7 @@ class MaterialStyleMediaNavigateButton extends StatelessWidget {
         flipX: true,
         child: const FaIcon(FontAwesomeIcons.arrowTurnUp, size: 20),
       ),
-      onPressed: () => showModalBottomSheet<void>(
+      onPressed: () => showMaterialStyleBottomSheet<void>(
         context: context,
         isScrollControlled: true,
         useSafeArea: true,

@@ -7,6 +7,7 @@ import '../../../../../../core/database/data/models/server_model.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/settings_bloc.dart';
 import '../dialogs/material_style_delete_dialog.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleDeleteServerButton extends StatelessWidget {
   final bool isWizard;
@@ -29,7 +30,7 @@ class MaterialStyleDeleteServerButton extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       onPressed: () async {
-        final bool? result = await showDialog<bool>(
+        final bool? result = await showMaterialStyleDialog<bool>(
           context: context,
           builder: (_) => MaterialStyleDeleteDialog(
             title: const Text(

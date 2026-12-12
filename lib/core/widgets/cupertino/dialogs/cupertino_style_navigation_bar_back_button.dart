@@ -14,6 +14,9 @@ class CupertinoStyleNavigationBarBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The root page of a navigator, such as a detail pane, has nothing to pop.
+    if (!(Navigator.maybeOf(context)?.canPop() ?? false)) return const SizedBox.shrink();
+
     return CupertinoNavigationBarBackButton(
       previousPageTitle: previousPageTitle,
       onPressed: () async {

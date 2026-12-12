@@ -13,6 +13,7 @@ import '../../../pages/material/material_style_advanced_page.dart';
 import '../../../pages/material/material_style_appearance_page.dart';
 import '../bottom_sheets/material_style_activity_refresh_rate_bottom_sheet.dart';
 import '../bottom_sheets/material_style_server_timeout_bottom_sheet.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleAppSettingsGroup extends StatelessWidget {
   const MaterialStyleAppSettingsGroup({super.key});
@@ -35,7 +36,7 @@ class MaterialStyleAppSettingsGroup extends StatelessWidget {
               ),
               title: LocaleKeys.server_timeout_title.tr(),
               subtitle: _serverTimeoutDisplay(serverTimeout),
-              onTap: () async => await showModalBottomSheet<void>(
+              onTap: () async => await showMaterialStyleBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 useSafeArea: true,
@@ -58,7 +59,7 @@ class MaterialStyleAppSettingsGroup extends StatelessWidget {
               ),
               title: LocaleKeys.activity_refresh_rate_title.tr(),
               subtitle: _activityRefreshRateDisplay(refreshRate),
-              onTap: () async => await showModalBottomSheet<void>(
+              onTap: () async => await showMaterialStyleBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 useSafeArea: true,

@@ -4,6 +4,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/palette_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
@@ -21,6 +23,7 @@ import '../../widgets/material/bottom_sheets/material_style_user_info_bottom_she
 import '../../widgets/material/material_style_user_details_history_tab.dart';
 import '../../widgets/material/material_style_user_details_stats_tab.dart';
 import '../../widgets/material/material_style_user_icon.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleUserDetailsPage extends StatelessWidget {
   final ServerModel server;
@@ -119,111 +122,116 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (context, settingsState) {
-          settingsState as SettingsSuccess;
+    return ListDetailLayout(
+      dividerColor: Theme.of(context).dividerColor,
+      routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+      placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.clockRotateLeft),
+      list: Scaffold(
+        body: BlocBuilder<SettingsBloc, SettingsState>(
+          builder: (context, settingsState) {
+            settingsState as SettingsSuccess;
 
-          return MaterialStyleTabbedIconDetailsPage(
-            sensitive: settingsState.appSettings.maskSensitiveInfo,
-            appBarActions: [_infoButton()],
-            backgroundBuilder: (_) => widget.backgroundColor != null
-                ? DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Color.alphaBlend(
-                        Colors.black.withValues(alpha: 0.6),
-                        widget.backgroundColor!,
-                      ),
-                    ),
-                  )
-                : BlocBuilder<UserIndividualBloc, UserIndividualState>(
-                    builder: (context, state) {
-                      return FutureBuilder(
-                        future: hasNetworkImage && !widget.fetchUser
-                            ? getColorFuture
-                            : getDominantColor(state.user.userThumb),
-                        builder: (context, snapshot) {
-                          Color? color;
-
-                          if (snapshot.connectionState == ConnectionState.done && snapshot.data != null) {
-                            color = snapshot.data as Color;
-                          }
-
-                          return DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: color != null
-                                  ? Color.alphaBlend(
-                                      Colors.black.withValues(alpha: 0.6),
-                                      color,
-                                    )
-                                  : null,
-                            ),
-                          );
-                        },
-                      );
-                    },
-                  ),
-            icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
-              builder: (context, state) {
-                return MaterialStyleUserIcon(
-                  user: _loadedUser(state) ?? widget.user,
-                  size: UserIconSize.large,
-                );
-              },
-            ),
-            title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
-            subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
-              builder: (context, state) {
-                return Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: LocaleKeys.streamed_title.tr(),
-                        style: const TextStyle(
-                          fontSize: 15,
+            return MaterialStyleTabbedIconDetailsPage(
+              sensitive: settingsState.appSettings.maskSensitiveInfo,
+              appBarActions: [_infoButton()],
+              backgroundBuilder: (_) => widget.backgroundColor != null
+                  ? DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Color.alphaBlend(
+                          Colors.black.withValues(alpha: 0.6),
+                          widget.backgroundColor!,
                         ),
                       ),
-                      const TextSpan(
-                        text: ' ',
-                      ),
-                      TextSpan(
-                        text: widget.user.lastSeen != null
-                            ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
-                            : widget.fetchUser && state.user.lastSeen != null
-                            ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
-                            : widget.fetchUser && state.status == BlocStatus.initial
-                            ? ''
-                            : widget.fetchUser && state.status == BlocStatus.failure
-                            ? ''
-                            : LocaleKeys.never.tr(),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w300,
-                        ),
-                      ),
-                    ],
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
+                    )
+                  : BlocBuilder<UserIndividualBloc, UserIndividualState>(
+                      builder: (context, state) {
+                        return FutureBuilder(
+                          future: hasNetworkImage && !widget.fetchUser
+                              ? getColorFuture
+                              : getDominantColor(state.user.userThumb),
+                          builder: (context, snapshot) {
+                            Color? color;
+
+                            if (snapshot.connectionState == ConnectionState.done && snapshot.data != null) {
+                              color = snapshot.data as Color;
+                            }
+
+                            return DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: color != null
+                                    ? Color.alphaBlend(
+                                        Colors.black.withValues(alpha: 0.6),
+                                        color,
+                                      )
+                                    : null,
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
-                  ),
-                );
-              },
-            ),
-            tabs: [
-              Tab(text: LocaleKeys.stats_title.tr()),
-              Tab(text: LocaleKeys.history_title.tr()),
-            ],
-            tabChildren: [
-              MaterialStyleUserDetailsStatsTab(
-                server: widget.server,
-                user: widget.user,
+              icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
+                builder: (context, state) {
+                  return MaterialStyleUserIcon(
+                    user: _loadedUser(state) ?? widget.user,
+                    size: UserIconSize.large,
+                  );
+                },
               ),
-              MaterialStyleUserDetailsHistoryTab(
-                server: widget.server,
-                user: widget.user,
+              title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
+              subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
+                builder: (context, state) {
+                  return Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: LocaleKeys.streamed_title.tr(),
+                          style: const TextStyle(
+                            fontSize: 15,
+                          ),
+                        ),
+                        const TextSpan(
+                          text: ' ',
+                        ),
+                        TextSpan(
+                          text: widget.user.lastSeen != null
+                              ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
+                              : widget.fetchUser && state.user.lastSeen != null
+                              ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
+                              : widget.fetchUser && state.status == BlocStatus.initial
+                              ? ''
+                              : widget.fetchUser && state.status == BlocStatus.failure
+                              ? ''
+                              : LocaleKeys.never.tr(),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w300,
+                          ),
+                        ),
+                      ],
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
+                  );
+                },
               ),
-            ],
-          );
-        },
+              tabs: [
+                Tab(text: LocaleKeys.stats_title.tr()),
+                Tab(text: LocaleKeys.history_title.tr()),
+              ],
+              tabChildren: [
+                MaterialStyleUserDetailsStatsTab(
+                  server: widget.server,
+                  user: widget.user,
+                ),
+                MaterialStyleUserDetailsHistoryTab(
+                  server: widget.server,
+                  user: widget.user,
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -250,7 +258,7 @@ class _MaterialStyleUserDetailsViewState extends State<MaterialStyleUserDetailsV
             color: canViewInfo ? Theme.of(context).colorScheme.onSurface : null,
           ),
           onPressed: canViewInfo
-              ? () => showModalBottomSheet<void>(
+              ? () => showMaterialStyleBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,

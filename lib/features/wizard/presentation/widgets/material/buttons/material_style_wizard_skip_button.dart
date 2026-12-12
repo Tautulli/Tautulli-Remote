@@ -7,6 +7,7 @@ import '../../../../../../core/types/wizard_skip_type.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/wizard_bloc.dart';
 import '../dialogs/material_style_wizard_skip_dialog.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleWizardSkipButton extends StatelessWidget {
   final WizardSkipType wizardSkipType;
@@ -22,7 +23,7 @@ class MaterialStyleWizardSkipButton extends StatelessWidget {
       heroTag: null,
       child: const FaIcon(FontAwesomeIcons.forward),
       onPressed: () async {
-        final bool? result = await showDialog(
+        final bool? result = await showMaterialStyleDialog(
           context: context,
           builder: (context) => MaterialStyleWizardSkipDialog(
             message: wizardSkipType == WizardSkipType.servers

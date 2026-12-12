@@ -18,6 +18,7 @@ import '../../widgets/material/dialogs/material_style_registration_failure_dialo
 import '../../widgets/material/material_style_server_registration_step_one.dart';
 import '../../widgets/material/material_style_server_registration_step_three.dart';
 import '../../widgets/material/material_style_server_registration_step_two.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleServerRegistrationPage extends StatelessWidget {
   const MaterialStyleServerRegistrationPage({super.key});
@@ -99,7 +100,7 @@ class _MaterialStyleServerRegistrationViewState extends State<MaterialStyleServe
             if (didPop) return;
 
             final NavigatorState navigator = Navigator.of(context);
-            final bool? shouldPop = await showDialog(
+            final bool? shouldPop = await showMaterialStyleDialog(
               context: context,
               builder: (_) {
                 return const MaterialStyleRegistrationExitDialog();
@@ -135,7 +136,7 @@ class _MaterialStyleServerRegistrationViewState extends State<MaterialStyleServe
               }
               if (state is RegisterDeviceFailure) {
                 if (state.failure == CertificateVerificationFailure()) {
-                  await showDialog(
+                  await showMaterialStyleDialog(
                     context: context,
                     builder: (_) {
                       return BlocProvider.value(
@@ -145,7 +146,7 @@ class _MaterialStyleServerRegistrationViewState extends State<MaterialStyleServe
                     },
                   );
                 } else {
-                  await showDialog(
+                  await showMaterialStyleDialog(
                     context: context,
                     builder: (context) => MaterialStyleRegistrationFailureDialog(
                       failure: state.failure,

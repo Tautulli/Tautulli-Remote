@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../../core/database/data/models/server_model.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -31,7 +32,7 @@ class CupertinoStyleServerPrimaryConnectionListTile extends StatelessWidget {
       additionalInfo: server.primaryActive == true ? const CupertinoStyleActiveConnectionIndicator() : null,
       trailing: const CupertinoListTileChevron(),
       onTap: () {
-        return showCupertinoModalPopup(
+        return showCupertinoStylePopup(
           context: context,
           builder: (context) {
             return CupertinoStyleServerConnectionAddressBottomSheet(

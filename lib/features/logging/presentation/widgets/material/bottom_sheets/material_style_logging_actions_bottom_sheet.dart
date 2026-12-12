@@ -9,6 +9,7 @@ import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/logging_bloc.dart';
 import '../../../bloc/logging_export_bloc.dart';
 import '../dialogs/material_style_clear_logging_dialog.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleLoggingActionsBottomSheet extends StatelessWidget {
   const MaterialStyleLoggingActionsBottomSheet({super.key});
@@ -56,7 +57,7 @@ class MaterialStyleLoggingActionsBottomSheet extends StatelessWidget {
               title: LocaleKeys.logs_clear_menu_item.tr(),
               onTap: () {
                 Navigator.of(context).pop();
-                showDialog(
+                showMaterialStyleDialog(
                   context: context,
                   builder: (_) => BlocProvider.value(
                     value: loggingBloc,

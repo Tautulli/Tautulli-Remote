@@ -20,6 +20,7 @@ import '../../bloc/logging_export_bloc.dart';
 import '../../widgets/material/bottom_sheets/material_style_logging_actions_bottom_sheet.dart';
 import '../../widgets/material/bottom_sheets/material_style_logging_filter_bottom_sheet.dart';
 import '../../widgets/material/material_style_logging_table.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleLoggingPage extends StatelessWidget {
   const MaterialStyleLoggingPage({super.key});
@@ -163,7 +164,7 @@ class _MaterialStyleLoggingViewState extends State<MaterialStyleLoggingView> {
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
-              onPressed: () => showModalBottomSheet<void>(
+              onPressed: () => showMaterialStyleBottomSheet<void>(
                 context: context,
                 isScrollControlled: true,
                 useSafeArea: true,
@@ -192,7 +193,7 @@ class _MaterialStyleLoggingViewState extends State<MaterialStyleLoggingView> {
           color: Theme.of(context).colorScheme.onSurface,
           size: 20,
         ),
-        onPressed: () => showModalBottomSheet<void>(
+        onPressed: () => showMaterialStyleBottomSheet<void>(
           context: context,
           isScrollControlled: true,
           useSafeArea: true,

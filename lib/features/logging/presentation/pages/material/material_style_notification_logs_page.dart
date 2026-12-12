@@ -13,6 +13,7 @@ import '../../../../../../translations/locale_keys.g.dart';
 import '../../bloc/notification_logs_bloc.dart';
 import '../../widgets/material/dialogs/material_style_clear_notification_logs_dialog.dart';
 import '../../widgets/material/material_style_notification_logs_table.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleNotificationLogsPage extends StatelessWidget {
   const MaterialStyleNotificationLogsPage({super.key});
@@ -64,7 +65,7 @@ class _MaterialStyleNotificationLogsViewState extends State<MaterialStyleNotific
                   color: Theme.of(context).colorScheme.onSurface,
                 ),
                 onPressed: state is NotificationLogsSuccess
-                    ? () => showDialog(
+                    ? () => showMaterialStyleDialog(
                         context: context,
                         builder: (_) => BlocProvider.value(
                           value: context.read<NotificationLogsBloc>(),

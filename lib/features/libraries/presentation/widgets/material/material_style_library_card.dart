@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_icon_card.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
@@ -21,31 +22,34 @@ class MaterialStyleLibraryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialStyleIconCard(
-      background: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (context, state) {
-          state as SettingsSuccess;
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('library', library.sectionId)),
+      color: Theme.of(context).colorScheme.primary,
+      child: MaterialStyleIconCard(
+        background: BlocBuilder<SettingsBloc, SettingsState>(
+          builder: (context, state) {
+            state as SettingsSuccess;
 
-          return ImageGradientBackground(
-            imageUri: library.backgroundUri,
-            httpHeaders: {
-              for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                headerModel.key: headerModel.value,
-            },
+            return ImageGradientBackground(
+              imageUri: library.backgroundUri,
+              httpHeaders: {
+                for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
+                  headerModel.key: headerModel.value,
+              },
+            );
+          },
+        ),
+        icon: MaterialStyleLibraryIcon(library: library),
+        details: details,
+        onTap: () async {
+          await openDetail(
+            context,
+            builder: (context) => MaterialStyleLibraryDetailsPage(libraryTableModel: library),
+            selectionKey: ('library', library.sectionId),
+            fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
           );
         },
       ),
-      icon: MaterialStyleLibraryIcon(library: library),
-      details: details,
-      onTap: () async {
-        await Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => MaterialStyleLibraryDetailsPage(
-              libraryTableModel: library,
-            ),
-          ),
-        );
-      },
     );
   }
 }

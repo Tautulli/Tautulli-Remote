@@ -6,6 +6,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
@@ -20,6 +22,7 @@ import '../../bloc/users_table_bloc.dart';
 import '../../widgets/material/bottom_sheets/material_style_users_sort_bottom_sheet.dart';
 import '../../widgets/material/material_style_user_card.dart';
 import '../../widgets/base/user_details.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleUsersPage extends StatelessWidget {
   const MaterialStyleUsersPage({super.key});
@@ -101,85 +104,90 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
       child: MaterialStyleScaffoldWithInnerDrawer(
         title: const Text(LocaleKeys.users_title).tr(),
         actions: _server.id != null ? _appBarActions() : [],
-        body: BlocBuilder<UsersTableBloc, UsersTableState>(
-          builder: (context, state) {
-            return MaterialStylePageBody(
-              child: MaterialStyleRefreshIndicator(
-                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
-                empty: state.users.isEmpty,
-                onRefresh: () {
-                  context.read<UsersTableBloc>().add(
-                    UsersTableFetched(
-                      server: _server,
-                      orderColumn: _orderColumn,
-                      orderDir: _orderDir,
-                      freshFetch: true,
-                    ),
-                  );
+        body: ListDetailLayout(
+          dividerColor: Theme.of(context).dividerColor,
+          routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+          placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.users),
+          list: BlocBuilder<UsersTableBloc, UsersTableState>(
+            builder: (context, state) {
+              return MaterialStylePageBody(
+                child: MaterialStyleRefreshIndicator(
+                  loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                  empty: state.users.isEmpty,
+                  onRefresh: () {
+                    context.read<UsersTableBloc>().add(
+                      UsersTableFetched(
+                        server: _server,
+                        orderColumn: _orderColumn,
+                        orderDir: _orderDir,
+                        freshFetch: true,
+                      ),
+                    );
 
-                  return Future.value(null);
-                },
-                child: Builder(
-                  builder: (context) {
-                    if (state.users.isEmpty) {
-                      if (state.status == BlocStatus.failure) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: state.message ?? '',
-                          suggestion: state.suggestion ?? '',
-                        );
-                      }
-                      if (state.status == BlocStatus.success) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: LocaleKeys.users_empty_message.tr(),
-                        );
-                      }
-                    }
-
-                    return ListView.separated(
-                      controller: _scrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
-                      itemCount: state.hasReachedMax || state.status == BlocStatus.initial
-                          ? state.users.length
-                          : state.users.length + 1,
-                      separatorBuilder: (context, index) => const Gap(8),
-                      itemBuilder: (context, index) {
-                        if (index >= state.users.length) {
-                          return MaterialStyleBottomLoader(
-                            status: state.status,
-                            failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
-                            onTap: () {
-                              context.read<UsersTableBloc>().add(
-                                UsersTableFetched(
-                                  server: _server,
-                                  orderColumn: _orderColumn,
-                                  orderDir: _orderDir,
-                                ),
-                              );
-                            },
+                    return Future.value(null);
+                  },
+                  child: Builder(
+                    builder: (context) {
+                      if (state.users.isEmpty) {
+                        if (state.status == BlocStatus.failure) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: state.message ?? '',
+                            suggestion: state.suggestion ?? '',
                           );
                         }
+                        if (state.status == BlocStatus.success) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: LocaleKeys.users_empty_message.tr(),
+                          );
+                        }
+                      }
 
-                        return MaterialStyleUserCard(
-                          key: ValueKey('${state.users[index].userId}:${state.users[index].friendlyName}'),
-                          server: _server,
-                          user: state.users[index],
-                          details: UserDetails(
+                      return ListView.separated(
+                        controller: _scrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                        itemCount: state.hasReachedMax || state.status == BlocStatus.initial
+                            ? state.users.length
+                            : state.users.length + 1,
+                        separatorBuilder: (context, index) => const Gap(8),
+                        itemBuilder: (context, index) {
+                          if (index >= state.users.length) {
+                            return MaterialStyleBottomLoader(
+                              status: state.status,
+                              failure: state.failure,
+                              message: state.message,
+                              suggestion: state.suggestion,
+                              onTap: () {
+                                context.read<UsersTableBloc>().add(
+                                  UsersTableFetched(
+                                    server: _server,
+                                    orderColumn: _orderColumn,
+                                    orderDir: _orderDir,
+                                  ),
+                                );
+                              },
+                            );
+                          }
+
+                          return MaterialStyleUserCard(
+                            key: ValueKey('${state.users[index].userId}:${state.users[index].friendlyName}'),
+                            server: _server,
                             user: state.users[index],
-                            textColor: Theme.of(context).colorScheme.onSurface,
-                          ),
-                        );
-                      },
-                    );
-                  },
+                            details: UserDetails(
+                              user: state.users[index],
+                              textColor: Theme.of(context).colorScheme.onSurface,
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -222,7 +230,7 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
           color: Theme.of(context).colorScheme.onSurface,
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<Map<String, String>>(
+          final result = await showMaterialStyleBottomSheet<Map<String, String>>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,

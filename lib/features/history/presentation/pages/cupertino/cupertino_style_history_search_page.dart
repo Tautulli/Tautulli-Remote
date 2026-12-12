@@ -7,6 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:quiver/strings.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -130,138 +133,143 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
 
   @override
   Widget build(BuildContext context) {
-    return CupertinoStylePageScaffold(
-      showBackButton: widget.showBackButton,
-      previousPageTitle: widget.previousPageTitle,
-      onBeforePop: _onBeforePop,
-      middle: const Text(LocaleKeys.search_history_title).tr(),
-      trailing: _navBarActions(),
-      child: BlocConsumer<SearchHistoryBloc, SearchHistoryState>(
-        listener: (context, state) {
-          if (_firstPageLoad && state.status != BlocStatus.initial) {
-            _firstPageLoad = false;
-          }
+    return ListDetailLayout(
+      dividerColor: CupertinoColors.separator.resolveFrom(context),
+      routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+      placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.gobackward),
+      list: CupertinoStylePageScaffold(
+        showBackButton: widget.showBackButton,
+        previousPageTitle: widget.previousPageTitle,
+        onBeforePop: _onBeforePop,
+        middle: const Text(LocaleKeys.search_history_title).tr(),
+        trailing: _navBarActions(),
+        child: BlocConsumer<SearchHistoryBloc, SearchHistoryState>(
+          listener: (context, state) {
+            if (_firstPageLoad && state.status != BlocStatus.initial) {
+              _firstPageLoad = false;
+            }
 
-          if ([BlocStatus.success, BlocStatus.failure].contains(state.status)) {
-            _refreshCompleter.complete();
-            _refreshCompleter = Completer();
-            _filterRefresh = false;
-          }
-        },
-        builder: (context, state) {
-          if (_firstPageLoad) {
-            return _searchBar();
-          }
+            if ([BlocStatus.success, BlocStatus.failure].contains(state.status)) {
+              _refreshCompleter.complete();
+              _refreshCompleter = Completer();
+              _filterRefresh = false;
+            }
+          },
+          builder: (context, state) {
+            if (_firstPageLoad) {
+              return _searchBar();
+            }
 
-          if (state.history.isEmpty) {
-            if (state.status == BlocStatus.failure) {
+            if (state.history.isEmpty) {
+              if (state.status == BlocStatus.failure) {
+                return Column(
+                  children: [
+                    _searchBar(),
+                    Expanded(
+                      child: _statusWidget(
+                        child: CupertinoStyleStatusPage(
+                          message: state.message ?? '',
+                          suggestion: state.suggestion ?? '',
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }
+              if (state.status == BlocStatus.success) {
+                return Column(
+                  children: [
+                    _searchBar(),
+                    Expanded(
+                      child: _statusWidget(
+                        child: CupertinoStyleStatusPage(
+                          message: LocaleKeys.history_empty_message.tr(),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }
+            }
+
+            if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
               return Column(
                 children: [
                   _searchBar(),
-                  Expanded(
-                    child: _statusWidget(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? '',
-                        suggestion: state.suggestion ?? '',
-                      ),
+                  const Expanded(
+                    child: Center(
+                      child: CupertinoActivityIndicator(),
                     ),
                   ),
                 ],
               );
             }
-            if (state.status == BlocStatus.success) {
-              return Column(
-                children: [
-                  _searchBar(),
-                  Expanded(
-                    child: _statusWidget(
-                      child: CupertinoStyleStatusPage(
-                        message: LocaleKeys.history_empty_message.tr(),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            }
-          }
 
-          if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
             return Column(
               children: [
                 _searchBar(),
-                const Expanded(
-                  child: Center(
-                    child: CupertinoActivityIndicator(),
-                  ),
-                ),
-              ],
-            );
-          }
+                Expanded(
+                  child: CupertinoScrollbar(
+                    controller: _scrollController,
+                    child: CupertinoStyleRefreshPage(
+                      scrollController: _scrollController,
+                      onRefresh: null,
+                      sliver: SliverPadding(
+                        padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                        sliver: SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              final itemIndex = index ~/ 2;
 
-          return Column(
-            children: [
-              _searchBar(),
-              Expanded(
-                child: CupertinoScrollbar(
-                  controller: _scrollController,
-                  child: CupertinoStyleRefreshPage(
-                    scrollController: _scrollController,
-                    onRefresh: null,
-                    sliver: SliverPadding(
-                      padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-                      sliver: SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final itemIndex = index ~/ 2;
+                              if (itemIndex >= state.history.length) {
+                                return CupertinoStyleBottomLoader(
+                                  status: state.status,
+                                  failure: state.failure,
+                                  message: state.message,
+                                  suggestion: state.suggestion,
+                                  onTap: () {
+                                    _searchHistoryBloc.add(
+                                      SearchHistoryFetched(
+                                        server: _server,
+                                        userId: _userId,
+                                        movieMediaType: _movieMediaType,
+                                        episodeMediaType: _episodeMediaType,
+                                        trackMediaType: _trackMediaType,
+                                        liveMediaType: _liveMediaType,
+                                        directPlayDecision: _directPlayDecision,
+                                        directStreamDecision: _directStreamDecision,
+                                        transcodeDecision: _transcodeDecision,
+                                      ),
+                                    );
+                                  },
+                                );
+                              }
 
-                            if (itemIndex >= state.history.length) {
-                              return CupertinoStyleBottomLoader(
-                                status: state.status,
-                                failure: state.failure,
-                                message: state.message,
-                                suggestion: state.suggestion,
-                                onTap: () {
-                                  _searchHistoryBloc.add(
-                                    SearchHistoryFetched(
-                                      server: _server,
-                                      userId: _userId,
-                                      movieMediaType: _movieMediaType,
-                                      episodeMediaType: _episodeMediaType,
-                                      trackMediaType: _trackMediaType,
-                                      liveMediaType: _liveMediaType,
-                                      directPlayDecision: _directPlayDecision,
-                                      directStreamDecision: _directStreamDecision,
-                                      transcodeDecision: _transcodeDecision,
-                                    ),
-                                  );
-                                },
-                              );
-                            }
+                              if (index.isEven) {
+                                final history = state.history[itemIndex];
 
-                            if (index.isEven) {
-                              final history = state.history[itemIndex];
-
-                              return CupertinoStyleHistoryCard(
-                                server: _server,
-                                history: history,
-                                viewMediaEnabled: history.live != true,
-                              );
-                            } else {
-                              return const Gap(8);
-                            }
-                          },
-                          childCount: state.hasReachedMax || state.status == BlocStatus.initial
-                              ? (state.history.length * 2) - 1
-                              : (state.history.length * 2) + 1,
+                                return CupertinoStyleHistoryCard(
+                                  server: _server,
+                                  history: history,
+                                  viewMediaEnabled: history.live != true,
+                                );
+                              } else {
+                                return const Gap(8);
+                              }
+                            },
+                            childCount: state.hasReachedMax || state.status == BlocStatus.initial
+                                ? (state.history.length * 2) - 1
+                                : (state.history.length * 2) + 1,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -404,7 +412,7 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
           onPressed: () async {
             _focusNode.unfocus();
 
-            final result = await showCupertinoModalPopup<({int userId, Map<String, bool> filterMap})>(
+            final result = await showCupertinoStylePopup<({int userId, Map<String, bool> filterMap})>(
               context: context,
               builder: (_) => BlocProvider.value(
                 value: context.read<UsersBloc>(),

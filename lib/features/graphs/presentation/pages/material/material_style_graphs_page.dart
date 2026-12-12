@@ -21,6 +21,7 @@ import '../../widgets/material/material_style_graph_tips_dialog.dart';
 import '../../widgets/material/material_style_media_type_graphs_tab.dart';
 import '../../widgets/material/material_style_play_totals_graphs_tab.dart';
 import '../../widgets/material/material_style_stream_type_graphs_tab.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleGraphsPage extends StatelessWidget {
   const MaterialStyleGraphsPage({super.key});
@@ -90,7 +91,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
 
     if (!settingsState.appSettings.graphTipsShown) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        return showDialog(
+        return showMaterialStyleDialog(
           context: context,
           builder: (context) => const MaterialStyleGraphTipsDialog(),
         );
@@ -231,7 +232,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
           ),
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<int>(
+          final result = await showMaterialStyleBottomSheet<int>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,
@@ -287,7 +288,7 @@ class _MaterialStyleGraphsViewState extends State<MaterialStyleGraphsView> {
   }
 
   Future<void> _openOptionsSheet() async {
-    final result = await showModalBottomSheet<({int userId, PlayMetricType yAxis})>(
+    final result = await showMaterialStyleBottomSheet<({int userId, PlayMetricType yAxis})>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

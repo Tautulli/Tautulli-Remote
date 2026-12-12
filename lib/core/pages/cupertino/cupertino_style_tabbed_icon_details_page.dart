@@ -52,11 +52,14 @@ class _CupertinoStyleTabbedIconDetailsPageState extends State<CupertinoStyleTabb
         padding: const EdgeInsetsDirectional.only(end: 16),
         enableBackgroundFilterBlur: false,
         backgroundColor: CupertinoColors.transparent,
-        leading: CupertinoNavigationBarBackButton(
-          previousPageTitle: widget.previousPageTitle,
-          color: ThemeHelper.cupertinoNavigationBarItemColor,
-          onPressed: () => Navigator.pop(context),
-        ),
+        // The root page of a navigator, such as a detail pane, has nothing to pop.
+        leading: Navigator.canPop(context)
+            ? CupertinoNavigationBarBackButton(
+                previousPageTitle: widget.previousPageTitle,
+                color: ThemeHelper.cupertinoNavigationBarItemColor,
+                onPressed: () => Navigator.pop(context),
+              )
+            : null,
         trailing: widget.navBarActions,
       ),
       child: Stack(

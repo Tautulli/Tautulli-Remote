@@ -9,6 +9,7 @@ import '../../../translations/locale_keys.g.dart';
 import '../../types/bloc_status.dart';
 import '../base/sensitive_text.dart';
 import 'material_style_list_tile_chevron.dart';
+import 'material_style_fold_aware.dart';
 
 /// Shows the filtered user and calls [onOpen] to pick another. A tap while the users are still loading waits for them.
 class MaterialStyleUserFilterTile extends StatefulWidget {
@@ -29,7 +30,7 @@ class _MaterialStyleUserFilterTileState extends State<MaterialStyleUserFilterTil
   bool _waiting = false;
 
   void _showLoadIssue() {
-    showDialog<void>(
+    showMaterialStyleDialog<void>(
       context: context,
       builder: (_) => const MaterialStyleUsersLoadIssueDialog(),
     );

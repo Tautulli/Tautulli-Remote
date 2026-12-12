@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/custom_header_model.dart';
@@ -37,7 +38,7 @@ class CupertinoStyleServerRegistrationStepThree extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: CupertinoButton.filled(
                 child: const Text(LocaleKeys.add_custom_http_header_title).tr(),
-                onPressed: () => showCupertinoModalPopup(
+                onPressed: () => showCupertinoStylePopup(
                   context: context,
                   builder: (context) => CupertinoStyleCustomHttpHeaderBottomSheet(
                     forRegistration: true,

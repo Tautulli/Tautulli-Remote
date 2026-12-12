@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
@@ -25,6 +26,7 @@ import '../../widgets/base/activity_details_page_details.dart';
 import '../../widgets/base/activity_details_progress.dart';
 import '../../widgets/base/progress_bar.dart';
 import '../../widgets/material/bottom_sheets/material_style_terminate_stream_bottom_sheet.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleActivityDetailsPage extends StatelessWidget {
   final ServerModel server;
@@ -152,9 +154,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
                 _activity = item;
               });
             } catch (_) {
-              if (mounted && Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
+              if (mounted) closeDetail(context);
             }
           },
         ),
@@ -162,9 +162,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
           listener: (context, state) {
             if (state is TerminateStreamSuccess) {
               context.read<ActivityBloc>().add(ActivityTerminationSent());
-              if (mounted && Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
+              if (mounted) closeDetail(context);
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -307,7 +305,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
               ),
               onPressed: () async {
                 final TextEditingController controller = TextEditingController();
-                final bool? confirm = await showModalBottomSheet<bool>(
+                final bool? confirm = await showMaterialStyleBottomSheet<bool>(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,

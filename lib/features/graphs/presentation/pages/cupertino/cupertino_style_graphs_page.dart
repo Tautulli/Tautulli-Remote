@@ -5,6 +5,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/play_metric_type.dart';
@@ -268,7 +269,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
                 color: ThemeHelper.cupertinoNavigationBarItemColor,
               ),
               onPressed: () async {
-                final result = await showCupertinoModalPopup(
+                final result = await showCupertinoStylePopup(
                   context: context,
                   builder: (_) => CupertinoStyleTimeRangeBottomSheet(
                     initialValue: _timeRange,
@@ -354,7 +355,7 @@ class _CupertinoStyleGraphsViewState extends State<CupertinoStyleGraphsView> {
   }
 
   Future<void> _openOptionsSheet() async {
-    final result = await showCupertinoModalPopup<({int userId, PlayMetricType yAxis})>(
+    final result = await showCupertinoStylePopup<({int userId, PlayMetricType yAxis})>(
       context: context,
       builder: (_) => BlocProvider.value(
         value: _usersBloc,

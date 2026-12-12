@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/media_type.dart';
@@ -34,40 +35,45 @@ class CupertinoStyleRecentlyAddedCard extends StatelessWidget {
         posterUri = recentlyAdded.posterUri;
     }
 
-    return CupertinoStylePosterCard(
-      onTap: () async {
-        final media = MediaModel(
-          grandparentImageUri: recentlyAdded.grandparentPosterUri,
-          grandparentRatingKey: recentlyAdded.grandparentRatingKey,
-          grandparentTitle: recentlyAdded.grandparentTitle,
-          imageUri: recentlyAdded.posterUri,
-          // live: recentlyAdded.live,
-          mediaIndex: recentlyAdded.mediaIndex,
-          mediaType: recentlyAdded.mediaType,
-          parentImageUri: recentlyAdded.parentPosterUri,
-          parentMediaIndex: recentlyAdded.parentMediaIndex,
-          parentRatingKey: recentlyAdded.parentRatingKey,
-          parentTitle: recentlyAdded.parentTitle,
-          ratingKey: recentlyAdded.ratingKey,
-          title: recentlyAdded.title,
-          year: recentlyAdded.year,
-        );
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('recent', recentlyAdded.ratingKey, recentlyAdded.sectionId)),
+      color: CupertinoTheme.of(context).primaryColor,
+      child: CupertinoStylePosterCard(
+        onTap: () async {
+          final media = MediaModel(
+            grandparentImageUri: recentlyAdded.grandparentPosterUri,
+            grandparentRatingKey: recentlyAdded.grandparentRatingKey,
+            grandparentTitle: recentlyAdded.grandparentTitle,
+            imageUri: recentlyAdded.posterUri,
+            // live: recentlyAdded.live,
+            mediaIndex: recentlyAdded.mediaIndex,
+            mediaType: recentlyAdded.mediaType,
+            parentImageUri: recentlyAdded.parentPosterUri,
+            parentMediaIndex: recentlyAdded.parentMediaIndex,
+            parentRatingKey: recentlyAdded.parentRatingKey,
+            parentTitle: recentlyAdded.parentTitle,
+            ratingKey: recentlyAdded.ratingKey,
+            title: recentlyAdded.title,
+            year: recentlyAdded.year,
+          );
 
-        await Navigator.of(context).push(
-          CupertinoPageRoute(
+          await openDetail(
+            context,
             builder: (context) => CupertinoStyleMediaPage(
               server: server,
               media: media,
               parentPosterUri: media.parentImageUri,
             ),
-          ),
-        );
-      },
-      mediaType: recentlyAdded.mediaType,
-      uri: posterUri,
-      details: RecentlyAddedCardDetails(
-        recentlyAdded: recentlyAdded,
-        iconColor: ThemeHelper.cupertinoCardIconColor,
+            selectionKey: ('recent', recentlyAdded.ratingKey, recentlyAdded.sectionId),
+            fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+          );
+        },
+        mediaType: recentlyAdded.mediaType,
+        uri: posterUri,
+        details: RecentlyAddedCardDetails(
+          recentlyAdded: recentlyAdded,
+          iconColor: ThemeHelper.cupertinoCardIconColor,
+        ),
       ),
     );
   }

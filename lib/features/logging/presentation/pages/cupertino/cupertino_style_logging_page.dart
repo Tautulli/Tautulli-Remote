@@ -8,6 +8,7 @@ import 'package:f_logs/model/flog/log_level.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/helpers/logging_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -177,7 +178,7 @@ class _CupertinoStyleLoggingViewState extends State<CupertinoStyleLoggingView> {
             if (state is LoggingSuccess) {
               return CupertinoButton(
                 padding: const EdgeInsets.all(8),
-                onPressed: () => showCupertinoModalPopup(
+                onPressed: () => showCupertinoStylePopup(
                   context: context,
                   builder: (_) => BlocProvider.value(
                     value: context.read<LoggingBloc>(),
@@ -213,7 +214,7 @@ class _CupertinoStyleLoggingViewState extends State<CupertinoStyleLoggingView> {
         ),
         CupertinoButton(
           padding: const EdgeInsets.all(8),
-          onPressed: () => showCupertinoModalPopup(
+          onPressed: () => showCupertinoStylePopup(
             context: context,
             builder: (_) => BlocProvider.value(
               value: context.read<LoggingBloc>(),

@@ -1,9 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/rate_app/rate_app.dart';
@@ -181,47 +184,52 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
       },
       child: MaterialStyleScaffoldWithInnerDrawer(
         title: const Text(LocaleKeys.activity_title).tr(),
-        body: BlocBuilder<ActivityBloc, ActivityState>(
-          builder: (context, state) {
-            final content = LayoutBuilder(
-              builder: (context, constraints) {
-                if (_multiserver && _serverList.length > 1) {
-                  return _buildMultiserverActivity(
-                    serverActivityModelList: state.serverActivityList,
-                    screenWidth: constraints.maxWidth,
-                  );
-                } else {
-                  return _buildSingleServerActivity(
-                    serverActivityModelList: state.serverActivityList,
-                    freshFetch: state.freshFetch,
-                    screenWidth: constraints.maxWidth,
-                  );
-                }
-              },
-            );
-
-            return FreezeWhenHidden(
-              child: MaterialStyleRefreshIndicator(
-                loading: _isLoading(state),
-                loadingChild: MaterialStylePageBody(
-                  loading: !_multiserver && !state.freshFetch,
-                  child: content,
-                ),
-                onRefresh: () {
-                  _activityBloc.add(
-                    ActivityFetched(
-                      serverList: _serverList,
-                      multiserver: _multiserver,
-                      activeServerId: _activeServerId,
-                    ),
-                  );
-
-                  return Future.value();
+        body: ListDetailLayout(
+          dividerColor: Theme.of(context).dividerColor,
+          routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+          placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.tv),
+          list: BlocBuilder<ActivityBloc, ActivityState>(
+            builder: (context, state) {
+              final content = LayoutBuilder(
+                builder: (context, constraints) {
+                  if (_multiserver && _serverList.length > 1) {
+                    return _buildMultiserverActivity(
+                      serverActivityModelList: state.serverActivityList,
+                      screenWidth: constraints.maxWidth,
+                    );
+                  } else {
+                    return _buildSingleServerActivity(
+                      serverActivityModelList: state.serverActivityList,
+                      freshFetch: state.freshFetch,
+                      screenWidth: constraints.maxWidth,
+                    );
+                  }
                 },
-                child: MaterialStylePageBody(child: content),
-              ),
-            );
-          },
+              );
+
+              return FreezeWhenHidden(
+                child: MaterialStyleRefreshIndicator(
+                  loading: _isLoading(state),
+                  loadingChild: MaterialStylePageBody(
+                    loading: !_multiserver && !state.freshFetch,
+                    child: content,
+                  ),
+                  onRefresh: () {
+                    _activityBloc.add(
+                      ActivityFetched(
+                        serverList: _serverList,
+                        multiserver: _multiserver,
+                        activeServerId: _activeServerId,
+                      ),
+                    );
+
+                    return Future.value();
+                  },
+                  child: MaterialStylePageBody(child: content),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

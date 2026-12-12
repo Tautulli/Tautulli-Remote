@@ -6,6 +6,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/recently_added_filter_helper.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
@@ -21,6 +23,7 @@ import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../bloc/recently_added_bloc.dart';
 import '../../widgets/material/bottom_sheets/material_style_recently_added_filter_bottom_sheet.dart';
 import '../../widgets/material/material_style_recently_added_card.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleRecentlyAddedPage extends StatelessWidget {
   const MaterialStyleRecentlyAddedPage({super.key});
@@ -106,80 +109,85 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
       child: MaterialStyleScaffoldWithInnerDrawer(
         title: const Text(LocaleKeys.recently_added_title).tr(),
         actions: _server.id != null ? _appBarActions() : [],
-        body: BlocBuilder<RecentlyAddedBloc, RecentlyAddedState>(
-          builder: (context, state) {
-            return MaterialStylePageBody(
-              child: MaterialStyleRefreshIndicator(
-                loading: state.status == BlocStatus.initial && !state.hasReachedMax,
-                empty: state.recentlyAdded.isEmpty,
-                onRefresh: () {
-                  _recentlyAddedBloc.add(
-                    RecentlyAddedFetched(
-                      server: _server,
-                      mediaTypes: _mediaTypes,
-                      freshFetch: true,
-                    ),
-                  );
+        body: ListDetailLayout(
+          dividerColor: Theme.of(context).dividerColor,
+          routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+          placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.clock),
+          list: BlocBuilder<RecentlyAddedBloc, RecentlyAddedState>(
+            builder: (context, state) {
+              return MaterialStylePageBody(
+                child: MaterialStyleRefreshIndicator(
+                  loading: state.status == BlocStatus.initial && !state.hasReachedMax,
+                  empty: state.recentlyAdded.isEmpty,
+                  onRefresh: () {
+                    _recentlyAddedBloc.add(
+                      RecentlyAddedFetched(
+                        server: _server,
+                        mediaTypes: _mediaTypes,
+                        freshFetch: true,
+                      ),
+                    );
 
-                  return Future.value(null);
-                },
-                child: Builder(
-                  builder: (context) {
-                    if (state.recentlyAdded.isEmpty) {
-                      if (state.status == BlocStatus.failure) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: state.message ?? '',
-                          suggestion: state.suggestion ?? '',
-                        );
-                      }
-                      if (state.status == BlocStatus.success) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: LocaleKeys.recently_added_empty_message.tr(),
-                        );
-                      }
-                    }
-
-                    return ListView.separated(
-                      controller: _scrollController,
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
-                      itemCount: state.hasReachedMax || state.status == BlocStatus.initial
-                          ? state.recentlyAdded.length
-                          : state.recentlyAdded.length + 1,
-                      separatorBuilder: (context, index) => const Gap(8),
-                      itemBuilder: (context, index) {
-                        if (index >= state.recentlyAdded.length) {
-                          return MaterialStyleBottomLoader(
-                            status: state.status,
-                            failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
-                            onTap: () {
-                              _recentlyAddedBloc.add(
-                                RecentlyAddedFetched(
-                                  server: _server,
-                                  mediaTypes: _mediaTypes,
-                                ),
-                              );
-                            },
+                    return Future.value(null);
+                  },
+                  child: Builder(
+                    builder: (context) {
+                      if (state.recentlyAdded.isEmpty) {
+                        if (state.status == BlocStatus.failure) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: state.message ?? '',
+                            suggestion: state.suggestion ?? '',
                           );
                         }
+                        if (state.status == BlocStatus.success) {
+                          return MaterialStyleStatusPage(
+                            scrollable: true,
+                            message: LocaleKeys.recently_added_empty_message.tr(),
+                          );
+                        }
+                      }
 
-                        final recentlyAdded = state.recentlyAdded[index];
+                      return ListView.separated(
+                        controller: _scrollController,
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                        itemCount: state.hasReachedMax || state.status == BlocStatus.initial
+                            ? state.recentlyAdded.length
+                            : state.recentlyAdded.length + 1,
+                        separatorBuilder: (context, index) => const Gap(8),
+                        itemBuilder: (context, index) {
+                          if (index >= state.recentlyAdded.length) {
+                            return MaterialStyleBottomLoader(
+                              status: state.status,
+                              failure: state.failure,
+                              message: state.message,
+                              suggestion: state.suggestion,
+                              onTap: () {
+                                _recentlyAddedBloc.add(
+                                  RecentlyAddedFetched(
+                                    server: _server,
+                                    mediaTypes: _mediaTypes,
+                                  ),
+                                );
+                              },
+                            );
+                          }
 
-                        return MaterialStyleRecentlyAddedCard(
-                          server: _server,
-                          recentlyAdded: recentlyAdded,
-                        );
-                      },
-                    );
-                  },
+                          final recentlyAdded = state.recentlyAdded[index];
+
+                          return MaterialStyleRecentlyAddedCard(
+                            server: _server,
+                            recentlyAdded: recentlyAdded,
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -233,7 +241,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
           ),
         ),
         onPressed: () async {
-          final result = await showModalBottomSheet<Set<MediaType>>(
+          final result = await showMaterialStyleBottomSheet<Set<MediaType>>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,

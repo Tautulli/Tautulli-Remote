@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:quiver/strings.dart';
 
+import '../../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../../core/database/data/models/server_model.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -34,7 +35,7 @@ class CupertinoStyleServerSecondaryConnectionListTile extends StatelessWidget {
       additionalInfo: server.primaryActive != true ? const CupertinoStyleActiveConnectionIndicator() : null,
       trailing: const CupertinoListTileChevron(),
       onTap: () {
-        return showCupertinoModalPopup(
+        return showCupertinoStylePopup(
           context: context,
           builder: (context) {
             return CupertinoStyleServerConnectionAddressBottomSheet(

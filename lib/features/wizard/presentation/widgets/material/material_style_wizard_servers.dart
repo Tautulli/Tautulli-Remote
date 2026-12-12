@@ -18,6 +18,7 @@ import 'buttons/material_style_wizard_exit_button.dart';
 import 'buttons/material_style_wizard_next_button.dart';
 import 'buttons/material_style_wizard_skip_button.dart';
 import 'material_style_wizard_stepper.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleWizardServers extends StatelessWidget {
   const MaterialStyleWizardServers({super.key});
@@ -82,7 +83,7 @@ class MaterialStyleWizardServers extends StatelessWidget {
                     ],
                   ),
                   onPressed: () async {
-                    await showModalBottomSheet<void>(
+                    await showMaterialStyleBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
                       useSafeArea: true,

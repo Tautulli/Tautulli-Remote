@@ -5,6 +5,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -121,108 +124,113 @@ class _CupertinoStyleUsersViewState extends State<CupertinoStyleUsersView> {
           );
         }
       },
-      child: CupertinoStylePageScaffold(
-        showBackButton: widget.showBackButton,
-        previousPageTitle: widget.previousPageTitle,
-        showServerSelect: true,
-        trailing: _navBarActions(),
-        middle: const Text(LocaleKeys.users_title).tr(),
-        child: BlocConsumer<UsersTableBloc, UsersTableState>(
-          listener: (context, state) {
-            if (state.status != BlocStatus.initial) {
-              _refreshCompleter.complete();
-              _refreshCompleter = Completer();
-              _filterRefresh = false;
-            }
-          },
-          builder: (context, state) {
-            if (state.users.isEmpty) {
-              if (state.status == BlocStatus.failure) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  ),
-                );
+      child: ListDetailLayout(
+        dividerColor: CupertinoColors.separator.resolveFrom(context),
+        routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+        placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.person_2),
+        list: CupertinoStylePageScaffold(
+          showBackButton: widget.showBackButton,
+          previousPageTitle: widget.previousPageTitle,
+          showServerSelect: true,
+          trailing: _navBarActions(),
+          middle: const Text(LocaleKeys.users_title).tr(),
+          child: BlocConsumer<UsersTableBloc, UsersTableState>(
+            listener: (context, state) {
+              if (state.status != BlocStatus.initial) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                _filterRefresh = false;
               }
-              if (state.status == BlocStatus.success) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: LocaleKeys.users_empty_message.tr(),
-                  ),
-                );
-              }
-            }
-
-            if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
-              return const Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-
-            return CupertinoScrollbar(
-              controller: _scrollController,
-              child: CupertinoStyleRefreshPage(
-                scrollController: _scrollController,
-                onRefresh: () {
-                  _usersTableBloc.add(
-                    UsersTableFetched(
-                      server: _server,
-                      orderColumn: _orderColumn,
-                      orderDir: _orderDir,
-                      freshFetch: true,
+            },
+            builder: (context, state) {
+              if (state.users.isEmpty) {
+                if (state.status == BlocStatus.failure) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: state.message ?? '',
+                      suggestion: state.suggestion ?? '',
                     ),
                   );
+                }
+                if (state.status == BlocStatus.success) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: LocaleKeys.users_empty_message.tr(),
+                    ),
+                  );
+                }
+              }
 
-                  return _refreshCompleter.future;
-                },
-                sliver: SliverPadding(
-                  padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final itemIndex = index ~/ 2;
+              if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
+                return const Center(
+                  child: CupertinoActivityIndicator(),
+                );
+              }
 
-                        if (itemIndex >= state.users.length) {
-                          return CupertinoStyleBottomLoader(
-                            status: state.status,
-                            failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
-                            onTap: () {
-                              _usersTableBloc.add(
-                                UsersTableFetched(
-                                  server: _server,
-                                  orderColumn: _orderColumn,
-                                  orderDir: _orderDir,
-                                ),
-                              );
-                            },
-                          );
-                        }
+              return CupertinoScrollbar(
+                controller: _scrollController,
+                child: CupertinoStyleRefreshPage(
+                  scrollController: _scrollController,
+                  onRefresh: () {
+                    _usersTableBloc.add(
+                      UsersTableFetched(
+                        server: _server,
+                        orderColumn: _orderColumn,
+                        orderDir: _orderDir,
+                        freshFetch: true,
+                      ),
+                    );
 
-                        if (index.isEven) {
-                          final user = state.users[itemIndex];
+                    return _refreshCompleter.future;
+                  },
+                  sliver: SliverPadding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final itemIndex = index ~/ 2;
 
-                          return CupertinoStyleUserCard(
-                            server: _server,
-                            user: user,
-                            details: UserDetails(user: user),
-                            currentPageTitle: () => LocaleKeys.users_title.tr(),
-                          );
-                        } else {
-                          return const Gap(8);
-                        }
-                      },
-                      childCount: state.hasReachedMax || state.status == BlocStatus.initial
-                          ? (state.users.length * 2) - 1
-                          : (state.users.length * 2) + 1,
+                          if (itemIndex >= state.users.length) {
+                            return CupertinoStyleBottomLoader(
+                              status: state.status,
+                              failure: state.failure,
+                              message: state.message,
+                              suggestion: state.suggestion,
+                              onTap: () {
+                                _usersTableBloc.add(
+                                  UsersTableFetched(
+                                    server: _server,
+                                    orderColumn: _orderColumn,
+                                    orderDir: _orderDir,
+                                  ),
+                                );
+                              },
+                            );
+                          }
+
+                          if (index.isEven) {
+                            final user = state.users[itemIndex];
+
+                            return CupertinoStyleUserCard(
+                              server: _server,
+                              user: user,
+                              details: UserDetails(user: user),
+                              currentPageTitle: () => LocaleKeys.users_title.tr(),
+                            );
+                          } else {
+                            return const Gap(8);
+                          }
+                        },
+                        childCount: state.hasReachedMax || state.status == BlocStatus.initial
+                            ? (state.users.length * 2) - 1
+                            : (state.users.length * 2) + 1,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -289,7 +297,7 @@ class _CupertinoStyleUsersViewState extends State<CupertinoStyleUsersView> {
             color: ThemeHelper.cupertinoNavigationBarItemColor,
           ),
           onPressed: () async {
-            Map<String, String>? usersSort = await showCupertinoModalPopup(
+            Map<String, String>? usersSort = await showCupertinoStylePopup(
               context: context,
               builder: (_) => CupertinoStyleUsersFilterBottomSheet(
                 orderColumn: _orderColumn,
