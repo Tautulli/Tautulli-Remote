@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
+import '../../../../../../core/helpers/history_filter_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/buttons/cupertino_style_bottom_sheet_cancel_button.dart';
 import '../../../../../../core/widgets/cupertino/buttons/cupertino_style_bottom_sheet_save_button.dart';
@@ -64,7 +65,8 @@ class _CupertinoStyleHistoryFilterBottomSheetState extends State<CupertinoStyleH
       middleText: LocaleKeys.filter_history_title.tr(),
       leading: const CupertinoStyleBottomSheetCancelButton(),
       trailing: CupertinoStyleBottomSheetSaveButton(
-        onPressed: () => Navigator.of(context).pop((userId: _userId, filterMap: _filterMap)),
+        onPressed: () =>
+            Navigator.of(context).pop((userId: _userId, filterMap: HistoryFilterHelper.normalize(_filterMap))),
       ),
       child: Column(
         children: [

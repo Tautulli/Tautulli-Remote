@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../../core/helpers/history_filter_helper.dart';
 import '../../../../../../core/widgets/material/material_style_bottom_sheet_scaffold.dart';
 import '../../../../../../core/widgets/material/material_style_bottom_sheet_section_label.dart';
 import '../../../../../../core/widgets/material/material_style_user_filter_tile.dart';
@@ -63,7 +64,8 @@ class _MaterialStyleHistoryFilterBottomSheetState extends State<MaterialStyleHis
         child: const Text(LocaleKeys.cancel_title).tr(),
       ),
       trailing: TextButton(
-        onPressed: () => Navigator.of(context).pop((userId: _userId, filterMap: _filterMap)),
+        onPressed: () =>
+            Navigator.of(context).pop((userId: _userId, filterMap: HistoryFilterHelper.normalize(_filterMap))),
         child: const Text(LocaleKeys.save_title).tr(),
       ),
       child: Column(

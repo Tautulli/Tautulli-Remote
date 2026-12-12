@@ -14,6 +14,7 @@ import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/requirements/tautulli_version.dart';
 import '../../../../core/device_info/device_info.dart';
 import '../../../../core/error/exception.dart';
+import '../../../../core/helpers/history_filter_helper.dart';
 import '../../../../core/local_storage/local_storage.dart';
 import '../../../../core/package_information/package_information.dart';
 import '../../../../core/types/app_style.dart';
@@ -640,7 +641,7 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   Map<String, bool> getHistoryFilter() {
     final String? value = localStorage.getString(historyFilter);
 
-    return value != null ? Map.castFrom(json.decode(value)) : {};
+    return HistoryFilterHelper.normalize(value != null ? Map.castFrom(json.decode(value)) : {});
   }
 
   @override
