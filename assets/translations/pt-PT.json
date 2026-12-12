@@ -42,7 +42,6 @@
     "custom_title": "Personalizado",
     "days": "dias",
     "days_title": "Dias",
-    "decision_title": "Decisão",
     "details_title": "Detalhes",
     "device_token_edit_snackbar_message": "Os tokens do aparelho não podem ser editados",
     "device_token_validation": "Deve ter 32 caracteres (atual: {})",
