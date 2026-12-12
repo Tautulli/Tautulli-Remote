@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Tautulli Remote is a Flutter mobile app (iOS & Android) that serves as a companion for [Tautulli](https://tautulli.com/), a Plex monitoring tool. Current version: 3.5.1+183.
+Tautulli Remote is a Flutter mobile app (iOS & Android) that serves as a companion for [Tautulli](https://tautulli.com/), a Plex monitoring tool.
 
 ## Commands
 
@@ -25,18 +25,18 @@ dart run build_runner build --delete-conflicting-outputs
 # Localization codegen — BOTH commands must be run together
 dart run easy_localization:generate -S assets/translations -O lib/translations
 dart run easy_localization:generate -S assets/translations -s en.json -O lib/translations -f keys -o locale_keys.g.dart
-# The second command requires -s en.json; omitting it generates only ~295 of 433 keys.
+# The second command requires -s en.json; omitting it leaves many keys out of locale_keys.g.dart.
 
 # Shorebird code push (production updates without app store review)
 shorebird release android
 shorebird release ios
 ```
 
-There are a few small tests in `test/`; the repository has no broader test suite.
+`test/` holds about 20 focused unit and widget tests, run with `flutter test`; the repository has no broader test suite.
 
 ## Architecture
 
-The app follows **Clean Architecture** with **BLoC** state management, organized into 19 feature modules under `lib/features/`. The `image_url` feature is a shared service (no presentation layer) that constructs Tautulli `pms_image_proxy` URLs consumed by all other features for artwork. Each feature has three layers:
+The app follows **Clean Architecture** with **BLoC** state management, organized into 19 feature modules under `lib/features/`. The `image_url` feature is a shared service (no presentation layer) that constructs Tautulli `pms_image_proxy` URLs consumed by all other features for artwork. Features have up to three layers; UI-only features such as `donate` and `wizard` have only `presentation/`:
 
 ```
 feature_name/
@@ -45,32 +45,35 @@ feature_name/
 │   ├── models/          # JSON-serializable models (json_serializable codegen)
 │   └── repositories/    # Repository implementations
 ├── domain/
-│   ├── entities/        # Core domain models (no serialization)
+│   ├── entities/        # Core domain models (no serialization; only a few features)
 │   ├── repositories/    # Abstract repository interfaces
 │   └── usecases/        # Single-responsibility business logic; return Either<Failure, T>
 └── presentation/
     ├── bloc/            # BLoC events/states/blocs
     ├── pages/           # Full-screen widgets
+    │   ├── material/
+    │   └── cupertino/
     └── widgets/         # Reusable UI components
-        └── cupertino/   # iOS-style variants of Material widgets
+        ├── base/        # Shared by both styles
+        ├── material/
+        └── cupertino/
 ```
 
-**Dependency injection** is handled by GetIt in `lib/dependency_injection.dart`. Datasources, repositories, and usecases are registered as lazy singletons. BLoCs are mostly registered as `registerFactory` (new instance per page); only a handful (e.g. `SettingsBloc`, `ActivityBloc`) are lazy singletons. When adding a new feature, register all its components in this file.
+**Dependency injection** is handled by GetIt in `lib/dependency_injection.dart`. Datasources, repositories, usecases, and core services are registered as lazy singletons. BLoCs are registered as factories (`registerFactory` / `registerFactoryParam`), and none is a singleton: `SettingsBloc` is created once by the `BlocProvider` in `lib/main.dart`, and every other bloc is created by the page that provides it (each Activity page creates its own `ActivityBloc`). When adding a new feature, register all its components in this file.
 
 **Functional programming:** Usecases return `Either<Failure, T>` from the `dartz` package. Failures are defined in `lib/core/error/` and mapped to user-facing messages in `lib/core/helpers/failure_helper.dart`.
 
-**`adapter.buildImageUrl()` is synchronous URI construction, not an HTTP call.** It returns a locally-constructed `pms_image_proxy` `Uri` from the server's connection parameters with no network I/O. Sequential `await` calls on it per item are fine — there is no network round-trip.
+**`adapter.buildImageUrl()` makes no HTTP call.** It returns `Future<ApiResult<Uri>>` only because it reads the server's connection details from SQLite; the `pms_image_proxy` `Uri` itself is built locally. Sequential `await` calls on it per item are fine — there is no network round-trip.
 
 ## Dual UI (Material & Cupertino)
 
 The app supports both Material (Android) and Cupertino (iOS) styles, controlled by the `AppStyle` setting. Key implications:
 
 - `lib/app_framework.dart` selects between `_MaterialFramework` and `_CupertinoFramework`
-- Feature widgets that differ between platforms live in a `cupertino/` subfolder alongside their Material counterpart
-- Use `flutter_platform_widgets` utilities when a single widget can adapt automatically; create explicit `cupertino/` variants when the UI differs significantly
+- Feature pages and widgets that differ between styles live in `material/` and `cupertino/` subfolders; widgets shared by both live in `base/`
 - Routes are defined in both `materialRoutes` and `cupertinoRoutes` maps in `app_framework.dart`
 - **Imports:** Material and Cupertino widgets come from `package:material_ui/material_ui.dart` and `package:cupertino_ui/cupertino_ui.dart`, never `package:flutter/material.dart` or `package:flutter/cupertino.dart`. The SDK versions are deprecated and their types (`ThemeData`, `ColorScheme`, `Material`, ...) are distinct, so a widget that imports them sees only the colors and text styles the bridges pass on. Code shared by both styles (`base/` widgets, helpers, data and domain layers, BLoCs) imports `package:flutter/widgets.dart`, or `dart:ui` if it only needs types like `Color`, and takes style-dependent colors as parameters instead of calling `Theme.of`
-- **Compatibility bridges:** Some dependencies still use the SDK libraries (e.g. `fl_chart`, `mobile_scanner`, `rate_my_app`). `app_framework.dart` wraps the Material app in `MaterialUiCompatibilityBridge` and the Cupertino app in `CupertinoUiCompatibilityBridge`, which pass the app's colors and text styles to them. The Cupertino app needs no Material bridge: the SDK's `Theme.of` derives a Material theme from the Cupertino one. The bridges pass no component themes and no `Material` ancestor. Keep them outside the `SettingsSuccess` gate. They also delay the Navigator by a few frames at launch, so launch code that navigates must `await navigatorReady()` (`lib/core/helpers/navigator_helper.dart`) first. Remove them when no dependency imports the SDK libraries
+- **Compatibility bridges:** Some dependencies still use the SDK libraries (`app_version_update`, `easy_localization`, `fl_chart`, `mobile_scanner`, `rate_my_app`). `app_framework.dart` wraps the Material app in `MaterialUiCompatibilityBridge` and the Cupertino app in `CupertinoUiCompatibilityBridge`, which pass the app's colors and text styles to them. The Cupertino app needs no Material bridge: the SDK's `Theme.of` derives a Material theme from the Cupertino one. The bridges pass no component themes and no `Material` ancestor. Keep them outside the `SettingsSuccess` gate. They also delay the Navigator by a few frames at launch, so launch code that navigates must `await navigatorReady()` (`lib/core/helpers/navigator_helper.dart`) first. Remove them when no dependency imports the SDK libraries
 - **Icons:** Material widgets use `font_awesome_flutter` (`FaIcon`/`FaIconData`); Cupertino widgets use `CupertinoIcons`. `lib/core/helpers/icon_helper.dart` maps domain types (e.g. `MediaType`, playback state strings) to `FaIconData` for the Material side
 
 When fixing a bug in a `material_style_` file, always check the corresponding `cupertino_style_` file for the same bug (and vice versa). Both UI stacks are maintained in parallel and bugs are frequently duplicated.
@@ -117,7 +120,9 @@ Add new keys only to `en.json`, at their alphabetical position near related keys
 
 ## Notifications & App Lifecycle
 
-`lib/tautulli_remote.dart` handles app-level initialization: Firebase Messaging and push-relay registration, FLog structured logging, Shorebird code-push update checks, and device re-registration. Notification taps arrive from the native message handlers (`PushMessagingService` on Android, the notification service extension on iOS) and their actions (e.g., "watched") are routed to specific pages from here.
+`lib/tautulli_remote.dart` handles app-level initialization: Firebase Messaging and push-relay registration, FLog structured logging, the app store update check (`app_version_update`), and device re-registration. Notification taps arrive from the native message handlers (`PushMessagingService` on Android, the notification service extension on iOS) and their actions (e.g., "watched") are routed to specific pages from here.
+
+Shorebird patches are not downloaded automatically (`auto_update: false` in `shorebird.yaml`). The Data Dump page checks for and installs them on demand, and `SettingsBloc` reads the current patch number.
 
 ## Persistence (Two-Tier Storage)
 
@@ -128,14 +133,14 @@ When adding server-level fields, update the SQLite schema and `ServerModel`. Whe
 
 ## Multi-Server & Connection Failover
 
-Each server has a primary and optional secondary connection address. `lib/core/api/tautulli_connection_adapter.dart` transparently fails over to the secondary address when the primary fails and updates `primaryActive` on the server record. All API calls go through `TautulliConnectionAdapter` via `adapter.call(tautulliId, action: (client) => client.execute('command_name', params: {...}))`, which resolves the correct server, handles failover, and returns `ApiResult<T>`. Datasources unpack this into `Tuple2<T, bool>` for the repository layer.
+Each server has a primary and optional secondary connection address. `lib/core/api/tautulli_connection_adapter.dart` transparently fails over to the secondary address when the primary fails and updates `primaryActive` on the server record. All API calls go through `TautulliConnectionAdapter` via `adapter.call(tautulliId: tautulliId, action: (client) => client.execute('command_name', params: {...}))`, which resolves the correct server, handles failover, and returns `ApiResult<T>`. Datasources unpack this into `Tuple2<T, bool>` for the repository layer.
 
 The app deliberately uses the `tautulli` package's raw executor (`client.execute`) and parses responses into its own Equatable models — the package's typed service methods (`client.<service>.<method>`) and models are unused because they lack value equality, which BLoC state comparison requires. This means most breaking changes in the package's typed API don't affect the app; the relevant surface is `execute`, `ImageService.buildImageUrl`, `TautulliConnection`, and the exception classes. Since tautulli 3.1.0, `TautulliClient.close()` does not close an injected http client, so the adapter tracks its `IOClient` and closes it itself in `finally`.
 
 ## Shared Core Widgets
 
 `lib/core/widgets/` contains shared UI primitives used across features:
-- `base/` — platform-agnostic widgets (e.g., `ImageGradientBackground`, `MediaTypeIcon`, `SensitiveText`)
+- `base/` — platform-agnostic widgets (e.g., `ImageGradientBackground`, `MediaTypeIcon`, and the `.sensitive()` extensions in `sensitive_text.dart`)
 - `material/` and `cupertino/` — platform-specific variants of shared components
 
 Prefer these over reimplementing similar functionality inside a feature.
@@ -150,10 +155,9 @@ Prefer these over reimplementing similar functionality inside a feature.
 
 ## Custom Package Forks
 
-Three dependencies are private Git forks maintained in the `TheMeanCanEHdian` GitHub org:
+Two dependencies are Git forks maintained in the `TheMeanCanEHdian` GitHub account:
 - `f_logs` — structured logging (branch: `tautulli-remote`)
 - `flutter_inner_drawer` — inner navigation drawer
-- `simple_moment` — relative time formatting (branch: `tautulli-remote`)
 
 If these packages need changes, fork or modify them in their respective repos; don't vendor the source directly.
 
