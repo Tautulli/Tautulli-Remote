@@ -1,14 +1,18 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:bloc/bloc.dart';
+import 'package:clock/clock.dart';
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/playback_estimate_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/location.dart';
+import '../../../../core/types/playback_state.dart';
 import '../../../../core/types/stream_decision.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
 import '../../../logging/domain/usecases/logging.dart';
@@ -21,6 +25,8 @@ import '../../domain/usecases/activity.dart';
 part 'activity_event.dart';
 part 'activity_state.dart';
 
+typedef _SessionKey = (String tautulliId, String? sessionId, int? sessionKey);
+
 class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   final Activity activity;
   final ImageUrl imageUrl;
@@ -29,6 +35,15 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   final SettingsBloc settingsBloc;
 
   Timer? _timer;
+
+  /// Moves playing sessions forward each second while auto refresh is on.
+  Timer? _tickTimer;
+
+  /// When each server's activity last loaded, by Tautulli ID.
+  final Map<String, DateTime> _loadedAt = {};
+
+  /// Position estimates for the sessions that are playing.
+  final Map<_SessionKey, PlaybackEstimate> _estimates = {};
 
   final List<ServerActivityModel> _serverActivityListCache = [];
   late List<ServerModel> _serverListCache;
@@ -53,6 +68,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     on<ActivityLoadServer>(_onActivityLoadServer);
     on<ActivityAutoRefreshStart>(_onActivityAutoRefreshStart);
     on<ActivityAutoRefreshStop>(_onActivityAutoRefreshStop);
+    on<ActivityTicked>(_onActivityTicked);
   }
 
   Future<void> _onActivityFetched(
@@ -68,6 +84,8 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
       _addNewServers(event.serverList);
 
       _verifyActiveServerId(event.serverList, event.activeServerId);
+      // Only the active server refreshes in single server mode, so stop moving the others.
+      if (!event.multiserver) _estimates.removeWhere((key, _) => key.$1 != _activeServerIdCache);
 
       _removeOldServers(event.serverList);
 
@@ -271,6 +289,19 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
             tautulliId: event.tautulliId,
           );
 
+          // Keep each session's estimate from the last load, unless that load was too long ago for it to still be
+          // close, as after failed refreshes. Sessions no longer playing lose theirs.
+          final now = clock.now();
+          final sinceLastLoad = now.difference(_loadedAt[event.tautulliId] ?? now);
+          _loadedAt[event.tautulliId] = now;
+          final previous = sinceLastLoad <= Duration(seconds: settings.getRefreshRate() * 2)
+              ? {..._estimates}
+              : <_SessionKey, PlaybackEstimate>{};
+          _estimates.removeWhere((key, _) => key.$1 == event.tautulliId);
+          activityListWithUris = [
+            for (final item in activityListWithUris) _estimated(event.tautulliId, item, previous, now, sinceLastLoad),
+          ];
+
           int copyCount = 0;
           int directPlayCount = 0;
           int transcodeCount = 0;
@@ -335,6 +366,11 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
           ),
         );
       });
+      if (_tickTimer?.isActive != true) {
+        _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) => add(ActivityTicked()));
+      }
+    } else {
+      _stopTicking();
     }
   }
 
@@ -343,11 +379,83 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     Emitter<ActivityState> emit,
   ) async {
     _timer?.cancel();
+    _stopTicking();
+  }
+
+  void _stopTicking() {
+    _tickTimer?.cancel();
+    _estimates.clear();
+  }
+
+  /// Each second, shows every estimated session at its estimated position.
+  void _onActivityTicked(
+    ActivityTicked event,
+    Emitter<ActivityState> emit,
+  ) {
+    if (_estimates.isEmpty) return;
+    final now = clock.now();
+
+    for (int i = 0; i < _serverActivityListCache.length; i++) {
+      final server = _serverActivityListCache[i];
+      _serverActivityListCache[i] = server.copyWith(
+        activityList: [
+          for (final item in server.activityList)
+            if (_estimates[(server.tautulliId, item.sessionId, item.sessionKey)] case final estimate?)
+              _withViewOffset(item, estimate.positionAt(now))
+            else
+              item,
+        ],
+      );
+    }
+
+    emit(state.copyWith(serverActivityList: [..._serverActivityListCache]));
+  }
+
+  /// Passes a playing session's report to its estimate, creating one if it has none, and returns the session at the
+  /// estimated position. Other sessions, and all sessions when auto refresh is off, are returned as reported.
+  ActivityModel _estimated(
+    String tautulliId,
+    ActivityModel activity,
+    Map<_SessionKey, PlaybackEstimate> previous,
+    DateTime now,
+    Duration sinceLastLoad,
+  ) {
+    if (_tickTimer?.isActive != true || !_isTicking(activity)) return activity;
+
+    final key = (tautulliId, activity.sessionId, activity.sessionKey);
+    final estimate = _estimates[key] =
+        previous[key] ?? PlaybackEstimate(activity.viewOffset!, now, Duration(seconds: settings.getRefreshRate()));
+    estimate.report(activity.viewOffset!, now, sinceLastLoad);
+
+    return _withViewOffset(activity, estimate.positionAt(now));
+  }
+
+  bool _isTicking(ActivityModel activity) =>
+      activity.state == PlaybackState.playing &&
+      activity.live != true &&
+      activity.viewOffset != null &&
+      _length(activity) > 0;
+
+  /// The length progress counts against: the stream's, as Tautulli uses, or else the item's.
+  int _length(ActivityModel activity) {
+    final streamDuration = activity.streamDuration?.inMilliseconds ?? 0;
+    return streamDuration > 0 ? streamDuration : activity.duration?.inMilliseconds ?? 0;
+  }
+
+  ActivityModel _withViewOffset(ActivityModel activity, int viewOffset) {
+    final length = _length(activity);
+    final clampedOffset = min(viewOffset, length);
+
+    return activity.copyWith(
+      viewOffset: clampedOffset,
+      progressPercent: (clampedOffset / length * 100).round(),
+    );
   }
 
   @override
   Future<void> close() {
     _timer?.cancel();
+    _tickTimer?.cancel();
     return super.close();
   }
 

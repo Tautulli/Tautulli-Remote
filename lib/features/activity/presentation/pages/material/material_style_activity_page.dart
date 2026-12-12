@@ -8,6 +8,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/rate_app/rate_app.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/freeze_when_hidden.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
 import '../../../../../core/widgets/material/material_style_status_card.dart';
@@ -199,24 +200,26 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               },
             );
 
-            return MaterialStyleRefreshIndicator(
-              loading: _isLoading(state),
-              loadingChild: MaterialStylePageBody(
-                loading: !_multiserver && !state.freshFetch,
-                child: content,
-              ),
-              onRefresh: () {
-                _activityBloc.add(
-                  ActivityFetched(
-                    serverList: _serverList,
-                    multiserver: _multiserver,
-                    activeServerId: _activeServerId,
-                  ),
-                );
+            return FreezeWhenHidden(
+              child: MaterialStyleRefreshIndicator(
+                loading: _isLoading(state),
+                loadingChild: MaterialStylePageBody(
+                  loading: !_multiserver && !state.freshFetch,
+                  child: content,
+                ),
+                onRefresh: () {
+                  _activityBloc.add(
+                    ActivityFetched(
+                      serverList: _serverList,
+                      multiserver: _multiserver,
+                      activeServerId: _activeServerId,
+                    ),
+                  );
 
-                return Future.value();
-              },
-              child: MaterialStylePageBody(child: content),
+                  return Future.value();
+                },
+                child: MaterialStylePageBody(child: content),
+              ),
             );
           },
         ),

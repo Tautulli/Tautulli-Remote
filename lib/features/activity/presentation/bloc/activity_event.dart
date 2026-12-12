@@ -44,3 +44,5 @@ class ActivityLoadServer extends ActivityEvent {
 class ActivityAutoRefreshStart extends ActivityEvent {}
 
 class ActivityAutoRefreshStop extends ActivityEvent {}
+
+class ActivityTicked extends ActivityEvent {}

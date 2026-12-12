@@ -7,6 +7,7 @@ import 'package:gap/gap.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/freeze_when_hidden.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_poster_details_page.dart';
 import '../../../../../core/widgets/cupertino/dialogs/cupertino_style_failure_alert_dialog.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -131,51 +132,53 @@ class _CupertinoStyleActivityDetailsViewState extends State<CupertinoStyleActivi
           },
         ),
       ],
-      child: CupertinoStylePosterDetailsPage(
-        posterUri: posterUri,
-        mediaType: activity.mediaType,
-        activityState: activity.state,
-        previousPageTitle: widget.previousPageTitle,
-        navBarActions: _navBarActions(),
-        info: Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
-        ),
-        header: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ProgressBar(
-              activity: activity,
-              backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
-              transcodeColor: ThemeHelper.cupertinoCardIconColor,
-              progressColor: CupertinoTheme.of(context).primaryColor,
+      child: FreezeWhenHidden(
+        child: CupertinoStylePosterDetailsPage(
+          posterUri: posterUri,
+          mediaType: activity.mediaType,
+          activityState: activity.state,
+          previousPageTitle: widget.previousPageTitle,
+          navBarActions: _navBarActions(),
+          info: Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: CupertinoStyleActivityDetailsPageInfo(activity: activity),
+          ),
+          header: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ProgressBar(
+                activity: activity,
+                backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
+                transcodeColor: ThemeHelper.cupertinoCardIconColor,
+                progressColor: CupertinoTheme.of(context).primaryColor,
+              ),
+              ActivityDetailsProgress(activity: activity),
+              const Gap(8),
+            ],
+          ),
+          body: ActivityDetailsPageDetails(
+            server: widget.server,
+            activity: activity,
+            arrowIcon: const Icon(
+              CupertinoIcons.arrow_right,
+              size: 17,
+              color: ThemeHelper.cupertinoBottomSheetTextColor,
             ),
-            ActivityDetailsProgress(activity: activity),
-            const Gap(8),
-          ],
-        ),
-        body: ActivityDetailsPageDetails(
-          server: widget.server,
-          activity: activity,
-          arrowIcon: const Icon(
-            CupertinoIcons.arrow_right,
-            size: 17,
-            color: ThemeHelper.cupertinoBottomSheetTextColor,
-          ),
-          iconColor: ThemeHelper.cupertinoBottomSheetTextColor,
-          titleColor: ThemeHelper.cupertinoBottomSheetHeadingColor,
-          lockIcon: Icon(
-            activity.secure == true ? CupertinoIcons.lock_fill : CupertinoIcons.lock_open_fill,
-            size: 17,
-            color: ThemeHelper.cupertinoBottomSheetTextColor,
-          ),
-          loadingIndicator: const Padding(
-            padding: EdgeInsets.only(top: 2, bottom: 2),
-            child: SizedBox(
-              width: 130,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: CupertinoActivityIndicator(radius: 8),
+            iconColor: ThemeHelper.cupertinoBottomSheetTextColor,
+            titleColor: ThemeHelper.cupertinoBottomSheetHeadingColor,
+            lockIcon: Icon(
+              activity.secure == true ? CupertinoIcons.lock_fill : CupertinoIcons.lock_open_fill,
+              size: 17,
+              color: ThemeHelper.cupertinoBottomSheetTextColor,
+            ),
+            loadingIndicator: const Padding(
+              padding: EdgeInsets.only(top: 2, bottom: 2),
+              child: SizedBox(
+                width: 130,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: CupertinoActivityIndicator(radius: 8),
+                ),
               ),
             ),
           ),

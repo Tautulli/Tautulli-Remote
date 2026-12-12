@@ -78,6 +78,9 @@ ActivityModel _$ActivityModelFromJson(Map<String, dynamic> json) =>
       streamContainerDecision: Cast.castStringToStreamDecision(
         json['stream_container_decision'] as String?,
       ),
+      streamDuration: ActivityModel.durationFromJson(
+        json['stream_duration'] as String?,
+      ),
       streamSubtitleCodec: Cast.castToString(json['stream_subtitle_codec']),
       streamSubtitleDecision: Cast.castStringToSubtitleDecision(
         json['stream_subtitle_decision'] as String?,
@@ -178,6 +181,7 @@ Map<String, dynamic> _$ActivityModelToJson(
   'stream_container': instance.streamContainer,
   'stream_container_decision':
       _$StreamDecisionEnumMap[instance.streamContainerDecision],
+  'stream_duration': instance.streamDuration?.inMicroseconds,
   'stream_subtitle_codec': instance.streamSubtitleCodec,
   'stream_subtitle_decision':
       _$SubtitleDecisionEnumMap[instance.streamSubtitleDecision],

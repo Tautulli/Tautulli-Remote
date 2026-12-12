@@ -9,6 +9,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/freeze_when_hidden.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_status_card.dart';
@@ -239,25 +240,27 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
                 }
               },
               builder: (context, state) {
-                return LayoutBuilder(
-                  builder: (context, constraints) => BlocBuilder<SettingsBloc, SettingsState>(
-                    builder: (context, settingsState) {
-                      settingsState as SettingsSuccess;
+                return FreezeWhenHidden(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => BlocBuilder<SettingsBloc, SettingsState>(
+                      builder: (context, settingsState) {
+                        settingsState as SettingsSuccess;
 
-                      if (_multiserver && _serverList.length > 1) {
-                        return _buildMultiserverActivity(
-                          serverActivityModelList: state.serverActivityList,
-                          screenWidth: constraints.maxWidth,
-                        );
-                      } else {
-                        return _buildSingleServerActivity(
-                          serverActivityModelList: state.serverActivityList,
-                          freshFetch: state.freshFetch,
-                          wizardComplete: settingsState.appSettings.wizardComplete,
-                          screenWidth: constraints.maxWidth,
-                        );
-                      }
-                    },
+                        if (_multiserver && _serverList.length > 1) {
+                          return _buildMultiserverActivity(
+                            serverActivityModelList: state.serverActivityList,
+                            screenWidth: constraints.maxWidth,
+                          );
+                        } else {
+                          return _buildSingleServerActivity(
+                            serverActivityModelList: state.serverActivityList,
+                            freshFetch: state.freshFetch,
+                            wizardComplete: settingsState.appSettings.wizardComplete,
+                            screenWidth: constraints.maxWidth,
+                          );
+                        }
+                      },
+                    ),
                   ),
                 );
               },

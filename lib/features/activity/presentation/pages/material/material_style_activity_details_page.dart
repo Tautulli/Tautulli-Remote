@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
+import '../../../../../core/widgets/base/freeze_when_hidden.dart';
 import '../../../../../core/widgets/material/dialogs/material_style_failure_alert_dialog.dart';
 import '../../../../../core/widgets/material/material_style_poster_details_page.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -185,45 +186,47 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
           },
         ),
       ],
-      child: MaterialStylePosterDetailsPage(
-        itemTitle: _getItemTitle(),
-        itemSubtitle: _getItemSubtitle(),
-        itemDetail: _getItemDetail(dateFormat),
-        posterUri: _posterUri,
-        mediaType: _activity.mediaType,
-        activityState: _activity.state,
-        appBarActions: _buildAppBarActions(context),
-        bodyTopPadding: 0,
-        header: Column(
-          children: [
-            ProgressBar(
-              activity: _activity,
-              backgroundColor: Colors.black26,
-              transcodeColor: textColor,
-              progressColor: Theme.of(context).colorScheme.primaryContainer,
-            ),
-            ActivityDetailsProgress(activity: _activity),
-            const Gap(8),
-          ],
-        ),
-        body: ActivityDetailsPageDetails(
-          server: widget.server,
-          activity: _activity,
-          arrowIcon: FaIcon(FontAwesomeIcons.rightLong, size: 16, color: textColor),
-          iconColor: textColor,
-          titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
-          lockIcon: FaIcon(
-            _activity.secure == true ? FontAwesomeIcons.lock : FontAwesomeIcons.lockOpen,
-            size: 14,
-            color: textColor,
+      child: FreezeWhenHidden(
+        child: MaterialStylePosterDetailsPage(
+          itemTitle: _getItemTitle(),
+          itemSubtitle: _getItemSubtitle(),
+          itemDetail: _getItemDetail(dateFormat),
+          posterUri: _posterUri,
+          mediaType: _activity.mediaType,
+          activityState: _activity.state,
+          appBarActions: _buildAppBarActions(context),
+          bodyTopPadding: 0,
+          header: Column(
+            children: [
+              ProgressBar(
+                activity: _activity,
+                backgroundColor: Colors.black26,
+                transcodeColor: textColor,
+                progressColor: Theme.of(context).colorScheme.primaryContainer,
+              ),
+              ActivityDetailsProgress(activity: _activity),
+              const Gap(8),
+            ],
           ),
-          loadingIndicator: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: SizedBox(
-              width: 130,
-              child: LinearProgressIndicator(
-                color: textColor,
-                backgroundColor: Colors.transparent,
+          body: ActivityDetailsPageDetails(
+            server: widget.server,
+            activity: _activity,
+            arrowIcon: FaIcon(FontAwesomeIcons.rightLong, size: 16, color: textColor),
+            iconColor: textColor,
+            titleColor: Theme.of(context).colorScheme.onSurfaceVariant,
+            lockIcon: FaIcon(
+              _activity.secure == true ? FontAwesomeIcons.lock : FontAwesomeIcons.lockOpen,
+              size: 14,
+              color: textColor,
+            ),
+            loadingIndicator: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: SizedBox(
+                width: 130,
+                child: LinearProgressIndicator(
+                  color: textColor,
+                  backgroundColor: Colors.transparent,
+                ),
               ),
             ),
           ),
