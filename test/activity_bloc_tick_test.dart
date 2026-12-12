@@ -221,4 +221,20 @@ void main() {
       expect(_offset(bloc), 66000);
     });
   });
+
+  test('a terminate request refreshes activity once, 5 seconds later', () {
+    _withBloc(0, (async, bloc, activity) {
+      activity.sessions['a'] = [_playing(60000)];
+      bloc.add(_fetch('a'));
+      async.flushMicrotasks();
+
+      activity.sessions['a'] = [];
+      bloc.add(ActivityTerminationSent());
+      async.elapse(const Duration(milliseconds: 4900));
+      expect(_sessionsOf(bloc, 'a'), hasLength(1));
+
+      async.elapse(const Duration(milliseconds: 100));
+      expect(_sessionsOf(bloc, 'a'), isEmpty);
+    });
+  });
 }

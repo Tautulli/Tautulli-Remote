@@ -46,3 +46,5 @@ class ActivityAutoRefreshStart extends ActivityEvent {}
 class ActivityAutoRefreshStop extends ActivityEvent {}
 
 class ActivityTicked extends ActivityEvent {}
+
+class ActivityTerminationSent extends ActivityEvent {}

@@ -161,6 +161,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
         BlocListener<TerminateStreamBloc, TerminateStreamState>(
           listener: (context, state) {
             if (state is TerminateStreamSuccess) {
+              context.read<ActivityBloc>().add(ActivityTerminationSent());
               if (mounted && Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
               }

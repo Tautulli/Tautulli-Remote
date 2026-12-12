@@ -39,6 +39,9 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   /// Moves playing sessions forward each second while auto refresh is on.
   Timer? _tickTimer;
 
+  /// Refreshes once a terminated stream has had time to end.
+  Timer? _terminationRefreshTimer;
+
   /// When each server's activity last loaded, by Tautulli ID.
   final Map<String, DateTime> _loadedAt = {};
 
@@ -69,6 +72,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     on<ActivityAutoRefreshStart>(_onActivityAutoRefreshStart);
     on<ActivityAutoRefreshStop>(_onActivityAutoRefreshStop);
     on<ActivityTicked>(_onActivityTicked);
+    on<ActivityTerminationSent>(_onActivityTerminationSent);
   }
 
   Future<void> _onActivityFetched(
@@ -354,18 +358,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     final refreshRate = settings.getRefreshRate();
 
     if (refreshRate > 0) {
-      _timer = Timer.periodic(Duration(seconds: refreshRate), (timer) {
-        final activeServerId = _activeServerIdCache;
-        if (activeServerId == null) return;
-        add(
-          ActivityFetched(
-            serverList: _serverListCache,
-            multiserver: _multiserverCache,
-            activeServerId: activeServerId,
-            autoRefresh: true,
-          ),
-        );
-      });
+      _timer = Timer.periodic(Duration(seconds: refreshRate), (_) => _refresh(autoRefresh: true));
       if (_tickTimer?.isActive != true) {
         _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) => add(ActivityTicked()));
       }
@@ -379,7 +372,29 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     Emitter<ActivityState> emit,
   ) async {
     _timer?.cancel();
+    _terminationRefreshTimer?.cancel();
     _stopTicking();
+  }
+
+  void _onActivityTerminationSent(
+    ActivityTerminationSent event,
+    Emitter<ActivityState> emit,
+  ) {
+    _terminationRefreshTimer?.cancel();
+    _terminationRefreshTimer = Timer(const Duration(seconds: 5), _refresh);
+  }
+
+  void _refresh({bool autoRefresh = false}) {
+    final activeServerId = _activeServerIdCache;
+    if (activeServerId == null) return;
+    add(
+      ActivityFetched(
+        serverList: _serverListCache,
+        multiserver: _multiserverCache,
+        activeServerId: activeServerId,
+        autoRefresh: autoRefresh,
+      ),
+    );
   }
 
   void _stopTicking() {
@@ -450,6 +465,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   Future<void> close() {
     _timer?.cancel();
     _tickTimer?.cancel();
+    _terminationRefreshTimer?.cancel();
     return super.close();
   }
 
