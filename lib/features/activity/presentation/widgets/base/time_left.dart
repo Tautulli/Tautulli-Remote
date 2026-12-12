@@ -21,10 +21,9 @@ class TimeLeft extends StatelessWidget {
       return Text(activity.channelCallSign!);
     }
 
-    final autoRefresh = context.select<SettingsBloc, bool>((bloc) {
-      final state = bloc.state;
-      return state is SettingsSuccess && state.appSettings.refreshRate > 0;
-    });
+    final autoRefresh = context.select(
+      (SettingsBloc bloc) => (bloc.state as SettingsSuccess).appSettings.refreshRate > 0,
+    );
 
     if (activity.timeRemaining case final timeRemaining?) {
       return Text(
