@@ -356,9 +356,10 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     SettingsLoad event,
     Emitter<SettingsState> emit,
   ) async {
-    emit(
-      SettingsInProgress(),
-    );
+    // Any state but SettingsSuccess removes the app's Navigator, so a reload keeps the loaded settings.
+    final bool reload = state is SettingsSuccess;
+
+    if (!reload) emit(SettingsInProgress());
 
     try {
       // Fetch settings
@@ -433,9 +434,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         'Settings :: Failed to load settings [$e]',
       );
 
-      emit(
-        SettingsFailure(),
-      );
+      if (!reload) emit(SettingsFailure());
     }
   }
 
