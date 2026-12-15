@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/helpers/custom_header_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
@@ -146,7 +147,7 @@ class ServerSettingsIosView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: CupertinoButton.filled(
                     child: const Text(LocaleKeys.add_custom_http_header_title).tr(),
-                    onPressed: () => showCupertinoModalPopup(
+                    onPressed: () => showCupertinoStylePopup(
                       context: context,
                       builder: (context) => CupertinoStyleCustomHttpHeaderBottomSheet(
                         forRegistration: false,

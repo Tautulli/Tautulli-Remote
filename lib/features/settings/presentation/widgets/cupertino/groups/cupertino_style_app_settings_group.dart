@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -34,7 +35,7 @@ class CupertinoStyleAppSettingsGroup extends StatelessWidget {
               ),
               titleText: LocaleKeys.server_timeout_title.tr(),
               subtitleText: _serverTimeoutDisplay(serverTimeout),
-              onTap: () => showCupertinoModalPopup(
+              onTap: () => showCupertinoStylePopup(
                 context: context,
                 builder: (context) => CupertinoStyleServerTimeoutBottomSheet(
                   initialValue: serverTimeout,
@@ -55,7 +56,7 @@ class CupertinoStyleAppSettingsGroup extends StatelessWidget {
               ),
               titleText: LocaleKeys.activity_refresh_rate_title.tr(),
               subtitleText: _activityRefreshRateDisplay(refreshRate),
-              onTap: () => showCupertinoModalPopup(
+              onTap: () => showCupertinoStylePopup(
                 context: context,
                 builder: (context) => CupertinoStyleActivityRefreshRateBottomSheet(
                   initialValue: refreshRate,

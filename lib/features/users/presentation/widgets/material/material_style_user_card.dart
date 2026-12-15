@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/palette_helper.dart';
 import '../../../../../core/widgets/material/material_style_card.dart';
@@ -66,63 +67,66 @@ class _MaterialStyleUserCardState extends State<MaterialStyleUserCard> {
           color = snapshot.data as Color;
         }
 
-        return MaterialStyleCard(
-          child: SizedBox(
-            height: MediaQuery.of(context).textScaler.scale(1) > 1
-                ? 100 * MediaQuery.of(context).textScaler.scale(1)
-                : 100,
-            child: BlocBuilder<SettingsBloc, SettingsState>(
-              builder: (context, state) {
-                state as SettingsSuccess;
+        return SelectedCardBorder(
+          selected: ListDetailLayout.isSelected(context, ('user', widget.user.userId)),
+          color: Theme.of(context).colorScheme.primary,
+          child: MaterialStyleCard(
+            child: SizedBox(
+              height: MediaQuery.of(context).textScaler.scale(1) > 1
+                  ? 100 * MediaQuery.of(context).textScaler.scale(1)
+                  : 100,
+              child: BlocBuilder<SettingsBloc, SettingsState>(
+                builder: (context, state) {
+                  state as SettingsSuccess;
 
-                return Stack(
-                  children: [
-                    if (!state.appSettings.disableImageBackgrounds)
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 400),
-                        child: Container(
-                          color: color != null
-                              ? Color.alphaBlend(
-                                  Colors.black.withValues(alpha: 0.6),
-                                  color,
-                                )
-                              : null,
+                  return Stack(
+                    children: [
+                      if (!state.appSettings.disableImageBackgrounds)
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 400),
+                          child: Container(
+                            color: color != null
+                                ? Color.alphaBlend(
+                                    Colors.black.withValues(alpha: 0.6),
+                                    color,
+                                  )
+                                : null,
+                          ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            MaterialStyleUserIcon(user: user),
+                            const Gap(8),
+                            Expanded(
+                              child: widget.details,
+                            ),
+                          ],
                         ),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          MaterialStyleUserIcon(user: user),
-                          const Gap(8),
-                          Expanded(
-                            child: widget.details,
-                          ),
-                        ],
+                      Material(
+                        color: Colors.transparent,
+                        child: InkWell(
+                          onTap: () {
+                            openDetail(
+                              context,
+                              builder: (context) => MaterialStyleUserDetailsPage(
+                                server: widget.server,
+                                user: user,
+                                backgroundColor: color,
+                                fetchUser: widget.fetchUser,
+                              ),
+                              selectionKey: ('user', widget.user.userId),
+                              fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                    Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        onTap: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return MaterialStyleUserDetailsPage(
-                                  server: widget.server,
-                                  user: user,
-                                  backgroundColor: color,
-                                  fetchUser: widget.fetchUser,
-                                );
-                              },
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         );

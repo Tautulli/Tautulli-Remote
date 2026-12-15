@@ -6,6 +6,7 @@ import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_group.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../dialogs/material_style_clear_app_image_cache_dialog.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleOperationsGroup extends StatelessWidget {
   const MaterialStyleOperationsGroup({super.key});
@@ -23,7 +24,7 @@ class MaterialStyleOperationsGroup extends StatelessWidget {
           title: LocaleKeys.clear_app_image_cache_title.tr(),
           subtitle: LocaleKeys.clear_app_image_cache_subtitle.tr(),
           onTap: () async {
-            final bool? cleared = await showDialog<bool>(
+            final bool? cleared = await showMaterialStyleDialog<bool>(
               context: context,
               builder: (context) => const MaterialStyleClearAppImageCacheDialog(),
             );

@@ -219,6 +219,7 @@ abstract class  LocaleKeys {
   static const library_media_full_refresh_title = 'library_media_full_refresh_title';
   static const library_media_full_refresh_snackbar_message = 'library_media_full_refresh_snackbar_message';
   static const library_media_full_refresh_subtitle = 'library_media_full_refresh_subtitle';
+  static const list_detail_empty_message = 'list_detail_empty_message';
   static const live_title = 'live_title';
   static const live_tv_title = 'live_tv_title';
   static const location_lookup_failed_message = 'location_lookup_failed_message';

@@ -21,6 +21,7 @@ import '../../widgets/material/list_tiles/material_style_server_device_token_lis
 import '../../widgets/material/list_tiles/material_style_server_open_in_browser_list_tile.dart';
 import '../../widgets/material/list_tiles/material_style_server_primary_connection_list_tile.dart';
 import '../../widgets/material/list_tiles/material_style_server_secondary_connection_list_tile.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleServerSettingsPage extends StatelessWidget {
   final int serverId;
@@ -150,7 +151,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                     child: const Text(
                       LocaleKeys.add_custom_http_header_title,
                     ).tr(),
-                    onPressed: () async => await showModalBottomSheet<void>(
+                    onPressed: () async => await showMaterialStyleBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
                       useSafeArea: true,
@@ -178,7 +179,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                           args: [server.plexName],
                         ),
                         onTap: () async {
-                          return showDialog(
+                          return showMaterialStyleDialog(
                             context: context,
                             builder: (_) {
                               return BlocProvider.value(

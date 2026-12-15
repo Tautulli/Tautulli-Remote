@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_theme/system_theme.dart';
 
+import 'core/device_layout/device_layout.dart';
 import 'core/global_keys/global_keys.dart';
 import 'core/helpers/navigator_helper.dart';
 import 'core/helpers/theme_helper.dart';
@@ -258,7 +259,7 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
               child: BlocBuilder<SettingsBloc, SettingsState>(
                 builder: (context, state) {
                   if (state is SettingsSuccess) {
-                    return _withMinimumTopPadding(context, child!);
+                    return _withMinimumTopPadding(context, DeviceLayoutScope(child: child!));
                   }
 
                   return const Scaffold(
@@ -344,7 +345,7 @@ class _CupertinoFramework extends StatelessWidget {
                 child: BlocBuilder<SettingsBloc, SettingsState>(
                   builder: (context, state) {
                     if (state is SettingsSuccess) {
-                      return _withMinimumTopPadding(context, child!);
+                      return _withMinimumTopPadding(context, DeviceLayoutScope(child: child!));
                     }
 
                     return const Scaffold(

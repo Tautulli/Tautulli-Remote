@@ -9,6 +9,7 @@ import '../../bloc/registration_headers_bloc.dart';
 import 'bottom_sheets/material_style_custom_http_header_bottom_sheet.dart';
 import 'list_tiles/material_style_custom_header_list_tile.dart';
 import 'material_style_registration_instruction.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleServerRegistrationStepThree extends StatelessWidget {
   const MaterialStyleServerRegistrationStepThree({
@@ -30,7 +31,7 @@ class MaterialStyleServerRegistrationStepThree extends StatelessWidget {
                 width: double.infinity,
                 child: FilledButton(
                   child: const Text(LocaleKeys.add_custom_http_header_title).tr(),
-                  onPressed: () async => await showModalBottomSheet<void>(
+                  onPressed: () async => await showMaterialStyleBottomSheet<void>(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,

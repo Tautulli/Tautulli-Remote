@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/media_type.dart';
@@ -40,13 +41,16 @@ class CupertinoStyleActivityCard extends StatelessWidget {
         posterUri = activity.imageUri;
     }
 
-    return SizedBox(
-      height: MediaQuery.of(context).textScaler.scale(1) > 1 ? 135 * MediaQuery.of(context).textScaler.scale(1) : 135,
-      child: GestureDetector(
-        onTap: () {
-          final activityBloc = context.read<ActivityBloc>();
-          Navigator.of(context).push(
-            CupertinoPageRoute(
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('activity', activity.sessionId, activity.sessionKey)),
+      color: CupertinoTheme.of(context).primaryColor,
+      child: SizedBox(
+        height: MediaQuery.of(context).textScaler.scale(1) > 1 ? 135 * MediaQuery.of(context).textScaler.scale(1) : 135,
+        child: GestureDetector(
+          onTap: () {
+            final activityBloc = context.read<ActivityBloc>();
+            openDetail(
+              context,
               builder: (_) => BlocProvider.value(
                 value: activityBloc,
                 child: CupertinoStyleActivityDetailsPage(
@@ -55,73 +59,75 @@ class CupertinoStyleActivityCard extends StatelessWidget {
                   previousPageTitle: LocaleKeys.activity_title.tr(),
                 ),
               ),
-            ),
-          );
-        },
-        child: CupertinoStyleCard(
-          child: BlocBuilder<SettingsBloc, SettingsState>(
-            buildWhen: (previous, current) {
-              if (previous is SettingsSuccess && current is SettingsSuccess) {
-                return previous.appSettings.disableImageBackgrounds != current.appSettings.disableImageBackgrounds ||
-                    previous.appSettings.activeServer.customHeaders != current.appSettings.activeServer.customHeaders;
-              }
-              return true;
-            },
-            builder: (context, state) {
-              state as SettingsSuccess;
+              selectionKey: ('activity', activity.sessionId, activity.sessionKey),
+              fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+            );
+          },
+          child: CupertinoStyleCard(
+            child: BlocBuilder<SettingsBloc, SettingsState>(
+              buildWhen: (previous, current) {
+                if (previous is SettingsSuccess && current is SettingsSuccess) {
+                  return previous.appSettings.disableImageBackgrounds != current.appSettings.disableImageBackgrounds ||
+                      previous.appSettings.activeServer.customHeaders != current.appSettings.activeServer.customHeaders;
+                }
+                return true;
+              },
+              builder: (context, state) {
+                state as SettingsSuccess;
 
-              return Stack(
-                children: [
-                  if (!state.appSettings.disableImageBackgrounds && activity.imageUri != null)
-                    Positioned.fill(
-                      child: ImageGradientBackground(
-                        imageUri: posterUri,
-                        httpHeaders: {
-                          for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                            headerModel.key: headerModel.value,
-                        },
+                return Stack(
+                  children: [
+                    if (!state.appSettings.disableImageBackgrounds && activity.imageUri != null)
+                      Positioned.fill(
+                        child: ImageGradientBackground(
+                          imageUri: posterUri,
+                          httpHeaders: {
+                            for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
+                              headerModel.key: headerModel.value,
+                          },
+                        ),
                       ),
-                    ),
-                  Positioned.fill(
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(4),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                CupertinoStylePoster(
-                                  mediaType: activity.mediaType,
-                                  uri: posterUri,
-                                  activityState: activity.state,
-                                ),
-                                const Gap(8),
-                                Expanded(
-                                  child: ActivityDetails(
-                                    activity: activity,
-                                    iconColor: ThemeHelper.cupertinoCardIconColor,
+                    Positioned.fill(
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  CupertinoStylePoster(
+                                    mediaType: activity.mediaType,
+                                    uri: posterUri,
+                                    activityState: activity.state,
                                   ),
-                                ),
-                              ],
+                                  const Gap(8),
+                                  Expanded(
+                                    child: ActivityDetails(
+                                      activity: activity,
+                                      iconColor: ThemeHelper.cupertinoCardIconColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: ProgressBar(
-                            activity: activity,
-                            backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
-                            transcodeColor: ThemeHelper.cupertinoCardIconColor,
-                            progressColor: CupertinoTheme.of(context).primaryColor,
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: ProgressBar(
+                              activity: activity,
+                              backgroundColor: CupertinoColors.black.withValues(alpha: 0.26),
+                              transcodeColor: ThemeHelper.cupertinoCardIconColor,
+                              progressColor: CupertinoTheme.of(context).primaryColor,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),

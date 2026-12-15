@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_poster_card.dart';
 import '../../../data/models/history_model.dart';
 import '../../pages/cupertino/cupertino_style_history_details_page.dart';
@@ -27,21 +28,24 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CupertinoStylePosterCard(
-      mediaType: history.mediaType,
-      uri: history.posterUri,
-      details: HistoryCardDetails(
-        history: history,
-        iconColor: ThemeHelper.cupertinoCardIconColor,
-        archivedIcon: const Icon(
-          CupertinoIcons.archivebox_fill,
-          color: ThemeHelper.cupertinoCardIconColor,
-          size: 18,
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('history', history.rowId, history.sessionKey)),
+      color: CupertinoTheme.of(context).primaryColor,
+      child: CupertinoStylePosterCard(
+        mediaType: history.mediaType,
+        uri: history.posterUri,
+        details: HistoryCardDetails(
+          history: history,
+          iconColor: ThemeHelper.cupertinoCardIconColor,
+          archivedIcon: const Icon(
+            CupertinoIcons.archivebox_fill,
+            color: ThemeHelper.cupertinoCardIconColor,
+            size: 18,
+          ),
+          showUser: showUser,
         ),
-        showUser: showUser,
-      ),
-      onTap: () => Navigator.of(context).push(
-        CupertinoPageRoute(
+        onTap: () => openDetail(
+          context,
           builder: (context) => CupertinoStyleHistoryDetailsPage(
             server: server,
             history: history,
@@ -49,6 +53,8 @@ class CupertinoStyleHistoryCard extends StatelessWidget {
             viewMediaEnabled: viewMediaEnabled,
             previousPageTitle: currentPageTitle?.call(),
           ),
+          selectionKey: ('history', history.rowId, history.sessionKey),
+          fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
         ),
       ),
     );

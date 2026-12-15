@@ -9,7 +9,9 @@ import 'package:quiver/strings.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/material/material_style_bottom_loader.dart';
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
@@ -18,6 +20,7 @@ import '../../../../users/presentation/bloc/users_bloc.dart';
 import '../../bloc/search_history_bloc.dart';
 import '../../widgets/material/bottom_sheets/material_style_history_filter_bottom_sheet.dart';
 import '../../widgets/material/material_style_history_card.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleHistorySearchPage extends StatelessWidget {
   const MaterialStyleHistorySearchPage({
@@ -80,79 +83,84 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
         title: _appBarTitle(),
         actions: _appBarActions(),
       ),
-      body: BlocBuilder<SearchHistoryBloc, SearchHistoryState>(
-        builder: (context, searchState) {
-          return MaterialStylePageBody(
-            child: Builder(
-              builder: (context) {
-                if (searchState.status == BlocStatus.inProgress) {
-                  return Center(
-                    child: CircularProgressIndicator(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
-                  );
-                }
-
-                if (searchState.history.isEmpty) {
-                  if (searchState.status == BlocStatus.failure) {
-                    return MaterialStyleStatusPage(
-                      scrollable: true,
-                      message: searchState.message ?? '',
-                      suggestion: searchState.suggestion ?? '',
+      body: ListDetailLayout(
+        dividerColor: Theme.of(context).dividerColor,
+        routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+        placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.clockRotateLeft),
+        list: BlocBuilder<SearchHistoryBloc, SearchHistoryState>(
+          builder: (context, searchState) {
+            return MaterialStylePageBody(
+              child: Builder(
+                builder: (context) {
+                  if (searchState.status == BlocStatus.inProgress) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     );
                   }
-                  if (searchState.status == BlocStatus.success) {
-                    return MaterialStyleStatusPage(
-                      scrollable: true,
-                      message: LocaleKeys.history_empty_message.tr(),
-                    );
-                  }
-                }
 
-                return ListView.separated(
-                  controller: _scrollController,
-                  padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
-                  itemCount: searchState.hasReachedMax || searchState.status == BlocStatus.initial
-                      ? searchState.history.length
-                      : searchState.history.length + 1,
-                  separatorBuilder: (context, index) => const Gap(8),
-                  itemBuilder: (context, index) {
-                    if (index >= searchState.history.length) {
-                      return MaterialStyleBottomLoader(
-                        status: searchState.status,
-                        failure: searchState.failure,
-                        message: searchState.message,
-                        suggestion: searchState.suggestion,
-                        onTap: () {
-                          _searchHistoryBloc.add(
-                            SearchHistoryFetched(
-                              server: _server,
-                              userId: _userId,
-                              movieMediaType: _movieMediaType,
-                              episodeMediaType: _episodeMediaType,
-                              trackMediaType: _trackMediaType,
-                              liveMediaType: _liveMediaType,
-                              directPlayDecision: _directPlayDecision,
-                              directStreamDecision: _directStreamDecision,
-                              transcodeDecision: _transcodeDecision,
-                            ),
-                          );
-                        },
+                  if (searchState.history.isEmpty) {
+                    if (searchState.status == BlocStatus.failure) {
+                      return MaterialStyleStatusPage(
+                        scrollable: true,
+                        message: searchState.message ?? '',
+                        suggestion: searchState.suggestion ?? '',
                       );
                     }
+                    if (searchState.status == BlocStatus.success) {
+                      return MaterialStyleStatusPage(
+                        scrollable: true,
+                        message: LocaleKeys.history_empty_message.tr(),
+                      );
+                    }
+                  }
 
-                    final history = searchState.history[index];
+                  return ListView.separated(
+                    controller: _scrollController,
+                    padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
+                    itemCount: searchState.hasReachedMax || searchState.status == BlocStatus.initial
+                        ? searchState.history.length
+                        : searchState.history.length + 1,
+                    separatorBuilder: (context, index) => const Gap(8),
+                    itemBuilder: (context, index) {
+                      if (index >= searchState.history.length) {
+                        return MaterialStyleBottomLoader(
+                          status: searchState.status,
+                          failure: searchState.failure,
+                          message: searchState.message,
+                          suggestion: searchState.suggestion,
+                          onTap: () {
+                            _searchHistoryBloc.add(
+                              SearchHistoryFetched(
+                                server: _server,
+                                userId: _userId,
+                                movieMediaType: _movieMediaType,
+                                episodeMediaType: _episodeMediaType,
+                                trackMediaType: _trackMediaType,
+                                liveMediaType: _liveMediaType,
+                                directPlayDecision: _directPlayDecision,
+                                directStreamDecision: _directStreamDecision,
+                                transcodeDecision: _transcodeDecision,
+                              ),
+                            );
+                          },
+                        );
+                      }
 
-                    return MaterialStyleHistoryCard(
-                      server: _server,
-                      history: history,
-                    );
-                  },
-                );
-              },
-            ),
-          );
-        },
+                      final history = searchState.history[index];
+
+                      return MaterialStyleHistoryCard(
+                        server: _server,
+                        history: history,
+                      );
+                    },
+                  );
+                },
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -304,7 +312,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
             'transcode': _transcodeDecision,
           };
 
-          final result = await showModalBottomSheet<({int userId, Map<String, bool> filterMap})>(
+          final result = await showMaterialStyleBottomSheet<({int userId, Map<String, bool> filterMap})>(
             context: context,
             isScrollControlled: true,
             useSafeArea: true,

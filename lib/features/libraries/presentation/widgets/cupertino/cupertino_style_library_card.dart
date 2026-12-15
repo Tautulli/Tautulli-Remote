@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_icon_card.dart';
 import '../../../../settings/data/models/custom_header_model.dart';
@@ -21,27 +22,30 @@ class CupertinoStyleLibraryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CupertinoStyleIconCard(
-      background: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (context, state) {
-          state as SettingsSuccess;
+    return SelectedCardBorder(
+      selected: ListDetailLayout.isSelected(context, ('library', library.sectionId)),
+      color: CupertinoTheme.of(context).primaryColor,
+      child: CupertinoStyleIconCard(
+        background: BlocBuilder<SettingsBloc, SettingsState>(
+          builder: (context, state) {
+            state as SettingsSuccess;
 
-          return ImageGradientBackground(
-            imageUri: library.backgroundUri,
-            httpHeaders: {
-              for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                headerModel.key: headerModel.value,
-            },
-          );
-        },
-      ),
-      icon: CupertinoStyleLibraryIcon(library: library),
-      details: details,
-      onTap: () => Navigator.of(context).push(
-        CupertinoPageRoute(
-          builder: (context) => CupertinoStyleLibraryDetailsPage(
-            libraryTableModel: library,
-          ),
+            return ImageGradientBackground(
+              imageUri: library.backgroundUri,
+              httpHeaders: {
+                for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
+                  headerModel.key: headerModel.value,
+              },
+            );
+          },
+        ),
+        icon: CupertinoStyleLibraryIcon(library: library),
+        details: details,
+        onTap: () => openDetail(
+          context,
+          builder: (context) => CupertinoStyleLibraryDetailsPage(libraryTableModel: library),
+          selectionKey: ('library', library.sectionId),
+          fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
         ),
       ),
     );

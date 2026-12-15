@@ -1,7 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/material/material_style_detail_placeholder.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/pages/material/material_style_tabbed_icon_details_page.dart';
@@ -109,92 +112,97 @@ class _MaterialStyleLibraryDetailsViewState extends State<MaterialStyleLibraryDe
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: MaterialStyleTabbedIconDetailsPage(
-        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            state as SettingsSuccess;
+    return ListDetailLayout(
+      dividerColor: Theme.of(context).dividerColor,
+      routeBuilder: (builder) => MaterialPageRoute(builder: builder),
+      placeholderBuilder: (context) => const MaterialStyleDetailPlaceholder(icon: FontAwesomeIcons.photoFilm),
+      list: Scaffold(
+        body: MaterialStyleTabbedIconDetailsPage(
+          backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
+            builder: (context, state) {
+              state as SettingsSuccess;
 
-            return ImageGradientBackground(
-              imageUri: widget.libraryTableModel.backgroundUri,
-              httpHeaders: {
-                for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                  headerModel.key: headerModel.value,
-              },
-              meshHeight: meshHeight,
-            );
-          },
-        ),
-        icon: LibraryDetailsIcon(
-          libraryTableModel: widget.libraryTableModel,
-          libraryIcon: MaterialStyleLibraryIcon(
-            library: widget.libraryTableModel,
+              return ImageGradientBackground(
+                imageUri: widget.libraryTableModel.backgroundUri,
+                httpHeaders: {
+                  for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
+                    headerModel.key: headerModel.value,
+                },
+                meshHeight: meshHeight,
+              );
+            },
           ),
-          cardColor: Theme.of(context).cardColor,
-        ),
-        title: widget.libraryTableModel.sectionName ?? '',
-        subtitle: widget.libraryTableModel.sectionType == SectionType.photo
-            ? const Text('')
-            : Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: LocaleKeys.last_streamed_title.tr()),
-                    const TextSpan(text: ' '),
-                    TextSpan(
-                      text: widget.libraryTableModel.lastAccessed != null
-                          ? TimeHelper.relativeTime(widget.libraryTableModel.lastAccessed, context.locale)
-                          : LocaleKeys.never.tr(),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w300,
-                        fontSize: 13,
+          icon: LibraryDetailsIcon(
+            libraryTableModel: widget.libraryTableModel,
+            libraryIcon: MaterialStyleLibraryIcon(
+              library: widget.libraryTableModel,
+            ),
+            cardColor: Theme.of(context).cardColor,
+          ),
+          title: widget.libraryTableModel.sectionName ?? '',
+          subtitle: widget.libraryTableModel.sectionType == SectionType.photo
+              ? const Text('')
+              : Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: LocaleKeys.last_streamed_title.tr()),
+                      const TextSpan(text: ' '),
+                      TextSpan(
+                        text: widget.libraryTableModel.lastAccessed != null
+                            ? TimeHelper.relativeTime(widget.libraryTableModel.lastAccessed, context.locale)
+                            : LocaleKeys.never.tr(),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w300,
+                          fontSize: 13,
+                        ),
                       ),
+                    ],
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
-                  ],
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
+          tabs: [
+            if (widget.libraryTableModel.sectionType != SectionType.photo)
+              Tab(
+                text: LocaleKeys.stats_title.tr(),
               ),
-        tabs: [
-          if (widget.libraryTableModel.sectionType != SectionType.photo)
-            Tab(
-              text: LocaleKeys.stats_title.tr(),
-            ),
-          if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
-            Tab(
-              text: LocaleKeys.new_title.tr(),
-            ),
-          if (widget.libraryTableModel.sectionType != SectionType.photo)
-            Tab(
-              text: LocaleKeys.history_title.tr(),
-            ),
-          if (widget.libraryTableModel.sectionType != SectionType.live)
-            Tab(
-              text: LocaleKeys.media_title.tr(),
-            ),
-        ],
-        tabChildren: [
-          if (widget.libraryTableModel.sectionType != SectionType.photo)
-            MaterialStyleLibraryDetailsStatsTab(
-              server: server,
-              libraryTableModel: widget.libraryTableModel,
-            ),
-          if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
-            MaterialStyleLibraryDetailsNewTab(
-              server: server,
-              libraryTableModel: widget.libraryTableModel,
-            ),
-          if (widget.libraryTableModel.sectionType != SectionType.photo)
-            MaterialStyleLibraryDetailsHistoryTab(
-              server: server,
-              libraryTableModel: widget.libraryTableModel,
-            ),
-          if (widget.libraryTableModel.sectionType != SectionType.live)
-            MaterialStyleLibraryDetailsMediaTab(
-              server: server,
-              libraryTableModel: widget.libraryTableModel,
-            ),
-        ],
+            if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
+              Tab(
+                text: LocaleKeys.new_title.tr(),
+              ),
+            if (widget.libraryTableModel.sectionType != SectionType.photo)
+              Tab(
+                text: LocaleKeys.history_title.tr(),
+              ),
+            if (widget.libraryTableModel.sectionType != SectionType.live)
+              Tab(
+                text: LocaleKeys.media_title.tr(),
+              ),
+          ],
+          tabChildren: [
+            if (widget.libraryTableModel.sectionType != SectionType.photo)
+              MaterialStyleLibraryDetailsStatsTab(
+                server: server,
+                libraryTableModel: widget.libraryTableModel,
+              ),
+            if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
+              MaterialStyleLibraryDetailsNewTab(
+                server: server,
+                libraryTableModel: widget.libraryTableModel,
+              ),
+            if (widget.libraryTableModel.sectionType != SectionType.photo)
+              MaterialStyleLibraryDetailsHistoryTab(
+                server: server,
+                libraryTableModel: widget.libraryTableModel,
+              ),
+            if (widget.libraryTableModel.sectionType != SectionType.live)
+              MaterialStyleLibraryDetailsMediaTab(
+                server: server,
+                libraryTableModel: widget.libraryTableModel,
+              ),
+          ],
+        ),
       ),
     );
   }

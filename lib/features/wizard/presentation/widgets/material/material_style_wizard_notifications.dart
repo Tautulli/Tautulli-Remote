@@ -17,6 +17,7 @@ import 'buttons/material_style_wizard_next_button.dart';
 import 'buttons/material_style_wizard_previous_button.dart';
 import 'buttons/material_style_wizard_skip_button.dart';
 import 'material_style_wizard_stepper.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleWizardNotifications extends StatelessWidget {
   const MaterialStyleWizardNotifications({super.key});
@@ -111,7 +112,7 @@ class MaterialStyleWizardNotifications extends StatelessWidget {
                             } else {
                               if (!context.mounted) return;
 
-                              await showDialog(
+                              await showMaterialStyleDialog(
                                 context: context,
                                 builder: (context) => MaterialStylePermissionSettingDialog(
                                   title: LocaleKeys.notification_permission_dialog_title.tr(),

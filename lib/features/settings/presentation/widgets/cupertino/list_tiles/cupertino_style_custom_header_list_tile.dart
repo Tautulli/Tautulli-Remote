@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -71,7 +72,7 @@ class CupertinoStyleCustomHeaderListTile extends StatelessWidget {
             ),
           ),
           trailing: const CupertinoListTileChevron(),
-          onTap: () => showCupertinoModalPopup(
+          onTap: () => showCupertinoStylePopup(
             context: context,
             builder: (context) => CupertinoStyleEditCustomHttpHeaderBottomSheet(
               forRegistration: forRegistration,

@@ -5,6 +5,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
@@ -121,109 +124,114 @@ class _CupertinoStyleLibrariesViewState extends State<CupertinoStyleLibrariesVie
           );
         }
       },
-      child: CupertinoStylePageScaffold(
-        showBackButton: widget.showBackButton,
-        previousPageTitle: widget.previousPageTitle,
-        showServerSelect: true,
-        trailing: _navBarActions(),
-        middle: const Text(LocaleKeys.libraries_title).tr(),
-        child: BlocConsumer<LibrariesBloc, LibrariesState>(
-          listener: (context, state) {
-            if (state.status != BlocStatus.initial) {
-              _refreshCompleter.complete();
-              _refreshCompleter = Completer();
-              _filterRefresh = false;
-            }
-          },
-          builder: (context, state) {
-            if (state.libraries.isEmpty) {
-              if (state.status == BlocStatus.failure) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  ),
-                );
+      child: ListDetailLayout(
+        dividerColor: CupertinoColors.separator.resolveFrom(context),
+        routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+        placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.film),
+        list: CupertinoStylePageScaffold(
+          showBackButton: widget.showBackButton,
+          previousPageTitle: widget.previousPageTitle,
+          showServerSelect: true,
+          trailing: _navBarActions(),
+          middle: const Text(LocaleKeys.libraries_title).tr(),
+          child: BlocConsumer<LibrariesBloc, LibrariesState>(
+            listener: (context, state) {
+              if (state.status != BlocStatus.initial) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                _filterRefresh = false;
               }
-              if (state.status == BlocStatus.success) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: LocaleKeys.libraries_empty_message.tr(),
-                  ),
-                );
-              }
-            }
-
-            if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
-              return const Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-
-            return CupertinoScrollbar(
-              controller: _scrollController,
-              child: CupertinoStyleRefreshPage(
-                scrollController: _scrollController,
-                onRefresh: () {
-                  _librariesBloc.add(
-                    LibrariesFetched(
-                      server: _server,
-                      orderColumn: _orderColumn,
-                      orderDir: _orderDir,
-                      freshFetch: true,
+            },
+            builder: (context, state) {
+              if (state.libraries.isEmpty) {
+                if (state.status == BlocStatus.failure) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: state.message ?? '',
+                      suggestion: state.suggestion ?? '',
                     ),
                   );
+                }
+                if (state.status == BlocStatus.success) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: LocaleKeys.libraries_empty_message.tr(),
+                    ),
+                  );
+                }
+              }
 
-                  return _refreshCompleter.future;
-                },
-                sliver: SliverPadding(
-                  padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final itemIndex = index ~/ 2;
+              if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
+                return const Center(
+                  child: CupertinoActivityIndicator(),
+                );
+              }
 
-                        if (itemIndex >= state.libraries.length) {
-                          return CupertinoStyleBottomLoader(
-                            status: state.status,
-                            failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
-                            onTap: () {
-                              _librariesBloc.add(
-                                LibrariesFetched(
-                                  server: _server,
-                                  orderColumn: _orderColumn,
-                                  orderDir: _orderDir,
-                                ),
-                              );
-                            },
-                          );
-                        }
+              return CupertinoScrollbar(
+                controller: _scrollController,
+                child: CupertinoStyleRefreshPage(
+                  scrollController: _scrollController,
+                  onRefresh: () {
+                    _librariesBloc.add(
+                      LibrariesFetched(
+                        server: _server,
+                        orderColumn: _orderColumn,
+                        orderDir: _orderDir,
+                        freshFetch: true,
+                      ),
+                    );
 
-                        if (index.isEven) {
-                          final library = state.libraries[itemIndex];
+                    return _refreshCompleter.future;
+                  },
+                  sliver: SliverPadding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final itemIndex = index ~/ 2;
 
-                          return CupertinoStyleLibraryCard(
-                            library: library,
-                            details: LibraryCardDetails(
+                          if (itemIndex >= state.libraries.length) {
+                            return CupertinoStyleBottomLoader(
+                              status: state.status,
+                              failure: state.failure,
+                              message: state.message,
+                              suggestion: state.suggestion,
+                              onTap: () {
+                                _librariesBloc.add(
+                                  LibrariesFetched(
+                                    server: _server,
+                                    orderColumn: _orderColumn,
+                                    orderDir: _orderDir,
+                                  ),
+                                );
+                              },
+                            );
+                          }
+
+                          if (index.isEven) {
+                            final library = state.libraries[itemIndex];
+
+                            return CupertinoStyleLibraryCard(
                               library: library,
-                              textColor: ThemeHelper.cupertinoStandardTextColor,
-                            ),
-                          );
-                        } else {
-                          return const Gap(8);
-                        }
-                      },
-                      childCount: state.hasReachedMax || state.status == BlocStatus.initial
-                          ? (state.libraries.length * 2) - 1
-                          : (state.libraries.length * 2) + 1,
+                              details: LibraryCardDetails(
+                                library: library,
+                                textColor: ThemeHelper.cupertinoStandardTextColor,
+                              ),
+                            );
+                          } else {
+                            return const Gap(8);
+                          }
+                        },
+                        childCount: state.hasReachedMax || state.status == BlocStatus.initial
+                            ? (state.libraries.length * 2) - 1
+                            : (state.libraries.length * 2) + 1,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -290,7 +298,7 @@ class _CupertinoStyleLibrariesViewState extends State<CupertinoStyleLibrariesVie
             color: ThemeHelper.cupertinoNavigationBarItemColor,
           ),
           onPressed: () async {
-            Map<String, String>? librarySort = await showCupertinoModalPopup(
+            Map<String, String>? librarySort = await showCupertinoStylePopup(
               context: context,
               builder: (_) => CupertinoStyleLibrariesFilterBottomSheet(
                 orderColumn: _orderColumn,

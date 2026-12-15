@@ -15,6 +15,7 @@ import '../../../bloc/settings_bloc.dart';
 import '../bottom_sheets/material_style_home_page_bottom_sheet.dart';
 import '../bottom_sheets/material_style_language_bottom_sheet.dart';
 import '../list_tiles/material_style_toggle_settings_list_tile.dart';
+import '../../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleAdvancedGroup extends StatelessWidget {
   const MaterialStyleAdvancedGroup({super.key});
@@ -157,7 +158,7 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
               title: LocaleKeys.home_page_title.tr(),
               subtitle: StringHelper.mapHomePageSettingToTitle(homePageSetting),
               onTap: () async {
-                await showModalBottomSheet<void>(
+                await showMaterialStyleBottomSheet<void>(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
@@ -177,7 +178,7 @@ class MaterialStyleAdvancedGroup extends StatelessWidget {
           title: LocaleKeys.language_title.tr(),
           subtitle: TranslationHelper.localeToString(context.locale),
           onTap: () async {
-            await showModalBottomSheet<void>(
+            await showMaterialStyleBottomSheet<void>(
               context: context,
               isScrollControlled: true,
               useSafeArea: true,

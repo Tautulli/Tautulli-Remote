@@ -8,6 +8,7 @@ import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/types/section_type.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_refresh_indicator.dart';
 import '../../../../../translations/locale_keys.g.dart';
@@ -138,49 +139,43 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                           .map(
                             (item) => Padding(
                               padding: const EdgeInsets.all(4),
-                              child: MaterialStyleMediaListPoster(
-                                mediaType: item.mediaType,
-                                title: item.title,
-                                posterUri: item.posterUri,
-                                onTap: () async {
-                                  final media = MediaModel(
-                                    grandparentRatingKey: item.grandparentRatingKey,
-                                    // grandparentTitle: item.grandparentTitle,
-                                    imageUri: item.posterUri,
-                                    // live: item.live,
-                                    mediaIndex: item.mediaIndex,
-                                    mediaType: item.mediaType,
-                                    parentMediaIndex: item.parentMediaIndex,
-                                    parentRatingKey: item.parentRatingKey,
-                                    parentTitle: widget.libraryTableModel.sectionName,
-                                    ratingKey: item.ratingKey,
-                                    title: item.title,
-                                    year: item.year,
-                                  );
+                              child: SelectedCardBorder(
+                                selected: ListDetailLayout.isSelected(context, ('library_media', item.ratingKey)),
+                                color: Theme.of(context).colorScheme.primary,
+                                radius: 8,
+                                child: MaterialStyleMediaListPoster(
+                                  mediaType: item.mediaType,
+                                  title: item.title,
+                                  posterUri: item.posterUri,
+                                  onTap: () {
+                                    final media = MediaModel(
+                                      grandparentRatingKey: item.grandparentRatingKey,
+                                      // grandparentTitle: item.grandparentTitle,
+                                      imageUri: item.posterUri,
+                                      // live: item.live,
+                                      mediaIndex: item.mediaIndex,
+                                      mediaType: item.mediaType,
+                                      parentMediaIndex: item.parentMediaIndex,
+                                      parentRatingKey: item.parentRatingKey,
+                                      parentTitle: widget.libraryTableModel.sectionName,
+                                      ratingKey: item.ratingKey,
+                                      title: item.title,
+                                      year: item.year,
+                                    );
 
-                                  if (item.mediaType == MediaType.photoAlbum) {
-                                    await Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) => MaterialStyleMediaPage(
-                                          server: widget.server,
-                                          media: media,
-                                          disableAncestryNavigation: true,
-                                        ),
+                                    openDetail(
+                                      context,
+                                      builder: (context) => MaterialStyleMediaPage(
+                                        server: widget.server,
+                                        media: media,
+                                        disableAncestryNavigation: true,
+                                        disableAppBarActions: item.mediaType == MediaType.photo,
                                       ),
+                                      selectionKey: ('library_media', item.ratingKey),
+                                      fallbackRoute: (builder) => MaterialPageRoute(builder: builder),
                                     );
-                                  } else {
-                                    await Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (context) => MaterialStyleMediaPage(
-                                          server: widget.server,
-                                          media: media,
-                                          disableAncestryNavigation: true,
-                                          disableAppBarActions: item.mediaType == MediaType.photo,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                },
+                                  },
+                                ),
                               ),
                             ),
                           )

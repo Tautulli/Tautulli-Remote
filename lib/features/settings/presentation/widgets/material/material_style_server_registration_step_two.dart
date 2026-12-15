@@ -10,6 +10,7 @@ import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import 'dialogs/material_style_secondary_connection_address_info_dialog.dart';
 import 'material_style_registration_instruction.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleServerRegistrationStepTwo extends StatefulWidget {
   final TextEditingController primaryController;
@@ -136,7 +137,7 @@ class MaterialStyleServerRegistrationStepTwoState extends State<MaterialStyleSer
                     FontAwesomeIcons.solidCircleQuestion,
                   ),
                   onPressed: () async {
-                    await showDialog(
+                    await showMaterialStyleDialog(
                       context: context,
                       builder: (context) {
                         return const MaterialStyleSecondaryConnectionAddressInfoDialog();

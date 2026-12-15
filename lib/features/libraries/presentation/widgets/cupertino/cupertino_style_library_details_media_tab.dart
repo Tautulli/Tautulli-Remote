@@ -10,6 +10,7 @@ import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/types/section_type.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../media/data/models/media_model.dart';
@@ -137,28 +138,32 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
 
                             return Padding(
                               padding: const EdgeInsets.all(4),
-                              child: CupertinoStyleMediaListPoster(
-                                mediaType: item.mediaType,
-                                title: item.title,
-                                posterUri: item.posterUri,
-                                onTap: () async {
-                                  final media = MediaModel(
-                                    grandparentRatingKey: item.grandparentRatingKey,
-                                    // grandparentTitle: item.grandparentTitle,
-                                    imageUri: item.posterUri,
-                                    // live: item.live,
-                                    mediaIndex: item.mediaIndex,
-                                    mediaType: item.mediaType,
-                                    parentMediaIndex: item.parentMediaIndex,
-                                    parentRatingKey: item.parentRatingKey,
-                                    parentTitle: widget.libraryTableModel.sectionName,
-                                    ratingKey: item.ratingKey,
-                                    title: item.title,
-                                    year: item.year,
-                                  );
+                              child: SelectedCardBorder(
+                                selected: ListDetailLayout.isSelected(context, ('library_media', item.ratingKey)),
+                                color: CupertinoTheme.of(context).primaryColor,
+                                radius: 8,
+                                child: CupertinoStyleMediaListPoster(
+                                  mediaType: item.mediaType,
+                                  title: item.title,
+                                  posterUri: item.posterUri,
+                                  onTap: () {
+                                    final media = MediaModel(
+                                      grandparentRatingKey: item.grandparentRatingKey,
+                                      // grandparentTitle: item.grandparentTitle,
+                                      imageUri: item.posterUri,
+                                      // live: item.live,
+                                      mediaIndex: item.mediaIndex,
+                                      mediaType: item.mediaType,
+                                      parentMediaIndex: item.parentMediaIndex,
+                                      parentRatingKey: item.parentRatingKey,
+                                      parentTitle: widget.libraryTableModel.sectionName,
+                                      ratingKey: item.ratingKey,
+                                      title: item.title,
+                                      year: item.year,
+                                    );
 
-                                  await Navigator.of(context).push(
-                                    CupertinoPageRoute(
+                                    openDetail(
+                                      context,
                                       builder: (context) => CupertinoStyleMediaPage(
                                         server: widget.server,
                                         media: media,
@@ -166,9 +171,11 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
                                         disableAncestryNavigation: true,
                                         previousPageTitle: widget.currentPageTitle,
                                       ),
-                                    ),
-                                  );
-                                },
+                                      selectionKey: ('library_media', item.ratingKey),
+                                      fallbackRoute: (builder) => CupertinoPageRoute(builder: builder),
+                                    );
+                                  },
+                                ),
                               ),
                             );
                           },

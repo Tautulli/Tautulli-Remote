@@ -3,6 +3,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiver/strings.dart';
 
+import '../../../../../core/widgets/base/list_detail_layout.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/palette_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
@@ -128,92 +131,99 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
       builder: (context, settingsState) {
         settingsState as SettingsSuccess;
 
-        return CupertinoStyleTabbedIconDetailsPage(
-          previousPageTitle: widget.previousPageTitle,
-          navBarActions: _infoButton(),
-          sensitive: settingsState.appSettings.maskSensitiveInfo,
-          backgroundBuilder: (_) => widget.backgroundColor != null
-              ? Container(
-                  color: Color.alphaBlend(
-                    CupertinoColors.black.withValues(alpha: 0.6),
-                    widget.backgroundColor!,
+        return ListDetailLayout(
+          dividerColor: CupertinoColors.separator.resolveFrom(context),
+          routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+          placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.gobackward),
+          list: CupertinoStyleTabbedIconDetailsPage(
+            previousPageTitle: widget.previousPageTitle,
+            navBarActions: _infoButton(),
+            sensitive: settingsState.appSettings.maskSensitiveInfo,
+            backgroundBuilder: (_) => widget.backgroundColor != null
+                ? Container(
+                    color: Color.alphaBlend(
+                      CupertinoColors.black.withValues(alpha: 0.6),
+                      widget.backgroundColor!,
+                    ),
+                  )
+                : BlocBuilder<UserIndividualBloc, UserIndividualState>(
+                    builder: (context, state) {
+                      return FutureBuilder<Color?>(
+                        future: hasNetworkImage && !widget.fetchUser
+                            ? getColorFuture
+                            : getDominantColor(state.user.userThumb),
+                        builder: (context, snapshot) {
+                          final color = snapshot.connectionState == ConnectionState.done ? snapshot.data : null;
+                          return Container(
+                            color: color != null
+                                ? Color.alphaBlend(
+                                    CupertinoColors.black.withValues(alpha: 0.6),
+                                    color,
+                                  )
+                                : null,
+                          );
+                        },
+                      );
+                    },
                   ),
-                )
-              : BlocBuilder<UserIndividualBloc, UserIndividualState>(
-                  builder: (context, state) {
-                    return FutureBuilder<Color?>(
-                      future: hasNetworkImage && !widget.fetchUser ? getColorFuture : getDominantColor(state.user.userThumb),
-                      builder: (context, snapshot) {
-                        final color = snapshot.connectionState == ConnectionState.done ? snapshot.data : null;
-                        return Container(
-                          color: color != null
-                              ? Color.alphaBlend(
-                                  CupertinoColors.black.withValues(alpha: 0.6),
-                                  color,
-                                )
-                              : null,
-                        );
-                      },
-                    );
-                  },
-                ),
-          icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
-            builder: (context, state) {
-              return CupertinoStyleUserIcon(
-                user: _loadedUser(state) ?? widget.user,
-                size: UserIconSize.large,
-              );
-            },
-          ),
-          title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
-          subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
-            builder: (context, state) {
-              return Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: LocaleKeys.streamed_title.tr(),
-                      style: const TextStyle(
-                        fontSize: 15,
-                      ),
-                    ),
-                    const TextSpan(
-                      text: ' ',
-                    ),
-                    TextSpan(
-                      text: widget.user.lastSeen != null
-                          ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
-                          : widget.fetchUser && state.user.lastSeen != null
-                          ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
-                          : widget.fetchUser && state.status == BlocStatus.initial
-                          ? ''
-                          : widget.fetchUser && state.status == BlocStatus.failure
-                          ? ''
-                          : LocaleKeys.never.tr(),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w300,
-                      ),
-                    ),
-                  ],
-                ),
-                style: const TextStyle(fontSize: 14),
-              );
-            },
-          ),
-          segments: {
-            0: const Text(LocaleKeys.stats_title).tr(),
-            1: const Text(LocaleKeys.history_title).tr(),
-          },
-          segmentChildren: [
-            CupertinoStyleUserDetailsStatsTab(
-              server: widget.server,
-              user: widget.user,
+            icon: BlocBuilder<UserIndividualBloc, UserIndividualState>(
+              builder: (context, state) {
+                return CupertinoStyleUserIcon(
+                  user: _loadedUser(state) ?? widget.user,
+                  size: UserIconSize.large,
+                );
+              },
             ),
-            CupertinoStyleUserDetailsHistoryTab(
-              server: widget.server,
-              user: widget.user,
+            title: widget.user.friendlyName ?? LocaleKeys.name_missing.tr(),
+            subtitle: BlocBuilder<UserIndividualBloc, UserIndividualState>(
+              builder: (context, state) {
+                return Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: LocaleKeys.streamed_title.tr(),
+                        style: const TextStyle(
+                          fontSize: 15,
+                        ),
+                      ),
+                      const TextSpan(
+                        text: ' ',
+                      ),
+                      TextSpan(
+                        text: widget.user.lastSeen != null
+                            ? TimeHelper.relativeTime(widget.user.lastSeen, context.locale)
+                            : widget.fetchUser && state.user.lastSeen != null
+                            ? TimeHelper.relativeTime(state.user.lastSeen, context.locale)
+                            : widget.fetchUser && state.status == BlocStatus.initial
+                            ? ''
+                            : widget.fetchUser && state.status == BlocStatus.failure
+                            ? ''
+                            : LocaleKeys.never.tr(),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                    ],
+                  ),
+                  style: const TextStyle(fontSize: 14),
+                );
+              },
             ),
-          ],
+            segments: {
+              0: const Text(LocaleKeys.stats_title).tr(),
+              1: const Text(LocaleKeys.history_title).tr(),
+            },
+            segmentChildren: [
+              CupertinoStyleUserDetailsStatsTab(
+                server: widget.server,
+                user: widget.user,
+              ),
+              CupertinoStyleUserDetailsHistoryTab(
+                server: widget.server,
+                user: widget.user,
+              ),
+            ],
+          ),
         );
       },
     );
@@ -237,7 +247,7 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
         return CupertinoButton(
           padding: const EdgeInsets.all(8),
           onPressed: canViewInfo
-              ? () => showCupertinoModalPopup(
+              ? () => showCupertinoStylePopup(
                   context: context,
                   builder: (context) => CupertinoStyleUserInfoBottomSheet(user: user),
                 )

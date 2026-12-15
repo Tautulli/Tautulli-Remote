@@ -6,11 +6,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_detail_placeholder.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
+import '../../../../../core/widgets/base/list_detail_layout.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_bottom_loader.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
@@ -190,120 +193,125 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
           );
         }
       },
-      child: CupertinoStylePageScaffold(
-        showBackButton: widget.showBackButton,
-        previousPageTitle: widget.previousPageTitle,
-        showServerSelect: true,
-        trailing: _navBarActions(),
-        middle: const Text(LocaleKeys.history_title).tr(),
-        child: BlocConsumer<HistoryBloc, HistoryState>(
-          listener: (context, state) {
-            if (state.status != BlocStatus.initial) {
-              _refreshCompleter.complete();
-              _refreshCompleter = Completer();
-              _filterRefresh = false;
-            }
-          },
-          builder: (context, state) {
-            if (state.history.isEmpty) {
-              if (state.status == BlocStatus.failure) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  ),
-                );
+      child: ListDetailLayout(
+        dividerColor: CupertinoColors.separator.resolveFrom(context),
+        routeBuilder: (builder) => CupertinoPageRoute(builder: builder),
+        placeholderBuilder: (context) => const CupertinoStyleDetailPlaceholder(icon: CupertinoIcons.gobackward),
+        list: CupertinoStylePageScaffold(
+          showBackButton: widget.showBackButton,
+          previousPageTitle: widget.previousPageTitle,
+          showServerSelect: true,
+          trailing: _navBarActions(),
+          middle: const Text(LocaleKeys.history_title).tr(),
+          child: BlocConsumer<HistoryBloc, HistoryState>(
+            listener: (context, state) {
+              if (state.status != BlocStatus.initial) {
+                _refreshCompleter.complete();
+                _refreshCompleter = Completer();
+                _filterRefresh = false;
               }
-              if (state.status == BlocStatus.success) {
-                return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: LocaleKeys.history_empty_message.tr(),
-                  ),
-                );
-              }
-            }
-
-            if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
-              return const Center(
-                child: CupertinoActivityIndicator(),
-              );
-            }
-
-            return CupertinoScrollbar(
-              controller: _scrollController,
-              child: CupertinoStyleRefreshPage(
-                scrollController: _scrollController,
-                onRefresh: () {
-                  _historyBloc.add(
-                    HistoryFetched(
-                      server: _server,
-                      userId: _userId,
-                      movieMediaType: _movieMediaType,
-                      episodeMediaType: _episodeMediaType,
-                      trackMediaType: _trackMediaType,
-                      liveMediaType: _liveMediaType,
-                      directPlayDecision: _directPlayDecision,
-                      directStreamDecision: _directStreamDecision,
-                      transcodeDecision: _transcodeDecision,
-                      freshFetch: true,
+            },
+            builder: (context, state) {
+              if (state.history.isEmpty) {
+                if (state.status == BlocStatus.failure) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: state.message ?? '',
+                      suggestion: state.suggestion ?? '',
                     ),
                   );
+                }
+                if (state.status == BlocStatus.success) {
+                  return _statusWidget(
+                    child: CupertinoStyleStatusPage(
+                      message: LocaleKeys.history_empty_message.tr(),
+                    ),
+                  );
+                }
+              }
 
-                  return _refreshCompleter.future;
-                },
-                sliver: SliverPadding(
-                  padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final itemIndex = index ~/ 2;
+              if (_filterRefresh && [BlocStatus.initial, BlocStatus.inProgress].contains(state.status)) {
+                return const Center(
+                  child: CupertinoActivityIndicator(),
+                );
+              }
 
-                        if (itemIndex >= state.history.length) {
-                          return CupertinoStyleBottomLoader(
-                            status: state.status,
-                            failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
-                            onTap: () {
-                              _historyBloc.add(
-                                HistoryFetched(
-                                  server: _server,
-                                  userId: _userId,
-                                  movieMediaType: _movieMediaType,
-                                  episodeMediaType: _episodeMediaType,
-                                  trackMediaType: _trackMediaType,
-                                  liveMediaType: _liveMediaType,
-                                  directPlayDecision: _directPlayDecision,
-                                  directStreamDecision: _directStreamDecision,
-                                  transcodeDecision: _transcodeDecision,
-                                ),
-                              );
-                            },
-                          );
-                        }
+              return CupertinoScrollbar(
+                controller: _scrollController,
+                child: CupertinoStyleRefreshPage(
+                  scrollController: _scrollController,
+                  onRefresh: () {
+                    _historyBloc.add(
+                      HistoryFetched(
+                        server: _server,
+                        userId: _userId,
+                        movieMediaType: _movieMediaType,
+                        episodeMediaType: _episodeMediaType,
+                        trackMediaType: _trackMediaType,
+                        liveMediaType: _liveMediaType,
+                        directPlayDecision: _directPlayDecision,
+                        directStreamDecision: _directStreamDecision,
+                        transcodeDecision: _transcodeDecision,
+                        freshFetch: true,
+                      ),
+                    );
 
-                        if (index.isEven) {
-                          final history = state.history[itemIndex];
+                    return _refreshCompleter.future;
+                  },
+                  sliver: SliverPadding(
+                    padding: const EdgeInsetsGeometry.symmetric(horizontal: 8),
+                    sliver: SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final itemIndex = index ~/ 2;
 
-                          return CupertinoStyleHistoryCard(
-                            server: _server,
-                            history: history,
-                            viewMediaEnabled: history.live != true,
-                            currentPageTitle: () => LocaleKeys.history_title.tr(),
-                          );
-                        } else {
-                          return const Gap(8);
-                        }
-                      },
-                      childCount: state.hasReachedMax || state.status == BlocStatus.initial
-                          ? (state.history.length * 2) - 1
-                          : (state.history.length * 2) + 1,
+                          if (itemIndex >= state.history.length) {
+                            return CupertinoStyleBottomLoader(
+                              status: state.status,
+                              failure: state.failure,
+                              message: state.message,
+                              suggestion: state.suggestion,
+                              onTap: () {
+                                _historyBloc.add(
+                                  HistoryFetched(
+                                    server: _server,
+                                    userId: _userId,
+                                    movieMediaType: _movieMediaType,
+                                    episodeMediaType: _episodeMediaType,
+                                    trackMediaType: _trackMediaType,
+                                    liveMediaType: _liveMediaType,
+                                    directPlayDecision: _directPlayDecision,
+                                    directStreamDecision: _directStreamDecision,
+                                    transcodeDecision: _transcodeDecision,
+                                  ),
+                                );
+                              },
+                            );
+                          }
+
+                          if (index.isEven) {
+                            final history = state.history[itemIndex];
+
+                            return CupertinoStyleHistoryCard(
+                              server: _server,
+                              history: history,
+                              viewMediaEnabled: history.live != true,
+                              currentPageTitle: () => LocaleKeys.history_title.tr(),
+                            );
+                          } else {
+                            return const Gap(8);
+                          }
+                        },
+                        childCount: state.hasReachedMax || state.status == BlocStatus.initial
+                            ? (state.history.length * 2) - 1
+                            : (state.history.length * 2) + 1,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -454,7 +462,7 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
   }
 
   Future<void> _openFilterSheet() async {
-    final result = await showCupertinoModalPopup<({int userId, Map<String, bool> filterMap})>(
+    final result = await showCupertinoStylePopup<({int userId, Map<String, bool> filterMap})>(
       context: context,
       builder: (_) => BlocProvider.value(
         value: _usersBloc,

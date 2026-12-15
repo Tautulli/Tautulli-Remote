@@ -12,6 +12,7 @@ import '../../widgets/material/material_style_wizard_notifications.dart';
 import '../../widgets/material/dialogs/material_style_wizard_quit_dialog.dart';
 import '../../widgets/material/material_style_wizard_servers.dart';
 import '../../widgets/material/material_style_wizard_themes.dart';
+import '../../../../../core/widgets/material/material_style_fold_aware.dart';
 
 class MaterialStyleWizardPage extends StatelessWidget {
   const MaterialStyleWizardPage({super.key});
@@ -51,7 +52,7 @@ class MaterialStyleWizardView extends StatelessWidget {
             if (didPop) return;
 
             final NavigatorState navigator = Navigator.of(context);
-            final bool? shouldQuit = await showDialog(
+            final bool? shouldQuit = await showMaterialStyleDialog(
               context: context,
               builder: (_) {
                 return const MaterialStyleWizardQuitDialog();

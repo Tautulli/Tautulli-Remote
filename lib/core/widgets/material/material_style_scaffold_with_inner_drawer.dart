@@ -16,6 +16,7 @@ import '../../../features/settings/domain/usecases/settings.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../database/data/models/server_model.dart';
+import '../../device_layout/device_layout.dart';
 import '../../helpers/theme_helper.dart';
 import '../base/double_back_to_exit.dart';
 import '../base/tautulli_logo_title.dart';
@@ -67,6 +68,83 @@ class _MaterialStyleScaffoldWithInnerDrawerState extends State<MaterialStyleScaf
       return 0.4;
     }
 
+    final placement = DeviceLayout.navigationPlacement(context);
+    final verticalBar = DeviceLayout.of(context).verticalBar;
+
+    Widget pageBody = SafeArea(
+      bottom: false,
+      child: DoubleBackToExit(
+        innerDrawerKey: innerDrawerKey,
+        child: widget.body,
+      ),
+    );
+
+    if (placement == NavigationPlacement.rail) {
+      pageBody = Row(
+        children: [
+          const SafeArea(right: false, child: _AppRail()),
+          const VerticalDivider(width: 1),
+          Expanded(
+            child: MediaQuery.removePadding(context: context, removeLeft: true, child: pageBody),
+          ),
+        ],
+      );
+    }
+
+    Widget scaffold = Scaffold(
+      appBar: _buildAppBar(context),
+      body: pageBody,
+    );
+
+    if (placement == NavigationPlacement.verticalBar && verticalBar != null) {
+      final data = MediaQuery.of(context);
+      final padding = data.padding;
+      final inset = verticalBar == VerticalBarSide.left ? padding.left : padding.right;
+      final stripWidth = inset < 44 ? 72.0 : inset;
+      final onLeft = verticalBar == VerticalBarSide.left;
+
+      // The scaffold is inset by the rail's actual width, which is wider than the safe-area inset when that is small.
+      scaffold = MediaQuery(
+        data: data.copyWith(
+          padding: onLeft ? padding.copyWith(left: stripWidth) : padding.copyWith(right: stripWidth),
+          viewPadding: onLeft
+              ? data.viewPadding.copyWith(left: stripWidth)
+              : data.viewPadding.copyWith(right: stripWidth),
+        ),
+        child: scaffold,
+      );
+
+      // StackFit.expand keeps the scaffold full size. The Positioned rail only hit-tests inside its own strip, so
+      // taps anywhere else reach the scaffold underneath.
+      scaffold = Stack(
+        fit: StackFit.expand,
+        children: [
+          scaffold,
+          Positioned(
+            top: 0,
+            bottom: 0,
+            left: verticalBar == VerticalBarSide.left ? 0 : null,
+            right: verticalBar == VerticalBarSide.right ? 0 : null,
+            width: stripWidth,
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: Padding(
+                padding: EdgeInsets.only(top: kVerticalBarStatusReserve, bottom: padding.bottom),
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeLeft: true,
+                  removeRight: true,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: _AppRail(width: stripWidth, bottomAligned: true),
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle(
         systemNavigationBarColor: Theme.of(context).colorScheme.surface,
@@ -89,54 +167,132 @@ class _MaterialStyleScaffoldWithInnerDrawerState extends State<MaterialStyleScaf
           ),
         ),
         leftChild: _AppDrawer(innerDrawerKey: innerDrawerKey),
-        scaffold: Scaffold(
-          appBar: AppBar(
-            forceMaterialTransparency: true,
-            centerTitle: defaultTargetPlatform == TargetPlatform.iOS,
-            leading: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
-              builder: (context, announcementsState) {
-                return BlocBuilder<SettingsBloc, SettingsState>(
-                  builder: (context, settingsState) {
-                    settingsState as SettingsSuccess;
-
-                    return IconButton(
-                      icon: badges.Badge(
-                        badgeAnimation: const badges.BadgeAnimation.fade(
-                          animationDuration: Duration(milliseconds: 400),
-                        ),
-                        badgeStyle: badges.BadgeStyle(
-                          badgeColor: Theme.of(context).colorScheme.primary,
-                          borderSide: BorderSide(
-                            width: 2,
-                            color: Theme.of(context).colorScheme.surface,
-                          ),
-                        ),
-                        position: badges.BadgePosition.topEnd(top: 1, end: -2),
-                        showBadge:
-                            (announcementsState is AnnouncementsSuccess && announcementsState.unread) ||
-                            settingsState.appSettings.appUpdateAvailable,
-                        child: const Icon(Icons.menu),
-                      ),
-                      onPressed: () {
-                        innerDrawerKey.currentState?.open();
-                      },
-                    );
-                  },
-                );
-              },
-            ),
-            title: widget.title,
-            actions: widget.actions,
-          ),
-          body: SafeArea(
-            bottom: false,
-            child: DoubleBackToExit(
-              innerDrawerKey: innerDrawerKey,
-              child: widget.body,
-            ),
-          ),
-        ),
+        scaffold: scaffold,
       ),
+    );
+  }
+
+  AppBar _buildAppBar(BuildContext context) {
+    return AppBar(
+      forceMaterialTransparency: true,
+      centerTitle: defaultTargetPlatform == TargetPlatform.iOS,
+      leading: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
+        builder: (context, announcementsState) {
+          return BlocBuilder<SettingsBloc, SettingsState>(
+            builder: (context, settingsState) {
+              settingsState as SettingsSuccess;
+
+              return IconButton(
+                icon: badges.Badge(
+                  badgeAnimation: const badges.BadgeAnimation.fade(
+                    animationDuration: Duration(milliseconds: 400),
+                  ),
+                  badgeStyle: badges.BadgeStyle(
+                    badgeColor: Theme.of(context).colorScheme.primary,
+                    borderSide: BorderSide(
+                      width: 2,
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
+                  ),
+                  position: badges.BadgePosition.topEnd(top: 1, end: -2),
+                  showBadge:
+                      (announcementsState is AnnouncementsSuccess && announcementsState.unread) ||
+                      settingsState.appSettings.appUpdateAvailable,
+                  child: const Icon(Icons.menu),
+                ),
+                onPressed: () {
+                  innerDrawerKey.currentState?.open();
+                },
+              );
+            },
+          );
+        },
+      ),
+      title: widget.title,
+      actions: widget.actions,
+    );
+  }
+}
+
+class _Destination {
+  final String route;
+  final FaIconData icon;
+  final String label;
+  final double? iconSize;
+  final Color? iconColor;
+
+  const _Destination(this.route, this.icon, this.label, {this.iconSize, this.iconColor});
+
+  Widget buildIcon(BuildContext context) => FaIcon(
+    icon,
+    size: iconSize,
+    color: iconColor ?? Theme.of(context).colorScheme.onSurface,
+  );
+}
+
+const List<_Destination> _destinations = [
+  _Destination('/activity', FontAwesomeIcons.tv, LocaleKeys.activity_title, iconSize: 20),
+  _Destination('/history', FontAwesomeIcons.clockRotateLeft, LocaleKeys.history_title),
+  _Destination('/recent', FontAwesomeIcons.clock, LocaleKeys.recently_added_title),
+  _Destination('/libraries', FontAwesomeIcons.photoFilm, LocaleKeys.libraries_title, iconSize: 20),
+  _Destination('/users', FontAwesomeIcons.users, LocaleKeys.users_title, iconSize: 20),
+  _Destination('/statistics', FontAwesomeIcons.listOl, LocaleKeys.statistics_title),
+  _Destination('/graphs', FontAwesomeIcons.chartColumn, LocaleKeys.graphs_title),
+  _Destination('/announcements', FontAwesomeIcons.bullhorn, LocaleKeys.announcements_title),
+  _Destination('/donate', FontAwesomeIcons.solidHeart, LocaleKeys.donate_title, iconColor: Colors.red),
+  _Destination('/settings', FontAwesomeIcons.gears, LocaleKeys.settings_title, iconSize: 21),
+];
+
+/// Index of the destination for the current route, or -1 when the route has no destination.
+int _currentDestinationIndex(BuildContext context) {
+  final routeName = ModalRoute.of(context)?.settings.name;
+  final effectiveRoute = routeName == '/' ? '/${di.sl<Settings>().getHomePage()}' : routeName ?? '';
+  final index = _destinations.indexWhere((destination) => destination.route == effectiveRoute);
+  return index;
+}
+
+class _AppRail extends StatelessWidget {
+  final double? width;
+
+  /// Anchor the destinations to the bottom (vertical bar strip) instead of centering them.
+  final bool bottomAligned;
+
+  const _AppRail({this.width, this.bottomAligned = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final selectedIndex = _currentDestinationIndex(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          reverse: bottomAligned,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: IntrinsicHeight(
+              child: NavigationRail(
+                minWidth: width,
+                groupAlignment: bottomAligned ? 1.0 : 0.0,
+                labelType: NavigationRailLabelType.none,
+                backgroundColor: Theme.of(context).colorScheme.surface,
+                selectedIndex: selectedIndex < 0 ? null : selectedIndex,
+                onDestinationSelected: (index) {
+                  if (index != selectedIndex) {
+                    Navigator.of(context).pushReplacementNamed(_destinations[index].route);
+                  }
+                },
+                destinations: [
+                  for (final destination in _destinations)
+                    NavigationRailDestination(
+                      icon: destination.buildIcon(context),
+                      label: Text(destination.label.tr()),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -153,32 +309,6 @@ class _AppDrawer extends StatefulWidget {
 }
 
 class _AppDrawerState extends State<_AppDrawer> {
-  static const List<String> _routes = [
-    '/activity',
-    '/history',
-    '/recent',
-    '/libraries',
-    '/users',
-    '/statistics',
-    '/graphs',
-    '/announcements',
-    '/donate',
-    '/settings',
-  ];
-
-  static const Map<String, int> _routeIndex = {
-    '/activity': 0,
-    '/history': 1,
-    '/recent': 2,
-    '/libraries': 3,
-    '/users': 4,
-    '/statistics': 5,
-    '/graphs': 6,
-    '/announcements': 7,
-    '/donate': 8,
-    '/settings': 9,
-  };
-
   int screenIndex = -1;
 
   @override
@@ -186,17 +316,15 @@ class _AppDrawerState extends State<_AppDrawer> {
     super.initState();
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      final routeName = ModalRoute.of(context)?.settings.name;
-      final effectiveRoute = routeName == '/' ? '/${di.sl<Settings>().getHomePage()}' : routeName ?? '';
       setState(() {
-        screenIndex = _routeIndex[effectiveRoute] ?? 0;
+        screenIndex = _currentDestinationIndex(context);
       });
     });
   }
 
   void handleScreenChanged(int selectedScreen) {
     if (selectedScreen != screenIndex) {
-      Navigator.of(context).pushReplacementNamed(_routes[selectedScreen]);
+      Navigator.of(context).pushReplacementNamed(_destinations[selectedScreen].route);
     } else {
       widget.innerDrawerKey.currentState!.close();
     }
@@ -231,124 +359,17 @@ class _AppDrawerState extends State<_AppDrawer> {
                 selectedIndex: screenIndex,
                 children: [
                   const Gap(4),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.tv,
-                        size: 20,
-                        color: Theme.of(context).colorScheme.onSurface,
+                  for (final (index, destination) in _destinations.indexed) ...[
+                    if (index == 7)
+                      const Divider(
+                        indent: 8,
+                        endIndent: 8,
                       ),
+                    NavigationDrawerDestination(
+                      icon: SizedBox(width: 25, child: destination.buildIcon(context)),
+                      label: _drawerLabel(destination),
                     ),
-                    label: const _DrawerLabel(LocaleKeys.activity_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.clockRotateLeft,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.history_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.clock,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.recently_added_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.photoFilm,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        size: 20,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.libraries_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.users,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        size: 20,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.users_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.listOl,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.statistics_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.chartColumn,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: const _DrawerLabel(LocaleKeys.graphs_title),
-                  ),
-                  const Divider(
-                    indent: 8,
-                    endIndent: 8,
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.bullhorn,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
-                      builder: (context, state) => _DrawerLabel(
-                        LocaleKeys.announcements_title,
-                        showDot: state is AnnouncementsSuccess && state.unread,
-                      ),
-                    ),
-                  ),
-                  const NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.solidHeart,
-                        color: Colors.red,
-                      ),
-                    ),
-                    label: _DrawerLabel(LocaleKeys.donate_title),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: SizedBox(
-                      width: 25,
-                      child: FaIcon(
-                        FontAwesomeIcons.gears,
-                        size: 21,
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-                    label: BlocBuilder<SettingsBloc, SettingsState>(
-                      builder: (context, state) => _DrawerLabel(
-                        LocaleKeys.settings_title,
-                        showDot: state is SettingsSuccess && state.appSettings.appUpdateAvailable,
-                      ),
-                    ),
-                  ),
+                  ],
                   const Gap(4),
                 ],
               ),
@@ -357,6 +378,27 @@ class _AppDrawerState extends State<_AppDrawer> {
         ],
       ),
     );
+  }
+}
+
+Widget _drawerLabel(_Destination destination) {
+  switch (destination.route) {
+    case '/announcements':
+      return BlocBuilder<AnnouncementsBloc, AnnouncementsState>(
+        builder: (context, state) => _DrawerLabel(
+          destination.label,
+          showDot: state is AnnouncementsSuccess && state.unread,
+        ),
+      );
+    case '/settings':
+      return BlocBuilder<SettingsBloc, SettingsState>(
+        builder: (context, state) => _DrawerLabel(
+          destination.label,
+          showDot: state is SettingsSuccess && state.appSettings.appUpdateAvailable,
+        ),
+      );
+    default:
+      return _DrawerLabel(destination.label);
   }
 }
 

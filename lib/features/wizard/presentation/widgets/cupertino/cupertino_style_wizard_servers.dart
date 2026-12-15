@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
+import '../../../../../core/widgets/cupertino/cupertino_style_fold_aware.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section_heading.dart';
@@ -49,7 +50,7 @@ class CupertinoStyleWizardServers extends StatelessWidget {
               ),
               titleText: LocaleKeys.change_language_title.tr(),
               trailing: const CupertinoListTileChevron(),
-              onTap: () => showCupertinoModalPopup(
+              onTap: () => showCupertinoStylePopup(
                 context: context,
                 builder: (context) => BlocProvider(
                   create: (context) => di.sl<TranslationBloc>(),
