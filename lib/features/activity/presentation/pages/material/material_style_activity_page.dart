@@ -392,6 +392,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
                     GridView.count(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
+                      padding: EdgeInsets.zero,
                       crossAxisCount: crossAxisCount,
                       childAspectRatio:
                           (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /

@@ -474,6 +474,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
                     GridView.count(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
+                      padding: EdgeInsets.zero,
                       crossAxisCount: crossAxisCount,
                       childAspectRatio:
                           (2 * screenWidth / (360 * 0.85 * MediaQuery.of(context).textScaler.scale(1))) /
