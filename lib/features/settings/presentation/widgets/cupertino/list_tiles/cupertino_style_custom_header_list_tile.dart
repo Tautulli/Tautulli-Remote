@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -33,7 +34,7 @@ class CupertinoStyleCustomHeaderListTile extends StatelessWidget {
       builder: (context, state) {
         return CupertinoStyleNotchedCupertinoListTile(
           titleText: title,
-          subtitleText: subtitle.sensitive(context, enabled: sensitive),
+          subtitleText: secretDisplayValue(subtitle).sensitive(context, enabled: sensitive),
           leading: const Icon(
             CupertinoIcons.tag_fill,
             color: ThemeHelper.cupertinoListTileIconColor,

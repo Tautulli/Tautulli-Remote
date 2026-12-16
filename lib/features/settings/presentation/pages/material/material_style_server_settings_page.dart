@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/helpers/custom_header_helper.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../core/widgets/material/material_style_list_tile_group.dart';
@@ -77,7 +78,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             forceMaterialTransparency: true,
-            title: Text(server.plexName),
+            title: Text(serverDisplayName(server)),
             actions: [
               MaterialStyleDeleteServerButton(
                 serverId: serverId,
@@ -94,7 +95,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                     SnackBar(
                       content: const Text(
                         LocaleKeys.clear_tautulli_image_cache_success_snackbar_message,
-                      ).tr(args: [state.server!.plexName]),
+                      ).tr(args: [serverDisplayName(state.server!)]),
                     ),
                   );
 
@@ -111,7 +112,7 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onError,
                         ),
-                      ).tr(args: [state.server!.plexName]),
+                      ).tr(args: [serverDisplayName(state.server!)]),
                     ),
                   );
                 }
@@ -172,10 +173,10 @@ class MaterialStyleServerSettingsView extends StatelessWidget {
                           color: Theme.of(context).colorScheme.onSurface,
                         ),
                         title: LocaleKeys.clear_tautulli_image_cache_title.tr(
-                          args: [server.plexName],
+                          args: [serverDisplayName(server)],
                         ),
                         subtitle: LocaleKeys.clear_tautulli_image_cache_subtitle.tr(
-                          args: [server.plexName],
+                          args: [serverDisplayName(server)],
                         ),
                         onTap: () async {
                           return showDialog(

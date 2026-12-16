@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
@@ -26,7 +27,7 @@ class CupertinoStyleServerSecondaryConnectionListTile extends StatelessWidget {
     return CupertinoStyleNotchedCupertinoListTile(
       sensitive: true,
       titleText: LocaleKeys.secondary_connection_title.tr(),
-      subtitleText: inactive ? LocaleKeys.not_configured_message.tr() : server.secondaryConnectionAddress!,
+      subtitleText: inactive ? LocaleKeys.not_configured_message.tr() : connectionDisplayAddress(server.secondaryConnectionAddress!),
       leading: const Icon(
         CupertinoIcons.square_line_vertical_square_fill,
         color: ThemeHelper.cupertinoListTileIconColor,

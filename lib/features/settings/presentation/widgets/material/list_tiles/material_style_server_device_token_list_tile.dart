@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 
@@ -24,7 +25,7 @@ class MaterialStyleServerDeviceTokenListTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
       title: LocaleKeys.device_token_title.tr(),
-      subtitle: deviceToken,
+      subtitle: secretDisplayValue(deviceToken),
       inactive: true,
       onTap: () {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

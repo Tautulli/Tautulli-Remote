@@ -5,6 +5,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/requirements/tautulli_version.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -151,7 +152,7 @@ class CupertinoStyleNotificationsAlertCard extends StatelessWidget {
                       title: LocaleKeys.notifications_server_outdated_title.tr(),
                       content: LocaleKeys.notifications_server_outdated_content.tr(
                         args: [
-                          outdatedServers.map((server) => server.plexName).join(', '),
+                          outdatedServers.map(serverDisplayName).join(', '),
                           MinimumVersion.tautulliServerPush.toString(),
                         ],
                       ),

@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/settings_bloc.dart';
 import '../dialogs/material_style_delete_dialog.dart';
@@ -34,7 +35,7 @@ class MaterialStyleDeleteServerButton extends StatelessWidget {
           builder: (_) => MaterialStyleDeleteDialog(
             title: const Text(
               LocaleKeys.server_delete_dialog_title,
-            ).tr(args: [server.plexName]),
+            ).tr(args: [serverDisplayName(server)]),
           ),
         );
         if (!context.mounted) return;

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/color_palette_helper.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../core/requirements/tautulli_version.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
@@ -131,7 +132,7 @@ class MaterialStyleSettingsAlertBanner extends StatelessWidget {
                       message: Text(
                         LocaleKeys.notifications_server_outdated_content.tr(
                           args: [
-                            outdatedServers.map((server) => server.plexName).join(', '),
+                            outdatedServers.map(serverDisplayName).join(', '),
                             MinimumVersion.tautulliServerPush.toString(),
                           ],
                         ),

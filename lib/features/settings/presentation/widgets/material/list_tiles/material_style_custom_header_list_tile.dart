@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/registration_headers_bloc.dart';
@@ -57,7 +58,7 @@ class MaterialStyleCustomHeaderListTile extends StatelessWidget {
                 : null,
             title: Text(title),
             subtitle: Text(
-              subtitle,
+              secretDisplayValue(subtitle),
               style: Theme.of(context).textTheme.titleSmall,
             ).sensitive(enabled: sensitive),
             trailing: GestureDetector(

@@ -16,6 +16,7 @@ import '../../../features/settings/domain/usecases/settings.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../database/data/models/server_model.dart';
+import '../../helpers/demo_data_helper.dart';
 import '../../helpers/theme_helper.dart';
 import '../base/double_back_to_exit.dart';
 import '../base/tautulli_logo_title.dart';
@@ -479,7 +480,7 @@ class _ServerSelectorState extends State<_ServerSelector> with SingleTickerProvi
                     height: 30,
                   ),
                   title: Text(
-                    state.appSettings.activeServer.plexName,
+                    serverDisplayName(state.appSettings.activeServer),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.onSurface,
@@ -511,7 +512,7 @@ class _ServerSelectorState extends State<_ServerSelector> with SingleTickerProvi
                           (server) => ListTile(
                             leading: const SizedBox(width: 30),
                             title: Text(
-                              server.plexName,
+                              serverDisplayName(server),
                               overflow: TextOverflow.ellipsis,
                             ),
                             onTap: () {

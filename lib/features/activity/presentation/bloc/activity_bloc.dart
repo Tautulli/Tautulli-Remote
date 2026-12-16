@@ -8,6 +8,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/helpers/demo_data_helper.dart';
 import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/playback_estimate_helper.dart';
 import '../../../../core/types/bloc_status.dart';
@@ -166,7 +167,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
         _serverActivityListCache.add(
           ServerActivityModel(
             sortIndex: server.sortIndex,
-            serverName: server.plexName,
+            serverName: serverDisplayName(server),
             tautulliId: server.tautulliId,
             status: BlocStatus.initial,
             activityList: const [],

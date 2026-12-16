@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../material_style_active_connection_indicator.dart';
@@ -28,7 +29,7 @@ class MaterialStyleServerSecondaryConnectionListTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       title: LocaleKeys.secondary_connection_title.tr(),
-      subtitle: inactive ? LocaleKeys.not_configured_message.tr() : server.secondaryConnectionAddress,
+      subtitle: inactive ? LocaleKeys.not_configured_message.tr() : connectionDisplayAddress(server.secondaryConnectionAddress!),
       trailing: server.primaryActive != true ? const MaterialStyleActiveConnectionIndicator() : null,
       onTap: () {
         showModalBottomSheet<void>(

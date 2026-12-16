@@ -6,8 +6,11 @@ import 'package:tautulli/tautulli.dart' as pkg;
 import '../../features/logging/domain/usecases/logging.dart';
 import '../../features/settings/data/models/custom_header_model.dart';
 import '../../features/settings/domain/usecases/settings.dart';
+import '../database/data/models/server_model.dart';
+import '../demo/demo_client.dart';
 import '../error/exception.dart';
 import '../helpers/custom_header_helper.dart';
+import '../helpers/demo_data_helper.dart';
 import '../helpers/failure_helper.dart';
 import '../types/image_fallback.dart';
 import 'api_result.dart';
@@ -73,6 +76,7 @@ class TautulliConnectionAdapter {
         headers: headers,
         trustCert: trustCert,
         certHashList: certHashList,
+        demoServer: server,
       );
       try {
         return await action(client);
@@ -221,6 +225,7 @@ class TautulliConnectionAdapter {
     Map<String, String> headers = const {},
     bool trustCert = false,
     required List<int> certHashList,
+    ServerModel? demoServer,
   }) {
     final dartClient = HttpClient();
 
@@ -255,7 +260,14 @@ class TautulliConnectionAdapter {
         timeout: timeout,
         useDeviceToken: true,
       ),
-      httpClient: ioClient,
+      httpClient: demoDataEnabled && demoServer != null
+          ? DemoClient(
+              ioClient,
+              tautulliId: demoServer.tautulliId,
+              serverName: demoServer.plexName,
+              serverStandIn: serverDisplayName(demoServer),
+            )
+          : ioClient,
     );
     return (client, ioClient);
   }

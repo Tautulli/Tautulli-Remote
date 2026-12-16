@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/base/reorderable_tile_list.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_chevron.dart';
@@ -67,10 +68,12 @@ class MaterialStyleServersGroup extends StatelessWidget {
                                 ),
                                 height: 35,
                               ),
-                              title: server.plexName,
-                              subtitle: server.primaryActive!
-                                  ? server.primaryConnectionAddress
-                                  : server.secondaryConnectionAddress,
+                              title: serverDisplayName(server),
+                              subtitle: connectionDisplayAddress(
+                                server.primaryActive!
+                                    ? server.primaryConnectionAddress
+                                    : server.secondaryConnectionAddress ?? '',
+                              ),
                               onTap: isWizard
                                   ? null
                                   : () => Navigator.of(context).push(

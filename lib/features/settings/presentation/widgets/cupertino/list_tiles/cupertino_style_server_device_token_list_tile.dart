@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 
@@ -20,7 +21,7 @@ class CupertinoStyleServerDeviceTokenListTile extends StatelessWidget {
       inactive: true,
       sensitive: true,
       titleText: LocaleKeys.device_token_title.tr(),
-      subtitleText: deviceToken,
+      subtitleText: secretDisplayValue(deviceToken),
       leading: const Icon(
         CupertinoIcons.grid_circle_fill,
         color: CupertinoColors.inactiveGray,

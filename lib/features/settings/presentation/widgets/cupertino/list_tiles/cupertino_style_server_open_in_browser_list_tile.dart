@@ -4,6 +4,7 @@ import 'package:quiver/strings.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_tile_external.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
@@ -20,7 +21,7 @@ class CupertinoStyleServerOpenInBrowserListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoStyleNotchedCupertinoListTile(
-      titleText: LocaleKeys.open_server_in_browser_title.tr(args: [server.plexName]),
+      titleText: LocaleKeys.open_server_in_browser_title.tr(args: [serverDisplayName(server)]),
       leading: const Icon(
         CupertinoIcons.macwindow,
         color: ThemeHelper.cupertinoListTileIconColor,

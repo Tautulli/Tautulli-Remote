@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
+import '../../helpers/demo_data_helper.dart';
 import '../../helpers/theme_helper.dart';
 import '../../overrides/cupertino/nav_bar_override.dart' as nav;
 import '../base/sensitive_text.dart';
@@ -77,7 +78,7 @@ class _CupertinoStylePageScaffoldState extends State<CupertinoStylePageScaffold>
                               ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 80),
                                 child: Text(
-                                  state.appSettings.activeServer.plexName.sensitive(context, length: 8),
+                                  serverDisplayName(state.appSettings.activeServer).sensitive(context, length: 8),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(

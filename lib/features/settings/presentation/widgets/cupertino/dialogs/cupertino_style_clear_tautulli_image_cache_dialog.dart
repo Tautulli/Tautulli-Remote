@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/clear_tautulli_image_cache_bloc.dart';
 import '../../../bloc/settings_bloc.dart';
@@ -22,8 +23,8 @@ class CupertinoStyleClearTautulliImageCacheDialog extends StatelessWidget {
         state as SettingsSuccess;
 
         return CupertinoAlertDialog(
-          title: const Text(LocaleKeys.clear_tautulli_image_cache_title).tr(args: [server.plexName]),
-          content: const Text(LocaleKeys.clear_tautulli_image_cache_dialog_content).tr(args: [server.plexName]),
+          title: const Text(LocaleKeys.clear_tautulli_image_cache_title).tr(args: [serverDisplayName(server)]),
+          content: const Text(LocaleKeys.clear_tautulli_image_cache_dialog_content).tr(args: [serverDisplayName(server)]),
           actions: [
             CupertinoDialogAction(
               isDefaultAction: true,

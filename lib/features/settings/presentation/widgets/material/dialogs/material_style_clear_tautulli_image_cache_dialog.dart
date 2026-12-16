@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/clear_tautulli_image_cache_bloc.dart';
 import '../../../bloc/settings_bloc.dart';
@@ -23,7 +24,7 @@ class MaterialStyleClearTautulliImageCacheDialog extends StatelessWidget {
 
         return AlertDialog(
           title: const Text(LocaleKeys.clear_tautulli_image_cache_title).tr(
-            args: [server.plexName],
+            args: [serverDisplayName(server)],
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -31,7 +32,7 @@ class MaterialStyleClearTautulliImageCacheDialog extends StatelessWidget {
               const Text(
                 LocaleKeys.clear_tautulli_image_cache_dialog_content,
               ).tr(
-                args: [server.plexName],
+                args: [serverDisplayName(server)],
               ),
             ],
           ),

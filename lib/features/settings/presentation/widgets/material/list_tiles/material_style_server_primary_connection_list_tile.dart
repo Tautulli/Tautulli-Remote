@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../material_style_active_connection_indicator.dart';
@@ -26,7 +27,7 @@ class MaterialStyleServerPrimaryConnectionListTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       title: LocaleKeys.primary_connection_title.tr(),
-      subtitle: server.primaryConnectionAddress,
+      subtitle: connectionDisplayAddress(server.primaryConnectionAddress),
       trailing: server.primaryActive == true ? const MaterialStyleActiveConnectionIndicator() : null,
       onTap: () async {
         await showModalBottomSheet<void>(

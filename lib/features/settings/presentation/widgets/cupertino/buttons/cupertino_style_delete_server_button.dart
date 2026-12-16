@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../translations/locale_keys.g.dart';
 import '../../../bloc/settings_bloc.dart';
@@ -34,7 +35,7 @@ class CupertinoStyleDeleteServerButton extends StatelessWidget {
                 const Text(
                   LocaleKeys.server_delete_dialog_title,
                 ).tr(
-                  args: [server.plexName],
+                  args: [serverDisplayName(server)],
                 ),
           ),
         );

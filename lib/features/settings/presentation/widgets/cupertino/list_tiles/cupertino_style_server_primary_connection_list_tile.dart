@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../../../core/database/data/models/server_model.dart';
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../../translations/locale_keys.g.dart';
@@ -23,7 +24,7 @@ class CupertinoStyleServerPrimaryConnectionListTile extends StatelessWidget {
     return CupertinoStyleNotchedCupertinoListTile(
       sensitive: true,
       titleText: LocaleKeys.primary_connection_title.tr(),
-      subtitleText: server.primaryConnectionAddress,
+      subtitleText: connectionDisplayAddress(server.primaryConnectionAddress),
       leading: const Icon(
         CupertinoIcons.square_fill_line_vertical_square,
         color: ThemeHelper.cupertinoListTileIconColor,

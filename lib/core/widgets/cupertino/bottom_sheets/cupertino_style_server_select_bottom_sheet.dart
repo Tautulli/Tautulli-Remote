@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../../translations/locale_keys.g.dart';
 import '../../../database/data/models/server_model.dart';
+import '../../../helpers/demo_data_helper.dart';
 import '../../base/sensitive_text.dart';
 import '../buttons/cupertino_style_bottom_sheet_cancel_button.dart';
 import '../cupertino_style_list_section.dart';
@@ -42,7 +43,7 @@ class CupertinoStyleServerSelectBottomSheet extends StatelessWidget {
         children: servers
             .map(
               (server) => CupertinoStyleNotchedCupertinoListTile(
-                titleText: server.plexName.sensitive(context),
+                titleText: serverDisplayName(server).sensitive(context),
                 trailing: server.id == activeServer.id ? const Icon(CupertinoIcons.checkmark_alt) : null,
                 onTap: () => serverChanged(server),
               ),

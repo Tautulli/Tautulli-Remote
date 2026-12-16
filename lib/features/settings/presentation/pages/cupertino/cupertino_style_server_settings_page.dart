@@ -5,6 +5,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../../core/helpers/custom_header_helper.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
@@ -88,7 +89,7 @@ class ServerSettingsIosView extends StatelessWidget {
         return CupertinoStylePageScaffold(
           showBackButton: showBackButton,
           previousPageTitle: previousPageTitle,
-          middle: Text(server.plexName),
+          middle: Text(serverDisplayName(server)),
           trailing: CupertinoStyleDeleteServerButton(
             serverId: serverId,
             server: server,
@@ -100,7 +101,7 @@ class ServerSettingsIosView extends StatelessWidget {
                   Fluttertoast.showToast(
                     toastLength: Toast.LENGTH_LONG,
                     msg: LocaleKeys.clear_tautulli_image_cache_success_snackbar_message.tr(
-                      args: [state.server!.plexName],
+                      args: [serverDisplayName(state.server!)],
                     ),
                   );
 
@@ -113,7 +114,7 @@ class ServerSettingsIosView extends StatelessWidget {
                     textColor: CupertinoColors.black,
                     toastLength: Toast.LENGTH_LONG,
                     msg: LocaleKeys.clear_tautulli_image_cache_failure_snackbar_message.tr(
-                      args: [state.server!.plexName],
+                      args: [serverDisplayName(state.server!)],
                     ),
                   );
                 }
@@ -161,8 +162,8 @@ class ServerSettingsIosView extends StatelessWidget {
                   children: [
                     CupertinoStyleServerOpenInBrowserListTile(server: server),
                     CupertinoStyleNotchedCupertinoListTile(
-                      titleText: LocaleKeys.clear_tautulli_image_cache_title.tr(args: [server.plexName]),
-                      subtitleText: LocaleKeys.clear_tautulli_image_cache_subtitle.tr(args: [server.plexName]),
+                      titleText: LocaleKeys.clear_tautulli_image_cache_title.tr(args: [serverDisplayName(server)]),
+                      subtitleText: LocaleKeys.clear_tautulli_image_cache_subtitle.tr(args: [serverDisplayName(server)]),
                       leading: const FaIcon(
                         FontAwesomeIcons.eraser,
                         color: ThemeHelper.cupertinoListTileIconColor,

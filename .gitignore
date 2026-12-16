@@ -176,3 +176,6 @@ firepit-log.txt
 .agents/skills/personal-*
 /.agent-shell/
 /.claude/
+
+# Private words for demo builds (lib/core/demo/demo_scenario.dart)
+demo.private.env

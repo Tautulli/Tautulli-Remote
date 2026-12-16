@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/base/reorderable_tile_list.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
@@ -78,9 +79,10 @@ class CupertinoStyleServersGroup extends StatelessWidget {
                                 BlendMode.srcIn,
                               ),
                             ),
-                            titleText: server.plexName,
-                            subtitleText:
-                                '${server.primaryActive! ? server.primaryConnectionAddress : server.secondaryConnectionAddress}',
+                            titleText: serverDisplayName(server),
+                            subtitleText: connectionDisplayAddress(
+                              '${server.primaryActive! ? server.primaryConnectionAddress : server.secondaryConnectionAddress}',
+                            ),
                             onTap: isWizard
                                 ? null
                                 : () => Navigator.of(context).push(
