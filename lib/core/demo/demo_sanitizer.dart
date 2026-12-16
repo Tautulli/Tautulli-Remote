@@ -117,6 +117,9 @@ class DemoSanitizer {
     }
   }
 
+  /// Whether [row] from [server] shows at all: it is neither hidden nor archived.
+  bool keeps(String server, Map<String, dynamic> row) => !_isHidden(server, row) && !_isArchived(server, row);
+
   /// Sanitizes the `data` of a reply from [server] in place and returns it. [dropArchived] leaves out
   /// the rows of archived users and libraries, as the server does for [archiveFilteredCommands].
   Object? process(String server, Object? data, {bool dropArchived = false}) => _walk(server, data, dropArchived);

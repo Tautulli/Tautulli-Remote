@@ -7,6 +7,8 @@ import 'package:http/testing.dart';
 import 'package:tautulli_remote/core/demo/demo_avatar_server.dart';
 import 'package:tautulli_remote/core/demo/demo_client.dart';
 import 'package:tautulli_remote/core/demo/demo_sanitizer.dart';
+import 'package:tautulli_remote/core/demo/demo_scenario.dart';
+import 'package:tautulli_remote/core/demo/demo_streams.dart';
 
 const _server = 'abc123';
 
@@ -235,6 +237,144 @@ void main() {
     expect(sanitizer.leaks({'note': 'nothing'}), isEmpty);
   });
 
+  group('DemoStreams', () {
+    const history = {
+      'data': [
+        {'rating_key': 11, 'media_type': 'movie', 'user_id': 100, 'friendly_name': 'Alice Smith', 'section_id': 1},
+        {'rating_key': 12, 'media_type': 'movie', 'user_id': 200, 'friendly_name': 'Bob', 'section_id': 3},
+        {'rating_key': 21, 'media_type': 'episode', 'user_id': 100, 'friendly_name': 'Alice Smith', 'section_id': 2},
+        {'rating_key': 22, 'media_type': 'episode', 'user_id': 200, 'friendly_name': 'Bob', 'section_id': 2},
+        {
+          'rating_key': 24,
+          'media_type': 'episode',
+          'user_id': 300,
+          'friendly_name': 'Carol Testerson',
+          'section_id': 2,
+        },
+      ],
+    };
+    Map<String, dynamic> metadata(String key) => {
+      'rating_key': key,
+      'title': 'Item $key',
+      'media_type': key.startsWith('1') ? 'movie' : 'episode',
+      'duration': '100000',
+      'media_info': [
+        {
+          'container': 'mkv',
+          'bitrate': '9000',
+          'video_codec': 'hevc',
+          'parts': [
+            {
+              'file': '/media/private.mkv',
+              'streams': [
+                {'type': '1', 'video_dynamic_range': 'HDR'},
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    Future<Object?> fetch(String cmd, Map<String, String> params) async =>
+        _copy(cmd == 'get_history' ? history : metadata(params['rating_key']!));
+    const movie = DemoStream(
+      mediaType: 'movie',
+      platform: 'tvOS',
+      platformName: 'atv',
+      product: 'Plex for Apple TV',
+      start: 0.5,
+    );
+    const episode = DemoStream(
+      mediaType: 'episode',
+      platform: 'Chrome',
+      platformName: 'chrome',
+      product: 'Plex Web',
+      state: 'paused',
+      start: 0.2,
+      decision: 'transcode',
+    );
+    const track = DemoStream(mediaType: 'track', platform: 'iOS', platformName: 'plexamp', product: 'Plexamp');
+    Future<List<dynamic>> build(DemoStreams streams, [String standIn = 'Server One', DemoFetch? fetcher]) async {
+      final data = <String, dynamic>{
+        'sessions': [
+          {'session_id': 'real'},
+        ],
+      };
+      final sanitizer = _sanitizer()..learnLibraries(_server, _copy(_libraries));
+      await streams.apply(_server, standIn, data, sanitizer, fetcher ?? fetch);
+      return data['sessions'];
+    }
+
+    Map<String, dynamic> ofType(List<dynamic> sessions, String type) =>
+        sessions.firstWhere((session) => session['media_type'] == type);
+
+    test('builds sessions from history and metadata that move with the clock', () async {
+      var time = DateTime(2026);
+      final streams = DemoStreams(
+        mode: 'overlay',
+        pool: const [movie, episode],
+        counts: const {'Server One': 2},
+        now: () => time,
+      );
+
+      final first = await build(streams);
+      time = time.add(const Duration(seconds: 10));
+      final later = await build(streams);
+
+      expect([for (final session in first) session['session_id']], ['real', 'demo-1', 'demo-2']);
+      expect([ofType(first, 'movie')['title'], ofType(first, 'movie')['user_id']], ['Item 11', 100]);
+      expect(ofType(first, 'episode')['title'], isIn(['Item 21', 'Item 22', 'Item 24']));
+      expect(ofType(first, 'movie')['video_dynamic_range'], 'HDR');
+      expect(
+        [ofType(first, 'episode')['stream_video_codec'], ofType(first, 'episode')['quality_profile']],
+        ['h264', '4 Mbps 720p'],
+      );
+      expect(first.toString(), isNot(contains('private.mkv')));
+      expect([ofType(first, 'movie')['view_offset'], ofType(later, 'movie')['view_offset']], ['50000', '60000']);
+      expect([ofType(first, 'episode')['view_offset'], ofType(later, 'episode')['view_offset']], ['20000', '20000']);
+      expect(await streams.terminate(_server, {'session_id': 'real'}), isFalse);
+      expect(await streams.terminate(_server, {'session_key': ofType(first, 'movie')['session_key']}), isTrue);
+      expect([for (final session in await build(streams)) session['media_type']], [null, 'episode']);
+    });
+
+    test('a chosen item replaces the pick from history, unless it is not a playable item', () async {
+      final sessions = await build(
+        DemoStreams(
+          mode: 'replace',
+          pool: const [movie, episode],
+          counts: const {'Server One': 2},
+          items: const {
+            'Server One': ['999', '23'],
+          },
+        ),
+        'Server One',
+        (cmd, params) async =>
+            params['rating_key'] == '999' ? <String, dynamic>{'media_type': 'show'} : await fetch(cmd, params),
+      );
+
+      expect(sessions, hasLength(2));
+      expect([for (final session in sessions) session['title']].where((title) => title == 'Item 23'), hasLength(1));
+      expect({for (final session in sessions) session['user_id']}, hasLength(2));
+    });
+
+    test('each server gets its count of streams of the allowed types, the same ones for a seed', () async {
+      DemoStreams streams() => DemoStreams(
+        mode: 'replace',
+        pool: const [movie, episode, track],
+        counts: const {'Server One': 3, 'Server Two': 0},
+        types: const {'episode'},
+        seed: 7,
+      );
+
+      final first = await build(streams());
+      final again = await build(streams());
+
+      expect([for (final session in first) session['media_type']], ['episode', 'episode', 'episode']);
+      expect({for (final session in first) session['title']}, hasLength(3));
+      expect([for (final session in again) session['title']], [for (final session in first) session['title']]);
+      expect(await build(streams(), 'Server Two'), isEmpty);
+    });
+  });
+
   group('DemoClient', () {
     Map<String, dynamic> envelope(Object? data) => {
       'response': {'result': 'success', 'message': null, 'data': data},
@@ -322,6 +462,62 @@ void main() {
         [0, 1],
       );
       expect([for (final row in await get('get_activity')) row['is_archived']], [0, 1]);
+    });
+
+    test('replaces activity with scripted streams and ends them without the server', () async {
+      final commands = <String>[];
+      final inner = MockClient((request) async {
+        final query = request.url.queryParameters;
+        commands.add(query['cmd']!);
+        final data = switch (query['cmd']) {
+          'get_user_names' => _users,
+          'get_library_names' => _libraries,
+          'get_history' => {
+            'data': [
+              {'rating_key': 11, 'media_type': 'movie', 'user_id': 100, 'friendly_name': 'Alice Smith'},
+            ],
+          },
+          'get_metadata' => {
+            'rating_key': query['rating_key'],
+            'title': 'Arrival',
+            'media_type': 'movie',
+            'duration': '1000',
+          },
+          _ => {
+            'sessions': [
+              {'session_id': 'real', 'friendly_name': 'Bob', 'user_id': 200},
+            ],
+          },
+        };
+        return http.Response(jsonEncode(envelope(data)), 200);
+      });
+      final client = DemoClient(
+        inner,
+        tautulliId: _server,
+        serverName: 'Smith Plex',
+        serverStandIn: 'Server One',
+        sanitizer: _sanitizer(),
+        streams: DemoStreams(
+          mode: 'replace',
+          pool: const [DemoStream(mediaType: 'movie', platform: 'iOS', platformName: 'ios', product: 'Plex')],
+          counts: const {'Server One': 1},
+        ),
+      );
+      Future<Map<String, dynamic>> get(String cmd, [Map<String, String> params = const {}]) async {
+        final response = await client.get(Uri.https('example.com', '/api/v2', {'cmd': cmd, ...params}));
+        return (jsonDecode(response.body) as Map<String, dynamic>)['response'];
+      }
+
+      final sessions = (await get('get_activity'))['data']['sessions'] as List;
+      final terminated = await get('terminate_session', {'session_id': 'demo-1'});
+      final after = (await get('get_activity'))['data']['sessions'] as List;
+
+      expect([for (final session in sessions) session['title']], ['Arrival']);
+      expect(sessions[0]['friendly_name'], matches(r'^J[a-z]+ Doe$'));
+      expect(sessions[0]['ip_address'], startsWith('203.0.113.'));
+      expect(terminated['result'], 'success');
+      expect(after, isEmpty);
+      expect(commands, isNot(contains('terminate_session')));
     });
 
     test('the avatar server draws a picture for each path', () async {

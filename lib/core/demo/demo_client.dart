@@ -5,27 +5,37 @@ import 'package:http/http.dart' as http;
 
 import 'demo_avatar_server.dart';
 import 'demo_sanitizer.dart';
+import 'demo_streams.dart';
 
 /// Wraps the HTTP client of one server's API calls in demo builds and passes every reply through
 /// [DemoSanitizer] before the tautulli package parses it.
 class DemoClient extends http.BaseClient {
   final http.Client _inner;
   final String tautulliId;
+  final String serverStandIn;
   final DemoSanitizer _sanitizer;
+  final DemoStreams _streams;
 
   DemoClient(
     this._inner, {
     required this.tautulliId,
     required String serverName,
-    required String serverStandIn,
+    required this.serverStandIn,
     DemoSanitizer? sanitizer,
-  }) : _sanitizer = sanitizer ?? DemoSanitizer.instance {
+    DemoStreams? streams,
+  }) : _sanitizer = sanitizer ?? DemoSanitizer.instance,
+       _streams = streams ?? DemoStreams.instance {
     _sanitizer.addServer(serverName, serverStandIn);
   }
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final cmd = request.url.queryParameters['cmd'];
+    if (cmd == 'terminate_session' && await _streams.terminate(tautulliId, request.url.queryParameters)) {
+      return _json(request, 200, {
+        'response': {'result': 'success', 'message': 'Session terminated.', 'data': null},
+      });
+    }
     if (cmd == null || DemoSanitizer.passthroughCommands.contains(cmd)) return _inner.send(request);
 
     if (cmd == 'get_geoip_lookup') {
@@ -51,6 +61,10 @@ class DemoClient extends http.BaseClient {
       return _bytes(request, response.statusCode, response.bodyBytes, response.headers);
     }
 
+    final data = envelope['data'];
+    if (cmd == 'get_activity' && data is Map<String, dynamic>) {
+      await _streams.apply(tautulliId, serverStandIn, data, _sanitizer, (cmd, params) => _fetch(request, cmd, params));
+    }
     envelope['data'] = _sanitizer.process(
       tautulliId,
       envelope['data'],
