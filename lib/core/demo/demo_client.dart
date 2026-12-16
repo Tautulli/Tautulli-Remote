@@ -51,7 +51,12 @@ class DemoClient extends http.BaseClient {
       return _bytes(request, response.statusCode, response.bodyBytes, response.headers);
     }
 
-    envelope['data'] = _sanitizer.process(tautulliId, envelope['data']);
+    envelope['data'] = _sanitizer.process(
+      tautulliId,
+      envelope['data'],
+      dropArchived:
+          DemoSanitizer.archiveFilteredCommands.contains(cmd) && request.url.queryParameters['include_archived'] != '1',
+    );
     if (kDebugMode) {
       final leaks = _sanitizer.leaks(envelope['data']);
       if (leaks.isNotEmpty) debugPrint('DEMO_DATA: $cmd still has real values at $leaks');
@@ -63,7 +68,7 @@ class DemoClient extends http.BaseClient {
   /// in a fixed order.
   Future<void> _learn(http.BaseRequest original) async {
     if (_sanitizer.avatarBase.isEmpty) _sanitizer.avatarBase = await DemoAvatarServer.base;
-    _sanitizer.learnUsers(await _fetch(original, 'get_user_names'));
+    _sanitizer.learnUsers(await _fetch(original, 'get_user_names', {'include_archived': '1'}));
     _sanitizer.learnLibraries(tautulliId, await _fetch(original, 'get_library_names', {'include_archived': '1'}));
   }
 

@@ -4,10 +4,13 @@
 /// ```
 /// DEMO_REPLACE=Real words:Stand-in,Other:Another
 /// DEMO_HIDE=Word or phrase,Another
+/// DEMO_ARCHIVE=User or library name,Another
 /// ```
 ///
 /// `DEMO_REPLACE` changes text anywhere in a reply, library names included. `DEMO_HIDE` drops every
 /// row that contains one of its phrases; a library whose name matches takes its items with it.
+/// `DEMO_ARCHIVE` shows the users and libraries whose real names contain one of its phrases as
+/// archived, so they appear only with Show Archived Data on.
 library;
 
 /// Every persona is a J name with the last name Doe.
@@ -120,6 +123,7 @@ const demoOptimizedVersionTitle = 'Optimized for Mobile';
 
 const _replace = String.fromEnvironment('DEMO_REPLACE');
 const _hide = String.fromEnvironment('DEMO_HIDE');
+const _archive = String.fromEnvironment('DEMO_ARCHIVE');
 
 /// Words replaced wherever they appear, from `DEMO_REPLACE`.
 Map<String, String> get demoPrivateReplacements => {
@@ -128,7 +132,12 @@ Map<String, String> get demoPrivateReplacements => {
 }..remove('');
 
 /// Phrases whose rows are left out of every reply, from `DEMO_HIDE`.
-Set<String> get demoPrivateHidden => {
-  for (final phrase in _hide.split(','))
+Set<String> get demoPrivateHidden => _phrases(_hide);
+
+/// Phrases whose users and libraries are shown as archived, from `DEMO_ARCHIVE`.
+Set<String> get demoPrivateArchived => _phrases(_archive);
+
+Set<String> _phrases(String list) => {
+  for (final phrase in list.split(','))
     if (phrase.trim().isNotEmpty) phrase.trim().toLowerCase(),
 };

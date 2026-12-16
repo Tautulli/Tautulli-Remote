@@ -162,6 +162,39 @@ void main() {
     expect([for (final row in json['history']) row['title']], ['Arrival']);
   });
 
+  test('archived users and libraries are marked, and drop out of replies that leave them out', () {
+    DemoSanitizer learned() =>
+        DemoSanitizer(replacements: const {}, hiddenPhrases: const {}, archivedPhrases: {'bob', 'KIDS'})
+          ..learnUsers(_copy(_users))
+          ..learnLibraries(_server, _copy(_libraries));
+    Map<String, dynamic> reply() => _copy({
+      'users': [
+        {'user_id': 100, 'friendly_name': 'Alice Smith', 'is_archived': 0},
+        {'user_id': 200, 'friendly_name': 'Bob', 'is_archived': 0},
+      ],
+      'libraries': [
+        {'section_id': 1, 'section_name': 'Films', 'is_archived': 0},
+        {'section_id': 5, 'section_name': 'Kids Films', 'is_archived': 0},
+      ],
+      'history': [
+        {'user_id': 100, 'section_id': 1, 'user_is_archived': 0, 'library_is_archived': 0},
+        {'user_id': 100, 'section_id': 5, 'user_is_archived': 0, 'library_is_archived': 0},
+        {'user_id': 200, 'section_id': 1, 'user_is_archived': 0, 'library_is_archived': 0},
+      ],
+    });
+
+    final shown = learned().process(_server, reply()) as Map;
+    final dropped = learned().process(_server, reply(), dropArchived: true) as Map;
+
+    expect([for (final row in shown['users']) row['is_archived']], [0, 1]);
+    expect([for (final row in shown['libraries']) row['is_archived']], [0, 1]);
+    expect(
+      [for (final row in shown['history']) (row['user_is_archived'], row['library_is_archived'])],
+      [(0, 0), (0, 1), (1, 0)],
+    );
+    expect([dropped['users'].length, dropped['libraries'].length, dropped['history'].length], [1, 1, 1]);
+  });
+
   test('private words are replaced anywhere, and the server name as a whole', () {
     final sanitizer = _sanitizer()..addServer('Smith Plex', 'Server One');
     final json =
@@ -251,6 +284,44 @@ void main() {
       expect(activity['sessions'][0]['friendly_name'], isNot('Bob'));
       expect(serverInfo['pms_name'], 'Smith Plex');
       expect(geo['city'], isNotEmpty);
+    });
+
+    test('leaves archived users out where the server would, unless the request asks for them', () async {
+      final inner = MockClient((request) async {
+        final cmd = request.url.queryParameters['cmd'];
+        if (cmd == 'get_user_names' || cmd == 'get_library_names') {
+          expect(request.url.queryParameters['include_archived'], '1');
+        }
+        final data = switch (cmd) {
+          'get_user_names' => _users,
+          'get_library_names' => _libraries,
+          _ => [
+            {'user_id': 100, 'friendly_name': 'Alice Smith', 'is_archived': 0},
+            {'user_id': 200, 'friendly_name': 'Bob', 'is_archived': 0},
+          ],
+        };
+        return http.Response(jsonEncode(envelope(data)), 200);
+      });
+      final client = DemoClient(
+        inner,
+        tautulliId: _server,
+        serverName: 'Smith Plex',
+        serverStandIn: 'Server One',
+        sanitizer: DemoSanitizer(replacements: const {}, hiddenPhrases: const {}, archivedPhrases: {'bob'}),
+      );
+      Future<List<dynamic>> get(String cmd, [Map<String, String> params = const {}]) async {
+        final response = await client.get(Uri.https('example.com', '/api/v2', {'cmd': cmd, ...params}));
+        return (jsonDecode(response.body) as Map<String, dynamic>)['response']['data'];
+      }
+
+      expect(await get('get_users_table'), hasLength(1));
+      expect(
+        [
+          for (final row in await get('get_users_table', {'include_archived': '1'})) row['is_archived'],
+        ],
+        [0, 1],
+      );
+      expect([for (final row in await get('get_activity')) row['is_archived']], [0, 1]);
     });
 
     test('the avatar server draws a picture for each path', () async {

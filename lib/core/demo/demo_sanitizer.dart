@@ -33,8 +33,26 @@ class DemoSanitizer {
     'pms_image_proxy',
   };
 
+  /// Commands that leave out archived users and libraries unless asked for them with
+  /// `include_archived`. Graphs also do, but only as totals there is no row to drop from.
+  static const archiveFilteredCommands = {
+    'get_history',
+    'get_home_stats',
+    'get_libraries_table',
+    'get_library_media_info',
+    'get_library_names',
+    'get_library_user_stats',
+    'get_library_watch_time_stats',
+    'get_user',
+    'get_user_names',
+    'get_user_player_stats',
+    'get_user_watch_time_stats',
+    'get_users_table',
+  };
+
   final Map<String, String> replacements;
   final Set<String> hiddenPhrases;
+  final Set<String> archivedPhrases;
 
   /// Where [DemoAvatarServer] serves persona avatars. Without it, users keep the default icon.
   String avatarBase = '';
@@ -50,6 +68,8 @@ class DemoSanitizer {
   final _takenPersonas = <String>{};
   final _names = <String, String>{};
   final _hidden = <String, Set<int>>{};
+  final _archivedUsers = <int>{};
+  final _archivedLibraries = <String, Set<int>>{};
   final _ips = <String, String>{};
   var _publicIps = 0;
   var _privateIps = 0;
@@ -57,8 +77,10 @@ class DemoSanitizer {
   DemoSanitizer({
     Map<String, String>? replacements,
     Set<String>? hiddenPhrases,
+    Set<String>? archivedPhrases,
   }) : replacements = replacements ?? demoPrivateReplacements,
-       hiddenPhrases = (hiddenPhrases ?? demoPrivateHidden).map((phrase) => phrase.toLowerCase()).toSet() {
+       hiddenPhrases = (hiddenPhrases ?? demoPrivateHidden).map((phrase) => phrase.toLowerCase()).toSet(),
+       archivedPhrases = (archivedPhrases ?? demoPrivateArchived).map((phrase) => phrase.toLowerCase()).toSet() {
     this.replacements.forEach((real, standIn) => _lowerReplacements[real.toLowerCase()] = standIn);
     if (_lowerReplacements.isNotEmpty) {
       final words = _lowerReplacements.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
@@ -77,6 +99,8 @@ class DemoSanitizer {
     final rows = users.whereType<Map<String, dynamic>>().toList()..sort((a, b) => _sortName(a).compareTo(_sortName(b)));
     for (var i = 0; i < rows.length; i++) {
       _personaFor(rows[i], slot: i * _firstNames.length ~/ rows.length);
+      final id = _id(rows[i]['user_id']);
+      if (id != null && _archives(_sortName(rows[i]))) _archivedUsers.add(id);
     }
   }
 
@@ -86,11 +110,16 @@ class DemoSanitizer {
     if (libraries is! List) return;
     for (final row in libraries.whereType<Map<String, dynamic>>()) {
       _isHidden(server, row);
+      final id = _id(row['section_id']);
+      if (id != null && _archives(_text(row['section_name']) ?? '')) {
+        _archivedLibraries.putIfAbsent(server, () => {}).add(id);
+      }
     }
   }
 
-  /// Sanitizes the `data` of a reply from [server] in place and returns it.
-  Object? process(String server, Object? data) => _walk(server, data);
+  /// Sanitizes the `data` of a reply from [server] in place and returns it. [dropArchived] leaves out
+  /// the rows of archived users and libraries, as the server does for [archiveFilteredCommands].
+  Object? process(String server, Object? data, {bool dropArchived = false}) => _walk(server, data, dropArchived);
 
   /// A stand-in for `get_geoip_lookup`, which the server can't answer for a stand-in address.
   Map<String, dynamic> geoLookup(String ip) {
@@ -110,16 +139,19 @@ class DemoSanitizer {
     return leaked ? [path] : const [];
   }
 
-  Object? _walk(String server, Object? node) {
+  Object? _walk(String server, Object? node, bool dropArchived) {
     if (node is List) {
-      node.removeWhere((item) => item is Map<String, dynamic> && _isHidden(server, item));
+      node.removeWhere(
+        (item) =>
+            item is Map<String, dynamic> && (_isHidden(server, item) || (dropArchived && _isArchived(server, item))),
+      );
       for (var i = 0; i < node.length; i++) {
-        node[i] = _walk(server, node[i]);
+        node[i] = _walk(server, node[i], dropArchived);
       }
     } else if (node is Map<String, dynamic>) {
       _sanitize(server, node);
       for (final key in node.keys.toList()) {
-        node[key] = _walk(server, node[key]);
+        node[key] = _walk(server, node[key], dropArchived);
       }
     } else if (node is String) {
       return _scrub(node);
@@ -128,6 +160,12 @@ class DemoSanitizer {
   }
 
   void _sanitize(String server, Map<String, dynamic> map) {
+    final user = _archivedUsers.contains(_id(map['user_id']));
+    final library = _archivedLibraries[server]?.contains(_id(map['section_id'])) ?? false;
+    if (user) _mark(map, 'user_is_archived');
+    if (library) _mark(map, 'library_is_archived');
+    if (user || library) _mark(map, 'is_archived');
+
     if (map.containsKey('friendly_name') || map.containsKey('username')) {
       final persona = _personaFor(map);
       _set(map, 'friendly_name', persona.name);
@@ -210,6 +248,15 @@ class DemoSanitizer {
     return row.values.any((value) => value is String && _hides(value));
   }
 
+  bool _isArchived(String server, Map<String, dynamic> row) =>
+      _archivedUsers.contains(_id(row['user_id'])) ||
+      (_archivedLibraries[server]?.contains(_id(row['section_id'])) ?? false);
+
+  bool _archives(String name) {
+    final lower = name.toLowerCase();
+    return lower.isNotEmpty && archivedPhrases.any(lower.contains);
+  }
+
   bool _hides(String text) {
     final lower = text.toLowerCase();
     return hiddenPhrases.any(lower.contains);
@@ -222,6 +269,10 @@ class DemoSanitizer {
     } catch (_) {}
     // 203.0.113.0/24 is reserved for documentation.
     return public ? '203.0.113.${10 + _publicIps++ % 240}' : '192.168.1.${20 + _privateIps++ % 230}';
+  }
+
+  static void _mark(Map<String, dynamic> map, String key) {
+    if (map.containsKey(key)) map[key] = 1;
   }
 
   static void _set(Map<String, dynamic> map, String key, String value) {
