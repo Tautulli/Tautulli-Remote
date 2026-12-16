@@ -13,7 +13,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/api/tautulli_connection_adapter.dart';
 import 'core/utilities/cast.dart';
 import 'core/database/data/datasources/database.dart';
+import 'core/demo/demo_settings.dart';
 import 'core/device_info/device_info.dart';
+import 'core/helpers/demo_data_helper.dart';
 import 'core/local_storage/local_storage.dart';
 import 'core/manage_cache/manage_cache.dart';
 import 'core/network_info/network_info.dart';
@@ -165,6 +167,7 @@ Future<void> init() async {
 
   //! External
   final sharedPreferences = await SharedPreferences.getInstance();
+  if (demoDataEnabled) DemoSettings.instance.load(sharedPreferences);
   sl.registerLazySingleton(() => DefaultCacheManager());
   sl.registerLazySingleton(() => sharedPreferences);
   // Only the push relay uses this client. MyHttpOverrides accepts any certificate

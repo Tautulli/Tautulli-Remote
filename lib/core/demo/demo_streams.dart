@@ -8,13 +8,13 @@ import 'demo_scenario.dart';
 typedef DemoFetch = Future<Object?> Function(String cmd, Map<String, String> params);
 
 /// Adds scripted streams to `get_activity` replies in demo builds. A server gets [counts] streams
-/// that play in ways drawn at random from [pool], among those of [types]. Each plays the item chosen
-/// for it in [items], or else a random recent play of its media type from the server's history, and
-/// takes the item's real metadata so titles and posters load. Its user is one who recently played
-/// that media type. A nonzero [seed] makes the random picks repeat. Playing streams move forward in
-/// real time.
+/// that play in ways drawn at random from [pool], among those of [types], one of each type first.
+/// Each plays the item chosen for it in [items], or else a random recent play of its media type
+/// from the server's history, and takes the item's real metadata so titles and posters load. Its
+/// user is one who recently played that media type. A nonzero [seed] makes the random picks repeat.
+/// Playing streams move forward in real time.
 class DemoStreams {
-  static final instance = DemoStreams();
+  static var instance = DemoStreams();
 
   final String mode;
   final List<DemoStream> pool;
@@ -27,14 +27,16 @@ class DemoStreams {
   final _sessions = <String, Future<List<_Session>>>{};
 
   DemoStreams({
-    this.mode = demoStreamMode,
+    String? mode,
     this.pool = demoStreams,
     Map<String, int>? counts,
     Set<String>? types,
-    this.seed = demoStreamSeed,
+    int? seed,
     Map<String, List<String>>? items,
     DateTime Function()? now,
-  }) : counts = counts ?? demoStreamCounts,
+  }) : mode = mode ?? demoStreamMode,
+       seed = seed ?? demoStreamSeed,
+       counts = counts ?? demoStreamCounts,
        types = types ?? demoStreamTypes,
        items = items ?? demoPrivateStreamItems,
        now = now ?? DateTime.now;
@@ -77,9 +79,15 @@ class DemoStreams {
 
   Future<List<_Session>> _build(String server, String standIn, DemoSanitizer sanitizer, DemoFetch fetch) async {
     final random = seed == 0 ? Random() : Random(seed + standIn.codeUnits.fold<int>(0, (sum, unit) => sum + unit));
-    final ways = [...pool.where((stream) => types.contains(stream.mediaType))]..shuffle(random);
+    final shuffled = [...pool.where((stream) => types.contains(stream.mediaType))]..shuffle(random);
+    final shownTypes = <String>{};
+    final firstOfEachType = [
+      for (final way in shuffled)
+        if (shownTypes.add(way.mediaType)) way,
+    ];
+    final ways = [...firstOfEachType, ...shuffled.where((way) => !firstOfEachType.contains(way))];
     final count = counts[standIn] ?? demoDefaultStreamCount;
-    final script = [for (var i = 0; ways.isNotEmpty && i < count; i++) ways[i % ways.length]];
+    final script = [for (var i = 0; ways.isNotEmpty && i < count; i++) ways[i % ways.length]]..shuffle(random);
     final keys = items[standIn] ?? const [];
     if (script.isEmpty) return [];
     final chosen = [

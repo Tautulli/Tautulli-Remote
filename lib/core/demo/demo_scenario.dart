@@ -22,7 +22,11 @@
 /// `DEMO_ARCHIVE` shows the users and libraries whose real names contain one of its phrases as
 /// archived, so they appear only with Show Archived Data on. `DEMO_STREAM_ITEMS` picks the items of
 /// a server's scripted streams in order, by rating key; a blank place keeps the pick from history.
+///
+/// The demo panel, at the top of Data Dump, changes any of these on the device until reset.
 library;
+
+import 'demo_settings.dart';
 
 /// Every persona is a J name with the last name Doe.
 const demoFirstNames = [
@@ -168,13 +172,13 @@ class DemoStream {
 }
 
 /// `overlay` adds the scripted streams to the real streams; `replace` shows them instead.
-const demoStreamMode = String.fromEnvironment('DEMO_STREAMS');
+String get demoStreamMode => DemoSettings.instance[DemoSettings.streamMode];
 
 /// How many scripted streams a server gets when `DEMO_STREAM_COUNT` doesn't say.
 const demoDefaultStreamCount = 3;
 
 /// The ways a scripted stream can play. Each server takes its streams from here at random, among
-/// those whose media type `DEMO_STREAM_TYPES` allows.
+/// those whose media type `DEMO_STREAM_TYPES` allows, one of each type first.
 const demoStreams = [
   DemoStream(mediaType: 'movie', platform: 'tvOS', platformName: 'atv', product: 'Plex for Apple TV', lan: true),
   DemoStream(
@@ -246,12 +250,12 @@ const demoStreams = [
 const demoChannelCallSign = 'KTRM';
 const demoOptimizedVersionTitle = 'Optimized for Mobile';
 
-const _replace = String.fromEnvironment('DEMO_REPLACE');
-const _hide = String.fromEnvironment('DEMO_HIDE');
-const _archive = String.fromEnvironment('DEMO_ARCHIVE');
-const _streamItems = String.fromEnvironment('DEMO_STREAM_ITEMS');
-const _streamCounts = String.fromEnvironment('DEMO_STREAM_COUNT');
-const _streamTypes = String.fromEnvironment('DEMO_STREAM_TYPES');
+String get _replace => DemoSettings.instance['DEMO_REPLACE'];
+String get _hide => DemoSettings.instance['DEMO_HIDE'];
+String get _archive => DemoSettings.instance['DEMO_ARCHIVE'];
+String get _streamItems => DemoSettings.instance['DEMO_STREAM_ITEMS'];
+String get _streamCounts => DemoSettings.instance['DEMO_STREAM_COUNT'];
+String get _streamTypes => DemoSettings.instance['DEMO_STREAM_TYPES'];
 
 /// Words replaced wherever they appear, from `DEMO_REPLACE`.
 Map<String, String> get demoPrivateReplacements => {
@@ -280,7 +284,7 @@ Map<String, int> get demoStreamCounts => {
 Set<String> get demoStreamTypes => _streamTypes.isEmpty ? const {'movie', 'episode', 'track'} : _phrases(_streamTypes);
 
 /// Makes the random picks of scripted streams repeat, from `DEMO_STREAM_SEED`; 0 picks anew each launch.
-const demoStreamSeed = int.fromEnvironment('DEMO_STREAM_SEED');
+int get demoStreamSeed => int.tryParse(DemoSettings.instance['DEMO_STREAM_SEED']) ?? 0;
 
 /// `Server One:a;Server Two:b` as `{'Server One': 'a', 'Server Two': 'b'}`.
 Map<String, String> _perServer(String list) => {

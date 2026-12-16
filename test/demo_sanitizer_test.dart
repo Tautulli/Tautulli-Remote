@@ -4,10 +4,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tautulli_remote/core/demo/demo_avatar_server.dart';
 import 'package:tautulli_remote/core/demo/demo_client.dart';
 import 'package:tautulli_remote/core/demo/demo_sanitizer.dart';
 import 'package:tautulli_remote/core/demo/demo_scenario.dart';
+import 'package:tautulli_remote/core/demo/demo_settings.dart';
 import 'package:tautulli_remote/core/demo/demo_streams.dart';
 
 const _server = 'abc123';
@@ -251,12 +253,13 @@ void main() {
           'friendly_name': 'Carol Testerson',
           'section_id': 2,
         },
+        {'rating_key': 31, 'media_type': 'track', 'user_id': 100, 'friendly_name': 'Alice Smith', 'section_id': 1},
       ],
     };
     Map<String, dynamic> metadata(String key) => {
       'rating_key': key,
       'title': 'Item $key',
-      'media_type': key.startsWith('1') ? 'movie' : 'episode',
+      'media_type': const {'1': 'movie', '2': 'episode', '3': 'track'}[key[0]],
       'duration': '100000',
       'media_info': [
         {
@@ -354,6 +357,32 @@ void main() {
       expect(sessions, hasLength(2));
       expect([for (final session in sessions) session['title']].where((title) => title == 'Item 23'), hasLength(1));
       expect({for (final session in sessions) session['user_id']}, hasLength(2));
+    });
+
+    test('streams include one of each allowed media type when the count allows', () async {
+      for (var seed = 1; seed <= 20; seed++) {
+        final sessions = await build(
+          DemoStreams(
+            mode: 'replace',
+            pool: const [
+              movie,
+              DemoStream(mediaType: 'movie', platform: 'Roku', platformName: 'roku', product: 'Plex for Roku'),
+              DemoStream(mediaType: 'movie', platform: 'Xbox', platformName: 'xbox', product: 'Plex for Xbox'),
+              episode,
+              track,
+            ],
+            counts: const {'Server One': 3},
+            types: const {'movie', 'episode', 'track'},
+            seed: seed,
+          ),
+        );
+
+        expect(
+          {for (final session in sessions) session['media_type']},
+          {'movie', 'episode', 'track'},
+          reason: 'seed $seed',
+        );
+      }
     });
 
     test('each server gets its count of streams of the allowed types, the same ones for a seed', () async {
@@ -545,6 +574,32 @@ void main() {
 
       expect(response.statusCode, 401);
       expect(response.body, '<html>Authorization Required</html>');
+    });
+  });
+
+  group('DemoSettings', () {
+    test('saves changes on the device, starts the demo layer over with them and resets to the env file', () async {
+      SharedPreferences.setMockInitialValues({});
+      final preferences = await SharedPreferences.getInstance();
+      final settings = DemoSettings.instance..load(preferences);
+      final sanitizer = DemoSanitizer.instance;
+
+      await settings.save({...settings.values, 'DEMO_HIDE': ' Home Videos ', 'DEMO_STREAMS': 'replace'});
+
+      expect(jsonDecode(preferences.getString('demo_settings')!), {
+        'DEMO_HIDE': 'Home Videos',
+        'DEMO_STREAMS': 'replace',
+      });
+      expect(DemoSanitizer.instance, isNot(same(sanitizer)));
+      expect(DemoSanitizer.instance.hiddenPhrases, {'home videos'});
+      expect(DemoStreams.instance.mode, 'replace');
+      expect((DemoSettings()..load(preferences))['DEMO_HIDE'], 'Home Videos');
+      expect(DemoSettings.envText(settings.values), 'DEMO_HIDE=Home Videos\nDEMO_STREAMS=replace');
+
+      await settings.reset();
+
+      expect(preferences.getString('demo_settings'), isNull);
+      expect([settings['DEMO_HIDE'], DemoStreams.instance.mode], ['', '']);
     });
   });
 }

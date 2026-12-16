@@ -11,10 +11,14 @@ import 'package:shorebird_code_push/shorebird_code_push.dart';
 import 'package:system_theme/system_theme.dart';
 
 import '../../../../../core/device_info/device_info.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
 import '../../../../../core/package_information/package_information.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../core/widgets/material/material_style_card.dart';
 import '../../../../../core/widgets/material/material_style_heading.dart';
+import '../../../../../core/widgets/material/material_style_list_tile.dart';
+import '../../../../../core/widgets/material/material_style_list_tile_chevron.dart';
+import '../../../../../core/widgets/material/material_style_list_tile_group.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
@@ -22,6 +26,7 @@ import '../../../../announcements/presentation/bloc/announcements_bloc.dart';
 import '../../../../push/presentation/bloc/push_health_bloc.dart';
 import '../../../../push/presentation/bloc/push_status_bloc.dart';
 import '../../bloc/settings_bloc.dart';
+import 'material_style_demo_panel_page.dart';
 
 class MaterialStyleDataDumpPage extends StatefulWidget {
   const MaterialStyleDataDumpPage({super.key});
@@ -65,6 +70,24 @@ class MaterialStyleDataDumpView extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(8, 8, 8, 8 + MediaQuery.paddingOf(context).bottom),
           child: Column(
             children: [
+              if (demoDataEnabled) ...[
+                MaterialStyleListTileGroup(
+                  listTiles: [
+                    MaterialStyleListTile(
+                      leading: FaIcon(
+                        FontAwesomeIcons.sliders,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                      title: 'Demo Panel',
+                      trailing: const MaterialStyleListTileChevron(),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => const MaterialStyleDemoPanelPage()),
+                      ),
+                    ),
+                  ],
+                ),
+                const Gap(8),
+              ],
               MaterialStyleCard(
                 color: Theme.of(context).colorScheme.errorContainer,
                 child: Padding(

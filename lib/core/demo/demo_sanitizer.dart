@@ -19,7 +19,7 @@ class DemoPersona {
 /// and places for stand-ins. Each real user and address keeps its stand-in for the life of the app,
 /// so they match from screen to screen.
 class DemoSanitizer {
-  static final instance = DemoSanitizer();
+  static var instance = DemoSanitizer();
 
   /// Replies the app stores or that carry nothing to show. Stand-ins in stored replies would be
   /// written to the database.

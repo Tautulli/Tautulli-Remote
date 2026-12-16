@@ -12,10 +12,13 @@ import 'package:system_theme/system_theme.dart';
 import 'package:tautulli_remote/core/widgets/cupertino/cupertino_style_list_section_heading.dart';
 
 import '../../../../../core/device_info/device_info.dart';
+import '../../../../../core/helpers/demo_data_helper.dart';
+import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/package_information/package_information.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_card.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
+import '../../../../../core/widgets/cupertino/cupertino_style_notched_cupertino_list_tile.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
@@ -24,6 +27,7 @@ import '../../../../push/presentation/bloc/push_health_bloc.dart';
 import '../../../../push/presentation/bloc/push_status_bloc.dart';
 import '../../bloc/settings_bloc.dart';
 import '../../widgets/cupertino/cupertino_style_data_dump_warning_card.dart';
+import 'cupertino_style_demo_panel_page.dart';
 
 class CupertinoStyleDataDumpPage extends StatefulWidget {
   final bool showBackButton;
@@ -82,6 +86,27 @@ class CupertinoStyleDataDumpView extends StatelessWidget {
         padding: EdgeInsets.only(left: 8, right: 8, bottom: MediaQuery.paddingOf(context).bottom),
         child: Column(
           children: [
+            if (demoDataEnabled)
+              CupertinoStyleListSection(
+                margin: const EdgeInsets.only(bottom: 8),
+                children: [
+                  CupertinoStyleNotchedCupertinoListTile(
+                    leading: const Icon(
+                      CupertinoIcons.slider_horizontal_3,
+                      color: ThemeHelper.cupertinoListTileIconColor,
+                    ),
+                    trailing: const CupertinoListTileChevron(),
+                    titleText: 'Demo Panel',
+                    onTap: () => Navigator.of(context).push(
+                      CupertinoPageRoute(
+                        builder: (context) => CupertinoStyleDemoPanelPage(
+                          previousPageTitle: LocaleKeys.data_dump_title.tr(),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             const CupertinoStyleDataDumpWarningCard(),
             const _DeviceDetails(),
             const _AppDetails(),
