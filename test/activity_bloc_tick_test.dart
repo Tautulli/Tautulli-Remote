@@ -147,25 +147,23 @@ void main() {
     });
   });
 
-  test('after a short pause between 20 second refreshes, falls back in line within seconds without stepping back', () {
-    _withBloc(20, (async, bloc, activity) {
+  test('reports that fit the count leave it moving exactly a second each second', () {
+    _withBloc(5, (async, bloc, activity) {
       activity.sessions['a'] = [_playing(60000)];
       bloc.add(_fetch('a'));
       async.flushMicrotasks();
+      expect(_offset(bloc), 62500);
 
-      // Paused at 65000 for three seconds, then reported 75000 ten seconds after resuming.
-      activity.sessions['a'] = [_playing(75000)];
-      async.elapse(const Duration(seconds: 20));
-      expect(_offset(bloc), 85000);
-
+      // One report per 5 second refresh, some repeated and some older than the one before.
       final offsets = <int>[];
-      for (var second = 21; second <= 32; second++) {
-        async.elapse(_second);
-        offsets.add(_offset(bloc));
+      for (final report in [64000, 64000, 73500, 76000, 76000, 86000]) {
+        activity.sessions['a'] = [_playing(report)];
+        for (var second = 0; second < 5; second++) {
+          async.elapse(_second);
+          offsets.add(_offset(bloc));
+        }
       }
-      expect(offsets, orderedEquals([...offsets]..sort()));
-      expect(offsets.first, 85750);
-      expect(offsets.last, 94000);
+      expect(offsets, [for (var second = 1; second <= 30; second++) 62500 + second * 1000]);
     });
   });
 

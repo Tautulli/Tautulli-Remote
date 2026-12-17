@@ -40,6 +40,10 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
   /// Moves playing sessions forward each second while auto refresh is on.
   Timer? _tickTimer;
 
+  /// The tick timer's tick count when it last moved the sessions, and when that was.
+  int _ticks = 0;
+  DateTime _tickedAt = clock.now();
+
   /// Refreshes once a terminated stream has had time to end.
   Timer? _terminationRefreshTimer;
 
@@ -361,7 +365,9 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     if (refreshRate > 0) {
       _timer = Timer.periodic(Duration(seconds: refreshRate), (_) => _refresh(autoRefresh: true));
       if (_tickTimer?.isActive != true) {
-        _tickTimer = Timer.periodic(const Duration(seconds: 1), (_) => add(ActivityTicked()));
+        _ticks = 0;
+        _tickedAt = clock.now();
+        _tickTimer = Timer.periodic(const Duration(seconds: 1), (timer) => add(ActivityTicked(timer.tick)));
       }
     } else {
       _stopTicking();
@@ -403,13 +409,18 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     _estimates.clear();
   }
 
-  /// Each second, shows every estimated session at its estimated position.
+  /// Each second, counts every estimated session forward, by more than a second when ticks were missed.
   void _onActivityTicked(
     ActivityTicked event,
     Emitter<ActivityState> emit,
   ) {
+    final ticks = event.tick - _ticks;
+    _ticks = event.tick;
+    _tickedAt = clock.now();
     if (_estimates.isEmpty) return;
-    final now = clock.now();
+    for (final estimate in _estimates.values) {
+      estimate.count(ticks);
+    }
 
     for (int i = 0; i < _serverActivityListCache.length; i++) {
       final server = _serverActivityListCache[i];
@@ -417,7 +428,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
         activityList: [
           for (final item in server.activityList)
             if (_estimates[(server.tautulliId, item.sessionId, item.sessionKey)] case final estimate?)
-              _withViewOffset(item, estimate.positionAt(now))
+              _withViewOffset(item, estimate.position)
             else
               item,
         ],
@@ -439,11 +450,13 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     if (_tickTimer?.isActive != true || !_isTicking(activity)) return activity;
 
     final key = (tautulliId, activity.sessionId, activity.sessionKey);
+    final sinceTick = now.difference(_tickedAt);
     final estimate = _estimates[key] =
-        previous[key] ?? PlaybackEstimate(activity.viewOffset!, now, Duration(seconds: settings.getRefreshRate()));
-    estimate.report(activity.viewOffset!, now, sinceLastLoad);
+        previous[key] ??
+        PlaybackEstimate(activity.viewOffset!, Duration(seconds: settings.getRefreshRate()), sinceTick);
+    estimate.report(activity.viewOffset!, sinceLastLoad, sinceTick);
 
-    return _withViewOffset(activity, estimate.positionAt(now));
+    return _withViewOffset(activity, estimate.position);
   }
 
   bool _isTicking(ActivityModel activity) =>

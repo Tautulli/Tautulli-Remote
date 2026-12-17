@@ -45,6 +45,13 @@ class ActivityAutoRefreshStart extends ActivityEvent {}
 
 class ActivityAutoRefreshStop extends ActivityEvent {}
 
-class ActivityTicked extends ActivityEvent {}
+class ActivityTicked extends ActivityEvent {
+  final int tick;
+
+  const ActivityTicked(this.tick);
+
+  @override
+  List<Object> get props => [tick];
+}
 
 class ActivityTerminationSent extends ActivityEvent {}
