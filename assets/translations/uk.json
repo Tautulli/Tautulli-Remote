@@ -431,5 +431,8 @@
     "logs_export_failed_message": "Не вдалося експортувати журнали.",
     "logs_title": "Журнали",
     "notification_logs_clear_dialog_title": "Ви впевнені, що хочете очистити журнали сповіщень?",
-    "notification_logs_title": "Журнали сповіщень"
+    "notification_logs_title": "Журнали сповіщень",
+    "archived": "Архівовано",
+    "codec_title": "Кодек",
+    "crash_reporting_subtitle": "Допоможіть виправити помилки, надсилаючи звіти про збої до Google Firebase"
 }
