@@ -1,12 +1,12 @@
 # Tautulli Remote Terms of Use
 
-**Effective date:** [DATE OF PUBLICATION]
+**Effective date:** December 21, 2027
 
 These Terms of Use ("Terms") are an agreement between you and **Derek Rivard** ("we", "us"), the developer and publisher of Tautulli Remote. They cover:
 
 - the Tautulli Remote app on every platform (the "App");
 - the Tautulli Remote push notification relay at `relay.tautulliremote.com` (the "Relay"); and
-- donations made through the App.
+- donations made through the App, including through the web donation links it shows.
 
 By downloading, installing, or using the App, or by using the Relay, you agree to these Terms. If you don't agree, don't use the Relay or make donations. Your rights under the App's open-source licence (section 3) don't depend on these Terms. Our [Privacy Policy](https://github.com/Tautulli/Tautulli-Remote/blob/main/docs/legal/privacy-policy.md) explains how information is handled.
 
@@ -58,22 +58,27 @@ You agree not to:
 ## 6. Donations
 
 - **What donations are.** Donations are voluntary payments to support development of the App. They don't buy any goods, services, features, content, or support. Donating doesn't commit us to keep developing the App or running the Relay.
-- **One-time and recurring.** Both kinds are in-app purchases processed by Apple (App Store) or Google (Google Play). Prices are shown in the App before you buy and may vary by country.
-- **Payment.** Payment is charged to your Apple Account or Google Play account when you confirm the purchase.
-- **Recurring donations** renew automatically each month at the price shown until you cancel. Apple charges each renewal within the 24 hours before the current period ends; Google Play charges on the renewal date.
+- **Ways to donate.** You can donate in the App, with an in-app purchase through Apple (App Store) or Google (Google Play), or on the web, through GitHub Sponsors or Ko-fi. The App links to the web options on Android, and on Apple devices whose App Store account is in the United States.
+- **In-app donations** can be one-time or recurring. Prices are shown in the App before you buy and may vary by country.
+- **Payment.** An in-app donation is charged to your Apple Account or Google Play account when you confirm the purchase.
+- **Recurring in-app donations** renew automatically each month at the price shown until you cancel. Apple charges each renewal within the 24 hours before the current period ends; Google Play charges on the renewal date.
   - **Apple:** renewal happens unless you cancel at least 24 hours before the end of the current period. Manage or cancel in your Apple Account's subscription settings ([how to cancel](https://support.apple.com/en-us/118428)).
   - **Google Play:** manage or cancel under Payments & subscriptions in the Google Play app ([how to cancel](https://support.google.com/googleplay/answer/7018481)).
   - Cancelling stops future renewals. The current period isn't refunded unless the store's refund policy or the law provides for it.
   - Deleting the App doesn't cancel a recurring donation.
   - The store tells you before any price change takes effect.
-- **Refunds.**
+- **Refunds for in-app donations.**
   - Apple handles refunds for App Store purchases ([request a refund](https://support.apple.com/en-us/118223)).
   - For Google Play purchases, you can request a refund from Google within its refund window ([Google Play refund policies](https://support.google.com/googleplay/answer/2479637)). After that, email us at drivard100@gmail.com and we'll consider your request case by case.
+- **Web donations.** GitHub Sponsors and Ko-fi process web donations under their own terms ([GitHub Sponsors terms](https://docs.github.com/en/site-policy/github-terms/github-sponsors-additional-terms), [Ko-fi terms](https://more.ko-fi.com/terms)), which govern payment, renewal, cancellation, and refunds.
+  - Monthly web donations renew until you cancel them on GitHub or Ko-fi. Deleting the App doesn't cancel them.
+  - For a refund, ask GitHub or Ko-fi under its terms, or email us at drivard100@gmail.com and we'll consider your request case by case.
+  - Web donations don't appear in the App.
 - **Not a charity.** Tautulli Remote isn't a charity, and donations aren't tax-deductible.
 
 ## 7. Third-party services and content
 
-- **Services we don't control.** The App relies on services we don't control, including your Tautulli server, Plex, Google, Apple, Cloudflare, and RevenueCat. We aren't responsible for them.
+- **Services we don't control.** The App relies on services we don't control, including your Tautulli server, Plex, Google, Apple, Cloudflare, RevenueCat, GitHub, and Ko-fi. We aren't responsible for them.
 - **Content.** Artwork, metadata, and other content shown in the App come from your Tautulli server and Plex, and belong to their owners.
 - **Links.** Links to other websites are provided for convenience; we aren't responsible for their content or practices.
 

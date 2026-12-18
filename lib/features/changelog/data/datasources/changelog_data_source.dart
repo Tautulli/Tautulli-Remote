@@ -1,6 +1,256 @@
 Map changelog = {
   "data": [
     {
+      "version": "v3.6.2",
+      "date": "December 21, 2026",
+      "changes": [
+        {
+          "type": "new",
+          "detail": "Restored the 'View On Plex' functionality using Plex's new deep link method.",
+        },
+        {
+          "type": "new",
+          "detail":
+              "Added a Stream tab to history details that shows the stream quality and how the video, audio, container, and subtitles were streamed.",
+        },
+        {
+          "type": "new",
+          "detail":
+              "Added Show Archived Data under Settings > Advanced to include archived users and libraries, which are marked with an archive icon.",
+          "additional": "Requires Tautulli v2.19.0 or later.",
+        },
+        {
+          "type": "new",
+          "detail": "Added a button to user details that shows the username and email.",
+        },
+        {
+          "type": "new",
+          "detail": "Added initial support for the iPhone Duo.",
+          "additional": "More use of the vertical control area will come once Flutter supports it.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Many tweaks to polish the Material and Cupertino styles and make them more consistent with each other.",
+        },
+        {
+          "type": "improvement",
+          "detail": "The History and Graphs filters are now combined into a single sheet with a searchable user list.",
+        },
+        {
+          "type": "improvement",
+          "detail": "The Recently Added filter now allows selecting multiple media types.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Playing streams on the Activity page now count up every second between refreshes, with time left counting down, when an Activity Refresh Rate is set.",
+        },
+        {
+          "type": "improvement",
+          "detail": "The Activity page now refreshes 5 seconds after a stream is terminated.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Gradient backgrounds now favor the more colorful areas of the source image, and blend between colors more cleanly.",
+        },
+        {
+          "type": "improvement",
+          "detail": "Updated the privacy policy and terms of use, and linked both from Settings on every platform.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Dates and durations now use the language chosen in the app instead of the device's language or English.",
+          "additional":
+              "Due to package limitations, durations stay in English for Albanian, Bulgarian, Burmese, Catalan, Danish, Hungarian, Latvian, Slovak, and Slovenian.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "The navigation bar in Cupertino style now follows the Bold Text and Increase Contrast accessibility settings.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Added a clear error message for when Tautulli refuses a connection because it has no password set.",
+        },
+        {
+          "type": "improvement",
+          "detail": "Renamed ETA to Ends At on activity details to match Tautulli.",
+        },
+        {
+          "type": "improvement",
+          "detail": "Leaving a page before an action on it finishes no longer causes errors.",
+        },
+        {
+          "type": "improvement",
+          "detail": "Added the ability to turn off crash reporting under Settings > Advanced.",
+          "additional":
+              "Crash reports are sanitized, and most of the fixes in this release are a direct result of them.",
+        },
+        {
+          "type": "improvement",
+          "detail":
+              "Firebase Cloud Messaging now stays off until you consent to the notification data privacy, just like notifications.",
+        },
+        {
+          "type": "improvement",
+          "detail": "Updated Flutter to 3.50.1 and updated all packages.",
+        },
+        {
+          "type": "improvement",
+          "detail": "New translations for Danish, Hungarian, and Ukrainian.",
+          "additional": "Thanks ulrik, @ugyes, and @Michael5564445",
+        },
+        {
+          "type": "fix",
+          "detail": "The app would fail to load on devices set to a language with no date formatting data.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Connecting to a server that only accepts post-quantum (ML-KEM) encryption would fail with 'No network connectivity'.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "The Activity page in Cupertino style could be blank when the active server was not first in the server list.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Time left and Ends At on the Activity page could be a minute or more off, and further off when playing a version with a different length.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Notifications could stop without warning after turning the notification permission off and back on.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "A failed notification permission request could interrupt setup or clear your notification consent.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "The notification warning in Settings and the registration status on Data Dump could be out of date.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Changes to a server, such as its connection address or custom headers, could be reverted by background updates.",
+        },
+        {
+          "type": "fix",
+          "detail": "Reordering or deleting servers could leave them in the wrong order.",
+        },
+        {
+          "type": "fix",
+          "detail": "Custom header changes made while registering a server in Cupertino style were not saved.",
+        },
+        {
+          "type": "fix",
+          "detail": "Quitting the setup wizard on first launch in Material style left a black screen.",
+        },
+        {
+          "type": "fix",
+          "detail": "Opening a media item without the information needed to load it could crash the app.",
+        },
+        {
+          "type": "fix",
+          "detail": "Going to a parent album, season, or show before the page finished loading could crash the app.",
+        },
+        {
+          "type": "fix",
+          "detail": "Leaving the Donate page while restoring or purchasing could crash the app.",
+        },
+        {
+          "type": "fix",
+          "detail": "Media details could fail to load for items with no video resolution.",
+        },
+        {
+          "type": "fix",
+          "detail": "Live TV artwork would not load on Tautulli v2.19.0 or later.",
+        },
+        {
+          "type": "fix",
+          "detail": "Library icons did not send custom headers and appeared blank when their image failed to load.",
+        },
+        {
+          "type": "fix",
+          "detail": "User details would always show 'Streamed never'.",
+        },
+        {
+          "type": "fix",
+          "detail": "Recently Added could load the wrong items after leaving the page and returning.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Changing a filter, sort, or server while a list was loading could leave the old results on screen.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "Statistics could show results for the previous time range or stat type when either was changed quickly.",
+        },
+        {
+          "type": "fix",
+          "detail": "History and Graphs kept the previous server's user filter after switching servers.",
+        },
+        {
+          "type": "fix",
+          "detail": "Cancelling History filter changes in Cupertino style still applied them to the page and settings.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "'View Media' was available for items that cannot be opened, including Live TV items in some history lists.",
+        },
+        {
+          "type": "fix",
+          "detail": "The QR code scanner could show a blank preview after switching away from the app and back.",
+        },
+        {
+          "type": "fix",
+          "detail": "Tabs on Material style details pages could reset their scroll position when the page updated.",
+        },
+        {
+          "type": "fix",
+          "detail": "Tapping the empty parts of some cards and buttons would do nothing or trigger the wrong action.",
+        },
+        {
+          "type": "fix",
+          "detail": "Pull to refresh could get stuck on empty pages in Cupertino style.",
+        },
+        {
+          "type": "fix",
+          "detail": "Statistics in Cupertino style showed a blank page instead of a message when there was no data.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "'null' or '()' could appear on Activity, Recently Added, and album pages when a value was missing.",
+        },
+        {
+          "type": "fix",
+          "detail": "Drawer labels in Material style could overflow at large text sizes.",
+        },
+        {
+          "type": "fix",
+          "detail":
+              "The drawer in Material style could be the wrong width after folding or unfolding a foldable device.",
+        },
+        {
+          "type": "fix",
+          "detail": "Opening Data Dump could sometimes send the app back to the Activity page.",
+        },
+      ],
+    },
+    {
       "version": "v3.6.1",
       "date": "September 1, 2026",
       "changes": [

@@ -1,6 +1,6 @@
 # Tautulli Remote Privacy Policy
 
-**Effective date:** [DATE OF PUBLICATION]
+**Effective date:** December 21, 2027
 
 This policy explains what information the Tautulli Remote app and the Tautulli Remote push notification relay handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), and the relay at `relay.tautulliremote.com`.
 
@@ -14,7 +14,7 @@ It does not cover your Tautulli server, Plex, the tautulli.com website, or other
 - **The app mostly talks to your own Tautulli server.** A few features contact other services:
   - push notifications (our relay, Google, and, on Apple devices, Apple)
   - crash reports (Google)
-  - donations (Apple or Google, and RevenueCat)
+  - donations (Apple or Google, and RevenueCat; web donations are made on GitHub Sponsors or Ko-fi)
   - announcements, update checks, and Plex profile pictures
 
   Each one is described below.
@@ -140,7 +140,9 @@ We rely on our legitimate interest in keeping the app working to send crash repo
 
 ## Donations
 
-Donating is optional and unlocks nothing in the app.
+Donating is optional and unlocks nothing in the app. You can donate in the app, through Apple or Google, or on the web, through GitHub Sponsors or Ko-fi.
+
+### In-app donations
 
 - **Payment.** Apple (App Store) or Google (Google Play) handles payment under its own terms and privacy policy. We never receive your card or billing details.
 - **RevenueCat.** We use RevenueCat to process donations and keep track of recurring donations. When you open the Donate page, the app connects to RevenueCat.
@@ -152,12 +154,22 @@ Donating is optional and unlocks nothing in the app.
   - Google Play lets us look up an order by the buyer's email address if you give it to us, for example when you ask about a refund.
 - **Retention.** We keep transaction records as long as we need them for accounting and tax purposes. Apple, Google, and RevenueCat keep their records under their own policies.
 
+### Web donations
+
+On Android, and on Apple devices whose App Store account is in the United States, the Donate page also links to GitHub Sponsors and Ko-fi. A link opens in your browser or the relevant app. The app sends nothing to GitHub or Ko-fi itself, and these donations don't go through RevenueCat.
+
+- **Payment.** GitHub or Ko-fi, and the payment service you use there, handle payment under their own terms and privacy policies. We never receive your card details.
+- **What we receive.** The amount and date of your donation, and:
+  - **GitHub Sponsors:** your GitHub username, even for a private sponsorship. GitHub doesn't give us your email address.
+  - **Ko-fi:** the name or username you give Ko-fi, your email address, and any message you add. If you pay through PayPal or Stripe, they may also share payment details with us, such as your name and email address.
+- **Retention.** We keep these records as long as we need them for accounting and tax purposes. GitHub, Ko-fi, and the payment services keep their records under their own policies.
+
 ## Other connections the app makes
 
 - **Announcements.** Each time it starts, the app downloads a small announcements file from tautulli.com. The website is hosted on GitHub Pages behind Cloudflare, which receive your IP address and standard request details, as with any website visit.
 - **Update check.** Each time it starts, the app checks the App Store or Google Play listing for a newer version, which sends Apple or Google a standard web request that includes your IP address.
 - **Plex profile pictures.** Pictures of your Plex users are loaded directly from Plex's servers (plex.tv), which see your IP address.
-- **Links you open.** Links to Plex, GitHub (the wiki, the issue tracker, and these legal documents), Discord, Reddit, Weblate, and the app stores open in your browser or the relevant app, and those sites' own policies apply.
+- **Links you open.** Links to Tautulli's websites (tautulli.com and docs.tautulli.com), Plex, GitHub (the wiki, the issue tracker, GitHub Sponsors, and these legal documents), Ko-fi, Discord, Reddit, Weblate, and the app stores open in your browser or the relevant app, and those sites' own policies apply.
 
 ## Camera and other permissions
 
@@ -186,7 +198,7 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 | Relay logs: relay device ID and outcome | To operate and troubleshoot the relay | Legitimate interests | Cloudflare | Up to 7 days |
 | IP addresses of connections to the relay | Routing, rate limiting, and preventing abuse | Legitimate interests | Cloudflare | Rate-limit counters: 1 minute. Sampled security analytics: 31 days |
 | Crash reports | To find and fix bugs | Legitimate interests | Google (Firebase Crashlytics) | 90 days |
-| Donation records | To process donations; accounting and tax | Contract; legal obligation | Apple or Google, RevenueCat, and us | As long as needed for accounting and tax; the stores and RevenueCat under their policies |
+| Donation records | To process donations; accounting and tax | Contract; legal obligation | In-app: Apple or Google, and RevenueCat. Web: GitHub or Ko-fi, and the payment service you use. And us | As long as needed for accounting and tax; the stores, RevenueCat, GitHub, and Ko-fi under their policies |
 | Requests for announcements, update checks, and Plex profile pictures | App features | Legitimate interests | GitHub and Cloudflare (tautulli.com), Apple or Google, and Plex | Under their policies |
 | QR scanner diagnostics (Android) | Google's diagnostics for ML Kit | Legitimate interests | Google | Under Google's policies |
 | Support messages | To help you | Legitimate interests | Us, and the platform you used | Until you ask us to delete them |
@@ -202,6 +214,7 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 - **Apple and Google:** app stores, payments, push delivery on Apple devices, update checks, and ML Kit on Android. See the [Apple Privacy Policy](https://www.apple.com/legal/privacy/), the [Google Privacy Policy](https://policies.google.com/privacy), and the [ML Kit terms](https://developers.google.com/ml-kit/terms).
 - **Plex:** profile pictures. See [Plex privacy](https://www.plex.tv/about/privacy-legal/).
 - **GitHub and Cloudflare:** host tautulli.com. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **GitHub and Ko-fi:** web donations. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [Ko-fi privacy policy](https://more.ko-fi.com/privacy).
 - **Whoever runs your Tautulli server.**
 
 We're based in the United States, and these companies process information in the United States and other countries. Where the law of the European Economic Area, the United Kingdom, or Switzerland requires it, these transfers rely on one of two safeguards: the provider's certification under the EU-U.S. Data Privacy Framework (and its UK and Swiss extensions), or Standard Contractual Clauses in the provider's data processing terms. Ask us for a copy of these safeguards.
@@ -227,6 +240,7 @@ There are no accounts, and most of what we handle isn't linked to anyone, so we 
 - Crash reports can't be traced to a person.
 - If you send us the relay device ID from **Settings > More > Data Dump**, we can tell you what relay usage statistics we hold for it. Note it before turning notifications off, because it's only shown while they're on. Those statistics can't be deleted individually; they expire after 3 months.
 - The relay counter is deleted once your device has gone 30 full days (UTC) without a delivered notification.
+- Web donation records are linked to your GitHub username or the details you gave Ko-fi. Tell us those and we can find them.
 
 If you're in the European Economic Area or the United Kingdom, you can also complain to your local data protection authority.
 
