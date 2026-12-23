@@ -2,8 +2,11 @@
 https://develop.docs.tautulliremote.com/*
   X-Robots-Tag: noindex
 
-# Stops Cloudflare from adding its own scripts to the pages. Leaves out /assets/, because these files are sent uncompressed.
+# Stops Cloudflare from adding its own scripts to the pages. It also sends them uncompressed, so large files are left out.
 /
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /:page
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/search-index*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
