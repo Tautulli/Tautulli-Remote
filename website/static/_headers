@@ -1,3 +1,9 @@
 # Keeps the pre-release docs out of search engines.
 https://develop.docs.tautulliremote.com/*
   X-Robots-Tag: noindex
+
+# Stops Cloudflare from adding its own scripts to the pages. Leaves out /assets/, because these files are sent uncompressed.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/:page
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
