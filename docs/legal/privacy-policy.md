@@ -1,6 +1,6 @@
 # Tautulli Remote Privacy Policy
 
-**Effective date:** December 21, 2027
+**Effective date:** December 21, 2026
 
 This policy explains what information the Tautulli Remote app and the Tautulli Remote push notification relay handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), and the relay at `relay.tautulliremote.com`.
 

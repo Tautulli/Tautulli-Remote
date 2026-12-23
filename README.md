@@ -26,8 +26,7 @@ I took over development of Tautulli Remote back in 2020 by starting to learn Dar
 - Multiple Tautulli server support.
 - View the activity for all your servers from a single page.
 - Terminate streams (requires Plex Pass).
-- View history and filter by user and media type.
-- See synced items for all users and allows you to delete those synced items.
+- View history and filter by user, media type, and stream type.
 - Receive [encrypted notifications](https://docs.tautulli.com/frequently-asked-questions#notifications-cryptography) from Tautulli.
 - Navigate through your libraries without going to Plex.
 - Open an item in the Plex app right from Tautulli Remote.
@@ -72,7 +71,7 @@ If this is a new bug, open a [bug report](https://github.com/Tautulli/Tautulli-R
 You can help improve Tautulli Remote! Check out the [Contribution Guide](CONTRIBUTING.md) to get started.
 
 ## License
-[![GPLv3](https://img.shields.io/badge/License-GPLv3%20License-orange?style=flat-square)](https://github.com/Tautulli/Tautulli-Remote/blob/master/Licence)
+[![GPLv3](https://img.shields.io/badge/License-GPLv3%20License-orange?style=flat-square)](https://github.com/Tautulli/Tautulli-Remote/blob/main/LICENSE)
 
 This is free software under the GPL v3 open source license. Feel free to do with it what you wish,
 but any modification must be open sourced. A copy of the license is included.

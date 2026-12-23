@@ -1,6 +1,6 @@
 # Tautulli Remote Terms of Use
 
-**Effective date:** December 21, 2027
+**Effective date:** December 21, 2026
 
 These Terms of Use ("Terms") are an agreement between you and **Derek Rivard** ("we", "us"), the developer and publisher of Tautulli Remote. They cover:
 
