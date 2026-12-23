@@ -6,7 +6,7 @@ Tautulli Remote is available for Android and iOS and can be downloaded from the 
 <a href='https://play.google.com/store/apps/details?id=com.tautulli.tautulli_remote&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' width="150"/></a>
 <a href="https://apps.apple.com/us/app/tautulli-remote/id1570909086?platform=iphone"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;" alt="Download on the App Store" style="border-radius: 13px; width: 125px; height: 58px;"></a>
 
-## AI Disclosure (August 6, 2026)
+## AI Disclosure (December 23, 2026)
 As AI tools become more useful, I believe it is important to provide a space to transparently disclose how I am using these tools. 
 
 I took over development of Tautulli Remote back in 2020 by starting to learn Dart and Flutter. Before v3.5.0 I used an AI tool to solve a single Gradle migration issue for the Android version. With the release of v3.5.0 I have slowly be leveraging these tools more. With Tautulli Remote I will always manually review the changes before accepting anything. I intend to keep the below sections updated as any use of these tools changes. If you have any questions that are not answered below, please open an issue and I will make sure they get included.
@@ -17,6 +17,7 @@ I took over development of Tautulli Remote back in 2020 by starting to learn Dar
 - Execute initial implementation/changes for features.
 - Ask for recommendations on Cupertino theme icons, widgets, etc. that accomplish what I have in the Material theme (and vice versa).
 - Ask to review code to look for issues or inefficiencies and provide recommendations.
+- Draft the [user documentation](https://docs.tautulliremote.com), which I review before publishing.
 
 ### How I Have Not Used AI Tools
 - No AI code has been used without thorough review.
@@ -35,7 +36,7 @@ I took over development of Tautulli Remote back in 2020 by starting to learn Dar
 - And more!
 
 ## Support
-[![GitHub](https://img.shields.io/badge/github-wiki-lightgrey?style=flat-square)](https://github.com/Tautulli/Tautulli-Remote/wiki)
+[![Docs](https://img.shields.io/badge/docs-website-lightgrey?style=flat-square)](https://docs.tautulliremote.com)
 [![Discord](https://img.shields.io/discord/183396325142822912?label=discord&style=flat-square&color=7289DA)](https://tautulli.com/discord)
 [![Reddit](https://img.shields.io/reddit/subreddit-subscribers/tautulli?label=reddit&style=flat-square&color=FF5700)](https://reddit.com/r/Tautulli)
 [![GitHub](https://img.shields.io/badge/github-issues-lightgrey?style=flat-square)](https://github.com/Tautulli/Tautulli-Remote/issues)
@@ -44,7 +45,7 @@ If you think you've found a bug in Tautulli Remote make sure you:
 - Update to the latest version of Tautulli Remote and Tautulli
 - Check the Tautulli Remote in-app changelog & announcements.
 - Check the Tautulli and Tautulli Remote logs, you just might find the solution yourself!
-- Check the [wiki](https://github.com/Tautulli/Tautulli-Remote/wiki) to see if your issue is mentioned.
+- Check [Troubleshooting](https://docs.tautulliremote.com/troubleshooting) and the [FAQ](https://docs.tautulliremote.com/faq) to see if your issue is mentioned.
 - For basic questions try asking on [Discord](https://tautulli.com/discord), or [Reddit](https://reddit.com/r/Tautulli) first before opening an issue.
 
 ##### If nothing has worked:

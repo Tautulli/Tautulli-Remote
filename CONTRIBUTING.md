@@ -16,3 +16,6 @@ Tautulli Remote works to follow the [Dart Style Guide](https://dart.dev/guides/l
 
 #### Documentation
 Document your code. Use doc comments, see [Effective Dart: Documentation](https://dart.dev/guides/language/effective-dart/documentation) for more information.
+
+### User docs
+The source of [docs.tautulliremote.com](https://docs.tautulliremote.com) is in [`website/`](website/README.md). If your change affects what users see or do, update the matching page in the same pull request. To fix a page on its own, use the **Edit this page** link at the bottom of it.

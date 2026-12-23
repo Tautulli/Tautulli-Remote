@@ -1,8 +1,8 @@
 # Tautulli Remote Privacy Policy
 
-**Effective date:** December 21, 2026
+**Effective date:** December 23, 2026
 
-This policy explains what information the Tautulli Remote app and the Tautulli Remote push notification relay handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), and the relay at `relay.tautulliremote.com`.
+This policy explains what information the Tautulli Remote app, the Tautulli Remote push notification relay, and the Tautulli Remote documentation website handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), the relay at `relay.tautulliremote.com`, and the documentation website at `docs.tautulliremote.com`.
 
 It does not cover your Tautulli server, Plex, the tautulli.com website, or other companies' services. Each of those has its own privacy practices.
 
@@ -171,6 +171,12 @@ On Android, and on Apple devices whose App Store account is in the United States
 - **Plex profile pictures.** Pictures of your Plex users are loaded directly from Plex's servers (plex.tv), which see your IP address.
 - **Links you open.** Links to Tautulli's websites (tautulli.com and docs.tautulli.com), Plex, GitHub (the wiki, the issue tracker, GitHub Sponsors, and these legal documents), Ko-fi, Discord, Reddit, Weblate, and the app stores open in your browser or the relevant app, and those sites' own policies apply.
 
+## The documentation website
+
+The documentation website, `docs.tautulliremote.com`, is hosted by Cloudflare, which receives your IP address and standard request details, as with any website visit. Cloudflare's security analytics keeps a sample of requests, including IP addresses, for 31 days, and we can view it in our Cloudflare dashboard.
+
+The website has no ads, cookies, or tracking scripts, and its search runs in your browser. Your browser may remember your display choices, such as the light or dark theme, on your device.
+
 ## Camera and other permissions
 
 - **Camera:** used only to scan the QR code Tautulli shows when you add a server. Camera images are processed on your device and are never stored or sent anywhere.
@@ -197,6 +203,7 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 | Relay usage statistics: date, platform, relay device ID, and count | To understand usage and set fair-use limits | Legitimate interests | Cloudflare (Analytics Engine) | 3 months |
 | Relay logs: relay device ID and outcome | To operate and troubleshoot the relay | Legitimate interests | Cloudflare | Up to 7 days |
 | IP addresses of connections to the relay | Routing, rate limiting, and preventing abuse | Legitimate interests | Cloudflare | Rate-limit counters: 1 minute. Sampled security analytics: 31 days |
+| IP addresses of visitors to the documentation website | Showing the website and preventing abuse | Legitimate interests | Cloudflare | Sampled security analytics: 31 days |
 | Crash reports | To find and fix bugs | Legitimate interests | Google (Firebase Crashlytics) | 90 days |
 | Donation records | To process donations; accounting and tax | Contract; legal obligation | In-app: Apple or Google, and RevenueCat. Web: GitHub or Ko-fi, and the payment service you use. And us | As long as needed for accounting and tax; the stores, RevenueCat, GitHub, and Ko-fi under their policies |
 | Requests for announcements, update checks, and Plex profile pictures | App features | Legitimate interests | GitHub and Cloudflare (tautulli.com), Apple or Google, and Plex | Under their policies |
@@ -207,7 +214,7 @@ We keep emails in our mailbox for future reference; ask us and we'll delete your
 
 **Service providers.** These process information for us under data processing terms that require them to keep it secure and to use it only to provide their services to us. We confirm that they, and Google for ML Kit, protect it at least as well as this policy describes.
 - **Google Firebase:** Crashlytics and Cloud Messaging. See [Firebase privacy](https://firebase.google.com/support/privacy) and the [Google Privacy Policy](https://policies.google.com/privacy).
-- **Cloudflare:** runs the relay. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
+- **Cloudflare:** runs the relay and hosts the documentation website. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 - **RevenueCat:** donation processing. See the [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy).
 
 **Independent companies.** These handle information under their own privacy policies:
@@ -250,6 +257,7 @@ If you're in the European Economic Area or the United Kingdom, you can also comp
 - **Legitimate interests.** Our legitimate interests are:
   - keeping the app stable
   - running the relay reliably and fairly, and protecting it from abuse
+  - providing the documentation website, and protecting it from abuse
   - telling you about updates and announcements
   - showing your Plex users' profile pictures
   - answering your messages
