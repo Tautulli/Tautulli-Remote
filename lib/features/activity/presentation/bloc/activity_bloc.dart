@@ -10,6 +10,7 @@ import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/demo_data_helper.dart';
 import '../../../../core/helpers/failure_helper.dart';
+import '../../../../core/helpers/home_widget_helper.dart';
 import '../../../../core/helpers/playback_estimate_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/location.dart';
@@ -352,6 +353,18 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
         freshFetch: _freshFetch,
       ),
     );
+
+    unawaited(HomeWidgetHelper.reloadIfChanged(_homeWidgetSignature()));
+  }
+
+  /// What the Home Screen widget shows, for [HomeWidgetHelper.reloadIfChanged]:
+  /// each successfully loaded server's streams and their play state.
+  String _homeWidgetSignature() {
+    return [
+      for (final server in _serverActivityListCache)
+        if (server.status == BlocStatus.success)
+          '${server.tautulliId}:${[for (final a in server.activityList) '${a.sessionKey ?? a.sessionId}/${a.state?.name}'].join(',')}',
+    ].join(';');
   }
 
   Future<void> _onActivityAutoRefreshStart(
