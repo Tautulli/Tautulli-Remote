@@ -201,6 +201,16 @@ When the server isn't in the app, only an iPhone or iPad shows this. Android sho
 
 When a picture fails, **Notification Logs** shows "Image failed" and the reason.
 
+### A warning triangle next to your phone in Tautulli {#device-warning}
+
+In Tautulli, go to **Settings > Tautulli Remote App** and point at the triangle under **Registered Devices** to see what it says. It's only about notifications, so the rest of the app keeps working.
+
+| Message | What to do |
+| --- | --- |
+| **Notification Registration Validation Failed** | Tautulli couldn't check the phone with the relay. Allow `relay.tautulliremote.com` in the DNS filter or firewall of your server, then restart Tautulli. |
+| **Not Registered for Notifications. Update Tautulli Remote.** | Update the app, then close it and open it again. |
+| **Unofficial or Unknown App** | The phone's registration for notifications is no longer valid. Open the app on that phone. If you don't use the phone anymore, delete it in Tautulli. |
+
 ### Messages in Tautulli's logs {#notification-log-messages}
 
 In Tautulli, select the gear at the top right, then **View Logs**. Look for these messages around the time of your test.
