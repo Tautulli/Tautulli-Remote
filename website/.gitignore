@@ -1,0 +1,7 @@
+node_modules/
+build/
+.docusaurus/
+.wrangler/
+# Written by generate-docs.mjs before every start and build.
+docs/changelog.md
+docs/requirements.md

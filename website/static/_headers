@@ -1,0 +1,3 @@
+# Keeps the pre-release docs out of search engines.
+https://develop.docs.tautulliremote.com/*
+  X-Robots-Tag: noindex

@@ -96,6 +96,7 @@ When fixing a bug in a `material_style_` file, always check the corresponding `c
 - **Const:** Prefer const constructors and declarations everywhere
 - **Branches:** All PRs target `develop`, not `main`
 - **Localization:** All user-facing strings must use `easy_localization` — no hardcoded English strings, except text that is the same in every language (see Translation Keys). Translation files are in `assets/translations/`; the codegen loader is at `lib/translations/codegen_loader.g.dart`
+- **Docs:** User docs live in `website/docs/`. When a change alters what a user sees or does (screen, setting, default, label, notification, requirement, or a bug the docs give a workaround for), update the matching page in the same change and run `node website/generate-docs.mjs`. When adding a version to the in-app changelog, check every entry against the docs and list the screenshots that no longer match.
 - **Git commits:** Never stage or commit files unless the user explicitly asks. Do not run `git add` or `git commit` automatically at the end of a task.
 
 **`PrimaryScrollController` ownership:** When a widget uses `PrimaryScrollController.of(context)` rather than creating its own controller, do not call `.dispose()` on it — the ancestor owns it. Assign the reference in `didChangeDependencies()`, not `build()`, and only call `.removeListener()` in dispose.

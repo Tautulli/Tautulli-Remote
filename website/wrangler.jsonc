@@ -1,0 +1,12 @@
+// Static files only. A "main" script would put docs traffic on the same daily request limit as the push relay.
+// The domains are attached in the Cloudflare dashboard, because the deploy token cannot change them.
+{
+  "name": "tautulli-remote-docs",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  }
+}

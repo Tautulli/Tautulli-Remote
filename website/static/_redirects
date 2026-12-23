@@ -1,0 +1,9 @@
+# Short links that the app opens. Released versions keep using them, so never remove or rename one.
+# To move a page or a heading, change where its line leads.
+/go/setup /setup 302
+/go/notifications /notifications#registering-for-notifications 302
+/go/server-version /notifications#tautulli-server-version 302
+/go/device-tokens /settings#device-tokens 302
+/go/termination /activity#termination-caveats 302
+/go/library-refresh /libraries#refreshing-a-library 302
+/go/error/:code /troubleshooting#:code 302

@@ -1,3 +1,4 @@
+// The docs site also reads this map, as JavaScript (website/generate-docs.mjs), so use only plain double-quoted strings.
 Map changelog = {
   "data": [
     {

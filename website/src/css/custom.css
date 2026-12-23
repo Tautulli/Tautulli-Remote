@@ -1,0 +1,41 @@
+/* Tautulli orange, from data/interfaces/default/css/tautulli.css in Tautulli.
+   Light mode uses a darker shade, because the orange is too faint for links on white (3.3:1 contrast). */
+:root {
+  --ifm-color-primary: #8f5612;
+  --ifm-color-primary-dark: #814d10;
+  --ifm-color-primary-darker: #7a490f;
+  --ifm-color-primary-darkest: #643c0d;
+  --ifm-color-primary-light: #9d5f14;
+  --ifm-color-primary-lighter: #a46315;
+  --ifm-color-primary-lightest: #ba7017;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #e0871c;
+  --ifm-color-primary-dark: #cc7b19;
+  --ifm-color-primary-darker: #b86f17;
+  --ifm-color-primary-darkest: #8f5612;
+  --ifm-color-primary-light: #e38d25;
+  --ifm-color-primary-lighter: #e79f48;
+  --ifm-color-primary-lightest: #ebae65;
+}
+
+/* Lets long addresses and messages wrap, so tables fit on a phone. */
+.markdown td code {
+  overflow-wrap: anywhere;
+}
+
+/* Icons in tables. */
+.markdown td > img {
+  vertical-align: middle;
+}
+
+/* The two screenshots of a page, one for each app style, side by side. */
+.markdown p > img {
+  width: calc(50% - 0.5rem);
+  max-width: 280px;
+  height: auto;
+  margin-right: 0.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 12px;
+}
