@@ -460,5 +460,20 @@
     "donate_github_sponsors_title": "GitHub szponzorok",
     "donate_web_subtitle": "Egyszeri vagy rendszeres",
     "donate_web_title": "Online adományok",
-    "no_app_store_fees": "Nincsenek alkalmazásbolti díjak"
+    "no_app_store_fees": "Nincsenek alkalmazásbolti díjak",
+    "archived": "Archiválva",
+    "channels_title": "Csatornák",
+    "codec_title": "Kodek",
+    "dynamic_range_title": "Tartomány",
+    "email_title": "Email",
+    "ends_at_title": "Befejeződik",
+    "error_message_no_password": "Tautulli visszautasította a kapcsolatot",
+    "error_suggestion_no_password": "Nincs beállítva rendszergazdai jelszó, ezért a Tautulli csak a helyi hálózatból érkező kapcsolatokat fogadja el. Állítson be jelszót a Tautulli-ban a Beállítások > Webes felület menüpont alatt.",
+    "format_title": "Formátum",
+    "graphs_options_title": "Grafikonbeállítások",
+    "resolution_title": "Felbontás",
+    "search_users_hint": "Felhasználók keresése",
+    "show_archived_data_subtitle": "Archivált felhasználók és könyvtárak figyelembe vétele",
+    "show_archived_data_title": "Archivált adatok megjelenítése",
+    "user_info_title": "Felhasználói adatok"
 }
