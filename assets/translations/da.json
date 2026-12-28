@@ -474,5 +474,6 @@
     "graphs_options_title": "Grafindstillinger",
     "resolution_title": "Opløsning",
     "search_users_hint": "Søg i brugere",
-    "dynamic_range_title": "Interval"
+    "dynamic_range_title": "Interval",
+    "documentation_title": "Dokumentation"
 }
