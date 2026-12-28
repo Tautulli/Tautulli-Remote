@@ -1,6 +1,7 @@
 package com.tautulli.tautulli_remote
 
 import android.content.Intent
+import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -24,6 +25,17 @@ class MainActivity : FlutterActivity() {
      * linking is off as well.
      */
     override fun getInitialRoute(): String? = null
+
+    /**
+     * Turns Impeller off on Pixel 10 and 11 phones. Its Vulkan backend can hang the
+     * main thread on their GPU when the app goes to the background
+     * (flutter/flutter#197315). The Pixel 10a has a different GPU. Remove this once the
+     * app builds with a Flutter release that includes flutter/flutter#197793.
+     */
+    override fun getFlutterEngineFlags(): List<String> {
+        val flags = super.getFlutterEngineFlags()
+        return if (IMPELLER_HANG_MODELS.containsMatchIn(Build.MODEL)) flags + "--enable-impeller=false" else flags
+    }
 
     /**
      * Notifications are built natively, so a tap arrives here as an Intent
@@ -66,5 +78,6 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val CHANNEL = "com.tautulli.tautulli_remote/notification_tap"
+        private val IMPELLER_HANG_MODELS = Regex("""^Pixel 1[01]\b""")
     }
 }
