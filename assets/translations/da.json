@@ -401,7 +401,6 @@
     "view_on_plex_title": "Vis på Plex",
     "waiting_for_wizard_message": "Venter på, at opsætningsguiden bliver færdig",
     "warning_title": "Advarsel",
-    "wiki_title": "Wiki",
     "wizard_accessibility_text_1": "Tautulli Remote tilbyder flere tilgængelighedsindstillinger.",
     "wizard_accessibility_text_2": "Du kan anmode om yderligere indstillinger, når du har gennemført guiden, under Indstillinger > Hjælp og support > Fejlrapporter og funktionsønsker.",
     "wizard_closing_announcements": "Hold øje med siden Meddelelser for at modtage vigtige beskeder om appen.",
@@ -468,5 +467,12 @@
     "error_suggestion_no_password": "Der er ikke angivet en adgangskode for administratoren, så Tautulli accepterer kun forbindelser fra sit lokale netværk. Angiv en adgangskode i Tautulli under Indstillinger > Webbrugerflade.",
     "show_archived_data_subtitle": "Medtag arkiverede brugere og biblioteker",
     "show_archived_data_title": "Vis arkiverede data",
-    "user_info_title": "Brugeroplysninger"
+    "user_info_title": "Brugeroplysninger",
+    "channels_title": "Kanaler",
+    "codec_title": "Kodek",
+    "format_title": "Format",
+    "graphs_options_title": "Grafindstillinger",
+    "resolution_title": "Opløsning",
+    "search_users_hint": "Søg i brugere",
+    "dynamic_range_title": "Interval"
 }
