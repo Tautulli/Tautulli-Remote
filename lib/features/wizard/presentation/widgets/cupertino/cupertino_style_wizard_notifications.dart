@@ -64,7 +64,7 @@ class CupertinoStyleWizardNotifications extends StatelessWidget {
                     onChanged: (_) async {
                       final wizardBloc = context.read<WizardBloc>();
                       final status = await PermissionHelper.requestNotification();
-                      if (status == null) return;
+                      if (status == null || wizardBloc.isClosed) return;
                       if (status.isGranted) {
                         wizardBloc.add(
                           WizardToggleNotifications(),
