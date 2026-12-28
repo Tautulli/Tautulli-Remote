@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/helpers/docs_links_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/freeze_when_hidden.dart';
@@ -173,7 +174,7 @@ class _MaterialStyleActivityDetailsViewState extends State<MaterialStyleActivity
                     label: LocaleKeys.learn_more_title.tr(),
                     onPressed: () async {
                       await launchUrlString(
-                        'https://github.com/Tautulli/Tautulli-Remote/wiki/Features#termination-caveats',
+                        docsTerminationUrl,
                         mode: LaunchMode.externalApplication,
                       );
                     },

@@ -98,6 +98,7 @@ abstract class  LocaleKeys {
   static const discord_title = 'discord_title';
   static const dismiss_button = 'dismiss_button';
   static const dismiss_title = 'dismiss_title';
+  static const documentation_title = 'documentation_title';
   static const donate_big_tip_title = 'donate_big_tip_title';
   static const donate_burger_title = 'donate_burger_title';
   static const donate_cone_title = 'donate_cone_title';
@@ -451,7 +452,6 @@ abstract class  LocaleKeys {
   static const view_on_plex_title = 'view_on_plex_title';
   static const waiting_for_wizard_message = 'waiting_for_wizard_message';
   static const warning_title = 'warning_title';
-  static const wiki_title = 'wiki_title';
   static const wizard_accessibility_text_1 = 'wizard_accessibility_text_1';
   static const wizard_accessibility_text_2 = 'wizard_accessibility_text_2';
   static const wizard_closing_announcements = 'wizard_closing_announcements';

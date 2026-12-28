@@ -25,6 +25,8 @@ The app keeps a log of what it does and any errors it gets. To save a copy:
 
 Don't clear the logs before you export them.
 
+If the app stops at **Settings failed to load.** or **Unknown error with settings.**, you can't get to the logs, so leave them out and include that message instead. Your phone's own settings show the app's version. On Android, look at the bottom of the app's page under **Apps**. On an iPhone, it's in **General > iPhone Storage**.
+
 If the problem is with notifications, include the [logs from Tautulli](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) too. Also add a screenshot of **Settings > Logs > Notification Logs** in the app, because those aren't in the exported file.
 
 ## What to include

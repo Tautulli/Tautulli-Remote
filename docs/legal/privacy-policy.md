@@ -1,6 +1,6 @@
 # Tautulli Remote Privacy Policy
 
-**Effective date:** December 23, 2026
+**Effective date:** December 28, 2026
 
 This policy explains what information the Tautulli Remote app, the Tautulli Remote push notification relay, and the Tautulli Remote documentation website handle, why, and what choices you have. It covers version 3.6.2 and later of the app on every platform (iPhone, iPad, iPod touch, Mac computers with Apple silicon, Apple Vision Pro, and Android), the relay at `relay.tautulliremote.com`, and the documentation website at `docs.tautulliremote.com`.
 
@@ -169,7 +169,7 @@ On Android, and on Apple devices whose App Store account is in the United States
 - **Announcements.** Each time it starts, the app downloads a small announcements file from tautulli.com. The website is hosted on GitHub Pages behind Cloudflare, which receive your IP address and standard request details, as with any website visit.
 - **Update check.** Each time it starts, the app checks the App Store or Google Play listing for a newer version, which sends Apple or Google a standard web request that includes your IP address.
 - **Plex profile pictures.** Pictures of your Plex users are loaded directly from Plex's servers (plex.tv), which see your IP address.
-- **Links you open.** Links to Tautulli's websites (tautulli.com and docs.tautulli.com), Plex, GitHub (the wiki, the issue tracker, GitHub Sponsors, and these legal documents), Ko-fi, Discord, Reddit, Weblate, and the app stores open in your browser or the relevant app, and those sites' own policies apply.
+- **Links you open.** Links to Tautulli's websites (tautulli.com and docs.tautulli.com), Plex, GitHub (the issue tracker, GitHub Sponsors, and these legal documents), Ko-fi, Discord, Reddit, Weblate, Google Firebase, the GNU website, and the app stores open in your browser or the relevant app, and those sites' own policies apply. The app also links to our documentation website, which the next section covers.
 
 ## The documentation website
 

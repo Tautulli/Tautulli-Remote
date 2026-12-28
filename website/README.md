@@ -32,7 +32,7 @@ To fix the released docs between app releases, commit to `main`, then merge `mai
 - It writes `docs/changelog.md` from the in-app changelog, and `docs/requirements.md` from `docs/_requirements.md` and the minimum versions in the app's source. Git ignores both.
 - It fails if a setting in the app is missing from `docs/settings.md`, if a bold label on that page is no longer in the app, or an error message is missing from `docs/troubleshooting.md`.
 
-`check-links.mjs` runs after every build. It fails if a line in `static/_redirects` leads nowhere. The `/go/` links in that file are for the app, which opens the old wiki up to v3.6.2. Once a release uses them, never remove or rename one.
+`check-links.mjs` runs after every build. It fails if a line in `static/_redirects` leads nowhere, or if a link in the app's `docs_links_helper.dart` has no line there. The `/go/` links in that file are for the app, which opens the old wiki up to v3.6.2. A new one has to be live on `main` before the app release that uses it. Once a release uses them, never remove or rename one.
 
 The checks only prove that something is mentioned. They do not notice a changed default or a step that no longer works.
 

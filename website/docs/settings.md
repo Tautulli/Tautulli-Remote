@@ -141,7 +141,7 @@ You can only use these with the **Dynamic** theme.
 
 ## Help & Support {#help-and-support}
 
-- **Wiki** opens the app's help in your browser.
+- **Documentation** opens this site in your browser. Up to v3.6.2, it's called Wiki and opens the old wiki, which links here.
 - **Discord** and **Reddit** open the Tautulli community, where you can ask questions.
 - **Bugs/Feature Requests** opens the app's issue list on GitHub.
 - **Logs** shows what the app has recorded about itself and about notifications. See [Export the logs](./support.md#export-the-logs).

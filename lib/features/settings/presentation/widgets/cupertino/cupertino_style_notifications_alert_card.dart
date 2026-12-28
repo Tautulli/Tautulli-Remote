@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/demo_data_helper.dart';
+import '../../../../../core/helpers/docs_links_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/requirements/tautulli_version.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -124,7 +125,7 @@ class CupertinoStyleNotificationsAlertCard extends StatelessWidget {
                         onPressed: () async {
                           await launchUrlString(
                             mode: LaunchMode.externalApplication,
-                            'https://github.com/Tautulli/Tautulli-Remote/wiki/Notifications#registering-for-notifications',
+                            docsNotificationsUrl,
                           );
                         },
                       ),
@@ -167,7 +168,7 @@ class CupertinoStyleNotificationsAlertCard extends StatelessWidget {
                           onPressed: () async {
                             await launchUrlString(
                               mode: LaunchMode.externalApplication,
-                              'https://github.com/Tautulli/Tautulli-Remote/wiki/Notifications#tautulli-server-version',
+                              docsServerVersionUrl,
                             );
                           },
                         ),

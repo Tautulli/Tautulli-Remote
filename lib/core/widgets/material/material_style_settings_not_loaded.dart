@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
+import '../../helpers/docs_links_helper.dart';
 import '../../pages/material/material_style_status_page.dart';
 
 class MaterialStyleSettingsNotLoaded extends StatelessWidget {
@@ -32,7 +33,7 @@ class MaterialStyleSettingsNotLoaded extends StatelessWidget {
               onPressed: () async {
                 await launchUrlString(
                   mode: LaunchMode.externalApplication,
-                  'https://tautulli.com/#support',
+                  docsSupportUrl,
                 );
               },
               child: const Text(LocaleKeys.contact_support_title).tr(),
@@ -48,7 +49,7 @@ class MaterialStyleSettingsNotLoaded extends StatelessWidget {
             onPressed: () async {
               await launchUrlString(
                 mode: LaunchMode.externalApplication,
-                'https://tautulli.com/#support',
+                docsSupportUrl,
               );
             },
             child: const Text(LocaleKeys.contact_support_title).tr(),

@@ -21,7 +21,7 @@ If you see **Notification Permission Disabled**, tap **Go To Settings** and allo
 
 Tautulli won't send anything until you also [add the notification agent](#add-the-notification-agent).
 
-### Warnings on the Settings page
+### Warnings on the Settings page {#warnings-on-the-settings-page}
 
 The app shows a warning at the top of **Settings** when something is keeping notifications from working.
 

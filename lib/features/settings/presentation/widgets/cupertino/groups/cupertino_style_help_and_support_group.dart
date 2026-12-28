@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../../../../core/helpers/docs_links_helper.dart';
 import '../../../../../../core/helpers/theme_helper.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_tile_external.dart';
 import '../../../../../../core/widgets/cupertino/cupertino_style_list_section.dart';
@@ -19,17 +20,16 @@ class CupertinoStyleHelpAndSupportGroup extends StatelessWidget {
       headerText: LocaleKeys.help_and_support_title.tr(),
       children: [
         CupertinoStyleNotchedCupertinoListTile(
-          leading: const FaIcon(
-            FontAwesomeIcons.github,
+          leading: const Icon(
+            CupertinoIcons.book_fill,
             color: ThemeHelper.cupertinoListTileIconColor,
-            size: 23,
           ),
           trailing: const CupertinoStyleListTileExternal(),
-          titleText: LocaleKeys.wiki_title.tr(),
+          titleText: LocaleKeys.documentation_title.tr(),
           onTap: () async {
             await launchUrlString(
               mode: LaunchMode.externalApplication,
-              'https://github.com/Tautulli/Tautulli-Remote/wiki',
+              docsUrl,
             );
           },
         ),

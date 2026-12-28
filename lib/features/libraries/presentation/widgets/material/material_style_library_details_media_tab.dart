@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/helpers/docs_links_helper.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
@@ -84,7 +85,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
                     onPressed: () async {
                       await launchUrlString(
                         mode: LaunchMode.externalApplication,
-                        'https://github.com/Tautulli/Tautulli-Remote/wiki/Features#refreshing-a-library',
+                        docsLibraryRefreshUrl,
                       );
                     },
                   ),

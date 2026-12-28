@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../../../../core/helpers/docs_links_helper.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_chevron.dart';
 import '../../../../../../core/widgets/material/material_style_list_tile_external.dart';
@@ -20,15 +21,15 @@ class MaterialStyleHelpAndSupportGroup extends StatelessWidget {
       listTiles: [
         MaterialStyleListTile(
           leading: FaIcon(
-            FontAwesomeIcons.github,
+            FontAwesomeIcons.bookOpen,
             color: Theme.of(context).colorScheme.onSurface,
           ),
-          title: LocaleKeys.wiki_title.tr(),
+          title: LocaleKeys.documentation_title.tr(),
           trailing: const MaterialStyleListTileExternal(),
           onTap: () async {
             await launchUrlString(
               mode: LaunchMode.externalApplication,
-              'https://github.com/Tautulli/Tautulli-Remote/wiki',
+              docsUrl,
             );
           },
         ),
