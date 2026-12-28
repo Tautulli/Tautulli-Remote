@@ -49,7 +49,7 @@ To add one, tap **Add Custom HTTP Header**, then choose **Basic Authentication**
 ### Other
 
 - **Open X in browser**, where X is your server's name, opens Tautulli at the address in use. Touch and hold to open the other address, if you've set one.
-- **Clear X Image Cache** makes Tautulli download its posters and artwork again, which helps when the app shows [the wrong artwork](./faq.md#why-is-the-artwork-wrong-or-out-of-date). In v3.6.2 it always clears the server the app is set to, so [switch to the right server](./navigation.md#switching-servers) first.
+- **Clear X Image Cache** makes Tautulli download its posters and artwork again, which helps when the app shows [the wrong artwork](./faq.md#why-is-the-artwork-wrong-or-out-of-date). It always clears the server the app is set to, so [switch to the right server](./navigation.md#switching-servers) first.
 
 ### Delete a server
 
