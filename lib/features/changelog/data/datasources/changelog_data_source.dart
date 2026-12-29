@@ -2,6 +2,34 @@
 Map changelog = {
   "data": [
     {
+      "version": "v3.6.3",
+      "date": "December 29, 2026",
+      "changes": [
+        {
+          "type": "improvement",
+          "detail":
+              "The help links in the app now open the new documentation site, docs.tautulliremote.com, instead of the wiki.",
+        },
+        {
+          "type": "improvement",
+          "detail": "New translations for Danish, Hungarian, Swedish, and Ukrainian.",
+          "additional": "Thanks Ulrik, ugyes, Daniel Nylander, and @Michael5564445",
+        },
+        {
+          "type": "fix",
+          "detail": "Switching away from the app could make it freeze on Google Pixel 10 and Pixel 11 phones.",
+        },
+        {
+          "type": "fix",
+          "detail": "Quitting the setup wizard while the notification permission prompt was open could cause an error.",
+        },
+        {
+          "type": "fix",
+          "detail": "Tapping the notification switch twice quickly could cause an error on Android.",
+        },
+      ],
+    },
+    {
       "version": "v3.6.2",
       "date": "December 21, 2026",
       "changes": [

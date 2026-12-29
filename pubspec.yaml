@@ -3,7 +3,7 @@ description: An application for accessing your Tautulli server remotely.
 
 publish_to: 'none'
 
-version: 3.6.2+199
+version: 3.6.3+200
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
