@@ -474,5 +474,6 @@
     "codec_title": "Kodek",
     "dynamic_range_title": "Intervall",
     "format_title": "Format",
-    "resolution_title": "Upplösning"
+    "resolution_title": "Upplösning",
+    "documentation_title": "Dokumentation"
 }
