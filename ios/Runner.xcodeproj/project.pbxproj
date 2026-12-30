@@ -18,6 +18,13 @@
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		F722FD82B71C79CF1921C996 /* CryptoSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 394B7DE6B57430574AAE2C13 /* CryptoSwift */; };
+		BBDE9537B4AC2714C778BE35 /* TautulliWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F845346E1ABF1C69AEE50DAB /* TautulliWidgetsBundle.swift */; };
+		B7155052541B99E537F3C508 /* ServerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B613E34A31ADACC516543678 /* ServerStore.swift */; };
+		174F5D8EB687E9AC6FDC7275 /* TautulliClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF169A4F5D97875C9C15D96 /* TautulliClient.swift */; };
+		165518C12E1EA8AD7FA683F0 /* ServerIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287B38124870A343CC73729A /* ServerIntent.swift */; };
+		12EBB9C9F3945DC48B4B0B73 /* ActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27411EB57BCC560638A6B460 /* ActivityWidget.swift */; };
+		EE4619FFFB182473B2F1CFE3 /* TautulliWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6B3E126E9AFBFE3CD08655DD /* TautulliWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		11F6F01B19BA549E092BFA9C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0989E54736BC3439A97DFF7B /* Localizable.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,6 +42,13 @@
 			remoteGlobalIDString = 65EB8960267193EE00F493EF;
 			remoteInfo = OneSignalNotificationServiceExtension;
 		};
+		E95B53E9E7DC968092EACA43 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1DAD534363280AB00E2DADF9;
+			remoteInfo = TautulliWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -45,6 +59,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				698C82E02FDC665B008CFEA3 /* OneSignalNotificationServiceExtension.appex in Embed App Extensions */,
+				EE4619FFFB182473B2F1CFE3 /* TautulliWidgets.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -83,6 +98,16 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F845346E1ABF1C69AEE50DAB /* TautulliWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TautulliWidgetsBundle.swift; sourceTree = "<group>"; };
+		B613E34A31ADACC516543678 /* ServerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerStore.swift; sourceTree = "<group>"; };
+		EEF169A4F5D97875C9C15D96 /* TautulliClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TautulliClient.swift; sourceTree = "<group>"; };
+		287B38124870A343CC73729A /* ServerIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerIntent.swift; sourceTree = "<group>"; };
+		27411EB57BCC560638A6B460 /* ActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityWidget.swift; sourceTree = "<group>"; };
+		994B92AB53E10F9619FC671C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2324C13EF60927B3F47CB0A5 /* TautulliWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TautulliWidgets.entitlements; sourceTree = "<group>"; };
+		6B3E126E9AFBFE3CD08655DD /* TautulliWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TautulliWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B11F5A2A6ADF1EA90EFB3C70 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		564C11C104B0766699F43CCC /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +125,13 @@
 			files = (
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 				6599710D268D0A59009A57BC /* StoreKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04C92925FE9155E5BBA9D2ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -143,6 +175,7 @@
 				9740EEB11CF90186004384FC /* Flutter */,
 				97C146F01CF9000F007C117D /* Runner */,
 				65EB8962267193EE00F493EF /* OneSignalNotificationServiceExtension */,
+				CCAB32FB8952AF87CE378930 /* TautulliWidgets */,
 				97C146EF1CF9000F007C117D /* Products */,
 				48FF70B905AEB4BC1E141BA0 /* Frameworks */,
 			);
@@ -153,6 +186,7 @@
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				65EB8961267193EE00F493EF /* OneSignalNotificationServiceExtension.appex */,
+				6B3E126E9AFBFE3CD08655DD /* TautulliWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -179,6 +213,21 @@
 			children = (
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		CCAB32FB8952AF87CE378930 /* TautulliWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				2324C13EF60927B3F47CB0A5 /* TautulliWidgets.entitlements */,
+				F845346E1ABF1C69AEE50DAB /* TautulliWidgetsBundle.swift */,
+				B613E34A31ADACC516543678 /* ServerStore.swift */,
+				EEF169A4F5D97875C9C15D96 /* TautulliClient.swift */,
+				287B38124870A343CC73729A /* ServerIntent.swift */,
+				27411EB57BCC560638A6B460 /* ActivityWidget.swift */,
+				0989E54736BC3439A97DFF7B /* Localizable.strings */,
+				994B92AB53E10F9619FC671C /* Info.plist */,
+			);
+			path = TautulliWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -222,6 +271,7 @@
 			dependencies = (
 				65EB8967267193EE00F493EF /* PBXTargetDependency */,
 				698C82E22FDC665B008CFEA3 /* PBXTargetDependency */,
+				1A0917E6853A35B08C1ACD25 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -230,6 +280,23 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		1DAD534363280AB00E2DADF9 /* TautulliWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC9D1CA8FFDEB761E7F08112 /* Build configuration list for PBXNativeTarget "TautulliWidgets" */;
+			buildPhases = (
+				8740BFE2A140107DAC060312 /* Sources */,
+				04C92925FE9155E5BBA9D2ED /* Frameworks */,
+				F8133BFC6070094A1FC0B682 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TautulliWidgets;
+			productName = TautulliWidgets;
+			productReference = 6B3E126E9AFBFE3CD08655DD /* TautulliWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -244,6 +311,9 @@
 					65EB8960267193EE00F493EF = {
 						CreatedOnToolsVersion = 12.5;
 					};
+					1DAD534363280AB00E2DADF9 = {
+						CreatedOnToolsVersion = 16.0;
+					};
 					97C146ED1CF9000F007C117D = {
 						CreatedOnToolsVersion = 7.3.1;
 						LastSwiftMigration = 1100;
@@ -256,6 +326,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				fr,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -269,6 +340,7 @@
 			targets = (
 				97C146ED1CF9000F007C117D /* Runner */,
 				65EB8960267193EE00F493EF /* OneSignalNotificationServiceExtension */,
+				1DAD534363280AB00E2DADF9 /* TautulliWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -289,6 +361,14 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8133BFC6070094A1FC0B682 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11F6F01B19BA549E092BFA9C /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -364,6 +444,18 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8740BFE2A140107DAC060312 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBDE9537B4AC2714C778BE35 /* TautulliWidgetsBundle.swift in Sources */,
+				B7155052541B99E537F3C508 /* ServerStore.swift in Sources */,
+				174F5D8EB687E9AC6FDC7275 /* TautulliClient.swift in Sources */,
+				165518C12E1EA8AD7FA683F0 /* ServerIntent.swift in Sources */,
+				12EBB9C9F3945DC48B4B0B73 /* ActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -376,6 +468,11 @@
 			isa = PBXTargetDependency;
 			target = 65EB8960267193EE00F493EF /* OneSignalNotificationServiceExtension */;
 			targetProxy = 698C82E12FDC665B008CFEA3 /* PBXContainerItemProxy */;
+		};
+		1A0917E6853A35B08C1ACD25 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1DAD534363280AB00E2DADF9 /* TautulliWidgets */;
+			targetProxy = E95B53E9E7DC968092EACA43 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -394,6 +491,15 @@
 				97C147001CF9000F007C117D /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		0989E54736BC3439A97DFF7B /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B11F5A2A6ADF1EA90EFB3C70 /* en */,
+				564C11C104B0766699F43CCC /* fr */,
+			);
+			name = Localizable.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -758,6 +864,86 @@
 			};
 			name = Release;
 		};
+		5DD89ADA66C03298789FA36E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = TautulliWidgets/TautulliWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 72L36Z5NYP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TautulliWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tautulli.tautulliRemote.TautulliWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6B33D3FF9BB3A545979D72BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = TautulliWidgets/TautulliWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 72L36Z5NYP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TautulliWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tautulli.tautulliRemote.TautulliWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2FC9A6548AA078D390EA72C6 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6569EFC526692B8A006C659F /* Profile.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_ENTITLEMENTS = TautulliWidgets/TautulliWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 72L36Z5NYP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TautulliWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tautulli.tautulliRemote.TautulliWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -787,6 +973,16 @@
 				97C147061CF9000F007C117D /* Debug */,
 				97C147071CF9000F007C117D /* Release */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FC9D1CA8FFDEB761E7F08112 /* Build configuration list for PBXNativeTarget "TautulliWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5DD89ADA66C03298789FA36E /* Debug */,
+				6B33D3FF9BB3A545979D72BC /* Release */,
+				2FC9A6548AA078D390EA72C6 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -1,0 +1,19 @@
+/* Widget gallery */
+"Activity" = "Activity";
+"Current streams on your Plex server." = "Current streams on your Plex server.";
+
+/* Server picker (Edit Widget) */
+"Server" = "Server";
+"Choose which Tautulli server to show." = "Choose which Tautulli server to show.";
+
+/* States */
+"Open Tautulli Remote to add a server" = "Open Tautulli Remote to add a server";
+"Can't reach %@" = "Can't reach %@";
+"Nothing playing" = "Nothing playing";
+"Nothing on Plex" = "Nothing on Plex";
+
+/* Counts */
+"stream" = "stream";
+"streams" = "streams";
+"+%lld more" = "+%lld more";
+"%lld on Plex · %@" = "%lld on Plex · %@";

@@ -1,0 +1,19 @@
+/* Widget gallery */
+"Activity" = "Activité";
+"Current streams on your Plex server." = "Flux en cours sur votre serveur Plex.";
+
+/* Server picker (Edit Widget) */
+"Server" = "Serveur";
+"Choose which Tautulli server to show." = "Choisissez le serveur Tautulli à afficher.";
+
+/* States */
+"Open Tautulli Remote to add a server" = "Ouvrez Tautulli Remote pour ajouter un serveur";
+"Can't reach %@" = "Impossible de joindre %@";
+"Nothing playing" = "Rien en lecture";
+"Nothing on Plex" = "Rien sur Plex";
+
+/* Counts — "flux" is the same in the singular and the plural, as in the app */
+"stream" = "flux";
+"streams" = "flux";
+"+%lld more" = "+%lld autres";
+"%lld on Plex · %@" = "%lld sur Plex · %@";

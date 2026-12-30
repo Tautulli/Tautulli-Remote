@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import WidgetKit
 import os.log
 
 @main
@@ -75,5 +76,24 @@ import os.log
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    registerHomeWidgetChannel(engineBridge.pluginRegistry)
+  }
+
+  /// Lets Dart refresh the Home and Lock Screen widgets (ios/TautulliWidgets)
+  /// after it loads activity. See lib/core/helpers/home_widget_helper.dart.
+  private func registerHomeWidgetChannel(_ registry: FlutterPluginRegistry) {
+    guard let registrar = registry.registrar(forPlugin: "TautulliHomeWidget") else { return }
+    let channel = FlutterMethodChannel(
+      name: "com.tautulli.tautulli_remote/home_widget",
+      binaryMessenger: registrar.messenger()
+    )
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "reloadAll" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      WidgetCenter.shared.reloadAllTimelines()
+      result(nil)
+    }
   }
 }
