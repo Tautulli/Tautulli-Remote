@@ -96,7 +96,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
 
                 if (searchState.history.isEmpty) {
                   if (searchState.status == BlocStatus.failure) {
-                    return MaterialStyleFailurePage(failure: searchState.failure);
+                    return MaterialStyleFailurePage(failure: searchState.failure, onRetry: _searchAgain);
                   }
                   if (searchState.status == BlocStatus.success) {
                     return MaterialStyleStatusPage(
@@ -160,6 +160,23 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
       ..removeListener(_onScroll)
       ..dispose();
     super.dispose();
+  }
+
+  void _searchAgain() {
+    _searchHistoryBloc.add(
+      SearchHistoryFetched(
+        server: _server,
+        userId: _userId,
+        movieMediaType: _movieMediaType,
+        episodeMediaType: _episodeMediaType,
+        trackMediaType: _trackMediaType,
+        liveMediaType: _liveMediaType,
+        directPlayDecision: _directPlayDecision,
+        directStreamDecision: _directStreamDecision,
+        transcodeDecision: _transcodeDecision,
+        freshFetch: true,
+      ),
+    );
   }
 
   void _onScroll() {
@@ -331,20 +348,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
           });
 
           if (isNotBlank(_textController.text)) {
-            _searchHistoryBloc.add(
-              SearchHistoryFetched(
-                server: _server,
-                userId: _userId,
-                movieMediaType: _movieMediaType,
-                episodeMediaType: _episodeMediaType,
-                trackMediaType: _trackMediaType,
-                liveMediaType: _liveMediaType,
-                directPlayDecision: _directPlayDecision,
-                directStreamDecision: _directStreamDecision,
-                transcodeDecision: _transcodeDecision,
-                freshFetch: true,
-              ),
-            );
+            _searchAgain();
           }
         },
       ),

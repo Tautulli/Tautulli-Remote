@@ -48,6 +48,20 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
     _libraryMediaFullRefresh = settingsState.appSettings.libraryMediaFullRefresh;
   }
 
+  void _fetch({required bool fullRefresh}) {
+    context.read<LibraryMediaBloc>().add(
+      LibraryMediaFetched(
+        server: widget.server,
+        sectionId: widget.libraryTableModel.sectionId!,
+        refresh: true,
+        fullRefresh: fullRefresh,
+      ),
+    );
+  }
+
+  // A full refresh can take longer than the timeout, so trying again asks for the list Tautulli already has.
+  void _retry() => _fetch(fullRefresh: false);
+
   @override
   void dispose() {
     scrollController.dispose();
@@ -64,14 +78,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
           loading: state.status == BlocStatus.initial,
           empty: state.libraryItems.isEmpty,
           onRefresh: () {
-            context.read<LibraryMediaBloc>().add(
-              LibraryMediaFetched(
-                server: widget.server,
-                sectionId: widget.libraryTableModel.sectionId!,
-                refresh: true,
-                fullRefresh: _libraryMediaFullRefresh,
-              ),
-            );
+            _fetch(fullRefresh: _libraryMediaFullRefresh);
 
             if (_libraryMediaFullRefresh) {
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -99,7 +106,7 @@ class _MaterialStyleLibraryDetailsMediaTabState extends State<MaterialStyleLibra
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {
-                  return MaterialStyleFailurePage(failure: state.failure);
+                  return MaterialStyleFailurePage(failure: state.failure, onRetry: _retry);
                 }
 
                 return MediaQuery.removePadding(

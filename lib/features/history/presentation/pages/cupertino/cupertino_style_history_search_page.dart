@@ -161,7 +161,7 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
                   _searchBar(),
                   Expanded(
                     child: _statusWidget(
-                      child: CupertinoStyleFailurePage(failure: state.failure),
+                      child: CupertinoStyleFailurePage(failure: state.failure, onRetry: _searchAgain),
                     ),
                   ),
                 ],
@@ -282,6 +282,27 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
       ..removeListener(_onScroll)
       ..dispose();
     super.dispose();
+  }
+
+  void _searchAgain() {
+    setState(() {
+      _filterRefresh = true;
+    });
+
+    _searchHistoryBloc.add(
+      SearchHistoryFetched(
+        server: _server,
+        userId: _userId,
+        movieMediaType: _movieMediaType,
+        episodeMediaType: _episodeMediaType,
+        trackMediaType: _trackMediaType,
+        liveMediaType: _liveMediaType,
+        directPlayDecision: _directPlayDecision,
+        directStreamDecision: _directStreamDecision,
+        transcodeDecision: _transcodeDecision,
+        freshFetch: true,
+      ),
+    );
   }
 
   void _onScroll() {
@@ -433,24 +454,7 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
             });
 
             if (!_firstPageLoad) {
-              setState(() {
-                _filterRefresh = true;
-              });
-
-              _searchHistoryBloc.add(
-                SearchHistoryFetched(
-                  server: _server,
-                  userId: _userId,
-                  movieMediaType: _movieMediaType,
-                  episodeMediaType: _episodeMediaType,
-                  trackMediaType: _trackMediaType,
-                  liveMediaType: _liveMediaType,
-                  directPlayDecision: _directPlayDecision,
-                  directStreamDecision: _directStreamDecision,
-                  transcodeDecision: _transcodeDecision,
-                  freshFetch: true,
-                ),
-              );
+              _searchAgain();
             }
           },
         ),

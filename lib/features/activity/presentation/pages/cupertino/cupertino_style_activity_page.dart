@@ -330,7 +330,10 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
       );
     } else if (firstServer.failure != null) {
       return _statusWidget(
-        child: CupertinoStyleFailurePage(failure: firstServer.failure),
+        child: CupertinoStyleFailurePage(
+          failure: firstServer.failure,
+          loading: firstServer.status == BlocStatus.inProgress,
+        ),
       );
     } else if (firstServer.activityList.isEmpty) {
       return _statusWidget(

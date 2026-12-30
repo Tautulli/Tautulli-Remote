@@ -362,6 +362,7 @@ abstract class  LocaleKeys {
   static const register_server_title = 'register_server_title';
   static const request_a_new_language_title = 'request_a_new_language_title';
   static const resolution_title = 'resolution_title';
+  static const retry_title = 'retry_title';
   static const review_title = 'review_title';
   static const runtime_title = 'runtime_title';
   static const save_title = 'save_title';

@@ -38,6 +38,7 @@ class CupertinoStyleMediaChildrenTab extends StatefulWidget {
 class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChildrenTab> {
   final ScrollController _scrollController = ScrollController();
   Completer<void> _refreshCompleter = Completer<void>();
+  bool _retrying = false;
   late ChildrenMetadataBloc _childrenMetadataBloc;
 
   @override
@@ -45,6 +46,23 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
     super.initState();
 
     _childrenMetadataBloc = context.read<ChildrenMetadataBloc>();
+  }
+
+  Future<void> _refresh() {
+    _childrenMetadataBloc.add(
+      ChildrenMetadataFetched(
+        server: widget.server,
+        ratingKey: widget.ratingKey,
+        freshFetch: true,
+      ),
+    );
+
+    return _refreshCompleter.future;
+  }
+
+  void _retry() {
+    _retrying = true;
+    _refresh();
   }
 
   @override
@@ -82,22 +100,13 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
       controller: _scrollController,
       child: CupertinoStyleRefreshPage(
         scrollController: _scrollController,
-        onRefresh: () {
-          _childrenMetadataBloc.add(
-            ChildrenMetadataFetched(
-              server: widget.server,
-              ratingKey: widget.ratingKey,
-              freshFetch: true,
-            ),
-          );
-
-          return _refreshCompleter.future;
-        },
+        onRefresh: _refresh,
         sliver: BlocConsumer<ChildrenMetadataBloc, ChildrenMetadataState>(
           listener: (context, state) {
             if (state.status != BlocStatus.initial) {
               _refreshCompleter.complete();
               _refreshCompleter = Completer();
+              _retrying = false;
             }
           },
           builder: (context, state) {
@@ -107,7 +116,7 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
                 builder: (context, settingsState) {
                   settingsState as SettingsSuccess;
 
-                  if (state.status == BlocStatus.initial && state.children == null) {
+                  if (state.status == BlocStatus.initial && (_retrying || state.children == null)) {
                     return const CupertinoStyleSliverFillRemaining(
                       child: Center(
                         child: CupertinoActivityIndicator(),
@@ -117,7 +126,7 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
 
                   if (state.status == BlocStatus.failure) {
                     return CupertinoStyleSliverFillRemaining(
-                      child: CupertinoStyleFailurePage(failure: state.failure),
+                      child: CupertinoStyleFailurePage(failure: state.failure, onRetry: _retry),
                     );
                   }
 

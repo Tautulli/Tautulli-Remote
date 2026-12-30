@@ -39,6 +39,7 @@ class CupertinoStyleLibraryDetailsMediaTab extends StatefulWidget {
 class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLibraryDetailsMediaTab> {
   final ScrollController _scrollController = ScrollController();
   Completer<void> _refreshCompleter = Completer<void>();
+  bool _retrying = false;
   late SettingsBloc _settingsBloc;
   late bool _libraryMediaFullRefresh;
 
@@ -50,6 +51,23 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
     final settingsState = _settingsBloc.state as SettingsSuccess;
 
     _libraryMediaFullRefresh = settingsState.appSettings.libraryMediaFullRefresh;
+  }
+
+  void _fetch({required bool fullRefresh}) {
+    context.read<LibraryMediaBloc>().add(
+      LibraryMediaFetched(
+        server: widget.server,
+        sectionId: widget.libraryTableModel.sectionId!,
+        refresh: true,
+        fullRefresh: fullRefresh,
+      ),
+    );
+  }
+
+  // A full refresh can take longer than the timeout, so trying again asks for the list Tautulli already has.
+  void _retry() {
+    _retrying = true;
+    _fetch(fullRefresh: false);
   }
 
   @override
@@ -66,14 +84,7 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
       child: CupertinoStyleRefreshPage(
         scrollController: _scrollController,
         onRefresh: () {
-          context.read<LibraryMediaBloc>().add(
-            LibraryMediaFetched(
-              server: widget.server,
-              sectionId: widget.libraryTableModel.sectionId!,
-              refresh: true,
-              fullRefresh: _libraryMediaFullRefresh,
-            ),
-          );
+          _fetch(fullRefresh: _libraryMediaFullRefresh);
 
           if (_libraryMediaFullRefresh) {
             Fluttertoast.showToast(
@@ -89,6 +100,7 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
             if (state.status != BlocStatus.initial) {
               _refreshCompleter.complete();
               _refreshCompleter = Completer();
+              _retrying = false;
             }
           },
           builder: (context, state) {
@@ -102,7 +114,7 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
                     builder: (context, settingsState) {
                       settingsState as SettingsSuccess;
 
-                      if (state.status == BlocStatus.initial && state.libraryItems.isEmpty) {
+                      if (state.status == BlocStatus.initial && (_retrying || state.libraryItems.isEmpty)) {
                         return const CupertinoStyleSliverFillRemaining(
                           child: Center(
                             child: CupertinoActivityIndicator(),
@@ -112,7 +124,7 @@ class _CupertinoStyleLibraryDetailsMediaTabState extends State<CupertinoStyleLib
 
                       if (state.status == BlocStatus.failure) {
                         return CupertinoStyleSliverFillRemaining(
-                          child: CupertinoStyleFailurePage(failure: state.failure),
+                          child: CupertinoStyleFailurePage(failure: state.failure, onRetry: _retry),
                         );
                       }
 

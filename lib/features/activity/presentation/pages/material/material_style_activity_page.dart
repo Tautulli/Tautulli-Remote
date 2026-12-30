@@ -264,7 +264,10 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         ),
       );
     } else if (firstServer.failure != null) {
-      return MaterialStyleFailurePage(failure: firstServer.failure);
+      return MaterialStyleFailurePage(
+        failure: firstServer.failure,
+        loading: firstServer.status == BlocStatus.inProgress,
+      );
     } else if (firstServer.activityList.isEmpty) {
       return MaterialStyleStatusPage(
         scrollable: true,

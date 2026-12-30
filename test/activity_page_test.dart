@@ -219,6 +219,21 @@ void main() {
         expect(_failure, findsNWidgets(servers));
         expect(find.byType(ActivityInfoCardStreamsInfo), findsNothing);
 
+        if (!multiserver) {
+          await tester.tap(find.text(LocaleKeys.retry_title));
+          await settle();
+          expect(_failure, findsOneWidget);
+          expect(
+            find.byType(style == AppStyle.material ? CircularProgressIndicator : CupertinoActivityIndicator),
+            findsOneWidget,
+          );
+          await answer(const Right(Tuple2([_stream], true)));
+          expect(find.byType(ActivityInfoCardStreamsInfo), findsOneWidget);
+
+          await refresh();
+          await answer(Left(TimeoutFailure()));
+        }
+
         await refresh();
         expect(_nothingPlaying, findsNothing);
         expect(_failure, findsNWidgets(servers));

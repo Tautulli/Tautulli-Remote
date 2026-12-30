@@ -3138,6 +3138,7 @@ static const Map<String,dynamic> _en = {
   "register_server_title": "Register Server",
   "request_a_new_language_title": "Request a new language",
   "resolution_title": "Resolution",
+  "retry_title": "Retry",
   "review_title": "Review",
   "runtime_title": "Runtime",
   "save_title": "Save",
