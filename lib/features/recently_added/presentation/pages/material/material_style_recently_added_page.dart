@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/recently_added_filter_helper.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
@@ -127,11 +128,7 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
                   builder: (context) {
                     if (state.recentlyAdded.isEmpty) {
                       if (state.status == BlocStatus.failure) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: state.message ?? '',
-                          suggestion: state.suggestion ?? '',
-                        );
+                        return MaterialStyleFailurePage(failure: state.failure);
                       }
                       if (state.status == BlocStatus.success) {
                         return MaterialStyleStatusPage(

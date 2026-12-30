@@ -9,6 +9,7 @@ import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_bottom_loader.dart';
@@ -160,10 +161,7 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
                   _searchBar(),
                   Expanded(
                     child: _statusWidget(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? '',
-                        suggestion: state.suggestion ?? '',
-                      ),
+                      child: CupertinoStyleFailurePage(failure: state.failure),
                     ),
                   ),
                 ],

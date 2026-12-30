@@ -156,67 +156,70 @@ class FailureHelper {
     return ServerFailure(detail.length > 200 ? '${detail.take(200)}…' : '$detail');
   }
 
-  static String mapFailureToMessage(Failure failure) {
+  static String mapFailureToMessage(Failure failure) => mapFailureToMessageKey(failure).tr();
+
+  /// The key of the failure's message, which is also the ID of its heading in the docs.
+  static String mapFailureToMessageKey(Failure failure) {
     switch (failure) {
       case ApiDisabledFailure _:
-        return LocaleKeys.error_message_api_disabled.tr();
+        return LocaleKeys.error_message_api_disabled;
       case AuthorizationRequiredFailure _:
-        return LocaleKeys.error_message_server.tr();
+        return LocaleKeys.error_message_server;
       case BadApiResponseFailure _:
-        return LocaleKeys.error_message_bad_api_response.tr();
+        return LocaleKeys.error_message_bad_api_response;
       case CertificateExpiredFailure _:
-        return LocaleKeys.error_message_certificate_expired.tr();
+        return LocaleKeys.error_message_certificate_expired;
       case CertificateVerificationFailure _:
-        return LocaleKeys.error_message_certificate_verification.tr();
+        return LocaleKeys.error_message_certificate_verification;
       // case ConnectionDetailsFailure _:
       //   return settingsMessage;
       case ConnectionFailure _:
-        return LocaleKeys.error_message_connection.tr();
+        return LocaleKeys.error_message_connection;
       case ConnectionRefusedFailure _:
-        return LocaleKeys.error_message_connection_refused.tr();
+        return LocaleKeys.error_message_connection_refused;
       case DatabaseInitFailure _:
-        return LocaleKeys.error_message_database_init.tr();
+        return LocaleKeys.error_message_database_init;
       case DeviceIdUnavailableFailure _:
-        return LocaleKeys.error_message_device_id_unavailable.tr();
+        return LocaleKeys.error_message_device_id_unavailable;
       case GatewayFailure _:
-        return LocaleKeys.error_message_gateway.tr();
+        return LocaleKeys.error_message_gateway;
       case HostNotFoundFailure _:
-        return LocaleKeys.error_message_host_not_found.tr();
+        return LocaleKeys.error_message_host_not_found;
       case InvalidApiKeyFailure _:
-        return LocaleKeys.error_message_invalid_api_key.tr();
+        return LocaleKeys.error_message_invalid_api_key;
       case InvalidHeaderFailure _:
-        return LocaleKeys.error_message_invalid_header.tr();
+        return LocaleKeys.error_message_invalid_header;
       case InvalidParamsFailure _:
-        return LocaleKeys.error_message_invalid_params.tr();
+        return LocaleKeys.error_message_invalid_params;
       // case JsonDecodeFailure _:
       //   return jsonMessage;
       case MissingServerFailure _:
-        return LocaleKeys.error_message_no_servers.tr();
+        return LocaleKeys.error_message_no_servers;
       case NoPasswordFailure _:
-        return LocaleKeys.error_message_no_password.tr();
+        return LocaleKeys.error_message_no_password;
       case NotTautulliFailure _:
-        return LocaleKeys.error_message_not_tautulli.tr();
+        return LocaleKeys.error_message_not_tautulli;
       case ServerFailure _:
-        return LocaleKeys.error_message_server_error.tr();
+        return LocaleKeys.error_message_server_error;
       case ServerUnreachableFailure _:
-        return LocaleKeys.error_message_server_unreachable.tr();
+        return LocaleKeys.error_message_server_unreachable;
       case ServerVersionFailure _:
-        return LocaleKeys.error_message_server_version.tr();
+        return LocaleKeys.error_message_server_version;
       case PushTokenUnavailableFailure _:
-        return LocaleKeys.error_message_push_token_unavailable.tr();
+        return LocaleKeys.error_message_push_token_unavailable;
       // case SettingsFailure _:
       //   return settingsMessage;
       // case SocketFailure _:
       //   return socketMessage;
       case TerminateStreamFailure _:
-        return LocaleKeys.error_message_terminate_stream_failed.tr();
+        return LocaleKeys.error_message_terminate_stream_failed;
       case TimeoutFailure _:
-        return LocaleKeys.error_message_timeout.tr();
+        return LocaleKeys.error_message_timeout;
       case TlsFailure _:
-        return LocaleKeys.error_message_tls.tr();
+        return LocaleKeys.error_message_tls;
       case GenericFailure _:
       default:
-        return LocaleKeys.error_message_generic.tr();
+        return LocaleKeys.error_message_generic;
     }
   }
 

@@ -11,6 +11,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/global_keys/global_keys.dart';
 import '../../../../../core/helpers/recently_added_filter_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
@@ -145,10 +146,7 @@ class _CupertinoStyleRecentlyAddedViewState extends State<CupertinoStyleRecently
             if (state.recentlyAdded.isEmpty) {
               if (state.status == BlocStatus.failure) {
                 return _statusWidget(
-                  child: CupertinoStyleStatusPage(
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  ),
+                  child: CupertinoStyleFailurePage(failure: state.failure),
                 );
               }
               if (state.status == BlocStatus.success) {

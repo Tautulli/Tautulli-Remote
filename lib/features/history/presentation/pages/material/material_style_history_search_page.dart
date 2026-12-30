@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/material/material_style_bottom_loader.dart';
@@ -95,11 +96,7 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
 
                 if (searchState.history.isEmpty) {
                   if (searchState.status == BlocStatus.failure) {
-                    return MaterialStyleStatusPage(
-                      scrollable: true,
-                      message: searchState.message ?? '',
-                      suggestion: searchState.suggestion ?? '',
-                    );
+                    return MaterialStyleFailurePage(failure: searchState.failure);
                   }
                   if (searchState.status == BlocStatus.success) {
                     return MaterialStyleStatusPage(

@@ -7,6 +7,8 @@ sidebar_label: Troubleshooting
 
 Most of this page is a list of the error messages you can get in the app. For problems that don't come with a message, try [Address not accepted](#address-not-accepted), [QR code does not scan](#qr-code), [Notifications](#notifications), or [Wrong or old data](#wrong-data).
 
+In versions after v3.6.3, most pages that show an error have a **Get Help** button. It opens the section for that error on this page.
+
 For most connection errors, start by opening the same address in the web browser on your phone. If Tautulli doesn't open there either, the problem is the address, your network, or the server, and not the app. To see the address, go to **Settings** in the app and tap the server.
 
 If nothing here helps, [ask for support](./support.md).

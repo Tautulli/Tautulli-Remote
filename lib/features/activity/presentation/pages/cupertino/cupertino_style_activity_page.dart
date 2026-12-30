@@ -7,6 +7,7 @@ import 'package:flutter_sticky_header/flutter_sticky_header.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/global_keys/global_keys.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/base/freeze_when_hidden.dart';
@@ -329,10 +330,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
       );
     } else if (firstServer.failure != null) {
       return _statusWidget(
-        child: CupertinoStyleStatusPage(
-          message: firstServer.failureMessage ?? '',
-          suggestion: firstServer.failureSuggestion ?? '',
-        ),
+        child: CupertinoStyleFailurePage(failure: firstServer.failure),
       );
     } else if (firstServer.activityList.isEmpty) {
       return _statusWidget(

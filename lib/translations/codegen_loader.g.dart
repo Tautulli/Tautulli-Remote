@@ -2979,6 +2979,7 @@ static const Map<String,dynamic> _en = {
   "font_title": "Font",
   "format_title": "Format",
   "genres_title": "Genres",
+  "get_help_title": "Get Help",
   "global_stats_title": "Global Stats",
   "go_to_album_title": "Go To Album",
   "go_to_artist_title": "Go To Artist",

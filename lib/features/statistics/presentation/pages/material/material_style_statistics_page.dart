@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/color_palette_helper.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/tautulli_types.dart';
@@ -144,11 +145,7 @@ class _MaterialStyleStatisticsViewState extends State<MaterialStyleStatisticsVie
                   builder: (context) {
                     if (statsListWidgets.isEmpty) {
                       if (state.status == BlocStatus.failure) {
-                        return MaterialStyleStatusPage(
-                          scrollable: true,
-                          message: state.message ?? '',
-                          suggestion: state.suggestion ?? '',
-                        );
+                        return MaterialStyleFailurePage(failure: state.failure);
                       }
                       if (state.status == BlocStatus.success) {
                         return MaterialStyleStatusPage(

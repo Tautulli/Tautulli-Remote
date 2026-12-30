@@ -203,6 +203,7 @@ abstract class  LocaleKeys {
   static const font_title = 'font_title';
   static const format_title = 'format_title';
   static const genres_title = 'genres_title';
+  static const get_help_title = 'get_help_title';
   static const global_stats_title = 'global_stats_title';
   static const go_to_album_title = 'go_to_album_title';
   static const go_to_artist_title = 'go_to_artist_title';

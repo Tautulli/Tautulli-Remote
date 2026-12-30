@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/rate_app/rate_app.dart';
 import '../../../../../core/types/bloc_status.dart';
@@ -263,11 +264,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         ),
       );
     } else if (firstServer.failure != null) {
-      return MaterialStyleStatusPage(
-        scrollable: true,
-        message: firstServer.failureMessage ?? '',
-        suggestion: firstServer.failureSuggestion ?? '',
-      );
+      return MaterialStyleFailurePage(failure: firstServer.failure);
     } else if (firstServer.activityList.isEmpty) {
       return MaterialStyleStatusPage(
         scrollable: true,

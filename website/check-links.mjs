@@ -23,7 +23,7 @@ for (const line of readFileSync(at('static/_redirects'), 'utf8').split('\n')) {
 
 const APP_LINKS = 'lib/core/helpers/docs_links_helper.dart';
 const helper = readFileSync(at(`../${APP_LINKS}`), 'utf8');
-const inApp = [...helper.matchAll(/'\$docsUrl(\/[^']*)'/g)].map(([, path]) => path);
+const inApp = [...helper.matchAll(/'\$docsUrl(\/[^']*)'/g)].map(([, path]) => path.replace('$', ':'));
 const [, site] = readFileSync(at('docusaurus.config.js'), 'utf8').match(/^const url = '(.+)';$/m) ?? [];
 if (!site || !helper.includes(`docsUrl = '${site}';`)) problems.push(`docsUrl in ${APP_LINKS} is not the site's address, ${site}.`);
 if (!inApp.length) problems.push(`Found no short links in ${APP_LINKS}.`);

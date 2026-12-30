@@ -12,3 +12,6 @@ const String docsServerVersionUrl = '$docsUrl/go/server-version';
 const String docsSupportUrl = '$docsUrl/go/support';
 
 const String docsTerminationUrl = '$docsUrl/go/termination';
+
+/// The troubleshooting section for an error, by the key of its message.
+String docsErrorUrl(String code) => '$docsUrl/go/error/$code';
