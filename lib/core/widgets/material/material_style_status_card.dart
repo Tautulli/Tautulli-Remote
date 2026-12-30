@@ -18,8 +18,10 @@ class MaterialStyleStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.of(context).textScaler.scale(1) > 1 ? 100 * MediaQuery.of(context).textScaler.scale(1) : 100,
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: textScale > 1 ? 100 * textScale : 100),
       child: MaterialStyleCard(
         child: Padding(
           padding: const EdgeInsets.all(8.0),
