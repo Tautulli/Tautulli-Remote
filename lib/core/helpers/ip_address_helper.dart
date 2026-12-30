@@ -1,6 +1,23 @@
 import 'dart:io';
 
+import 'package:easy_localization/easy_localization.dart';
+
+import '../../features/geo_ip/data/models/geo_ip_model.dart';
+import '../../translations/locale_keys.g.dart';
+
 class IpAddressHelper {
+  /// Whether [ipAddress] can have a location. Tautulli sends a blank address when it doesn't know it.
+  static bool hasLocation(String? ipAddress) =>
+      ipAddress != null && InternetAddress.tryParse(ipAddress) != null && isPublic(ipAddress);
+
+  /// Returns the known parts of [geoIp] as 'City, Region Code', or 'Unknown' if there are none.
+  static String location(GeoIpModel geoIp) {
+    final place = [?geoIp.city, ?geoIp.region].join(', ');
+    final location = [if (place.isNotEmpty) place, ?geoIp.code].join(' ');
+
+    return location.isEmpty ? LocaleKeys.unknown_title.tr() : location;
+  }
+
   /// Returns true if IP address is not a loopback, link local, or private IP.
   ///
   /// Throws a generic exception if [ipAddress] cannot be parsed.

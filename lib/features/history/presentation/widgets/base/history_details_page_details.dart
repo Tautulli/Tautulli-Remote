@@ -6,7 +6,6 @@ import 'package:gap/gap.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/ip_address_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
-import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
@@ -60,7 +59,7 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
   void initState() {
     super.initState();
 
-    if (widget.history.ipAddress != null) {
+    if (IpAddressHelper.hasLocation(widget.history.ipAddress)) {
       context.read<GeoIpBloc>().add(
         GeoIpFetched(server: widget.server, ipAddress: widget.history.ipAddress!),
       );
@@ -103,19 +102,16 @@ class _HistoryDetailsPageDetailsState extends State<HistoryDetailsPageDetails> {
                 item: Text(widget.history.ipAddress ?? '').sensitive(),
                 titleColor: widget.titleColor,
               ),
-              if (widget.history.ipAddress != null && IpAddressHelper.isPublic(widget.history.ipAddress!))
+              if (IpAddressHelper.hasLocation(widget.history.ipAddress))
                 DetailsItemRow(
                   title: LocaleKeys.location_title.tr(),
                   item: BlocBuilder<GeoIpBloc, GeoIpState>(
                     builder: (context, geoIpState) {
                       final GeoIpModel? geoIpItem = geoIpState.geoIpMap[widget.history.ipAddress];
-                      final String? city = geoIpItem?.city;
-                      final String? region = geoIpItem?.region;
-                      final String? code = geoIpItem?.code;
 
-                      if (geoIpState.status == BlocStatus.success) {
-                        return Text('$city, $region $code').sensitive();
-                      } else if (geoIpState.status == BlocStatus.failure) {
+                      if (geoIpItem != null) {
+                        return Text(IpAddressHelper.location(geoIpItem)).sensitive();
+                      } else if (geoIpState.failedIpAddresses.contains(widget.history.ipAddress)) {
                         return const Text(LocaleKeys.location_lookup_failed_message).tr();
                       } else {
                         return widget.loadingIndicator;

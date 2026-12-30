@@ -1,24 +1,24 @@
 part of 'geo_ip_bloc.dart';
 
 class GeoIpState extends Equatable {
-  final BlocStatus status;
   final Map<String, GeoIpModel> geoIpMap;
+  final Set<String> failedIpAddresses;
 
   const GeoIpState({
-    this.status = BlocStatus.initial,
-    required this.geoIpMap,
+    this.geoIpMap = const {},
+    this.failedIpAddresses = const {},
   });
 
   GeoIpState copyWith({
-    BlocStatus? status,
     Map<String, GeoIpModel>? geoIpMap,
+    Set<String>? failedIpAddresses,
   }) {
     return GeoIpState(
-      status: status ?? this.status,
       geoIpMap: geoIpMap ?? this.geoIpMap,
+      failedIpAddresses: failedIpAddresses ?? this.failedIpAddresses,
     );
   }
 
   @override
-  List<Object> get props => [status, geoIpMap];
+  List<Object> get props => [geoIpMap, failedIpAddresses];
 }

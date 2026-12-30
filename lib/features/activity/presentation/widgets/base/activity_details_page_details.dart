@@ -7,7 +7,6 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/data_unit_helper.dart';
 import '../../../../../core/helpers/ip_address_helper.dart';
 import '../../../../../core/helpers/time_helper.dart';
-import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/details_item_column.dart';
 import '../../../../../core/widgets/base/details_item_row.dart';
@@ -47,8 +46,18 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
   @override
   void initState() {
     super.initState();
+    _lookUpLocation();
+  }
 
-    if (widget.activity.ipAddress != null) {
+  // The address can change while the page is open, for example when the viewer leaves their Wi-Fi.
+  @override
+  void didUpdateWidget(ActivityDetailsPageDetails oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.activity.ipAddress != oldWidget.activity.ipAddress) _lookUpLocation();
+  }
+
+  void _lookUpLocation() {
+    if (IpAddressHelper.hasLocation(widget.activity.ipAddress)) {
       context.read<GeoIpBloc>().add(
         GeoIpFetched(server: widget.server, ipAddress: widget.activity.ipAddress!),
       );
@@ -165,21 +174,18 @@ class _ActivityDetailsPageDetailsState extends State<ActivityDetailsPageDetails>
                 ),
                 titleColor: widget.titleColor,
               ),
-              if (widget.activity.ipAddress != null && IpAddressHelper.isPublic(widget.activity.ipAddress!))
+              if (IpAddressHelper.hasLocation(widget.activity.ipAddress))
                 DetailsItemRow(
                   title: LocaleKeys.location_title.tr(),
                   item: BlocBuilder<GeoIpBloc, GeoIpState>(
                     builder: (context, geoIpState) {
                       final GeoIpModel? geoIpItem = geoIpState.geoIpMap[widget.activity.ipAddress];
-                      final String? city = geoIpItem?.city;
-                      final String? region = geoIpItem?.region;
-                      final String? code = geoIpItem?.code;
 
                       if (widget.activity.relay == true) {
                         return const Text(LocaleKeys.plex_relay_message).tr();
-                      } else if (geoIpState.status == BlocStatus.success) {
-                        return Text('$city, $region $code').sensitive();
-                      } else if (geoIpState.status == BlocStatus.failure) {
+                      } else if (geoIpItem != null) {
+                        return Text(IpAddressHelper.location(geoIpItem)).sensitive();
+                      } else if (geoIpState.failedIpAddresses.contains(widget.activity.ipAddress)) {
                         return const Text(LocaleKeys.location_lookup_failed_message).tr();
                       } else {
                         return widget.loadingIndicator;
