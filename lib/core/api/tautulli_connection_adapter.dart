@@ -106,8 +106,8 @@ class TautulliConnectionAdapter {
         } catch (_) {
           primaryActive = !primaryActive;
           _logging.warning('ConnectionAdapter :: Both connections failed');
-          // The other address usually just times out, which would hide the refusal.
-          if (FailureHelper.isNoPasswordRefusal(e)) throw e;
+          // The other address usually just times out, which would hide Tautulli's answer.
+          if (FailureHelper.isFromTautulli(e)) throw e;
           rethrow;
         }
       } else {

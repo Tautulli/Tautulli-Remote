@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -33,12 +34,19 @@ class _Logging extends Fake implements Logging {
   void warning(dynamic message, [dynamic exception, StackTrace? stackTrace]) {}
 }
 
-Future<String> _serve(String body) async {
+const _oldVersion =
+    'Device registration failed: Tautulli version v2.1.0 does not meet the minimum requirement of v2.2.0.';
+
+String _apiError(String message) => jsonEncode({
+  'response': {'result': 'error', 'message': message, 'data': {}},
+});
+
+Future<String> _serve(String body, {int status = 403}) async {
   final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
   addTearDown(() => server.close(force: true));
   server.listen((request) {
     request.response
-      ..statusCode = 403
+      ..statusCode = status
       ..headers.contentType = ContentType.text
       ..write(body)
       ..close();
@@ -93,11 +101,17 @@ void main() {
     expect(await _failure(await _serve('Forbidden')), ServerFailure());
   });
 
-  test('the refusal is reported whichever address sent it', () async {
+  test('an error from Tautulli itself is reported whichever address sent it', () async {
     final home = await _unreachable();
-    final public = await _serve(_refusal);
-    expect(await _failure(home, secondary: public, primaryActive: false), NoPasswordFailure());
-    expect(await _failure(home, secondary: public), NoPasswordFailure());
+    for (final (public, failure) in [
+      (await _serve(_refusal), NoPasswordFailure()),
+      (await _serve(_apiError('Invalid apikey'), status: 401), InvalidApiKeyFailure()),
+      (await _serve(_apiError('Failed to terminate session: no session.'), status: 400), TerminateStreamFailure()),
+      (await _serve(_apiError(_oldVersion), status: 400), ServerVersionFailure()),
+    ]) {
+      expect(await _failure(home, secondary: public, primaryActive: false), failure);
+      expect(await _failure(home, secondary: public), failure);
+    }
   });
 
   test('other pairs of errors report the second one', () async {

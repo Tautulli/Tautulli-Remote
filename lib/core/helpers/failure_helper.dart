@@ -24,6 +24,13 @@ class FailureHelper {
       exception.statusCode == 403 &&
       (exception.message?.contains('no password is set') ?? false);
 
+  /// Whether [exception] is an answer from Tautulli itself, not from the network or something in front of Tautulli.
+  static bool isFromTautulli(Object exception) =>
+      exception is pkg.TautulliInvalidApiKeyException ||
+      exception is pkg.TautulliTerminateStreamException ||
+      exception is pkg.TautulliVersionException ||
+      isNoPasswordRefusal(exception);
+
   /// Map `Exception` to corresponding `Failure`.
   ///
   /// Unknown exceptions will map to `GenericFailure`.
