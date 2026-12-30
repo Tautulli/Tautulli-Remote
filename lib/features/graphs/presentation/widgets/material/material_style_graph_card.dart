@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/error/failure.dart';
+import '../../../../../core/helpers/failure_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/graph_chart_type.dart';
 import '../../../../../core/types/graph_type.dart';
@@ -45,26 +47,30 @@ class MaterialStyleGraphCard extends StatelessWidget {
     }
 
     return MaterialStyleCard(
-      child: SizedBox(
-        height: 275,
+      child: ConstrainedBox(
+        // Only an error may need more room than a chart.
+        constraints: BoxConstraints(
+          minHeight: 275,
+          maxHeight: graph.status == BlocStatus.failure ? double.infinity : 275,
+        ),
         child: Builder(
           builder: (context) {
             if (graph.status == BlocStatus.failure) {
+              final failure = graph.failure ?? GenericFailure();
+
               return Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (graph.failureMessage != null)
-                      Text(
-                        graph.failureMessage!,
-                        textAlign: TextAlign.center,
-                      ),
-                    if (graph.failureSuggestion != null)
-                      Text(
-                        graph.failureSuggestion!,
-                        textAlign: TextAlign.center,
-                      ),
+                    Text(
+                      FailureHelper.mapFailureToMessage(failure),
+                      textAlign: TextAlign.center,
+                    ),
+                    Text(
+                      FailureHelper.mapFailureToSuggestion(failure),
+                      textAlign: TextAlign.center,
+                    ),
                   ],
                 ),
               );

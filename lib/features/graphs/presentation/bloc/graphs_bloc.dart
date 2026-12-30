@@ -6,7 +6,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/graph_type.dart';
 import '../../../../core/types/play_metric_type.dart';
@@ -421,8 +420,6 @@ class GraphsBloc extends Bloc<GraphsEvent, GraphsState> {
         graphsCache[event.graphType] = current.copyWith(
           status: BlocStatus.failure,
           failure: failure,
-          failureMessage: FailureHelper.mapFailureToMessage(failure),
-          failureSuggestion: FailureHelper.mapFailureToSuggestion(failure),
         );
 
         emit(

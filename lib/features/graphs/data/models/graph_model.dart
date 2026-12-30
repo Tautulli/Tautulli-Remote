@@ -10,16 +10,12 @@ class GraphModel extends Equatable {
   final BlocStatus status;
   final GraphDataModel? graphDataModel;
   final Failure? failure;
-  final String? failureMessage;
-  final String? failureSuggestion;
 
   const GraphModel({
     required this.graphType,
     required this.status,
     this.graphDataModel,
     this.failure,
-    this.failureMessage,
-    this.failureSuggestion,
   });
 
   GraphModel copyWith({
@@ -27,16 +23,12 @@ class GraphModel extends Equatable {
     BlocStatus? status,
     GraphDataModel? graphDataModel,
     Failure? failure,
-    String? failureMessage,
-    String? failureSuggestion,
   }) {
     return GraphModel(
       graphType: graphType ?? this.graphType,
       status: status ?? this.status,
       graphDataModel: graphDataModel ?? this.graphDataModel,
       failure: failure ?? this.failure,
-      failureMessage: failureMessage ?? this.failureMessage,
-      failureSuggestion: failureSuggestion ?? this.failureSuggestion,
     );
   }
 
@@ -46,7 +38,5 @@ class GraphModel extends Equatable {
     status,
     graphDataModel,
     failure,
-    failureMessage,
-    failureSuggestion,
   ];
 }
