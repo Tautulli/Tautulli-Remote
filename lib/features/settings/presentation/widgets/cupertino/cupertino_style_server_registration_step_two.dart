@@ -82,6 +82,8 @@ class _CupertinoStyleServerRegistrationStepTwoState extends State<CupertinoStyle
                 controller: widget.primaryController,
                 focusNode: _primaryFocus,
                 autocorrect: false,
+                smartDashesType: SmartDashesType.disabled,
+                smartQuotesType: SmartQuotesType.disabled,
                 onTap: () {
                   setState(() {
                     FocusScope.of(context).requestFocus(_primaryFocus);
@@ -109,6 +111,8 @@ class _CupertinoStyleServerRegistrationStepTwoState extends State<CupertinoStyle
                     controller: widget.secondaryController,
                     focusNode: _secondaryFocus,
                     autocorrect: false,
+                    smartDashesType: SmartDashesType.disabled,
+                    smartQuotesType: SmartQuotesType.disabled,
                     onTap: () {
                       setState(() {
                         FocusScope.of(context).requestFocus(_secondaryFocus);
@@ -146,6 +150,8 @@ class _CupertinoStyleServerRegistrationStepTwoState extends State<CupertinoStyle
                 controller: widget.tokenController,
                 focusNode: _tokenFocus,
                 autocorrect: false,
+                smartDashesType: SmartDashesType.disabled,
+                smartQuotesType: SmartQuotesType.disabled,
                 placeholder: LocaleKeys.device_token_title.tr(),
                 onTap: () {
                   setState(() {

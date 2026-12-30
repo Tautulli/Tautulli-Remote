@@ -161,7 +161,7 @@ Your Tautulli is too old for the app. Update Tautulli, then register the server 
 One of the custom headers for this server is written in a way that can't be sent. To fix it, go to **Settings** in the app, tap the server, then tap the header.
 
 - **Header Key** is just the name, such as `CF-Access-Client-Id`. It can't have a colon or spaces in it.
-- **Header Value** can only have plain letters, digits, and symbols. Accents and emoji don't work.
+- **Header Value** can only have plain letters, digits, and symbols. Accents, emoji, and curly quotes don't work.
 
 See [Custom headers](./reverse-proxies.md#custom-headers).
 

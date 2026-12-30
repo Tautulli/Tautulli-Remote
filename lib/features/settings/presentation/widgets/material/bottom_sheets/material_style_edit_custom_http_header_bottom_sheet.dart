@@ -145,7 +145,7 @@ class _MaterialStyleEditCustomHttpHeaderBottomSheetState extends State<MaterialS
                   return LocaleKeys.cannot_be_blank_message.tr();
                 }
                 if (!_isBasicAuth && !isValidHeaderValue(value!)) {
-                  return LocaleKeys.custom_http_header_invalid_value_message.tr();
+                  return LocaleKeys.custom_http_header_value_validation.tr();
                 }
                 return null;
               },

@@ -68,7 +68,7 @@ abstract class  LocaleKeys {
   static const custom_time_range_title = 'custom_time_range_title';
   static const custom_title = 'custom_title';
   static const custom_http_header_invalid_key_message = 'custom_http_header_invalid_key_message';
-  static const custom_http_header_invalid_value_message = 'custom_http_header_invalid_value_message';
+  static const custom_http_header_value_validation = 'custom_http_header_value_validation';
   static const custom_http_headers_title = 'custom_http_headers_title';
   static const daily_concurrent_stream_count_by_stream_type_title = 'daily_concurrent_stream_count_by_stream_type_title';
   static const daily_play_count_by_media_type_title = 'daily_play_count_by_media_type_title';

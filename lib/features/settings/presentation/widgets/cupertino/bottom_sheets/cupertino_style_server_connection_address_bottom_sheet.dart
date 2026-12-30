@@ -80,6 +80,9 @@ class _CupertinoStyleServerConnectionAddressBottomSheetState
               CupertinoTextFormFieldRow(
                 controller: _controller,
                 autofocus: true,
+                autocorrect: false,
+                smartDashesType: SmartDashesType.disabled,
+                smartQuotesType: SmartQuotesType.disabled,
                 validator: (value) {
                   bool validUrl = isURL(
                     value,

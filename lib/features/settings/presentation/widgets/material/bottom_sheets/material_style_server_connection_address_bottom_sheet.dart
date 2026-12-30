@@ -81,7 +81,6 @@ class _MaterialStyleServerConnectionAddressBottomSheetState
           hintText: widget.primary
               ? LocaleKeys.primary_connection_address_hint.tr()
               : LocaleKeys.secondary_connection_address_hint.tr(),
-          errorMaxLines: 2,
           validator: (value) {
             final bool validUrl = isURL(
               value,

@@ -7,7 +7,6 @@ class MaterialStyleTextFormField extends StatelessWidget {
   final String? labelText;
   final String? hintText;
   final Widget? suffixIcon;
-  final int? errorMaxLines;
   final Function()? onTap;
   final String? Function(String?)? validator;
 
@@ -19,7 +18,6 @@ class MaterialStyleTextFormField extends StatelessWidget {
     this.labelText,
     this.hintText,
     this.suffixIcon,
-    this.errorMaxLines,
     this.onTap,
     this.validator,
   });
@@ -31,6 +29,8 @@ class MaterialStyleTextFormField extends StatelessWidget {
       focusNode: focusNode,
       autofocus: autofocus,
       autocorrect: false,
+      smartDashesType: SmartDashesType.disabled,
+      smartQuotesType: SmartQuotesType.disabled,
       decoration: InputDecoration(
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
@@ -54,7 +54,7 @@ class MaterialStyleTextFormField extends StatelessWidget {
         ),
         labelText: labelText,
         hintText: hintText,
-        errorMaxLines: errorMaxLines,
+        errorMaxLines: 5,
         isDense: true,
         iconColor: Theme.of(context).colorScheme.onSurface,
         suffixIcon: suffixIcon,

@@ -151,6 +151,9 @@ class _CupertinoStyleCustomHttpHeaderBottomSheetState extends State<CupertinoSty
                     controller: _keyController,
                     focusNode: _keyFocus,
                     autofocus: true,
+                    autocorrect: false,
+                    smartDashesType: SmartDashesType.disabled,
+                    smartQuotesType: SmartQuotesType.disabled,
                     validator: (value) {
                       if (isBlank(value)) {
                         return LocaleKeys.cannot_be_blank_message.tr();
@@ -169,13 +172,16 @@ class _CupertinoStyleCustomHttpHeaderBottomSheetState extends State<CupertinoSty
                   CupertinoTextFormFieldRow(
                     controller: _valueController,
                     focusNode: _valueFocus,
+                    autocorrect: false,
+                    smartDashesType: SmartDashesType.disabled,
+                    smartQuotesType: SmartQuotesType.disabled,
                     validator: (value) {
                       if (isBlank(value)) {
                         return LocaleKeys.cannot_be_blank_message.tr();
                       }
 
                       if (_selectedSegment == CustomHttpHeaderType.custom && !isValidHeaderValue(value!)) {
-                        return LocaleKeys.custom_http_header_invalid_value_message.tr();
+                        return LocaleKeys.custom_http_header_value_validation.tr();
                       }
 
                       return null;
