@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/error/failure.dart';
+import '../../../../../core/helpers/failure_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../dependency_injection.dart' as di;
@@ -66,7 +68,10 @@ class _ParentAlbumLoaderState extends State<ParentAlbumLoader> {
         if (state.status == BlocStatus.success) _open(state.metadata!);
         if (state.status == BlocStatus.failure) {
           setState(() => _waiting = false);
-          Fluttertoast.showToast(toastLength: Toast.LENGTH_LONG, msg: state.message ?? '');
+          Fluttertoast.showToast(
+            toastLength: Toast.LENGTH_LONG,
+            msg: FailureHelper.mapFailureToMessage(state.failure ?? GenericFailure()),
+          );
         }
       },
       child: widget.builder(_waiting, _onTap),
