@@ -233,9 +233,14 @@ class DBProvider {
   Future<int> addServer(ServerModel server) async {
     final db = await database;
     if (db != null) {
-      var result = await db.insert('servers', server.toJson());
-
-      return result;
+      return db.transaction((txn) async {
+        // Registration updates the server if getServerByTautulliId finds it, and only adds it
+        // when that returns null. So a row that already has this tautulli_id is one that could
+        // not be read. Left in place, it would be a second row for the same server, and the
+        // Android notification code would keep using its old device token.
+        await txn.delete('servers', where: 'tautulli_id = ?', whereArgs: [server.tautulliId]);
+        return txn.insert('servers', server.toJson());
+      });
     } else {
       throw DatabaseInitException();
     }
@@ -263,23 +268,24 @@ class DBProvider {
       // index, and the next reorder or delete renumbers from this order.
       var result = await db.query('servers', orderBy: 'sort_index, id');
 
-      if (result.isEmpty) return [];
-
-      List<ServerModel> serverList = [];
-      for (final server in result) {
-        try {
-          serverList.add(ServerModel.fromJson(server));
-        } catch (e) {
-          // A corrupt/legacy row (e.g. a required column persisted as NULL) must
-          // not block app launch — skip it rather than throwing out of getAllServers.
-          logging.error('Database :: Skipping unparseable server row [$e]');
-        }
-      }
-
-      return serverList;
+      return _parseServers(result);
     } else {
       throw DatabaseInitException();
     }
+  }
+
+  // A corrupt/legacy row (e.g. a required column persisted as NULL) must not
+  // block app launch or registering that server again, so it is skipped.
+  List<ServerModel> _parseServers(List<Map<String, Object?>> rows) {
+    final servers = <ServerModel>[];
+    for (final row in rows) {
+      try {
+        servers.add(ServerModel.fromJson(row));
+      } catch (e) {
+        logging.error('Database :: Skipping unparseable server row [$e]');
+      }
+    }
+    return servers;
   }
 
   Future<ServerModel?> getServerByTautulliId(String tautulliId) async {
@@ -291,9 +297,7 @@ class DBProvider {
         whereArgs: [tautulliId],
       );
 
-      if (result.isEmpty) return null;
-
-      return ServerModel.fromJson(result.first);
+      return _parseServers(result).firstOrNull;
     } else {
       throw DatabaseInitException();
     }
