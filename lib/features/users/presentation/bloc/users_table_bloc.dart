@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../logging/domain/usecases/logging.dart';
@@ -53,8 +52,6 @@ class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
         state.copyWith(
           status: BlocStatus.failure,
           failure: failure,
-          message: FailureHelper.mapFailureToMessage(failure),
-          suggestion: FailureHelper.mapFailureToSuggestion(failure),
         ),
       );
     }
@@ -147,8 +144,6 @@ class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
             status: BlocStatus.failure,
             users: event.freshFetch ? usersCache[event.server.tautulliId] : state.users,
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },
