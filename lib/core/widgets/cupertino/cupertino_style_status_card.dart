@@ -50,7 +50,7 @@ class CupertinoStyleStatusCard extends StatelessWidget {
               if (suggestion != null && suggestion != '')
                 Text(
                   suggestion!,
-                  style: const TextStyle(fontWeight: FontWeight.w300),
+                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w300),
                   textAlign: TextAlign.center,
                 ),
             ],
