@@ -2,6 +2,8 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../translations/locale_keys.g.dart';
+import '../../error/failure.dart';
+import '../../helpers/failure_helper.dart';
 import 'cupertino_style_card.dart';
 
 class CupertinoStyleStatusCard extends StatelessWidget {
@@ -15,6 +17,11 @@ class CupertinoStyleStatusCard extends StatelessWidget {
     required this.message,
     this.suggestion,
   });
+
+  CupertinoStyleStatusCard.failure(Failure? failure, {super.key})
+    : isFailure = true,
+      message = FailureHelper.mapFailureToMessage(failure ?? GenericFailure()),
+      suggestion = FailureHelper.mapFailureToSuggestion(failure ?? GenericFailure());
 
   @override
   Widget build(BuildContext context) {

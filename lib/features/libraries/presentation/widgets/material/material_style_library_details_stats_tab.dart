@@ -106,11 +106,7 @@ class _MaterialStyleLibraryDetailsStatsTabState extends State<MaterialStyleLibra
 
       if (state.watchTimeStatsStatus == BlocStatus.failure) {
         statList.add(
-          MaterialStyleStatusCard(
-            isFailure: true,
-            message: state.message ?? LocaleKeys.error_message_generic.tr(),
-            suggestion: state.suggestion,
-          ),
+          MaterialStyleStatusCard.failure(state.failure),
         );
       } else {
         for (int i = 0; i < state.watchTimeStatsList.length; i++) {
@@ -191,11 +187,7 @@ class _MaterialStyleLibraryDetailsStatsTabState extends State<MaterialStyleLibra
 
       if (state.userStatsStatus == BlocStatus.failure) {
         statList.add(
-          MaterialStyleStatusCard(
-            isFailure: true,
-            message: state.message ?? LocaleKeys.error_message_generic.tr(),
-            suggestion: state.suggestion,
-          ),
+          MaterialStyleStatusCard.failure(state.failure),
         );
       } else {
         if (state.userStatsList.isEmpty) {

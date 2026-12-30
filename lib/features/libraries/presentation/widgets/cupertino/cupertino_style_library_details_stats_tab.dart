@@ -138,11 +138,7 @@ class _CupertinoStyleLibraryDetailsStatsTabState extends State<CupertinoStyleLib
 
       if (state.watchTimeStatsStatus == BlocStatus.failure) {
         statList.add(
-          CupertinoStyleStatusCard(
-            isFailure: true,
-            message: state.message ?? LocaleKeys.error_message_generic.tr(),
-            suggestion: state.suggestion,
-          ),
+          CupertinoStyleStatusCard.failure(state.failure),
         );
       } else {
         for (int i = 0; i < state.watchTimeStatsList.length; i++) {
@@ -223,11 +219,7 @@ class _CupertinoStyleLibraryDetailsStatsTabState extends State<CupertinoStyleLib
 
       if (state.userStatsStatus == BlocStatus.failure) {
         statList.add(
-          CupertinoStyleStatusCard(
-            isFailure: true,
-            message: state.message ?? LocaleKeys.error_message_generic.tr(),
-            suggestion: state.suggestion,
-          ),
+          CupertinoStyleStatusCard.failure(state.failure),
         );
       } else {
         if (state.userStatsList.isEmpty) {

@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../logging/domain/usecases/logging.dart';
 import '../../../settings/presentation/bloc/settings_bloc.dart';
@@ -104,8 +103,6 @@ class LibraryStatisticsBloc extends Bloc<LibraryStatisticsEvent, LibraryStatisti
     List<LibraryWatchTimeStatModel>? watchTimeStatsList;
     BlocStatus? watchTimeStatsStatus;
     Failure? emittedFailure;
-    String? message;
-    String? suggestion;
 
     failureOrUserStats.fold(
       (failure) {
@@ -117,8 +114,6 @@ class LibraryStatisticsBloc extends Bloc<LibraryStatisticsEvent, LibraryStatisti
         userStatsStatus = BlocStatus.failure;
         userStatsList = [];
         emittedFailure = failure;
-        message = FailureHelper.mapFailureToMessage(failure);
-        suggestion = FailureHelper.mapFailureToSuggestion(failure);
       },
       (userStatList) {
         settingsBloc.add(
@@ -144,8 +139,6 @@ class LibraryStatisticsBloc extends Bloc<LibraryStatisticsEvent, LibraryStatisti
         watchTimeStatsStatus = BlocStatus.failure;
         watchTimeStatsList = [];
         emittedFailure = failure;
-        message = FailureHelper.mapFailureToMessage(failure);
-        suggestion = FailureHelper.mapFailureToSuggestion(failure);
       },
       (watchTimeStatList) {
         settingsBloc.add(
@@ -168,8 +161,6 @@ class LibraryStatisticsBloc extends Bloc<LibraryStatisticsEvent, LibraryStatisti
         watchTimeStatsStatus: watchTimeStatsStatus,
         watchTimeStatsList: watchTimeStatsList,
         failure: emittedFailure,
-        message: message,
-        suggestion: suggestion,
       ),
     );
   }

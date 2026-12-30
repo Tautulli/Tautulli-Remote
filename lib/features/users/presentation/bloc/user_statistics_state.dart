@@ -6,8 +6,6 @@ class UserStatisticsState extends Equatable {
   final List<UserWatchTimeStatModel> watchTimeStatsList;
   final List<UserPlayerStatModel> playerStatsList;
   final Failure? failure;
-  final String? message;
-  final String? suggestion;
 
   const UserStatisticsState({
     this.watchTimeStatsStatus = BlocStatus.initial,
@@ -15,8 +13,6 @@ class UserStatisticsState extends Equatable {
     this.watchTimeStatsList = const [],
     this.playerStatsList = const [],
     this.failure,
-    this.message,
-    this.suggestion,
   });
 
   UserStatisticsState copyWith({
@@ -25,8 +21,6 @@ class UserStatisticsState extends Equatable {
     List<UserWatchTimeStatModel>? watchTimeStatsList,
     List<UserPlayerStatModel>? playerStatsList,
     Failure? failure,
-    String? message,
-    String? suggestion,
   }) {
     return UserStatisticsState(
       watchTimeStatsStatus: watchTimeStatsStatus ?? this.watchTimeStatsStatus,
@@ -34,8 +28,6 @@ class UserStatisticsState extends Equatable {
       watchTimeStatsList: watchTimeStatsList ?? this.watchTimeStatsList,
       playerStatsList: playerStatsList ?? this.playerStatsList,
       failure: failure ?? this.failure,
-      message: message ?? this.message,
-      suggestion: suggestion ?? this.suggestion,
     );
   }
 
@@ -46,7 +38,5 @@ class UserStatisticsState extends Equatable {
     watchTimeStatsList,
     playerStatsList,
     failure,
-    message,
-    suggestion,
   ];
 }

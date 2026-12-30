@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../translations/locale_keys.g.dart';
+import '../../error/failure.dart';
+import '../../helpers/failure_helper.dart';
 import 'material_style_card.dart';
 
 class MaterialStyleStatusCard extends StatelessWidget {
@@ -15,6 +17,11 @@ class MaterialStyleStatusCard extends StatelessWidget {
     required this.message,
     this.suggestion,
   });
+
+  MaterialStyleStatusCard.failure(Failure? failure, {super.key})
+    : isFailure = true,
+      message = FailureHelper.mapFailureToMessage(failure ?? GenericFailure()),
+      suggestion = FailureHelper.mapFailureToSuggestion(failure ?? GenericFailure());
 
   @override
   Widget build(BuildContext context) {
