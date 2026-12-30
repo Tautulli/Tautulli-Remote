@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:easy_localization/src/localization.dart';
@@ -109,6 +111,30 @@ void main() {
         }
       });
     }
+
+    testWidgets('$style: editing Basic Authentication keeps a password with colons whole', (tester) async {
+      final value = 'Basic ${base64Encode(utf8.encode('user:abc:12:3'))}';
+      await tester.pumpWidget(
+        style == 'Material'
+            ? _material(
+                MaterialStyleEditCustomHttpHeaderBottomSheet(
+                  forRegistration: true,
+                  existingKey: 'Authorization',
+                  existingValue: value,
+                ),
+              )
+            : _cupertino(
+                CupertinoStyleEditCustomHttpHeaderBottomSheet(
+                  forRegistration: true,
+                  existingKey: 'Authorization',
+                  existingValue: value,
+                ),
+              ),
+      );
+
+      final texts = tester.widgetList<EditableText>(find.byType(EditableText)).map((text) => text.controller.text);
+      expect(texts, ['user', 'abc:12:3']);
+    });
 
     for (final (name, forms) in [('add', addHeader), ('edit', editHeader)]) {
       testWidgets('$style: the $name header form says which characters a value can have', (tester) async {

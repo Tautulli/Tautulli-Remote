@@ -88,6 +88,16 @@ import '../error/exception.dart';
   return (headers: updated, logMessage: logMessage);
 }
 
+/// The username and password in the value of a Basic Authentication header.
+///
+/// Only the first colon separates them: a password can contain more.
+({String username, String password}) decodeBasicAuth(String headerValue) {
+  final credentials = utf8.decode(base64Decode(headerValue.substring('Basic '.length)));
+  final colon = credentials.indexOf(':');
+
+  return (username: credentials.substring(0, colon), password: credentials.substring(colon + 1));
+}
+
 List<CustomHeaderModel> sortCustomHeaders(List<CustomHeaderModel> headers) {
   final sorted = [...headers];
   sorted.sort((a, b) => a.key.compareTo(b.key));

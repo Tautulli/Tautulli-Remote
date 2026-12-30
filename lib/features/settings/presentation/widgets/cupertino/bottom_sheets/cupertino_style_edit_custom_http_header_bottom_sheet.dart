@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +37,6 @@ class _CupertinoStyleEditCustomHttpHeaderBottomSheetState extends State<Cupertin
   late TextEditingController _valueController;
   late FocusNode _valueFocus;
   late bool _isBasicAuth;
-  List<String>? _basicAuthCreds;
 
   @override
   void initState() {
@@ -53,10 +50,9 @@ class _CupertinoStyleEditCustomHttpHeaderBottomSheetState extends State<Cupertin
     _isBasicAuth = widget.existingKey == 'Authorization' && widget.existingValue.startsWith('Basic ');
 
     if (_isBasicAuth) {
-      _basicAuthCreds = utf8.decode(base64Decode(widget.existingValue.substring(6))).split(':');
-
-      _keyController.text = _basicAuthCreds![0];
-      _valueController.text = _basicAuthCreds![1];
+      final credentials = decodeBasicAuth(widget.existingValue);
+      _keyController.text = credentials.username;
+      _valueController.text = credentials.password;
     } else {
       _keyController.text = widget.existingKey;
       _valueController.text = widget.existingValue;
