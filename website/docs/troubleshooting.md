@@ -30,7 +30,6 @@ Check these in order:
 3. Compare the address with the one that works in your browser: `http` or `https`, the name or IP address, and the port. If the server's IP address changed, enter the new one. An address that starts with `http` when the server wants `https` often gives this error.
 4. On an iPhone or iPad, the app needs permission to use your local network. If Tautulli opens in Safari but not in the app, go to **Settings > Privacy & Security > Local Network** on the device and turn on Tautulli Remote.
 5. Look for a firewall that's blocking Tautulli. If it opens on the computer it runs on but not on any other device, allow its port, usually `8181`, in that computer's firewall.
-6. Check for a login page in front of Tautulli, since some of them cause this error. See [Reverse Proxies and Authentication](./reverse-proxies.md).
 
 ## Server address not found {#error_message_host_not_found}
 
@@ -79,18 +78,36 @@ Something in front of Tautulli wants a username and password, or didn't accept t
 
 **Please verify your connection settings.**
 
-1. In Tautulli, go to **Settings > Web Interface** and make sure **Enable API** is on.
-2. Check the end of the address. It needs the path if Tautulli runs under one, such as `/tautulli`. Take off anything else, such as `/home`.
-3. Make sure Cloudflare, or any other service you have in front of Tautulli, isn't blocking the app. For Cloudflare Access, [add a service token](./reverse-proxies.md#cloudflare-access).
-4. Open Tautulli in a browser. If you get an error page there too, restart Tautulli and your reverse proxy.
-5. When it only happens on one page of the app, Tautulli probably ran into an error of its own. Look for one in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time.
+1. Make sure Cloudflare, or any other service you have in front of Tautulli, isn't blocking the app. For Cloudflare Access, [check the service token](./reverse-proxies.md#cloudflare-access).
+2. If the address starts with `http`, try it with `https`. Some servers answer this way when they only accept `https`.
+3. When it only happens on one page of the app, Tautulli probably ran into an error of its own. Look for one in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time.
+
+Up to v3.6.3, you also get this one for the next three errors, so go through those too.
+
+## This address didn't lead to Tautulli {#error_message_not_tautulli}
+
+Something answered at the server's address, but it wasn't Tautulli. Up to v3.6.3, this is usually "Bad API Response". It's one of these:
+
+- The address leads somewhere else. Open it in a browser and make sure you get Tautulli, and not your router, your NAS, or another app. Check the port.
+- The end of the address is wrong. It needs the path if Tautulli runs under one, such as `/tautulli`. Take off anything else, such as `/home`.
+- There's a login page in front of Tautulli, which the app can't use. See [Login pages](./reverse-proxies.md#login-pages).
+
+## Tautulli isn't responding {#error_message_gateway}
+
+Your reverse proxy, or a service such as Cloudflare, answered. It couldn't get an answer from Tautulli.
+
+1. Make sure Tautulli is running. After a restart or an update, give it a minute.
+2. Open the address in a browser. If you get an error page there too, the problem is between the proxy and Tautulli. Check that the proxy sends requests to the right IP address and port, then restart it.
+
+## Tautulli's API is turned off {#error_message_api_disabled}
+
+The app gets everything through Tautulli's API. In Tautulli, go to **Settings > Web Interface**, turn on **Enable API**, and save.
 
 ## Bad API Response {#error_message_bad_api_response}
 
-The app got an answer, but it wasn't what Tautulli would normally send. It's usually one of these:
+Tautulli answered, but something the app needs was missing. Look for an error in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time.
 
-- There's a login page in front of Tautulli, which the app can't use. See [Reverse Proxies and Authentication](./reverse-proxies.md).
-- The address leads somewhere else. Open it in a browser and make sure you get Tautulli, and not your router, your NAS, or another app. Check the port and the path too, such as `/tautulli`.
+Up to v3.6.3, you also get this when [the address didn't lead to Tautulli](#error_message_not_tautulli).
 
 ## Certificate verification failed {#error_message_certificate_verification}
 

@@ -15,6 +15,12 @@ import '../requirements/tautulli_version.dart';
 import 'redaction_helper.dart';
 
 class FailureHelper {
+  static const _apiDisabled = 'API not enabled';
+
+  /// The package's texts for an HTTP 200 without a Tautulli response in it. Before 2.18, Tautulli sent its own errors
+  /// with HTTP 200 too, and those have Tautulli's text instead.
+  static final _notTautulli = RegExp('^(Response is not valid JSON|Expected JSON object|Response missing)');
+
   /// Whether [exception] is Tautulli (2.19.0 and newer) refusing a client outside its local
   /// network because no admin password is set.
   static bool isNoPasswordRefusal(Object exception) =>
@@ -27,6 +33,7 @@ class FailureHelper {
       exception is pkg.TautulliInvalidApiKeyException ||
       exception is pkg.TautulliTerminateStreamException ||
       exception is pkg.TautulliVersionException ||
+      exception is pkg.TautulliException && exception.message == _apiDisabled ||
       isNoPasswordRefusal(exception);
 
   /// Map `Exception` to corresponding `Failure`.
@@ -35,14 +42,20 @@ class FailureHelper {
   static Failure castToFailure(dynamic exception) {
     switch (exception) {
       // --- Package exceptions (new TautulliConnectionAdapter-based datasources) ---
+      case pkg.TautulliException(message: _apiDisabled):
+        return ApiDisabledFailure();
       case pkg.TautulliAuthException _:
         return AuthorizationRequiredFailure();
+      case pkg.TautulliBadResponseException(:final message?) when _notTautulli.hasMatch(message):
+        return NotTautulliFailure();
       case pkg.TautulliBadResponseException _:
         return BadApiResponseFailure();
       case pkg.TautulliCertExpiredException _:
         return CertificateExpiredFailure();
       case pkg.TautulliCertVerificationException _:
         return CertificateVerificationFailure();
+      case pkg.TautulliRedirectException _:
+        return NotTautulliFailure();
       // The package only passes on the text of these errors, not the cause.
       case pkg.TautulliConnectionException(:final message?) when message.contains('Failed host lookup'):
         return HostNotFoundFailure();
@@ -56,6 +69,12 @@ class FailureHelper {
         return InvalidApiKeyFailure();
       case pkg.TautulliServerException _ when isNoPasswordRefusal(exception):
         return NoPasswordFailure();
+      case pkg.TautulliServerException(statusCode: 404):
+        return NotTautulliFailure();
+      // Cloudflare uses 520 to 530.
+      case pkg.TautulliServerException(statusCode: final code?)
+          when code >= 502 && code <= 504 || code >= 520 && code <= 530:
+        return GatewayFailure();
       case pkg.TautulliServerException _:
         return ServerFailure();
       case pkg.TautulliTerminateStreamException _:
@@ -132,6 +151,8 @@ class FailureHelper {
 
   static String mapFailureToMessage(Failure failure) {
     switch (failure) {
+      case ApiDisabledFailure _:
+        return LocaleKeys.error_message_api_disabled.tr();
       case AuthorizationRequiredFailure _:
         return LocaleKeys.error_message_server.tr();
       case BadApiResponseFailure _:
@@ -150,6 +171,8 @@ class FailureHelper {
         return LocaleKeys.error_message_database_init.tr();
       case DeviceIdUnavailableFailure _:
         return LocaleKeys.error_message_device_id_unavailable.tr();
+      case GatewayFailure _:
+        return LocaleKeys.error_message_gateway.tr();
       case HostNotFoundFailure _:
         return LocaleKeys.error_message_host_not_found.tr();
       case InvalidApiKeyFailure _:
@@ -164,6 +187,8 @@ class FailureHelper {
         return LocaleKeys.error_message_no_servers.tr();
       case NoPasswordFailure _:
         return LocaleKeys.error_message_no_password.tr();
+      case NotTautulliFailure _:
+        return LocaleKeys.error_message_not_tautulli.tr();
       case ServerFailure _:
         return LocaleKeys.error_message_server.tr();
       case ServerUnreachableFailure _:
@@ -190,6 +215,8 @@ class FailureHelper {
 
   static String mapFailureToSuggestion(Failure failure) {
     switch (failure) {
+      case ApiDisabledFailure _:
+        return LocaleKeys.error_suggestion_api_disabled.tr();
       case AuthorizationRequiredFailure _:
         return LocaleKeys.error_suggestion_authorization_required.tr();
       case BadApiResponseFailure _:
@@ -208,6 +235,8 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_generic.tr();
       case DeviceIdUnavailableFailure _:
         return LocaleKeys.error_suggestion_device_id_unavailable.tr();
+      case GatewayFailure _:
+        return LocaleKeys.error_suggestion_gateway.tr();
       case HostNotFoundFailure _:
         return LocaleKeys.error_suggestion_host_not_found.tr();
       case InvalidApiKeyFailure _:
@@ -222,6 +251,8 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_register_server.tr();
       case NoPasswordFailure _:
         return LocaleKeys.error_suggestion_no_password.tr();
+      case NotTautulliFailure _:
+        return LocaleKeys.error_suggestion_not_tautulli.tr();
       case ServerFailure _:
         return LocaleKeys.error_suggestion_check_server_settings.tr();
       case ServerUnreachableFailure _:

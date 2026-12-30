@@ -126,10 +126,29 @@ void main() {
       (await _serve(_apiError('Invalid apikey'), status: 401), InvalidApiKeyFailure()),
       (await _serve(_apiError('Failed to terminate session: no session.'), status: 400), TerminateStreamFailure()),
       (await _serve(_apiError(_oldVersion), status: 400), ServerVersionFailure()),
+      (await _serve(_apiError('API not enabled'), status: 404), ApiDisabledFailure()),
     ]) {
       expect(await _failure(home, secondary: public, primaryActive: false), failure);
       expect(await _failure(home, secondary: public), failure);
     }
+  });
+
+  test('an answer from something other than Tautulli is told apart', () async {
+    for (final (body, status, failure) in [
+      ('<html>Sign in</html>', 200, NotTautulliFailure()),
+      ('[]', 200, NotTautulliFailure()),
+      ('{}', 200, NotTautulliFailure()),
+      ('Not Found', 404, NotTautulliFailure()),
+      ('Bad Gateway', 502, GatewayFailure()),
+      ('Web server is down', 521, GatewayFailure()),
+      // Tautulli before 2.18 sent its own errors with HTTP 200.
+      (_apiError('Unable to retrieve metadata.'), 200, BadApiResponseFailure()),
+      (_apiError('Unable to retrieve metadata.'), 400, ServerFailure()),
+    ]) {
+      expect(await _failure(await _serve(body, status: status)), failure, reason: '$status $body');
+    }
+    const loop = 'HTTP/1.1 302 Found\r\nLocation: /\r\nConnection: close\r\nContent-Length: 0\r\n\r\n';
+    expect(await _failure(await _serveRaw(loop)), NotTautulliFailure());
   });
 
   test('other pairs of errors report the second one', () async {

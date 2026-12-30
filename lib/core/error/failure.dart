@@ -8,6 +8,9 @@ abstract class Failure extends Equatable {
   String toString() => '$runtimeType';
 }
 
+/// Tautulli's API is turned off in its settings.
+class ApiDisabledFailure extends Failure {}
+
 /// A 401 response containing 'Authorization Required' was returned. Typically,
 /// from missing basic authentication headers.
 class AuthorizationRequiredFailure extends Failure {}
@@ -32,6 +35,9 @@ class ConnectionRefusedFailure extends Failure {}
 
 /// Error initalizing the database.
 class DatabaseInitFailure extends Failure {}
+
+/// A reverse proxy answered, but it could not get an answer from Tautulli.
+class GatewayFailure extends Failure {}
 
 /// A catch-all Failure.
 class DeviceIdUnavailableFailure extends Failure {}
@@ -58,6 +64,9 @@ class MissingServerFailure extends Failure {}
 
 /// Tautulli refused the connection because no admin password is set.
 class NoPasswordFailure extends Failure {}
+
+/// Something other than Tautulli's API answered, such as a login page.
+class NotTautulliFailure extends Failure {}
 
 /// The push token could not be determined.
 class PushTokenUnavailableFailure extends Failure {}

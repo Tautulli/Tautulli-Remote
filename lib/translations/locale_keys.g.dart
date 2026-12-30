@@ -138,6 +138,7 @@ abstract class  LocaleKeys {
   static const episode_title = 'episode_title';
   static const encrypted_title = 'encrypted_title';
   static const episodes_title = 'episodes_title';
+  static const error_message_api_disabled = 'error_message_api_disabled';
   static const error_message_bad_api_response = 'error_message_bad_api_response';
   static const error_message_certificate_expired = 'error_message_certificate_expired';
   static const error_message_certificate_verification = 'error_message_certificate_verification';
@@ -145,6 +146,7 @@ abstract class  LocaleKeys {
   static const error_message_connection_refused = 'error_message_connection_refused';
   static const error_message_database_init = 'error_message_database_init';
   static const error_message_device_id_unavailable = 'error_message_device_id_unavailable';
+  static const error_message_gateway = 'error_message_gateway';
   static const error_message_generic = 'error_message_generic';
   static const error_message_host_not_found = 'error_message_host_not_found';
   static const error_message_invalid_api_key = 'error_message_invalid_api_key';
@@ -152,6 +154,7 @@ abstract class  LocaleKeys {
   static const error_message_invalid_params = 'error_message_invalid_params';
   static const error_message_no_password = 'error_message_no_password';
   static const error_message_no_servers = 'error_message_no_servers';
+  static const error_message_not_tautulli = 'error_message_not_tautulli';
   static const error_message_push_token_unavailable = 'error_message_push_token_unavailable';
   static const error_message_server = 'error_message_server';
   static const error_message_server_unreachable = 'error_message_server_unreachable';
@@ -160,6 +163,7 @@ abstract class  LocaleKeys {
   static const error_message_timeout = 'error_message_timeout';
   static const error_message_tls = 'error_message_tls';
   static const error_snackbar_message = 'error_snackbar_message';
+  static const error_suggestion_api_disabled = 'error_suggestion_api_disabled';
   static const error_suggestion_authorization_required = 'error_suggestion_authorization_required';
   static const error_suggestion_bad_api_response = 'error_suggestion_bad_api_response';
   static const error_suggestion_certificate_expired = 'error_suggestion_certificate_expired';
@@ -169,11 +173,13 @@ abstract class  LocaleKeys {
   static const error_suggestion_connection = 'error_suggestion_connection';
   static const error_suggestion_connection_refused = 'error_suggestion_connection_refused';
   static const error_suggestion_device_id_unavailable = 'error_suggestion_device_id_unavailable';
+  static const error_suggestion_gateway = 'error_suggestion_gateway';
   static const error_suggestion_generic = 'error_suggestion_generic';
   static const error_suggestion_host_not_found = 'error_suggestion_host_not_found';
   static const error_suggestion_invalid_api_key = 'error_suggestion_invalid_api_key';
   static const error_suggestion_invalid_header = 'error_suggestion_invalid_header';
   static const error_suggestion_no_password = 'error_suggestion_no_password';
+  static const error_suggestion_not_tautulli = 'error_suggestion_not_tautulli';
   static const error_suggestion_plex_connection = 'error_suggestion_plex_connection';
   static const error_suggestion_push_token_unavailable = 'error_suggestion_push_token_unavailable';
   static const error_suggestion_register_server = 'error_suggestion_register_server';
