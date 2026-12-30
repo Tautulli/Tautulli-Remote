@@ -116,7 +116,9 @@ class FailureHelper {
         di.sl<Logging>().error(
           'FailureMapper :: Unable to map [$safeException] to a specific failure',
         );
-        FirebaseCrashlytics.instance.recordError(safeException, StackTrace.current, fatal: false);
+        // Only an Error keeps the stack trace of where it was thrown.
+        final stack = exception is Error ? exception.stackTrace : null;
+        FirebaseCrashlytics.instance.recordError(safeException, stack ?? StackTrace.current, fatal: false);
         return GenericFailure();
     }
   }
