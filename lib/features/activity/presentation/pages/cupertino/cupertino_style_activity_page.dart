@@ -323,16 +323,16 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
 
     final ServerActivityModel firstServer = serverActivityMatch.first;
 
-    if (firstServer.status == BlocStatus.failure) {
+    if (freshFetch || (!firstServer.loaded && firstServer.failure == null)) {
+      return const Center(
+        child: CupertinoActivityIndicator(),
+      );
+    } else if (firstServer.failure != null) {
       return _statusWidget(
         child: CupertinoStyleStatusPage(
           message: firstServer.failureMessage ?? '',
           suggestion: firstServer.failureSuggestion ?? '',
         ),
-      );
-    } else if (freshFetch) {
-      return const Center(
-        child: CupertinoActivityIndicator(),
       );
     } else if (firstServer.activityList.isEmpty) {
       return _statusWidget(
@@ -418,7 +418,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
     if (serverActivityModelList.isNotEmpty) {
       for (ServerActivityModel serverActivityModel in serverActivityModelList) {
         List<Widget> serverActivityList = [];
-        if (serverActivityModel.status == BlocStatus.failure) {
+        if (serverActivityModel.failure != null) {
           serverActivityList.add(
             CupertinoStyleStatusCard(
               isFailure: true,
@@ -429,7 +429,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
         } else if (serverActivityModel.activityList.isEmpty) {
           serverActivityList.add(
             CupertinoStyleStatusCard(
-              message: LocaleKeys.activity_empty_message.tr(),
+              message: serverActivityModel.loaded ? LocaleKeys.activity_empty_message.tr() : '',
             ),
           );
         } else {

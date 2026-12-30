@@ -9,6 +9,9 @@ class ServerActivityModel extends Equatable {
   final String serverName;
   final String tautulliId;
   final BlocStatus status;
+
+  /// Whether [activityList] is from a load that worked. If not, it being empty does not mean that nothing is playing.
+  final bool loaded;
   final List<ActivityModel> activityList;
   final int copyCount;
   final int directPlayCount;
@@ -24,6 +27,7 @@ class ServerActivityModel extends Equatable {
     required this.serverName,
     required this.tautulliId,
     required this.status,
+    required this.loaded,
     required this.activityList,
     required this.copyCount,
     required this.directPlayCount,
@@ -40,6 +44,7 @@ class ServerActivityModel extends Equatable {
     final String? serverName,
     final String? tautulliId,
     final BlocStatus? status,
+    final bool? loaded,
     final List<ActivityModel>? activityList,
     final int? copyCount,
     final int? directPlayCount,
@@ -55,6 +60,7 @@ class ServerActivityModel extends Equatable {
       serverName: serverName ?? this.serverName,
       tautulliId: tautulliId ?? this.tautulliId,
       status: status ?? this.status,
+      loaded: loaded ?? this.loaded,
       activityList: activityList ?? this.activityList,
       copyCount: copyCount ?? this.copyCount,
       directPlayCount: directPlayCount ?? this.directPlayCount,
@@ -73,6 +79,7 @@ class ServerActivityModel extends Equatable {
         serverName,
         tautulliId,
         status,
+        loaded,
         activityList,
         copyCount,
         directPlayCount,

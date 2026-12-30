@@ -92,7 +92,7 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
 
       _addNewServers(event.serverList);
 
-      _verifyActiveServerId(event.serverList, event.activeServerId);
+      _verifyActiveServerId(event.serverList, event.activeServerId, event.multiserver);
       // Only the active server refreshes in single server mode, so stop moving the others.
       if (!event.multiserver) _estimates.removeWhere((key, _) => key.$1 != _activeServerIdCache);
 
@@ -168,25 +168,26 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
           _serverActivityListCache.indexWhere((e) => e.tautulliId == server.tautulliId) != -1 ? true : false;
 
       if (!serverExistsInCache) {
-        _serverActivityListCache.add(
-          ServerActivityModel(
-            sortIndex: server.sortIndex,
-            serverName: serverDisplayName(server),
-            tautulliId: server.tautulliId,
-            status: BlocStatus.initial,
-            activityList: const [],
-            copyCount: 0,
-            directPlayCount: 0,
-            transcodeCount: 0,
-            lanBandwidth: 0,
-            wanBandwidth: 0,
-          ),
-        );
+        _serverActivityListCache.add(_notLoaded(server));
       }
     }
   }
 
-  void _verifyActiveServerId(List<ServerModel> serverList, String activeServerId) {
+  ServerActivityModel _notLoaded(ServerModel server) => ServerActivityModel(
+    sortIndex: server.sortIndex,
+    serverName: serverDisplayName(server),
+    tautulliId: server.tautulliId,
+    status: BlocStatus.initial,
+    loaded: false,
+    activityList: const [],
+    copyCount: 0,
+    directPlayCount: 0,
+    transcodeCount: 0,
+    lanBandwidth: 0,
+    wanBandwidth: 0,
+  );
+
+  void _verifyActiveServerId(List<ServerModel> serverList, String activeServerId, bool multiserver) {
     // Set active server
     final ServerModel activeServer = serverList.firstWhere(
       (server) => server.tautulliId == activeServerId,
@@ -198,11 +199,9 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
     final activeServerIndex = _serverActivityListCache.indexWhere(
       (server) => server.tautulliId == activeServer.tautulliId,
     );
-    // Clear activityList if active server was changed
-    if (_activeServerIdCache != activeServer.tautulliId && activeServerIndex != -1) {
-      _serverActivityListCache[activeServerIndex] = _serverActivityListCache[activeServerIndex].copyWith(
-        activityList: [],
-      );
+    // Start over if active server was changed, unless every server is shown
+    if (!multiserver && _activeServerIdCache != activeServer.tautulliId && activeServerIndex != -1) {
+      _serverActivityListCache[activeServerIndex] = _notLoaded(activeServer);
     }
 
     _activeServerIdCache = activeServer.tautulliId;
@@ -278,7 +277,13 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
 
           _serverActivityListCache[index] = _serverActivityListCache[index].copyWith(
             status: BlocStatus.failure,
+            loaded: false,
             activityList: [],
+            copyCount: 0,
+            directPlayCount: 0,
+            transcodeCount: 0,
+            lanBandwidth: 0,
+            wanBandwidth: 0,
             failure: failure,
             failureMessage: FailureHelper.mapFailureToMessage(failure),
             failureSuggestion: FailureHelper.mapFailureToSuggestion(failure),
@@ -333,8 +338,14 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
             }
           }
 
-          _serverActivityListCache[index] = _serverActivityListCache[index].copyWith(
+          // Not copyWith, which can't clear the last failure.
+          final server = _serverActivityListCache[index];
+          _serverActivityListCache[index] = ServerActivityModel(
+            sortIndex: server.sortIndex,
+            serverName: server.serverName,
+            tautulliId: server.tautulliId,
             status: BlocStatus.success,
+            loaded: true,
             activityList: activityListWithUris,
             copyCount: copyCount,
             directPlayCount: directPlayCount,

@@ -183,6 +183,11 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         title: const Text(LocaleKeys.activity_title).tr(),
         body: BlocBuilder<ActivityBloc, ActivityState>(
           builder: (context, state) {
+            final firstLoad =
+                state.freshFetch ||
+                state.serverActivityList.any(
+                  (server) => server.tautulliId == _activeServerId && !server.loaded && server.failure == null,
+                );
             final content = LayoutBuilder(
               builder: (context, constraints) {
                 if (_multiserver && _serverList.length > 1) {
@@ -193,7 +198,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
                 } else {
                   return _buildSingleServerActivity(
                     serverActivityModelList: state.serverActivityList,
-                    freshFetch: state.freshFetch,
+                    firstLoad: firstLoad,
                     screenWidth: constraints.maxWidth,
                   );
                 }
@@ -204,7 +209,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
               child: MaterialStyleRefreshIndicator(
                 loading: _isLoading(state),
                 loadingChild: MaterialStylePageBody(
-                  loading: !_multiserver && !state.freshFetch,
+                  loading: !_multiserver && !firstLoad,
                   child: content,
                 ),
                 onRefresh: () {
@@ -235,7 +240,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
 
   Widget _buildSingleServerActivity({
     required List<ServerActivityModel> serverActivityModelList,
-    required bool freshFetch,
+    required bool firstLoad,
     required double screenWidth,
   }) {
     List<Widget> serverActivityWidgets = [];
@@ -251,17 +256,17 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
 
     final ServerActivityModel firstServer = serverActivityMatch.first;
 
-    if (firstServer.status == BlocStatus.failure) {
-      return MaterialStyleStatusPage(
-        scrollable: true,
-        message: firstServer.failureMessage ?? '',
-        suggestion: firstServer.failureSuggestion ?? '',
-      );
-    } else if (freshFetch) {
+    if (firstLoad) {
       return Center(
         child: CircularProgressIndicator(
           color: Theme.of(context).colorScheme.onSurface,
         ),
+      );
+    } else if (firstServer.failure != null) {
+      return MaterialStyleStatusPage(
+        scrollable: true,
+        message: firstServer.failureMessage ?? '',
+        suggestion: firstServer.failureSuggestion ?? '',
       );
     } else if (firstServer.activityList.isEmpty) {
       return MaterialStyleStatusPage(
@@ -336,7 +341,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
     if (serverActivityModelList.isNotEmpty) {
       for (ServerActivityModel serverActivityModel in serverActivityModelList) {
         List<Widget> serverActivityList = [];
-        if (serverActivityModel.status == BlocStatus.failure) {
+        if (serverActivityModel.failure != null) {
           serverActivityList.add(
             MaterialStyleStatusCard(
               isFailure: true,
@@ -347,7 +352,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         } else if (serverActivityModel.activityList.isEmpty) {
           serverActivityList.add(
             MaterialStyleStatusCard(
-              message: LocaleKeys.activity_empty_message.tr(),
+              message: serverActivityModel.loaded ? LocaleKeys.activity_empty_message.tr() : '',
             ),
           );
         } else {
