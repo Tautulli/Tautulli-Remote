@@ -177,13 +177,15 @@ The app has no Tautulli server to show. [Add yours](./setup.md).
 
 ## Unable to determine this device's notification token {#error_message_push_token_unavailable}
 
-When notifications are turned on, the app needs an ID from Google before it can register a server, and it couldn't get one.
+You only get this error in v3.6.3 and older. Newer versions register the server anyway, and set up its notifications once your phone can register for them, so updating the app fixes this.
+
+When notifications are turned on, the older versions need an ID from Google before they can register a server, and they couldn't get one. If you can't update:
 
 1. Check your internet connection.
 2. Turn off your VPN or ad blocker, or try another network. Something may be blocking Google's notification service. If you use a DNS filter such as Pi-hole, look in its log for blocked Google names, such as `firebaseinstallations.googleapis.com`, and allow them.
 3. Restart the app and register the server again.
 
-Android phones without Google Play services can't receive notifications. To register the server without them, block notifications for Tautulli Remote in the phone's settings first.
+Android phones without Google Play services can't receive notifications. To register the server without them in v3.6.3 or older, block notifications for Tautulli Remote in the phone's settings first.
 
 ## Unable to identify this device {#error_message_device_id_unavailable}
 
@@ -277,7 +279,7 @@ In Tautulli, select the gear at the top right, then **View Logs**. Look for thes
 | Message | What to do |
 | --- | --- |
 | `notification sent to device` | Tautulli did its part. Check your phone. |
-| `notifications are disabled for this device` | [Turn on notifications](./notifications.md#registering-for-notifications) in the app and in your phone's settings, then open the app. |
+| `notifications are disabled for this device` | [Turn on notifications](./notifications.md#registering-for-notifications) in the app and in your phone's settings. If there's a warning at the top of **Settings** in the app, fix that too. Then open the app again. |
 | `the push token is no longer valid` | Open the app on the phone. If you replaced or reset the phone, choose the new one in the agent. |
 | `the device is not registered for notifications` | Update the app, then close it and open it again. |
 | `Unable to send Tautulli Remote app notification: device not registered` | The phone was deleted in Tautulli. Register it again if you need to, then choose it in the agent. |

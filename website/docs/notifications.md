@@ -34,6 +34,8 @@ The app shows a warning at the top of **Settings** when something is keeping not
 
 Android phones without Google Play services can't receive notifications at all.
 
+In versions after v3.6.3, you can still register servers while this warning shows. Once your phone has registered, the app sets up notifications for them the next time you open it.
+
 **Unable to reach the push relay** means your phone is offline or something is blocking `relay.tautulliremote.com`. Allow that name in your ad blocker, DNS filter, or firewall, then tap **Check Again**.
 
 **Server cannot send notifications** means [Tautulli is too old](#tautulli-server-version).
@@ -52,7 +54,7 @@ A notification agent tells Tautulli which phone to notify, and when. You set it 
 
 1. Go to **Settings > Notification Agents**.
 2. Select **Add a new notification agent**, then **Tautulli Remote App**.
-3. On the **Configuration** tab, choose your phone under **Device**. If it isn't in the list, [turn on notifications in the app](#registering-for-notifications) first. If they're already on, your server may not be able to reach the relay. Allow `relay.tautulliremote.com` in its DNS filter or firewall, then restart Tautulli.
+3. On the **Configuration** tab, choose your phone under **Device**. If it isn't in the list, [turn on notifications in the app](#registering-for-notifications) first. If they're already on, open **Settings** in the app. If there's a warning at the top, fix that and open the app again. If there isn't, your server may not be able to reach the relay. Allow `relay.tautulliremote.com` in its DNS filter or firewall, then restart Tautulli.
 4. On the **Triggers** tab, select what you want to hear about, such as **Playback Start**, **Watched**, or **Recently Added**.
 5. Select **Save**.
 6. On the **Test Notifications** tab, select **Test Tautulli Remote App**. The notification should show up within a few seconds.

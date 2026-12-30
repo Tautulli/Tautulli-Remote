@@ -468,14 +468,14 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
       _registrationInFlight ??= _pushRegistrationChange().whenComplete(() => _registrationInFlight = null);
 
   Future<void> _pushRegistrationChange() async {
-    final servers = await di.sl<Settings>().getAllServers();
-
     di.sl<Logging>().info(
       'Notifications :: Push registration changed, updating server registration in 5 seconds',
     );
 
     await Future.delayed(const Duration(seconds: 5));
 
+    // Read after the wait, so a server added meanwhile without a token gets it.
+    final servers = await di.sl<Settings>().getAllServers();
     final token = await _registrationToken();
     if (token == null) {
       di.sl<Logging>().warning('Notifications :: Unable to determine the push token, server registration not updated');

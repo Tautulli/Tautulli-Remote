@@ -24,6 +24,7 @@ import '../../../../core/types/theme_type.dart';
 import '../../../../core/utilities/cast.dart';
 import '../../../../dependency_injection.dart' as di;
 import '../../../push/data/datasources/push_data_source.dart';
+import '../../../push/domain/entities/push_status.dart';
 import '../models/connection_address_model.dart';
 import '../models/custom_header_model.dart';
 
@@ -366,7 +367,7 @@ class SettingsDataSourceImpl implements SettingsDataSource {
     if (uniqueId == null) throw DeviceIdUnavailableException();
     final String deviceId = uniqueId;
     final String deviceName = await deviceInfo.model ?? 'unknown';
-    final String pushToken = await di.sl<PushDataSource>().tokenForRegistration;
+    final String pushToken = await _pushTokenToSend(tautulliId);
     final String platform = deviceInfo.platform;
     final String version = await packageInfo.version;
 
@@ -421,6 +422,30 @@ class SettingsDataSourceImpl implements SettingsDataSource {
     }
 
     return Tuple2(model, result.primaryActive);
+  }
+
+  /// Returns the push token to send to a server when registering with it.
+  ///
+  /// When notifications are on but Google doesn't provide a token:
+  ///
+  /// - Automatic registrations, which pass a [tautulliId], fail and are tried
+  ///   again later. The server keeps the token it has.
+  /// - Registrations by the user, which don't, go ahead. They send the token
+  ///   that one of the app's servers already has, since all servers are sent the
+  ///   same one, or [pushDisabled] if none has one. The app sends the current
+  ///   token when it is next opened and can get it.
+  Future<String> _pushTokenToSend(String? tautulliId) async {
+    try {
+      return await di.sl<PushDataSource>().tokenForRegistration;
+    } on PushTokenUnavailableException {
+      if (tautulliId != null) rethrow;
+
+      final servers = await getAllServers();
+      return servers
+          .map((server) => getLastRegisteredPushToken(server.tautulliId))
+          .nonNulls
+          .firstWhere((token) => token.isNotEmpty && token != pushDisabled, orElse: () => pushDisabled);
+    }
   }
 
   //* Database Interactions

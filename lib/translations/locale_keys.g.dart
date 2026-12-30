@@ -155,7 +155,6 @@ abstract class  LocaleKeys {
   static const error_message_no_password = 'error_message_no_password';
   static const error_message_no_servers = 'error_message_no_servers';
   static const error_message_not_tautulli = 'error_message_not_tautulli';
-  static const error_message_push_token_unavailable = 'error_message_push_token_unavailable';
   static const error_message_server = 'error_message_server';
   static const error_message_server_error = 'error_message_server_error';
   static const error_message_server_unreachable = 'error_message_server_unreachable';
@@ -182,7 +181,6 @@ abstract class  LocaleKeys {
   static const error_suggestion_no_password = 'error_suggestion_no_password';
   static const error_suggestion_not_tautulli = 'error_suggestion_not_tautulli';
   static const error_suggestion_plex_connection = 'error_suggestion_plex_connection';
-  static const error_suggestion_push_token_unavailable = 'error_suggestion_push_token_unavailable';
   static const error_suggestion_register_server = 'error_suggestion_register_server';
   static const error_suggestion_server_error = 'error_suggestion_server_error';
   static const error_suggestion_server_unreachable = 'error_suggestion_server_unreachable';

@@ -205,8 +205,6 @@ class FailureHelper {
         return LocaleKeys.error_message_server_unreachable;
       case ServerVersionFailure _:
         return LocaleKeys.error_message_server_version;
-      case PushTokenUnavailableFailure _:
-        return LocaleKeys.error_message_push_token_unavailable;
       // case SettingsFailure _:
       //   return settingsMessage;
       // case SocketFailure _:
@@ -274,8 +272,6 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_server_version.tr(
           args: [MinimumVersion.tautulliServer.toString()],
         );
-      case PushTokenUnavailableFailure _:
-        return LocaleKeys.error_suggestion_push_token_unavailable.tr();
       // case SettingsFailure _:
       //   return checkServerSettingsSuggestion;
       // case SocketFailure _:

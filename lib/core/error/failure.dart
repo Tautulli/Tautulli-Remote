@@ -68,7 +68,7 @@ class NoPasswordFailure extends Failure {}
 /// Something other than Tautulli's API answered, such as a login page.
 class NotTautulliFailure extends Failure {}
 
-/// The push token could not be determined.
+/// The push token could not be determined. Never shown: only automatic registrations fail with this.
 class PushTokenUnavailableFailure extends Failure {}
 
 /// The server answered with an error that has no failure of its own.

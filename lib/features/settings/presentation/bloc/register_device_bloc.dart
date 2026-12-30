@@ -6,10 +6,8 @@ import '../../../../core/error/exception.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/requirements/tautulli_version.dart';
-import '../../../../dependency_injection.dart' as di;
 import '../../../logging/domain/usecases/logging.dart';
 import '../../../push/domain/entities/push_status.dart';
-import '../../../push/domain/usecases/push.dart';
 import '../../data/models/connection_address_model.dart';
 import '../../data/models/custom_header_model.dart';
 import '../../domain/usecases/settings.dart';
@@ -106,15 +104,15 @@ class RegisterDeviceBloc extends Bloc<RegisterDeviceEvent, RegisterDeviceState> 
       (result) async {
         final registerResults = result.value1;
 
-        // A server older than [MinimumVersion.tautulliServerPush] accepts the
-        // registration but has nowhere to store the push token, so it must not
-        // be recorded as push registered.
-        final String pushToken = await di.sl<Push>().token;
-        final bool pushRegistered =
-            pushToken != pushDisabled && MinimumVersion.supportsPush(registerResults.tautulliVersion);
-
         try {
           if (registerResults.serverId != null) {
+            // A server older than [MinimumVersion.tautulliServerPush] accepts the
+            // registration but has nowhere to store the push token, so it must not
+            // be recorded as push registered.
+            final sentToken = settings.getLastRegisteredPushToken(registerResults.serverId!) ?? pushDisabled;
+            final bool pushRegistered =
+                sentToken != pushDisabled && MinimumVersion.supportsPush(registerResults.tautulliVersion);
+
             // Recorded here as well as on the launch checks, so a server added
             // by hand is judged on the version it actually reported instead of
             // waiting for the next launch to find out — and so the launch check
