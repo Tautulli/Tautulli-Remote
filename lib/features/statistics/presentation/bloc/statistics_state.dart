@@ -7,8 +7,6 @@ class StatisticsState extends Equatable {
   final PlayMetricType statsType;
   final int timeRange;
   final Failure? failure;
-  final String? message;
-  final String? suggestion;
 
   const StatisticsState({
     this.status = BlocStatus.initial,
@@ -17,8 +15,6 @@ class StatisticsState extends Equatable {
     this.statsType = PlayMetricType.plays,
     this.timeRange = 30,
     this.failure,
-    this.message,
-    this.suggestion,
   });
 
   StatisticsState copyWith({
@@ -28,8 +24,6 @@ class StatisticsState extends Equatable {
     PlayMetricType? statsType,
     int? timeRange,
     Failure? failure,
-    String? message,
-    String? suggestion,
   }) {
     return StatisticsState(
       status: status ?? this.status,
@@ -38,8 +32,6 @@ class StatisticsState extends Equatable {
       statsType: statsType ?? this.statsType,
       timeRange: timeRange ?? this.timeRange,
       failure: failure ?? this.failure,
-      message: message ?? this.message,
-      suggestion: suggestion ?? this.suggestion,
     );
   }
 
@@ -51,7 +43,5 @@ class StatisticsState extends Equatable {
     statsType,
     timeRange,
     failure,
-    message,
-    suggestion,
   ];
 }

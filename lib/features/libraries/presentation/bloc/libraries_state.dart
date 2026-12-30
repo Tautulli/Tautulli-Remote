@@ -6,8 +6,6 @@ class LibrariesState extends Equatable {
   final String orderColumn;
   final String orderDir;
   final Failure? failure;
-  final String? message;
-  final String? suggestion;
   final bool hasReachedMax;
 
   const LibrariesState({
@@ -16,8 +14,6 @@ class LibrariesState extends Equatable {
     this.orderColumn = 'section_name',
     this.orderDir = 'asc',
     this.failure,
-    this.message,
-    this.suggestion,
     this.hasReachedMax = false,
   });
 
@@ -27,8 +23,6 @@ class LibrariesState extends Equatable {
     String? orderColumn,
     String? orderDir,
     Failure? failure,
-    String? message,
-    String? suggestion,
     bool? hasReachedMax,
   }) {
     return LibrariesState(
@@ -37,8 +31,6 @@ class LibrariesState extends Equatable {
       orderColumn: orderColumn ?? this.orderColumn,
       orderDir: orderDir ?? this.orderDir,
       failure: failure ?? this.failure,
-      message: message ?? this.message,
-      suggestion: suggestion ?? this.suggestion,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
     );
   }
@@ -50,8 +42,6 @@ class LibrariesState extends Equatable {
     orderColumn,
     orderDir,
     failure,
-    message,
-    suggestion,
     hasReachedMax,
   ];
 }

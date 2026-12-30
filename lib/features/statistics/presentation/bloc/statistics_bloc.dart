@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/tautulli_types.dart';
@@ -65,8 +64,6 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
         state.copyWith(
           status: BlocStatus.failure,
           failure: failure,
-          message: FailureHelper.mapFailureToMessage(failure),
-          suggestion: FailureHelper.mapFailureToSuggestion(failure),
         ),
       );
     }
@@ -120,8 +117,6 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
               status: BlocStatus.failure,
               statList: event.freshFetch ? statCache[event.server.tautulliId] : state.statList,
               failure: failure,
-              message: FailureHelper.mapFailureToMessage(failure),
-              suggestion: FailureHelper.mapFailureToSuggestion(failure),
             ),
           );
         },
@@ -189,8 +184,6 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
             status: BlocStatus.failure,
             statList: [...statCache[tautulliIdCache]!],
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },

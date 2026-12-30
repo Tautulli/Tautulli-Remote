@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/section_type.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
@@ -81,8 +80,6 @@ class LibraryMediaBloc extends Bloc<LibraryMediaEvent, LibraryMediaState> {
           state.copyWith(
             status: BlocStatus.failure,
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },
