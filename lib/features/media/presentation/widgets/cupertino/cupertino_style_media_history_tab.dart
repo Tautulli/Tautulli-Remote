@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
@@ -90,10 +91,7 @@ class _CupertinoStyleMediaHistoryTabState extends State<CupertinoStyleMediaHisto
 
                   if (state.status == BlocStatus.failure) {
                     return CupertinoStyleSliverFillRemaining(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                        suggestion: state.suggestion,
-                      ),
+                      child: CupertinoStyleFailurePage(failure: state.failure),
                     );
                   }
 

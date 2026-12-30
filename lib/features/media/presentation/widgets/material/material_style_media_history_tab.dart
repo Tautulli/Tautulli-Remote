@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/pages/material/material_style_status_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
@@ -73,11 +74,7 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {
-                  return MaterialStyleStatusPage(
-                    scrollable: true,
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  );
+                  return MaterialStyleFailurePage(failure: state.failure);
                 }
 
                 if (state.history.isEmpty) {

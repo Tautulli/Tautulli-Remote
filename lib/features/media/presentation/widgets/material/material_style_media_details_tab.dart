@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
-import '../../../../../core/pages/material/material_style_status_page.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
 import '../../../../../core/widgets/material/material_style_refresh_indicator.dart';
@@ -54,11 +54,7 @@ class _MaterialStyleMediaDetailsTabState extends State<MaterialStyleMediaDetails
             child: Builder(
               builder: (context) {
                 if (state.status == BlocStatus.failure) {
-                  return MaterialStyleStatusPage(
-                    scrollable: true,
-                    message: state.message ?? '',
-                    suggestion: state.suggestion ?? '',
-                  );
+                  return MaterialStyleFailurePage(failure: state.failure);
                 }
 
                 if (state.metadata != null) {

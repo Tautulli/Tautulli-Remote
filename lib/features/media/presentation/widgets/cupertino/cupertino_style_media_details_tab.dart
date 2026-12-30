@@ -1,19 +1,17 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:quiver/strings.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/theme_helper.dart';
-import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_sliver_fill_remaining.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
-import '../../../../../translations/locale_keys.g.dart';
 import '../../bloc/metadata_bloc.dart';
 import '../base/media_details_tab_details.dart';
 import 'cupertino_style_media_details_tab_summary.dart';
@@ -87,10 +85,7 @@ class _CupertinoStyleMediaDetailsTabState extends State<CupertinoStyleMediaDetai
 
                 if (state.status == BlocStatus.failure) {
                   return CupertinoStyleSliverFillRemaining(
-                    child: CupertinoStyleStatusPage(
-                      message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                      suggestion: state.suggestion,
-                    ),
+                    child: CupertinoStyleFailurePage(failure: state.failure),
                   );
                 }
 

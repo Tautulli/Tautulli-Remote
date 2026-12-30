@@ -1,12 +1,11 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
-import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_refresh_page.dart';
@@ -17,7 +16,6 @@ import '../../pages/cupertino/cupertino_style_media_page.dart';
 import 'cupertino_style_media_list_poster.dart';
 import 'cupertino_style_media_list_thumbnail.dart';
 import 'cupertino_style_media_list_track.dart';
-import '../../../../../translations/locale_keys.g.dart';
 
 class CupertinoStyleMediaChildrenTab extends StatefulWidget {
   final ServerModel server;
@@ -119,10 +117,7 @@ class _CupertinoStyleMediaChildrenTabState extends State<CupertinoStyleMediaChil
 
                   if (state.status == BlocStatus.failure) {
                     return CupertinoStyleSliverFillRemaining(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                        suggestion: state.suggestion,
-                      ),
+                      child: CupertinoStyleFailurePage(failure: state.failure),
                     );
                   }
 

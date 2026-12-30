@@ -10,7 +10,7 @@ import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/color_palette_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
-import '../../../../../core/pages/cupertino/cupertino_style_status_page.dart';
+import '../../../../../core/pages/cupertino/cupertino_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_icon_card.dart';
@@ -101,10 +101,7 @@ class _CupertinoStyleUserDetailsStatsTabState extends State<CupertinoStyleUserDe
                   if (state.watchTimeStatsStatus == BlocStatus.failure &&
                       state.playerStatsStatus == BlocStatus.failure) {
                     return CupertinoStyleSliverFillRemaining(
-                      child: CupertinoStyleStatusPage(
-                        message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                        suggestion: state.suggestion,
-                      ),
+                      child: CupertinoStyleFailurePage(failure: state.failure),
                     );
                   }
 

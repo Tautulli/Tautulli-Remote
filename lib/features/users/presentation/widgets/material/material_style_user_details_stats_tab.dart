@@ -8,7 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/color_palette_helper.dart';
-import '../../../../../core/pages/material/material_style_status_page.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/base/sensitive_text.dart';
 import '../../../../../core/widgets/material/material_style_icon_card.dart';
@@ -70,11 +70,7 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
                 settingsState as SettingsSuccess;
 
                 if (state.watchTimeStatsStatus == BlocStatus.failure && state.playerStatsStatus == BlocStatus.failure) {
-                  return MaterialStyleStatusPage(
-                    scrollable: true,
-                    message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                    suggestion: state.suggestion,
-                  );
+                  return MaterialStyleFailurePage(failure: state.failure);
                 }
 
                 return ListView(

@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/helpers/time_helper.dart';
-import '../../../../../core/pages/material/material_style_status_page.dart';
+import '../../../../../core/pages/material/material_style_failure_page.dart';
 import '../../../../../core/types/bloc_status.dart';
 import '../../../../../core/widgets/material/material_style_icon_card.dart';
 import '../../../../../core/widgets/material/material_style_page_body.dart';
@@ -65,11 +65,7 @@ class _MaterialStyleLibraryDetailsStatsTabState extends State<MaterialStyleLibra
                 settingsState as SettingsSuccess;
 
                 if (state.watchTimeStatsStatus == BlocStatus.failure && state.userStatsStatus == BlocStatus.failure) {
-                  return MaterialStyleStatusPage(
-                    scrollable: true,
-                    message: state.message ?? LocaleKeys.error_message_generic.tr(),
-                    suggestion: state.suggestion,
-                  );
+                  return MaterialStyleFailurePage(failure: state.failure);
                 }
 
                 return ListView(
