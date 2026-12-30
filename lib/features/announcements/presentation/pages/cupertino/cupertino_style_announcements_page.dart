@@ -93,7 +93,7 @@ class _CupertinoStyleAnnouncementsViewState extends State<CupertinoStyleAnnounce
             );
           }
           if (state is AnnouncementsFailure) {
-            return CupertinoStyleStatusPage(message: state.message);
+            return CupertinoStyleStatusPage(message: LocaleKeys.announcements_load_failed_message.tr());
           }
 
           return const Center(

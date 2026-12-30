@@ -1,12 +1,10 @@
 import 'dart:math';
 
 import 'package:bloc/bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/device_info/device_info.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../translations/locale_keys.g.dart';
 import '../../../logging/domain/usecases/logging.dart';
 import '../../../settings/domain/usecases/settings.dart';
 import '../../data/models/announcement_model.dart';
@@ -50,13 +48,7 @@ class AnnouncementsBloc extends Bloc<AnnouncementsEvent, AnnouncementsState> {
         logging.warning(
           'Announcements :: Failed to fetch announcements [$failure]',
         );
-        emit(
-          AnnouncementsFailure(
-            failure: failure,
-            message: LocaleKeys.announcements_load_failed_message.tr(),
-            suggestion: '',
-          ),
-        );
+        emit(AnnouncementsFailure(failure: failure));
       },
       (announcementList) {
         final filteredList = [...announcementList];

@@ -72,7 +72,7 @@ class _MaterialStyleAnnouncementsViewState extends State<MaterialStyleAnnounceme
             );
           }
           if (state is AnnouncementsFailure) {
-            return MaterialStyleStatusPage(message: state.message);
+            return MaterialStyleStatusPage(message: LocaleKeys.announcements_load_failed_message.tr());
           }
 
           return Center(

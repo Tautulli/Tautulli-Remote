@@ -55,15 +55,9 @@ class AnnouncementsSuccess extends AnnouncementsState {
 
 class AnnouncementsFailure extends AnnouncementsState {
   final Failure failure;
-  final String message;
-  final String suggestion;
 
-  const AnnouncementsFailure({
-    required this.failure,
-    required this.message,
-    required this.suggestion,
-  });
+  const AnnouncementsFailure({required this.failure});
 
   @override
-  List<Object> get props => [failure, message, suggestion];
+  List<Object> get props => [failure];
 }
