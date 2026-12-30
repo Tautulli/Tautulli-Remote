@@ -5,7 +5,9 @@ import 'package:bloc/bloc.dart';
 import '../../../../core/helpers/cache_helper.dart';
 import '../../../../core/helpers/crash_reporting_helper.dart';
 import '../../../../core/helpers/custom_header_helper.dart';
+import '../../../../core/helpers/redaction_helper.dart';
 import 'package:equatable/equatable.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:quiver/strings.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 
@@ -364,24 +366,32 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     try {
       // Fetch settings
       final List<ServerModel> serverList = await settings.getAllServers();
-      String activeServerId = settings.getActiveServerId();
+      final String activeServerId = settings.getActiveServerId();
 
-      // If active server ID is blank but server list isn't empty set the first
-      // server to be the active server.
-      if (activeServerId == '' && serverList.isNotEmpty) {
-        activeServerId = serverList.first.tautulliId;
-        await settings.setActiveServerId(activeServerId);
+      // The saved ID can be blank, or belong to a server that getAllServers skipped as unreadable.
+      final ServerModel activeServer = serverList.firstWhere(
+        (server) => server.tautulliId == activeServerId,
+        orElse: () => serverList.firstOrNull ?? blankServer,
+      );
+
+      if (activeServerId != '' && activeServer.tautulliId != activeServerId && !reload) {
+        logging.warning('Settings :: Saved active server not found');
+        FirebaseCrashlytics.instance.recordError(
+          'Saved active server not found (${serverList.length} other servers loaded)',
+          StackTrace.current,
+          fatal: false,
+        );
+      }
+
+      if (serverList.isNotEmpty && activeServer.tautulliId != activeServerId) {
+        await settings.setActiveServerId(activeServer.tautulliId);
         logging.debug(
-          "Settings :: No active server, setting '${serverList.first.plexName}' to active",
+          "Settings :: No active server, setting '${activeServer.plexName}' to active",
         );
       }
 
       final AppSettingsModel appSettings = AppSettingsModel(
-        activeServer: activeServerId != ''
-            ? serverList.firstWhere((server) => server.tautulliId == activeServerId)
-            : serverList.isNotEmpty
-            ? serverList.first
-            : blankServer,
+        activeServer: activeServer,
         appStyle: settings.getAppStyle(),
         appUpdateAvailable: settings.getAppUpdateAvailable(),
         crashReporting: settings.getCrashReporting(),
@@ -429,12 +439,19 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
           _updateServerInfo(server: server);
         }
       }
-    } catch (e) {
+    } catch (e, stack) {
       logging.info(
         'Settings :: Failed to load settings [$e]',
       );
 
-      if (!reload) emit(SettingsFailure());
+      if (reload) return;
+
+      emit(SettingsFailure());
+      FirebaseCrashlytics.instance.recordError(
+        '${redactSensitive('$e')} (loading settings at launch)',
+        stack,
+        fatal: false,
+      );
     }
   }
 

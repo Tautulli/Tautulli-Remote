@@ -1,3 +1,6 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core_platform_interface/test.dart';
+import 'package:firebase_crashlytics_platform_interface/firebase_crashlytics_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tautulli_remote/core/database/data/datasources/database.dart';
@@ -29,11 +32,28 @@ const _server = ServerModel(
   customHeaders: [],
 );
 
+const _otherServer = ServerModel(
+  id: 2,
+  sortIndex: 1,
+  plexName: 'Other',
+  plexIdentifier: 'plex2',
+  tautulliId: 'other',
+  primaryConnectionAddress: 'http://other',
+  primaryConnectionProtocol: 'http',
+  primaryConnectionDomain: 'other',
+  deviceToken: 'token',
+  primaryActive: true,
+  pushRegistered: false,
+  plexPass: false,
+  customHeaders: [],
+);
+
 class _DBProvider extends Fake implements DBProvider {
   List<ServerModel>? servers = [];
 
   @override
-  Future<List<ServerModel>> getAllServers() async => servers ?? (throw Exception('database unavailable'));
+  Future<List<ServerModel>> getAllServers() async =>
+      servers ?? (throw Exception('database unavailable at http://test/path'));
 }
 
 class _DeviceInfo extends Fake implements DeviceInfo {
@@ -47,6 +67,9 @@ class _Logging extends Fake implements Logging {
 
   @override
   void info(String text) {}
+
+  @override
+  void warning(String text) {}
 }
 
 class _ManageCache extends Fake implements ManageCache {}
@@ -55,28 +78,75 @@ class _NetworkInfo extends Fake implements NetworkInfo {}
 
 class _PackageInformation extends Fake implements PackageInformation {}
 
-/// Anything but [SettingsSuccess] makes both app builders remove the Navigator, which sends the user back to the
-/// home page.
+class _FirebaseApp extends MockFirebaseApp {
+  @override
+  Future<List<CoreInitializeResponse>> initializeCore() async => [
+    for (final app in await super.initializeCore())
+      CoreInitializeResponse(
+        name: app.name,
+        options: app.options,
+        pluginConstants: {
+          'plugins.flutter.io/firebase_crashlytics': {'isCrashlyticsCollectionEnabled': true},
+        },
+      ),
+  ];
+}
+
+class _Crashlytics extends FirebaseCrashlyticsPlatform {
+  _Crashlytics() : super(appInstance: Firebase.app());
+
+  final reports = <String>[];
+
+  @override
+  FirebaseCrashlyticsPlatform setInitialValues({required bool isCrashlyticsCollectionEnabled}) => this;
+
+  @override
+  Future<void> recordError({
+    required String exception,
+    required String information,
+    required String? reason,
+    bool fatal = false,
+    String? buildId,
+    List<String> loadingUnits = const [],
+    List<Map<String, String>>? stackTraceElements,
+  }) async => reports.add('${fatal ? 'fatal' : 'non-fatal'}: $exception');
+}
+
+Future<SettingsBloc> _bloc(DBProvider db) async => SettingsBloc(
+  logging: _Logging(),
+  manageCache: _ManageCache(),
+  settings: Settings(
+    repository: SettingsRepositoryImpl(
+      dataSource: SettingsDataSourceImpl(
+        dbProvider: db,
+        deviceInfo: _DeviceInfo(),
+        localStorage: LocalStorageImpl(await SharedPreferences.getInstance()),
+        packageInfo: _PackageInformation(),
+        adapterProvider: () => throw UnimplementedError(),
+      ),
+      networkInfo: _NetworkInfo(),
+    ),
+  ),
+);
+
 void main() {
+  late _Crashlytics crashlytics;
+
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestFirebaseCoreHostApi.setUp(_FirebaseApp());
+    await Firebase.initializeApp();
+    FirebaseCrashlyticsPlatform.instance = crashlytics = _Crashlytics();
+  });
+
+  setUp(() => crashlytics.reports.clear());
+
+  // Anything but SettingsSuccess makes both app builders remove the Navigator, which sends the user back to the
+  // home page.
   test('reloading loaded settings never leaves SettingsSuccess', () async {
     SharedPreferences.setMockInitialValues({});
     final db = _DBProvider();
-    final bloc = SettingsBloc(
-      logging: _Logging(),
-      manageCache: _ManageCache(),
-      settings: Settings(
-        repository: SettingsRepositoryImpl(
-          dataSource: SettingsDataSourceImpl(
-            dbProvider: db,
-            deviceInfo: _DeviceInfo(),
-            localStorage: LocalStorageImpl(await SharedPreferences.getInstance()),
-            packageInfo: _PackageInformation(),
-            adapterProvider: () => throw UnimplementedError(),
-          ),
-          networkInfo: _NetworkInfo(),
-        ),
-      ),
-    );
+    final bloc = await _bloc(db);
     final states = <SettingsState>[];
     final subscription = bloc.stream.listen(states.add);
 
@@ -98,8 +168,59 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 100));
     expect(states, isEmpty);
     expect(bloc.state, loaded);
+    expect(crashlytics.reports, isEmpty);
 
     await subscription.cancel();
     await bloc.close();
+  });
+
+  for (final (name, savedId, servers, activeServer, idAfter, reports) in [
+    ('the saved server', 'other', [_server, _otherServer], _otherServer, 'other', []),
+    (
+      'the first server when the saved one is missing',
+      'gone',
+      [_server, _otherServer],
+      _server,
+      'tautulli',
+      ['non-fatal: Saved active server not found (2 other servers loaded)'],
+    ),
+    ('the first server when none is saved', '', [_server, _otherServer], _server, 'tautulli', []),
+    (
+      'no server when the saved one is missing and there are no others',
+      'gone',
+      <ServerModel>[],
+      blankServer,
+      'gone',
+      ['non-fatal: Saved active server not found (0 other servers loaded)'],
+    ),
+    ('no server when there are none', '', <ServerModel>[], blankServer, '', []),
+  ]) {
+    test('loading settings activates $name', () async {
+      SharedPreferences.setMockInitialValues({'activeServerId': savedId});
+      final bloc = await _bloc(_DBProvider()..servers = servers);
+
+      bloc.add(const SettingsLoad(updateServerInfo: false));
+      final state = await bloc.stream.firstWhere((state) => state is! SettingsInProgress);
+      expect((state as SettingsSuccess).appSettings.activeServer, activeServer);
+      expect(bloc.settings.getActiveServerId(), idAfter);
+
+      bloc.add(const SettingsLoad(updateServerInfo: false));
+      await pumpEventQueue();
+      expect(crashlytics.reports, reports);
+
+      await bloc.close();
+    });
+  }
+
+  test('failing to load settings at launch shows the error and reports it without the server address', () async {
+    SharedPreferences.setMockInitialValues({});
+    final bloc = await _bloc(_DBProvider()..servers = null);
+
+    bloc.add(const SettingsLoad(updateServerInfo: false));
+    await bloc.stream.firstWhere((state) => state is SettingsFailure);
+    await bloc.close();
+    expect(crashlytics.reports, [
+      'non-fatal: Exception: database unavailable at <host>/path (loading settings at launch)',
+    ]);
   });
 }
