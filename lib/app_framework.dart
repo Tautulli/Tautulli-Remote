@@ -257,12 +257,9 @@ class _MaterialFrameworkState extends State<_MaterialFramework> {
             child: LocaleRebuilder(
               child: BlocBuilder<SettingsBloc, SettingsState>(
                 builder: (context, state) {
-                  if (state is SettingsSuccess) {
-                    return _withMinimumTopPadding(context, child!);
-                  }
-
-                  return const Scaffold(
-                    body: MaterialStyleSettingsNotLoaded(),
+                  return _withMinimumTopPadding(
+                    context,
+                    state is SettingsSuccess ? child! : const MaterialStyleSettingsNotLoaded(),
                   );
                 },
               ),
@@ -343,12 +340,9 @@ class _CupertinoFramework extends StatelessWidget {
               child: LocaleRebuilder(
                 child: BlocBuilder<SettingsBloc, SettingsState>(
                   builder: (context, state) {
-                    if (state is SettingsSuccess) {
-                      return _withMinimumTopPadding(context, child!);
-                    }
-
-                    return const Scaffold(
-                      body: CupertinoStyleSettingsNotLoaded(),
+                    return _withMinimumTopPadding(
+                      context,
+                      state is SettingsSuccess ? child! : const CupertinoStyleSettingsNotLoaded(),
                     );
                   },
                 ),

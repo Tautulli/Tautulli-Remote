@@ -3,53 +3,88 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../../../features/logging/presentation/pages/cupertino/cupertino_style_logs_page.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
+import '../../../features/settings/presentation/pages/cupertino/cupertino_style_data_dump_page.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../helpers/docs_links_helper.dart';
 import '../../pages/cupertino/cupertino_style_status_page.dart';
+import '../base/settings_error_navigator.dart';
 
 class CupertinoStyleSettingsNotLoaded extends StatelessWidget {
   const CupertinoStyleSettingsNotLoaded({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: CupertinoTheme.of(context).scaffoldBackgroundColor,
-      child: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (context, state) {
-          if (state is SettingsInProgress) {
-            return CupertinoStyleStatusPage(
+    return BlocBuilder<SettingsBloc, SettingsState>(
+      builder: (context, state) {
+        if (state is SettingsInProgress) {
+          return CupertinoPageScaffold(
+            child: CupertinoStyleStatusPage(
               message: LocaleKeys.settings_loading_message.tr(),
               action: const CupertinoActivityIndicator(),
-            );
-          }
-          if (state is SettingsFailure) {
-            return CupertinoStyleStatusPage(
-              message: LocaleKeys.settings_load_failed_message.tr(),
-              action: CupertinoButton.filled(
-                child: const Text(LocaleKeys.contact_support_title).tr(),
-                onPressed: () async {
-                  await launchUrlString(
-                    mode: LaunchMode.externalApplication,
-                    docsSupportUrl,
-                  );
-                },
-              ),
-            );
-          }
-          return CupertinoStyleStatusPage(
-            message: LocaleKeys.settings_load_error_message.tr(),
-            action: CupertinoButton.filled(
-              onPressed: () async {
-                await launchUrlString(
-                  mode: LaunchMode.externalApplication,
-                  docsSupportUrl,
-                );
-              },
-              child: const Text(LocaleKeys.contact_support_title).tr(),
             ),
           );
-        },
+        }
+
+        return SettingsErrorNavigator(
+          onGenerateRoute: (_) => CupertinoPageRoute(
+            builder: (_) => const _SettingsErrorPage(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SettingsErrorPage extends StatelessWidget {
+  const _SettingsErrorPage();
+
+  @override
+  Widget build(BuildContext context) {
+    final messageKey = context.watch<SettingsBloc>().state is SettingsFailure
+        ? LocaleKeys.settings_load_failed_message
+        : LocaleKeys.settings_load_error_message;
+
+    return CupertinoPageScaffold(
+      child: SafeArea(
+        child: CupertinoStyleStatusPage(
+          scrollable: true,
+          message: messageKey.tr(),
+          action: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CupertinoButton.filled(
+                onPressed: () async {
+                  await launchUrlString(mode: LaunchMode.externalApplication, docsSupportUrl);
+                },
+                child: const Text(LocaleKeys.contact_support_title).tr(),
+              ),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  CupertinoButton(
+                    onPressed: () => Navigator.of(context).push(
+                      CupertinoPageRoute(
+                        builder: (context) => const CupertinoStyleLogsPage(),
+                      ),
+                    ),
+                    child: const Text(LocaleKeys.logs_title).tr(),
+                  ),
+                  CupertinoButton(
+                    onPressed: () => Navigator.of(context).push(
+                      CupertinoPageRoute(
+                        builder: (context) => const CupertinoStyleDataDumpPage(),
+                      ),
+                    ),
+                    child: const Text(LocaleKeys.data_dump_title).tr(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

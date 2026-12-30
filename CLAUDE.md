@@ -87,7 +87,9 @@ When fixing a bug in a `material_style_` file, always check the corresponding `c
 
 **`Equatable.props` must include every field.** If a field is omitted, `BlocBuilder` will not rebuild when that field changes — the failure is silent and hard to diagnose. This applies to models, states, and events alike.
 
-**`SettingsSuccess` framework guarantee.** Both `_MaterialFramework` and `_CupertinoFramework` gate all child content behind `if (state is SettingsSuccess)` in their `builder:` callbacks. `tautulli_remote.dart` also `await`s `stream.firstWhere((s) => s is SettingsSuccess)` before dispatching any follow-on events. No page, handler, or `initState` can be reached before `SettingsSuccess` is established. The `state as SettingsSuccess` pattern throughout the UI is intentionally safe — it is not a missing type guard.
+**`SettingsSuccess` framework guarantee.** Both `_MaterialFramework` and `_CupertinoFramework` gate all child content behind `if (state is SettingsSuccess)` in their `builder:` callbacks. `tautulli_remote.dart` also `await`s `stream.firstWhere((s) => s is SettingsSuccess)` before dispatching any follow-on events. No page, handler, or `initState` can be reached before `SettingsSuccess` is established, with one exception below. The `state as SettingsSuccess` pattern throughout the UI is intentionally safe — it is not a missing type guard.
+
+The exception is the settings error screen (`MaterialStyleSettingsNotLoaded` / `CupertinoStyleSettingsNotLoaded`), which opens the Logs and Data Dump pages in its own `SettingsErrorNavigator` while settings have not loaded. Those pages, and the shared widgets they use (`CupertinoStylePageScaffold`, `Text.sensitive()`), must not cast the state or use `navigatorKey`.
 
 ## Key Conventions
 

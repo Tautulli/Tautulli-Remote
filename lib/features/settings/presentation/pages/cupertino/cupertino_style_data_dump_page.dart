@@ -48,7 +48,9 @@ class _CupertinoStyleDataDumpPageState extends State<CupertinoStyleDataDumpPage>
   void initState() {
     super.initState();
     context.read<PushHealthBloc>().add(PushHealthCheck());
-    context.read<SettingsBloc>().add(const SettingsLoad(updateServerInfo: false));
+    // When opened from the settings error screen, a reload would close this page.
+    final settingsBloc = context.read<SettingsBloc>();
+    if (settingsBloc.state is SettingsSuccess) settingsBloc.add(const SettingsLoad(updateServerInfo: false));
   }
 
   @override
@@ -112,8 +114,11 @@ class CupertinoStyleDataDumpView extends StatelessWidget {
             const _AppDetails(),
             BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, state) {
-                return _AppSettings(
-                  settingsState: state as SettingsSuccess,
+                if (state is SettingsSuccess) return _AppSettings(settingsState: state);
+
+                return _SettingsDumpGroup(
+                  headerText: 'App Settings',
+                  children: [Center(child: const Text(LocaleKeys.settings_load_failed_message).tr())],
                 );
               },
             ),
@@ -121,7 +126,7 @@ class CupertinoStyleDataDumpView extends StatelessWidget {
             const _AnnouncementsGroup(),
             BlocBuilder<SettingsBloc, SettingsState>(
               builder: (context, state) {
-                return _ServerGroup(settingsState: state as SettingsSuccess);
+                return state is SettingsSuccess ? _ServerGroup(settingsState: state) : const SizedBox.shrink();
               },
             ),
           ],

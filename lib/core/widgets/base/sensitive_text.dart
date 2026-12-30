@@ -18,9 +18,7 @@ extension SensitiveTextExtension on Text {
         return true;
       },
       builder: (context, state) {
-        state as SettingsSuccess;
-
-        if (state.appSettings.maskSensitiveInfo) {
+        if (state is! SettingsSuccess || state.appSettings.maskSensitiveInfo) {
           return Text(
             _redactedStringOfLength(length),
             key: key,

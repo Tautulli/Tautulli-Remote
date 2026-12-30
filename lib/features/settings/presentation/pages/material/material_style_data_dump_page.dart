@@ -40,7 +40,9 @@ class _MaterialStyleDataDumpPageState extends State<MaterialStyleDataDumpPage> {
   void initState() {
     super.initState();
     context.read<PushHealthBloc>().add(PushHealthCheck());
-    context.read<SettingsBloc>().add(const SettingsLoad(updateServerInfo: false));
+    // When opened from the settings error screen, a reload would close this page.
+    final settingsBloc = context.read<SettingsBloc>();
+    if (settingsBloc.state is SettingsSuccess) settingsBloc.add(const SettingsLoad(updateServerInfo: false));
   }
 
   @override
@@ -131,7 +133,12 @@ class MaterialStyleDataDumpView extends StatelessWidget {
               const Gap(8),
               BlocBuilder<SettingsBloc, SettingsState>(
                 builder: (context, state) {
-                  return _AppSettings(settingsState: state as SettingsSuccess);
+                  if (state is SettingsSuccess) return _AppSettings(settingsState: state);
+
+                  return _SettingDumpGroup(
+                    title: 'App Settings',
+                    widgetList: [Center(child: const Text(LocaleKeys.settings_load_failed_message).tr())],
+                  );
                 },
               ),
               const Gap(8),
@@ -141,9 +148,7 @@ class MaterialStyleDataDumpView extends StatelessWidget {
               const Gap(8),
               BlocBuilder<SettingsBloc, SettingsState>(
                 builder: (context, state) {
-                  return _ServerDumpGroup(
-                    settingsState: state as SettingsSuccess,
-                  );
+                  return state is SettingsSuccess ? _ServerDumpGroup(settingsState: state) : const SizedBox.shrink();
                 },
               ),
             ],

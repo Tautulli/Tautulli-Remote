@@ -50,10 +50,9 @@ class _CupertinoStylePageScaffoldState extends State<CupertinoStylePageScaffold>
             if (widget.showBackButton)
               BlocBuilder<SettingsBloc, SettingsState>(
                 builder: (context, state) {
-                  state as SettingsSuccess;
-
                   return CupertinoStyleNavigationBarBackButton(
-                    previousPageTitle: state.serverList.length > 1 && widget.showServerSelect
+                    previousPageTitle:
+                        state is SettingsSuccess && state.serverList.length > 1 && widget.showServerSelect
                         ? null
                         : widget.previousPageTitle,
                     onBeforePop: widget.onBeforePop,

@@ -6,12 +6,14 @@ class CupertinoStyleStatusPage extends StatelessWidget {
   final String message;
   final String? suggestion;
   final Widget? action;
+  final bool scrollable;
 
   const CupertinoStyleStatusPage({
     super.key,
     required this.message,
     this.suggestion,
     this.action,
+    this.scrollable = false,
   });
 
   @override
@@ -20,7 +22,7 @@ class CupertinoStyleStatusPage extends StatelessWidget {
       builder: (context, constraints) {
         return SingleChildScrollView(
           primary: false,
-          physics: const NeverScrollableScrollPhysics(),
+          physics: scrollable ? const AlwaysScrollableScrollPhysics() : const NeverScrollableScrollPhysics(),
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: constraints.maxHeight,
