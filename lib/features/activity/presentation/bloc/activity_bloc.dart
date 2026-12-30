@@ -9,7 +9,6 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/helpers/demo_data_helper.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/playback_estimate_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../../core/types/location.dart';
@@ -285,8 +284,6 @@ class ActivityBloc extends Bloc<ActivityEvent, ActivityState> {
             lanBandwidth: 0,
             wanBandwidth: 0,
             failure: failure,
-            failureMessage: FailureHelper.mapFailureToMessage(failure),
-            failureSuggestion: FailureHelper.mapFailureToSuggestion(failure),
           );
         },
         (activity) async {

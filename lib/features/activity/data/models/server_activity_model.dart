@@ -19,8 +19,6 @@ class ServerActivityModel extends Equatable {
   final int lanBandwidth;
   final int wanBandwidth;
   final Failure? failure;
-  final String? failureMessage;
-  final String? failureSuggestion;
 
   const ServerActivityModel({
     required this.sortIndex,
@@ -35,8 +33,6 @@ class ServerActivityModel extends Equatable {
     required this.lanBandwidth,
     required this.wanBandwidth,
     this.failure,
-    this.failureMessage,
-    this.failureSuggestion,
   });
 
   ServerActivityModel copyWith({
@@ -52,8 +48,6 @@ class ServerActivityModel extends Equatable {
     final int? lanBandwidth,
     final int? wanBandwidth,
     final Failure? failure,
-    final String? failureMessage,
-    final String? failureSuggestion,
   }) {
     return ServerActivityModel(
       sortIndex: sortIndex ?? this.sortIndex,
@@ -68,8 +62,6 @@ class ServerActivityModel extends Equatable {
       lanBandwidth: lanBandwidth ?? this.lanBandwidth,
       wanBandwidth: wanBandwidth ?? this.wanBandwidth,
       failure: failure ?? this.failure,
-      failureMessage: failureMessage ?? this.failureMessage,
-      failureSuggestion: failureSuggestion ?? this.failureSuggestion,
     );
   }
 
@@ -87,7 +79,5 @@ class ServerActivityModel extends Equatable {
         lanBandwidth,
         wanBandwidth,
         failure,
-        failureMessage,
-        failureSuggestion,
       ];
 }

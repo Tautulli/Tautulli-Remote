@@ -421,11 +421,7 @@ class _CupertinoStyleActivityViewState extends State<CupertinoStyleActivityView>
         List<Widget> serverActivityList = [];
         if (serverActivityModel.failure != null) {
           serverActivityList.add(
-            CupertinoStyleStatusCard(
-              isFailure: true,
-              message: serverActivityModel.failureMessage ?? '',
-              suggestion: serverActivityModel.failureSuggestion,
-            ),
+            CupertinoStyleStatusCard.failure(serverActivityModel.failure),
           );
         } else if (serverActivityModel.activityList.isEmpty) {
           serverActivityList.add(

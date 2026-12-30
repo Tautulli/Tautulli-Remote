@@ -343,11 +343,7 @@ class _MaterialStyleActivityViewState extends State<MaterialStyleActivityView> w
         List<Widget> serverActivityList = [];
         if (serverActivityModel.failure != null) {
           serverActivityList.add(
-            MaterialStyleStatusCard(
-              isFailure: true,
-              message: serverActivityModel.failureMessage ?? '',
-              suggestion: serverActivityModel.failureSuggestion,
-            ),
+            MaterialStyleStatusCard.failure(serverActivityModel.failure),
           );
         } else if (serverActivityModel.activityList.isEmpty) {
           serverActivityList.add(
