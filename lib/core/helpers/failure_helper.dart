@@ -43,6 +43,13 @@ class FailureHelper {
         return CertificateExpiredFailure();
       case pkg.TautulliCertVerificationException _:
         return CertificateVerificationFailure();
+      // The package only passes on the text of these errors, not the cause.
+      case pkg.TautulliConnectionException(:final message?) when message.contains('Failed host lookup'):
+        return HostNotFoundFailure();
+      case pkg.TautulliConnectionException(:final message?) when message.contains('Connection refused'):
+        return ConnectionRefusedFailure();
+      case pkg.TautulliConnectionException(:final message?) when message.toLowerCase().contains('handshake'):
+        return TlsFailure();
       case pkg.TautulliConnectionException _:
         return ServerUnreachableFailure();
       case pkg.TautulliInvalidApiKeyException _:
@@ -137,10 +144,14 @@ class FailureHelper {
       //   return settingsMessage;
       case ConnectionFailure _:
         return LocaleKeys.error_message_connection.tr();
+      case ConnectionRefusedFailure _:
+        return LocaleKeys.error_message_connection_refused.tr();
       case DatabaseInitFailure _:
         return LocaleKeys.error_message_database_init.tr();
       case DeviceIdUnavailableFailure _:
         return LocaleKeys.error_message_device_id_unavailable.tr();
+      case HostNotFoundFailure _:
+        return LocaleKeys.error_message_host_not_found.tr();
       case InvalidApiKeyFailure _:
         return LocaleKeys.error_message_invalid_api_key.tr();
       case InvalidHeaderFailure _:
@@ -169,8 +180,8 @@ class FailureHelper {
         return LocaleKeys.error_message_terminate_stream_failed.tr();
       case TimeoutFailure _:
         return LocaleKeys.error_message_timeout.tr();
-      // case TlsFailure _:
-      //   return tlsMessage;
+      case TlsFailure _:
+        return LocaleKeys.error_message_tls.tr();
       case GenericFailure _:
       default:
         return LocaleKeys.error_message_generic.tr();
@@ -191,10 +202,14 @@ class FailureHelper {
       //   return checkServerSettingsSuggestion;
       case ConnectionFailure _:
         return LocaleKeys.error_suggestion_connection.tr();
+      case ConnectionRefusedFailure _:
+        return LocaleKeys.error_suggestion_connection_refused.tr();
       case DatabaseInitFailure _:
         return LocaleKeys.error_suggestion_generic.tr();
       case DeviceIdUnavailableFailure _:
         return LocaleKeys.error_suggestion_device_id_unavailable.tr();
+      case HostNotFoundFailure _:
+        return LocaleKeys.error_suggestion_host_not_found.tr();
       case InvalidApiKeyFailure _:
         return LocaleKeys.error_suggestion_invalid_api_key.tr();
       case InvalidHeaderFailure _:
@@ -225,8 +240,8 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_terminate_stream_failed.tr();
       case TimeoutFailure _:
         return LocaleKeys.error_suggestion_plex_connection.tr();
-      // case TlsFailure _:
-      //   return checkConnectionAddressSuggestion;
+      case TlsFailure _:
+        return LocaleKeys.error_suggestion_tls.tr();
       case GenericFailure _:
       default:
         return LocaleKeys.error_suggestion_generic.tr();

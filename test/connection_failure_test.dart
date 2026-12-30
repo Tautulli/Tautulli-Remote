@@ -54,6 +54,19 @@ Future<String> _serve(String body, {int status = 403}) async {
   return '127.0.0.1:${server.port}';
 }
 
+/// Answers every connection with [answer], whatever was asked, and closes it.
+Future<String> _serveRaw(String answer) async {
+  final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+  addTearDown(server.close);
+  server.listen((client) {
+    client.listen((_) {
+      client.write(answer);
+      client.close();
+    }, onError: (_) {});
+  });
+  return '127.0.0.1:${server.port}';
+}
+
 Future<String> _unreachable() async {
   final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
   final domain = '127.0.0.1:${socket.port}';
@@ -61,7 +74,12 @@ Future<String> _unreachable() async {
   return domain;
 }
 
-Future<Failure> _failure(String primary, {String? secondary, bool primaryActive = true}) async {
+Future<Failure> _failure(
+  String primary, {
+  String? secondary,
+  bool primaryActive = true,
+  String protocol = 'http',
+}) async {
   final adapter = TautulliConnectionAdapter(
     settings: _Settings(
       ServerModel(
@@ -69,8 +87,8 @@ Future<Failure> _failure(String primary, {String? secondary, bool primaryActive 
         plexName: 'Plex',
         plexIdentifier: 'plex',
         tautulliId: 'tautulli',
-        primaryConnectionAddress: 'http://$primary',
-        primaryConnectionProtocol: 'http',
+        primaryConnectionAddress: '$protocol://$primary',
+        primaryConnectionProtocol: protocol,
         primaryConnectionDomain: primary,
         secondaryConnectionAddress: secondary == null ? null : 'http://$secondary',
         secondaryConnectionProtocol: secondary == null ? null : 'http',
@@ -117,6 +135,15 @@ void main() {
   test('other pairs of errors report the second one', () async {
     final home = await _unreachable();
     final public = await _serve('Forbidden');
-    expect(await _failure(home, secondary: public, primaryActive: false), ServerUnreachableFailure());
+    expect(await _failure(home, secondary: public, primaryActive: false), ConnectionRefusedFailure());
+  });
+
+  test('a server that cannot be reached says why', () async {
+    expect(await _failure(await _unreachable()), ConnectionRefusedFailure());
+    expect(await _failure('no-such-host.invalid'), HostNotFoundFailure());
+    expect(await _failure(await _serveRaw('')), ServerUnreachableFailure());
+    // Web servers differ in what they do with a TLS handshake on a plain HTTP port.
+    expect(await _failure(await _serveRaw('HTTP/1.1 400 Bad Request\r\n\r\n'), protocol: 'https'), TlsFailure());
+    expect(await _failure(await _serveRaw(''), protocol: 'https'), TlsFailure());
   });
 }

@@ -17,7 +17,7 @@ Your phone isn't connected to a network. Turn on Wi-Fi or mobile data, and make 
 
 On the Announcements page, it can also mean that the app couldn't reach tautulli.com.
 
-Up to v3.6.3, you also get this when your phone is online but the app can't reach your server. If that's what happened, go through the list for [Can't reach the server](#error_message_server_unreachable).
+Up to v3.6.3, you also get this when your phone is online but the app can't reach your server. If that's what happened, go through the list for [Can't reach the server](#error_message_server_unreachable). Newer versions can often tell you more, with one of the three errors below that list.
 
 ## Can't reach the server {#error_message_server_unreachable}
 
@@ -27,10 +27,39 @@ Check these in order:
 
 1. Make sure Tautulli is running and your phone's internet connection works.
 2. Make sure you're on the right network. An address such as `http://192.168.1.10:8181` only works at home. Anywhere else, you'll need to connect to your VPN or add a [secondary address](./connection-addresses.md#secondary-address).
-3. Compare the address with the one that works in your browser: `http` or `https`, the name or IP address, and the port. If the server's IP address changed, enter the new one.
+3. Compare the address with the one that works in your browser: `http` or `https`, the name or IP address, and the port. If the server's IP address changed, enter the new one. An address that starts with `http` when the server wants `https` often gives this error.
 4. On an iPhone or iPad, the app needs permission to use your local network. If Tautulli opens in Safari but not in the app, go to **Settings > Privacy & Security > Local Network** on the device and turn on Tautulli Remote.
 5. Look for a firewall that's blocking Tautulli. If it opens on the computer it runs on but not on any other device, allow its port, usually `8181`, in that computer's firewall.
 6. Check for a login page in front of Tautulli, since some of them cause this error. See [Reverse Proxies and Authentication](./reverse-proxies.md).
+
+## Server address not found {#error_message_host_not_found}
+
+Your phone couldn't look up the name in the server's address.
+
+- Check the name for typos.
+- A name from your home network, such as `nas.lan`, doesn't work anywhere else. Connect to your VPN, or add a [secondary address](./connection-addresses.md#secondary-address).
+- If the name works on your computer but not on your phone, use the server's IP address instead. Some phones can't look up names that end in `.local`.
+- Make sure your phone's internet connection works. Without one, it can't look up any name.
+- If it's your own domain, check that it hasn't expired and still points to your server.
+
+## Connection refused {#error_message_connection_refused}
+
+Your phone found a device at the server's address, but nothing there accepts connections on that port.
+
+1. Make sure Tautulli is running.
+2. Compare the port with the one that works in your browser. It's `8181` unless you changed it in Tautulli.
+3. If the server's IP address changed, another device may be using the old one. Enter the new address.
+4. If Tautulli runs in Docker, make sure the container publishes its port.
+
+If the error is "Tautulli refused the connection", that's [a different one](#error_message_no_password).
+
+## Secure connection failed {#error_message_tls}
+
+The address starts with `https`, but the app couldn't set up a secure connection.
+
+Usually the server doesn't use `https` on that port. Tautulli itself doesn't unless you turned it on, so an address with its own port, such as `https://192.168.1.10:8181`, probably has to start with `http`. If you use a reverse proxy, check that you have the proxy's port and not Tautulli's.
+
+If `https` is right, the server may ask for something the app can't do, such as a [client certificate](./reverse-proxies.md).
 
 ## Connection to server timed out. {#error_message_timeout}
 

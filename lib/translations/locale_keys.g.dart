@@ -142,9 +142,11 @@ abstract class  LocaleKeys {
   static const error_message_certificate_expired = 'error_message_certificate_expired';
   static const error_message_certificate_verification = 'error_message_certificate_verification';
   static const error_message_connection = 'error_message_connection';
+  static const error_message_connection_refused = 'error_message_connection_refused';
   static const error_message_database_init = 'error_message_database_init';
   static const error_message_device_id_unavailable = 'error_message_device_id_unavailable';
   static const error_message_generic = 'error_message_generic';
+  static const error_message_host_not_found = 'error_message_host_not_found';
   static const error_message_invalid_api_key = 'error_message_invalid_api_key';
   static const error_message_invalid_header = 'error_message_invalid_header';
   static const error_message_invalid_params = 'error_message_invalid_params';
@@ -156,6 +158,7 @@ abstract class  LocaleKeys {
   static const error_message_server_version = 'error_message_server_version';
   static const error_message_terminate_stream_failed = 'error_message_terminate_stream_failed';
   static const error_message_timeout = 'error_message_timeout';
+  static const error_message_tls = 'error_message_tls';
   static const error_snackbar_message = 'error_snackbar_message';
   static const error_suggestion_authorization_required = 'error_suggestion_authorization_required';
   static const error_suggestion_bad_api_response = 'error_suggestion_bad_api_response';
@@ -164,8 +167,10 @@ abstract class  LocaleKeys {
   static const error_suggestion_check_connection_address = 'error_suggestion_check_connection_address';
   static const error_suggestion_check_server_settings = 'error_suggestion_check_server_settings';
   static const error_suggestion_connection = 'error_suggestion_connection';
+  static const error_suggestion_connection_refused = 'error_suggestion_connection_refused';
   static const error_suggestion_device_id_unavailable = 'error_suggestion_device_id_unavailable';
   static const error_suggestion_generic = 'error_suggestion_generic';
+  static const error_suggestion_host_not_found = 'error_suggestion_host_not_found';
   static const error_suggestion_invalid_api_key = 'error_suggestion_invalid_api_key';
   static const error_suggestion_invalid_header = 'error_suggestion_invalid_header';
   static const error_suggestion_no_password = 'error_suggestion_no_password';
@@ -175,6 +180,7 @@ abstract class  LocaleKeys {
   static const error_suggestion_server_unreachable = 'error_suggestion_server_unreachable';
   static const error_suggestion_server_version = 'error_suggestion_server_version';
   static const error_suggestion_terminate_stream_failed = 'error_suggestion_terminate_stream_failed';
+  static const error_suggestion_tls = 'error_suggestion_tls';
   static const error_title = 'error_title';
   static const exit_title = 'exit_title';
   static const failed_users_fetch_message = 'failed_users_fetch_message';

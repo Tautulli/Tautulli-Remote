@@ -27,6 +27,9 @@ class CertificateVerificationFailure extends Failure {}
 /// Device is not connected to a network.
 class ConnectionFailure extends Failure {}
 
+/// Nothing accepted the connection at the server's address and port.
+class ConnectionRefusedFailure extends Failure {}
+
 /// Error initalizing the database.
 class DatabaseInitFailure extends Failure {}
 
@@ -34,6 +37,9 @@ class DatabaseInitFailure extends Failure {}
 class DeviceIdUnavailableFailure extends Failure {}
 
 class GenericFailure extends Failure {}
+
+/// The name in the server's address could not be looked up.
+class HostNotFoundFailure extends Failure {}
 
 /// Required API parameters were missing or null.
 class InvalidParamsFailure extends Failure {}
@@ -77,8 +83,8 @@ class TerminateStreamFailure extends Failure {}
 /// Time to connect to a server exceeded.
 class TimeoutFailure extends Failure {}
 
-// /// A failure in TLS/SSL connection.
-// class TlsFailure extends Failure {}
+/// The TLS handshake failed for a reason other than the certificate.
+class TlsFailure extends Failure {}
 
 // /// URL provided is improperly formatted.
 // class UrlFormatFailure extends Failure {}
