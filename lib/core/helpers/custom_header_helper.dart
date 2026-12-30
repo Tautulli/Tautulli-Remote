@@ -88,14 +88,22 @@ import '../error/exception.dart';
   return (headers: updated, logMessage: logMessage);
 }
 
-/// The username and password in the value of a Basic Authentication header.
+/// The username and password in the value of a Basic Authentication header, or
+/// null if it doesn't hold them, such as a value typed in by hand.
 ///
 /// Only the first colon separates them: a password can contain more.
-({String username, String password}) decodeBasicAuth(String headerValue) {
-  final credentials = utf8.decode(base64Decode(headerValue.substring('Basic '.length)));
-  final colon = credentials.indexOf(':');
+({String username, String password})? decodeBasicAuth(String headerValue) {
+  if (!headerValue.startsWith('Basic ')) return null;
 
-  return (username: credentials.substring(0, colon), password: credentials.substring(colon + 1));
+  try {
+    final credentials = utf8.decode(base64Decode(headerValue.substring('Basic '.length)));
+    final colon = credentials.indexOf(':');
+    if (colon == -1) return null;
+
+    return (username: credentials.substring(0, colon), password: credentials.substring(colon + 1));
+  } on FormatException {
+    return null;
+  }
 }
 
 List<CustomHeaderModel> sortCustomHeaders(List<CustomHeaderModel> headers) {

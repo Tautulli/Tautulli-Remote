@@ -112,29 +112,36 @@ void main() {
       });
     }
 
-    testWidgets('$style: editing Basic Authentication keeps a password with colons whole', (tester) async {
-      final value = 'Basic ${base64Encode(utf8.encode('user:abc:12:3'))}';
-      await tester.pumpWidget(
-        style == 'Material'
-            ? _material(
-                MaterialStyleEditCustomHttpHeaderBottomSheet(
-                  forRegistration: true,
-                  existingKey: 'Authorization',
-                  existingValue: value,
+    for (final (name, value, fields) in [
+      ('a password with colons', 'Basic ${base64Encode(utf8.encode('user:abc:12:3'))}', ['user', 'abc:12:3']),
+      ('a login that is not encoded', 'Basic user:pass', ['Authorization', 'Basic user:pass']),
+      ('an encoded value without a colon', 'Basic dXNlcg==', ['Authorization', 'Basic dXNlcg==']),
+      ('an encoded value that is not text', 'Basic /w==', ['Authorization', 'Basic /w==']),
+      ('another kind of login', 'Bearer abc', ['Authorization', 'Bearer abc']),
+    ]) {
+      testWidgets('$style: the edit form shows $name whole', (tester) async {
+        await tester.pumpWidget(
+          style == 'Material'
+              ? _material(
+                  MaterialStyleEditCustomHttpHeaderBottomSheet(
+                    forRegistration: true,
+                    existingKey: 'Authorization',
+                    existingValue: value,
+                  ),
+                )
+              : _cupertino(
+                  CupertinoStyleEditCustomHttpHeaderBottomSheet(
+                    forRegistration: true,
+                    existingKey: 'Authorization',
+                    existingValue: value,
+                  ),
                 ),
-              )
-            : _cupertino(
-                CupertinoStyleEditCustomHttpHeaderBottomSheet(
-                  forRegistration: true,
-                  existingKey: 'Authorization',
-                  existingValue: value,
-                ),
-              ),
-      );
+        );
 
-      final texts = tester.widgetList<EditableText>(find.byType(EditableText)).map((text) => text.controller.text);
-      expect(texts, ['user', 'abc:12:3']);
-    });
+        final texts = tester.widgetList<EditableText>(find.byType(EditableText)).map((text) => text.controller.text);
+        expect(texts, fields);
+      });
+    }
 
     for (final (name, forms) in [('add', addHeader), ('edit', editHeader)]) {
       testWidgets('$style: the $name header form says which characters a value can have', (tester) async {

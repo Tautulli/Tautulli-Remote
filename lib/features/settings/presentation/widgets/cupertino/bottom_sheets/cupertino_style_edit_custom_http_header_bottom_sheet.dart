@@ -47,16 +47,11 @@ class _CupertinoStyleEditCustomHttpHeaderBottomSheetState extends State<Cupertin
     _keyFocus = FocusNode();
     _valueController = TextEditingController();
     _valueFocus = FocusNode();
-    _isBasicAuth = widget.existingKey == 'Authorization' && widget.existingValue.startsWith('Basic ');
 
-    if (_isBasicAuth) {
-      final credentials = decodeBasicAuth(widget.existingValue);
-      _keyController.text = credentials.username;
-      _valueController.text = credentials.password;
-    } else {
-      _keyController.text = widget.existingKey;
-      _valueController.text = widget.existingValue;
-    }
+    final credentials = widget.existingKey == 'Authorization' ? decodeBasicAuth(widget.existingValue) : null;
+    _isBasicAuth = credentials != null;
+    _keyController.text = credentials?.username ?? widget.existingKey;
+    _valueController.text = credentials?.password ?? widget.existingValue;
 
     _keyController.selection = TextSelection.fromPosition(
       TextPosition(offset: _keyController.text.length),
