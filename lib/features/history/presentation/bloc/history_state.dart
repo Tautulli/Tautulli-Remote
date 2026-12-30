@@ -12,8 +12,6 @@ class HistoryState extends Equatable {
   final bool directStreamDecision;
   final bool transcodeDecision;
   final Failure? failure;
-  final String? message;
-  final String? suggestion;
   final bool hasReachedMax;
 
   const HistoryState({
@@ -28,8 +26,6 @@ class HistoryState extends Equatable {
     this.directStreamDecision = false,
     this.transcodeDecision = false,
     this.failure,
-    this.message,
-    this.suggestion,
     this.hasReachedMax = false,
   });
 
@@ -45,8 +41,6 @@ class HistoryState extends Equatable {
     bool? directStreamDecision,
     bool? transcodeDecision,
     Failure? failure,
-    String? message,
-    String? suggestion,
     bool? hasReachedMax,
   }) {
     return HistoryState(
@@ -61,8 +55,6 @@ class HistoryState extends Equatable {
       directStreamDecision: directStreamDecision ?? this.directStreamDecision,
       transcodeDecision: transcodeDecision ?? this.transcodeDecision,
       failure: failure ?? this.failure,
-      message: message ?? this.message,
-      suggestion: suggestion ?? this.suggestion,
       hasReachedMax: hasReachedMax ?? this.hasReachedMax,
     );
   }
@@ -80,8 +72,6 @@ class HistoryState extends Equatable {
     directStreamDecision,
     transcodeDecision,
     failure,
-    message,
-    suggestion,
     hasReachedMax,
   ];
 }

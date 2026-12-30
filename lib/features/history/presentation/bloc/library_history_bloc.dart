@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
@@ -170,8 +169,6 @@ class LibraryHistoryBloc extends Bloc<LibraryHistoryEvent, LibraryHistoryState> 
             status: BlocStatus.failure,
             history: event.freshFetch ? libraryHistoryCache[cacheKey] : state.history,
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },

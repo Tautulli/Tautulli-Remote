@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../image_url/domain/usecases/image_url.dart';
@@ -66,8 +65,6 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
         state.copyWith(
           status: BlocStatus.failure,
           failure: failure,
-          message: FailureHelper.mapFailureToMessage(failure),
-          suggestion: FailureHelper.mapFailureToSuggestion(failure),
         ),
       );
     }
@@ -209,8 +206,6 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
             status: BlocStatus.failure,
             history: event.freshFetch ? historyCache[event.server.tautulliId] : state.history,
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },

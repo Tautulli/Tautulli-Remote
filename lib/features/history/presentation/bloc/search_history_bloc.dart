@@ -5,7 +5,6 @@ import 'package:quiver/strings.dart';
 
 import '../../../../core/database/data/models/server_model.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/helpers/failure_helper.dart';
 import '../../../../core/helpers/fetch_transformer_helper.dart';
 import '../../../../core/types/bloc_status.dart';
 import '../../../history/domain/usecases/history.dart';
@@ -159,8 +158,6 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
             status: BlocStatus.failure,
             history: event.freshFetch ? [] : state.history,
             failure: failure,
-            message: FailureHelper.mapFailureToMessage(failure),
-            suggestion: FailureHelper.mapFailureToSuggestion(failure),
           ),
         );
       },
