@@ -154,6 +154,7 @@ abstract class  LocaleKeys {
   static const error_message_server = 'error_message_server';
   static const error_message_server_version = 'error_message_server_version';
   static const error_message_terminate_stream_failed = 'error_message_terminate_stream_failed';
+  static const error_message_timeout = 'error_message_timeout';
   static const error_snackbar_message = 'error_snackbar_message';
   static const error_suggestion_authorization_required = 'error_suggestion_authorization_required';
   static const error_suggestion_bad_api_response = 'error_suggestion_bad_api_response';

@@ -72,7 +72,7 @@ class _MaterialStyleUserDetailsStatsTabState extends State<MaterialStyleUserDeta
                 if (state.watchTimeStatsStatus == BlocStatus.failure && state.playerStatsStatus == BlocStatus.failure) {
                   return MaterialStyleStatusPage(
                     scrollable: true,
-                    message: state.message ?? 'Unknown failure.',
+                    message: state.message ?? LocaleKeys.error_message_generic.tr(),
                     suggestion: state.suggestion,
                   );
                 }

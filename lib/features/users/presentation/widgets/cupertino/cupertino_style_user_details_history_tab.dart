@@ -88,7 +88,7 @@ class _CupertinoStyleUserDetailsHistoryTabState extends State<CupertinoStyleUser
                   if (state.status == BlocStatus.failure) {
                     return CupertinoStyleSliverFillRemaining(
                       child: CupertinoStyleStatusPage(
-                        message: state.message ?? 'Unknown failure.',
+                        message: state.message ?? LocaleKeys.error_message_generic.tr(),
                         suggestion: state.suggestion,
                       ),
                     );

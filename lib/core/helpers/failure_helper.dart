@@ -14,8 +14,6 @@ import '../error/failure.dart';
 import '../requirements/tautulli_version.dart';
 import 'redaction_helper.dart';
 
-const String timeoutMessage = 'Connection to server timed out.';
-
 class FailureHelper {
   /// Whether [exception] is Tautulli (2.19.0 and newer) refusing a client outside its local
   /// network because no admin password is set.
@@ -166,7 +164,7 @@ class FailureHelper {
       case TerminateStreamFailure _:
         return LocaleKeys.error_message_terminate_stream_failed.tr();
       case TimeoutFailure _:
-        return timeoutMessage;
+        return LocaleKeys.error_message_timeout.tr();
       // case TlsFailure _:
       //   return tlsMessage;
       case GenericFailure _:

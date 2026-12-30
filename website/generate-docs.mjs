@@ -161,16 +161,11 @@ function checkSettings() {
   return settings.size;
 }
 
-// There were 16 messages in en.json in December 2026, plus the timeout message.
+// There were 17 messages in en.json in December 2026.
 const MIN_ERRORS = 15;
 
 function checkErrors() {
   const errors = Object.entries(en).filter(([key]) => key.startsWith('error_message_'));
-  // Until this message moves to en.json, it is a constant in the app.
-  if (!en.error_message_timeout) {
-    const [timeout] = find('lib/core/helpers/failure_helper.dart', /timeoutMessage = '(.+)';/, 'the timeout message');
-    errors.push(['error_message_timeout', timeout]);
-  }
   if (errors.length < MIN_ERRORS) {
     problem(`Found ${errors.length} error messages in the app, expected at least ${MIN_ERRORS}. Update checkErrors().`);
   }

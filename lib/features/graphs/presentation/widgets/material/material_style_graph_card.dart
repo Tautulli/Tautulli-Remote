@@ -71,8 +71,8 @@ class MaterialStyleGraphCard extends StatelessWidget {
             }
 
             if (graph.graphDataModel == null && graph.status != BlocStatus.initial) {
-              return const Center(
-                child: Text('No graph data provided'),
+              return Center(
+                child: const Text(LocaleKeys.no_data).tr(),
               );
             }
 
