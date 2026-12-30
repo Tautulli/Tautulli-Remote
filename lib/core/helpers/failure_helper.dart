@@ -44,7 +44,7 @@ class FailureHelper {
       case pkg.TautulliCertVerificationException _:
         return CertificateVerificationFailure();
       case pkg.TautulliConnectionException _:
-        return ConnectionFailure();
+        return ServerUnreachableFailure();
       case pkg.TautulliInvalidApiKeyException _:
         return InvalidApiKeyFailure();
       case pkg.TautulliServerException _ when isNoPasswordRefusal(exception):
@@ -58,7 +58,7 @@ class FailureHelper {
       case pkg.TautulliVersionException _:
         return ServerVersionFailure();
       case pkg.TautulliProtocolException _:
-        return ConnectionFailure();
+        return ServerUnreachableFailure();
       // --- Legacy app exceptions (datasources not yet migrated to the adapter) ---
       case AuthorizationRequiredException _:
         return AuthorizationRequiredFailure();
@@ -155,6 +155,8 @@ class FailureHelper {
         return LocaleKeys.error_message_no_password.tr();
       case ServerFailure _:
         return LocaleKeys.error_message_server.tr();
+      case ServerUnreachableFailure _:
+        return LocaleKeys.error_message_server_unreachable.tr();
       case ServerVersionFailure _:
         return LocaleKeys.error_message_server_version.tr();
       case PushTokenUnavailableFailure _:
@@ -188,7 +190,7 @@ class FailureHelper {
       // case ConnectionDetailsFailure _:
       //   return checkServerSettingsSuggestion;
       case ConnectionFailure _:
-        return '';
+        return LocaleKeys.error_suggestion_connection.tr();
       case DatabaseInitFailure _:
         return LocaleKeys.error_suggestion_generic.tr();
       case DeviceIdUnavailableFailure _:
@@ -207,6 +209,8 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_no_password.tr();
       case ServerFailure _:
         return LocaleKeys.error_suggestion_check_server_settings.tr();
+      case ServerUnreachableFailure _:
+        return LocaleKeys.error_suggestion_server_unreachable.tr();
       case ServerVersionFailure _:
         return LocaleKeys.error_suggestion_server_version.tr(
           args: [MinimumVersion.tautulliServer.toString()],

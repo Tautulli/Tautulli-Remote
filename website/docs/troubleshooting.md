@@ -13,11 +13,19 @@ If nothing here helps, [ask for support](./support.md).
 
 ## No network connectivity {#error_message_connection}
 
-The app couldn't reach Tautulli at the server's address. You can get this even when your phone is online.
+Your phone isn't connected to a network. Turn on Wi-Fi or mobile data, and make sure airplane mode is off.
+
+On the Announcements page, it can also mean that the app couldn't reach tautulli.com.
+
+Up to v3.6.3, you also get this when your phone is online but the app can't reach your server. If that's what happened, go through the list for [Can't reach the server](#error_message_server_unreachable).
+
+## Can't reach the server {#error_message_server_unreachable}
+
+Your phone is on a network, but the app couldn't connect to Tautulli at the server's address.
 
 Check these in order:
 
-1. Make sure your phone has an internet connection and Tautulli is running.
+1. Make sure Tautulli is running and your phone's internet connection works.
 2. Make sure you're on the right network. An address such as `http://192.168.1.10:8181` only works at home. Anywhere else, you'll need to connect to your VPN or add a [secondary address](./connection-addresses.md#secondary-address).
 3. Compare the address with the one that works in your browser: `http` or `https`, the name or IP address, and the port. If the server's IP address changed, enter the new one.
 4. On an iPhone or iPad, the app needs permission to use your local network. If Tautulli opens in Safari but not in the app, go to **Settings > Privacy & Security > Local Network** on the device and turn on Tautulli Remote.
@@ -28,7 +36,7 @@ Check these in order:
 
 The server didn't answer in time. If you have two addresses, the app tried both.
 
-- If it happens on every page, the address probably doesn't work from where you are. Go through the list for [No network connectivity](#error_message_connection).
+- If it happens on every page, the address probably doesn't work from where you are. Go through the list for [Can't reach the server](#error_message_server_unreachable).
 - If it's only on some pages, or now and then, Tautulli is slow to answer. Check that Tautulli can reach your Plex server, and restart Tautulli. Then choose a longer time in **Settings > Server Timeout** in the app.
 - If it happens when you refresh a library, see [Refreshing a library](./libraries.md#refreshing-a-library).
 

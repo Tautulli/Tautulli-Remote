@@ -117,6 +117,6 @@ void main() {
   test('other pairs of errors report the second one', () async {
     final home = await _unreachable();
     final public = await _serve('Forbidden');
-    expect(await _failure(home, secondary: public, primaryActive: false), ConnectionFailure());
+    expect(await _failure(home, secondary: public, primaryActive: false), ServerUnreachableFailure());
   });
 }

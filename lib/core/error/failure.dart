@@ -59,6 +59,9 @@ class PushTokenUnavailableFailure extends Failure {}
 // Server has provided an undesired response.
 class ServerFailure extends Failure {}
 
+/// The device is on a network but could not connect to the server.
+class ServerUnreachableFailure extends Failure {}
+
 /// Server min version is not met.
 class ServerVersionFailure extends Failure {}
 
