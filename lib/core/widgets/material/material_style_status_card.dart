@@ -11,12 +11,7 @@ class MaterialStyleStatusCard extends StatelessWidget {
   final String message;
   final String? suggestion;
 
-  const MaterialStyleStatusCard({
-    super.key,
-    this.isFailure = false,
-    required this.message,
-    this.suggestion,
-  });
+  const MaterialStyleStatusCard({super.key, required this.message}) : isFailure = false, suggestion = null;
 
   MaterialStyleStatusCard.failure(Failure? failure, {super.key})
     : isFailure = true,

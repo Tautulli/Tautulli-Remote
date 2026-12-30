@@ -155,11 +155,7 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Center(child: CircularProgressIndicator(color: textColor)),
               ),
-              failureBuilder: (message, suggestion) => MaterialStyleStatusCard(
-                isFailure: true,
-                message: message,
-                suggestion: suggestion,
-              ),
+              failureBuilder: MaterialStyleStatusCard.failure,
             ),
           ],
         );

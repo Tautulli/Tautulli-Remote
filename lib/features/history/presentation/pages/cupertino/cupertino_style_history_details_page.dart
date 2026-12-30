@@ -107,11 +107,7 @@ class CupertinoStyleHistoryDetailsView extends StatelessWidget {
             padding: EdgeInsets.only(top: 8),
             child: Center(child: CupertinoActivityIndicator()),
           ),
-          failureBuilder: (message, suggestion) => CupertinoStyleStatusCard(
-            isFailure: true,
-            message: message,
-            suggestion: suggestion,
-          ),
+          failureBuilder: CupertinoStyleStatusCard.failure,
         ),
       ],
     );

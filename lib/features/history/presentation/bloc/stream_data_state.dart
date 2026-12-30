@@ -3,30 +3,26 @@ part of 'stream_data_bloc.dart';
 class StreamDataState extends Equatable {
   final BlocStatus status;
   final StreamDataModel? streamData;
-  final String? message;
-  final String? suggestion;
+  final Failure? failure;
 
   const StreamDataState({
     this.status = BlocStatus.initial,
     this.streamData,
-    this.message,
-    this.suggestion,
+    this.failure,
   });
 
   StreamDataState copyWith({
     BlocStatus? status,
     StreamDataModel? streamData,
-    String? message,
-    String? suggestion,
+    Failure? failure,
   }) {
     return StreamDataState(
       status: status ?? this.status,
       streamData: streamData ?? this.streamData,
-      message: message ?? this.message,
-      suggestion: suggestion ?? this.suggestion,
+      failure: failure ?? this.failure,
     );
   }
 
   @override
-  List<Object?> get props => [status, streamData, message, suggestion];
+  List<Object?> get props => [status, streamData, failure];
 }

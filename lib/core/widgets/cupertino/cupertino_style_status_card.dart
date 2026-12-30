@@ -11,12 +11,7 @@ class CupertinoStyleStatusCard extends StatelessWidget {
   final String message;
   final String? suggestion;
 
-  const CupertinoStyleStatusCard({
-    super.key,
-    this.isFailure = false,
-    required this.message,
-    this.suggestion,
-  });
+  const CupertinoStyleStatusCard({super.key, required this.message}) : isFailure = false, suggestion = null;
 
   CupertinoStyleStatusCard.failure(Failure? failure, {super.key})
     : isFailure = true,

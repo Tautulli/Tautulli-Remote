@@ -1,10 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/error/failure.dart';
 import '../../../../../core/helpers/string_helper.dart';
 import '../../../../../core/types/bloc_status.dart';
-import '../../../../../translations/locale_keys.g.dart';
 import '../../../data/models/history_model.dart';
 import '../../bloc/stream_data_bloc.dart';
 import 'history_details_page_details.dart';
@@ -14,7 +13,7 @@ class HistoryDetailsPageStream extends StatelessWidget {
   final HistoryModel history;
   final Color titleColor;
   final Widget loadingIndicator;
-  final Widget Function(String message, String? suggestion) failureBuilder;
+  final Widget Function(Failure? failure) failureBuilder;
 
   const HistoryDetailsPageStream({
     super.key,
@@ -29,7 +28,7 @@ class HistoryDetailsPageStream extends StatelessWidget {
     return BlocBuilder<StreamDataBloc, StreamDataState>(
       builder: (context, state) {
         if (state.status == BlocStatus.failure) {
-          return failureBuilder(state.message ?? LocaleKeys.error_message_generic.tr(), state.suggestion);
+          return failureBuilder(state.failure);
         }
 
         final streamData = state.streamData;
