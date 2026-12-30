@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/widgets/cupertino/cupertino_style_page_scaffold.dart';
 import '../../../../push/presentation/bloc/push_health_bloc.dart';
+import '../../../../push/presentation/bloc/push_sub_bloc.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../bloc/settings_bloc.dart';
 import '../../widgets/cupertino/buttons/cupertino_style_register_server_button.dart';
@@ -55,6 +56,7 @@ class _CupertinoStyleSettingsViewState extends State<CupertinoStyleSettingsView>
   void initState() {
     super.initState();
     context.read<PushHealthBloc>().add(PushHealthCheck());
+    context.read<PushSubBloc>().add(PushSubCheck());
   }
 
   @override

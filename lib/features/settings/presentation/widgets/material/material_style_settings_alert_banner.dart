@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
@@ -57,48 +58,68 @@ class MaterialStyleSettingsAlertBanner extends StatelessWidget {
         }
 
         // If notification consent is true
-        return BlocBuilder<PushHealthBloc, PushHealthState>(
-          builder: (context, healthState) {
-            // If the push relay is not reachable
-            if (healthState is PushHealthFailure) {
-              final foregroundColor = Theme.of(context).colorScheme.onErrorContainer;
-
+        return BlocBuilder<PushSubBloc, PushSubState>(
+          builder: (context, subState) {
+            // If the phone does not allow notifications for the app
+            if (subState is PushSubPermissionFailure) {
               return _SettingsAlertBannerContent(
-                foregroundColor: foregroundColor,
-                title: LocaleKeys.notifications_unreachable_title.tr(),
-                message: Text(
-                  LocaleKeys.notifications_unreachable_content,
+                backgroundColor: Colors.deepOrange[900],
+                title: LocaleKeys.notification_permission_dialog_title.tr(),
+                message: const Text(
+                  LocaleKeys.notification_permission_dialog_content,
                   style: TextStyle(
-                    color: foregroundColor,
+                    color: TautulliColorPalette.notWhite,
                   ),
                 ).tr(),
                 buttonOne: TextButton(
                   style: TextButton.styleFrom(
-                    foregroundColor: foregroundColor,
+                    foregroundColor: TautulliColorPalette.notWhite,
                   ),
-                  onPressed: () => context.read<PushHealthBloc>().add(
-                    PushHealthCheck(),
-                  ),
-                  child: const Text(LocaleKeys.check_again_title).tr(),
+                  onPressed: openAppSettings,
+                  child: const Text(LocaleKeys.go_to_settings_title).tr(),
                 ),
               );
             }
 
-            // If the push relay is reachable
-            return BlocBuilder<PushSubBloc, PushSubState>(
-              builder: (context, subState) {
-                // If this device is not subscribed, either because the notification permission is
-                // missing or because registration has not completed
-                if (subState is PushSubFailure) {
+            return BlocBuilder<PushHealthBloc, PushHealthState>(
+              builder: (context, healthState) {
+                // If the push relay is not reachable
+                if (healthState is PushHealthFailure) {
+                  final foregroundColor = Theme.of(context).colorScheme.onErrorContainer;
+
+                  return _SettingsAlertBannerContent(
+                    foregroundColor: foregroundColor,
+                    title: LocaleKeys.notifications_unreachable_title.tr(),
+                    message: Text(
+                      LocaleKeys.notifications_unreachable_content,
+                      style: TextStyle(
+                        color: foregroundColor,
+                      ),
+                    ).tr(),
+                    buttonOne: TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: foregroundColor,
+                      ),
+                      onPressed: () {
+                        context.read<PushHealthBloc>().add(PushHealthCheck());
+                        context.read<PushSubBloc>().add(PushSubCheck());
+                      },
+                      child: const Text(LocaleKeys.check_again_title).tr(),
+                    ),
+                  );
+                }
+
+                // If the push relay is reachable but no push token was issued
+                if (subState is PushSubTokenFailure) {
                   return _SettingsAlertBannerContent(
                     backgroundColor: Colors.deepOrange[900],
-                    title: subState.title,
-                    message: Text(
-                      subState.message,
-                      style: const TextStyle(
+                    title: LocaleKeys.notifications_error_registration_title.tr(),
+                    message: const Text(
+                      LocaleKeys.notifications_error_registration_content,
+                      style: TextStyle(
                         color: TautulliColorPalette.notWhite,
                       ),
-                    ),
+                    ).tr(),
                     buttonOne: TextButton(
                       style: TextButton.styleFrom(
                         foregroundColor: TautulliColorPalette.notWhite,

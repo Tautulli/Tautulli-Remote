@@ -25,11 +25,12 @@ Tautulli won't send anything until you also [add the notification agent](#add-th
 
 The app shows a warning at the top of **Settings** when something is keeping notifications from working.
 
-**Device Has Not Registered For Notifications** is normal for a few seconds after you turn notifications on. If it doesn't go away:
+**Notification Permission Disabled** means your phone doesn't allow notifications for Tautulli Remote. Tap **Go To Settings** and allow them.
 
-1. In your phone's settings, make sure notifications are allowed for Tautulli Remote.
-2. Try another network, or turn off your VPN or ad blocker, including a DNS filter such as Pi-hole. The phone has to be able to reach Google's notification service.
-3. Restart the app.
+**Device Has Not Registered For Notifications** means your phone couldn't register with Google's notification service. The app checks again each time you open **Settings**. In v3.6.3 and older, this warning can also mean that notifications are turned off in your phone's settings. If it stays:
+
+1. Try another network, or turn off your VPN or ad blocker, including a DNS filter such as Pi-hole. The phone has to be able to reach Google's notification service, and an iPhone also Apple's.
+2. Restart the app.
 
 Android phones without Google Play services can't receive notifications at all.
 
@@ -38,8 +39,6 @@ Android phones without Google Play services can't receive notifications at all.
 **Server cannot send notifications** means [Tautulli is too old](#tautulli-server-version).
 
 **Notification Data Privacy Not Accepted** means the switch from step 2 is off. If you don't want notifications, you can dismiss the warning.
-
-**Unexpected Error With Notification Registration** may clear up when you restart the app. If it doesn't, [ask for support](./support.md).
 
 ## Tautulli server version {#tautulli-server-version}
 

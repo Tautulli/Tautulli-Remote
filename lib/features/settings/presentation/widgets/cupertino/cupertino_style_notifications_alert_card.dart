@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
@@ -71,40 +72,64 @@ class CupertinoStyleNotificationsAlertCard extends StatelessWidget {
         }
 
         // If notification consent is true
-        return BlocBuilder<PushHealthBloc, PushHealthState>(
-          builder: (context, healthState) {
-            // If the push relay is not reachable
-            if (healthState is PushHealthFailure) {
+        return BlocBuilder<PushSubBloc, PushSubState>(
+          builder: (context, subState) {
+            // If the phone does not allow notifications for the app
+            if (subState is PushSubPermissionFailure) {
               return CupertinoStyleAlertCard(
+                tint: CupertinoColors.systemOrange.highContrastColor,
                 leading: const FaIcon(
                   FontAwesomeIcons.triangleExclamation,
                   size: 30,
                   color: ThemeHelper.cupertinoAlertCardIconColor,
                 ),
-                title: LocaleKeys.notifications_unreachable_title.tr(),
-                content: LocaleKeys.notifications_unreachable_content.tr(),
+                title: LocaleKeys.notification_permission_dialog_title.tr(),
+                content: LocaleKeys.notification_permission_dialog_content.tr(),
                 actions: [
                   CupertinoButton(
+                    onPressed: openAppSettings,
                     child: const Text(
-                      LocaleKeys.check_again_title,
+                      LocaleKeys.go_to_settings_title,
                       style: TextStyle(
                         color: ThemeHelper.cupertinoAlertCardButtonTextColor,
                       ),
                     ).tr(),
-                    onPressed: () => context.read<PushHealthBloc>().add(
-                      PushHealthCheck(),
-                    ),
                   ),
                 ],
               );
             }
 
-            // If the push relay is reachable
-            return BlocBuilder<PushSubBloc, PushSubState>(
-              builder: (context, subState) {
-                // If this device is not subscribed, either because the notification permission is
-                // missing or because registration has not completed
-                if (subState is PushSubFailure) {
+            return BlocBuilder<PushHealthBloc, PushHealthState>(
+              builder: (context, healthState) {
+                // If the push relay is not reachable
+                if (healthState is PushHealthFailure) {
+                  return CupertinoStyleAlertCard(
+                    leading: const FaIcon(
+                      FontAwesomeIcons.triangleExclamation,
+                      size: 30,
+                      color: ThemeHelper.cupertinoAlertCardIconColor,
+                    ),
+                    title: LocaleKeys.notifications_unreachable_title.tr(),
+                    content: LocaleKeys.notifications_unreachable_content.tr(),
+                    actions: [
+                      CupertinoButton(
+                        child: const Text(
+                          LocaleKeys.check_again_title,
+                          style: TextStyle(
+                            color: ThemeHelper.cupertinoAlertCardButtonTextColor,
+                          ),
+                        ).tr(),
+                        onPressed: () {
+                          context.read<PushHealthBloc>().add(PushHealthCheck());
+                          context.read<PushSubBloc>().add(PushSubCheck());
+                        },
+                      ),
+                    ],
+                  );
+                }
+
+                // If the push relay is reachable but no push token was issued
+                if (subState is PushSubTokenFailure) {
                   return CupertinoStyleAlertCard(
                     tint: CupertinoColors.systemOrange.highContrastColor,
                     leading: const FaIcon(
@@ -112,8 +137,8 @@ class CupertinoStyleNotificationsAlertCard extends StatelessWidget {
                       size: 30,
                       color: ThemeHelper.cupertinoAlertCardIconColor,
                     ),
-                    title: subState.title,
-                    content: subState.message,
+                    title: LocaleKeys.notifications_error_registration_title.tr(),
+                    content: LocaleKeys.notifications_error_registration_content.tr(),
                     actions: [
                       CupertinoButton(
                         child: const Text(

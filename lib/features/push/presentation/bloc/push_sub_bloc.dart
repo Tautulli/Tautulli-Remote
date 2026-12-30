@@ -1,16 +1,18 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:quiver/strings.dart';
 
-import '../../../../translations/locale_keys.g.dart';
 import '../../../logging/domain/usecases/logging.dart';
 import '../../domain/entities/push_status.dart';
 import '../../domain/usecases/push.dart';
 
 part 'push_sub_event.dart';
 part 'push_sub_state.dart';
+
+const Duration _tokenRetryDelay = Duration(seconds: 5);
 
 class PushSubBloc extends Bloc<PushSubEvent, PushSubState> {
   final Logging logging;
@@ -25,27 +27,24 @@ class PushSubBloc extends Bloc<PushSubEvent, PushSubState> {
     required this.logging,
     required this.push,
   }) : super(PushSubInitial()) {
-    on<PushSubCheck>(
-      (event, emit) => _onPushSubCheck(event, emit),
-    );
+    on<PushSubCheck>(_onPushSubCheck, transformer: restartable());
   }
 
-  void _onPushSubCheck(
+  Future<void> _onPushSubCheck(
     PushSubCheck event,
     Emitter<PushSubState> emit,
   ) async {
-    final bool isSubscribed;
+    // Missing consent has a warning of its own.
+    if (!await push.hasConsented) return emit(PushSubInitial());
+
+    final bool hasPermission;
     try {
-      isSubscribed = await push.isSubscribed;
+      hasPermission = await push.hasNotificationPermission;
     } catch (e) {
       // The permission lookup is a platform call, and this check runs on every
       // resume. Uncaught, a failure reaches the global handler and is booked as
       // a fatal crash each time, so the last answer stays on screen instead of
-      // a "no permission" warning for what may be a passing failure. The token
-      // read after it is different: it folds its own failures, a failed mint
-      // included, into pushDisabled, which does show the warning. That is
-      // deliberate, since a device that cannot get a token, such as one without
-      // Google Play services, can never be notified.
+      // a "no permission" warning for what may be a passing failure.
       if (!_lookupFailureReported) {
         _lookupFailureReported = true;
         final stack = StackTrace.current;
@@ -58,41 +57,47 @@ class PushSubBloc extends Bloc<PushSubEvent, PushSubState> {
       }
       return;
     }
-    final String token = await push.token;
 
     // Also runs on every resume, so an answer that has not changed is not logged
     // again.
-    if (isSubscribed && isNotBlank(token) && token != pushDisabled) {
+    if (!hasPermission) {
+      if (state is! PushSubPermissionFailure) {
+        logging.warning('Notifications :: The notification permission is off, this device cannot show notifications');
+      }
+
+      return emit(PushSubPermissionFailure());
+    }
+
+    // The token can take a while, and this warning is no longer true.
+    if (state is PushSubPermissionFailure) emit(PushSubInitial());
+
+    // A lookup that is refused at once gets a second try: iOS has no token until
+    // Apple has answered, a moment after consent is given, and Android fails
+    // while the phone is still connecting. One that timed out waited long enough.
+    final retryWindow = Timer(_tokenRetryDelay, () {});
+    var hasToken = await push.token != pushDisabled;
+    if (!hasToken && retryWindow.isActive) {
+      await Future.delayed(_tokenRetryDelay);
+      if (emit.isDone) return;
+      hasToken = await push.token != pushDisabled;
+    }
+    retryWindow.cancel();
+    if (emit.isDone) return;
+
+    if (hasToken) {
       if (state is! PushSubSuccess) {
         logging.info('Notifications :: This device is registered to receive notifications');
       }
 
-      emit(
-        PushSubSuccess(),
-      );
-    } else if (!isSubscribed) {
-      if (state is! PushSubFailure) {
+      emit(PushSubSuccess());
+    } else {
+      if (state is! PushSubTokenFailure) {
         logging.warning(
-          'Notifications :: This device is not registered to receive notifications, '
-          'notification permission or consent may be missing',
+          'Notifications :: This device is not registered to receive notifications, no push token was issued',
         );
       }
 
-      emit(
-        PushSubFailure(
-          title: LocaleKeys.notifications_error_registration_title.tr(),
-          message: LocaleKeys.notifications_error_registration_message.tr(),
-        ),
-      );
-    } else {
-      logging.error('Notifications :: Subscribed but no usable push token was returned');
-
-      emit(
-        PushSubFailure(
-          title: LocaleKeys.notifications_error_unexpected_title.tr(),
-          message: LocaleKeys.notifications_error_unexpected_message.tr(),
-        ),
-      );
+      emit(PushSubTokenFailure());
     }
   }
 }

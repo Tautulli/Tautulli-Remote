@@ -302,10 +302,8 @@ abstract class  LocaleKeys {
   static const notifications_data_privacy_text_block_3 = 'notifications_data_privacy_text_block_3';
   static const notifications_data_privacy_text_block_4 = 'notifications_data_privacy_text_block_4';
   static const notifications_data_privacy_title = 'notifications_data_privacy_title';
-  static const notifications_error_registration_message = 'notifications_error_registration_message';
+  static const notifications_error_registration_content = 'notifications_error_registration_content';
   static const notifications_error_registration_title = 'notifications_error_registration_title';
-  static const notifications_error_unexpected_message = 'notifications_error_unexpected_message';
-  static const notifications_error_unexpected_title = 'notifications_error_unexpected_title';
   static const notifications_server_outdated_content = 'notifications_server_outdated_content';
   static const notifications_server_outdated_title = 'notifications_server_outdated_title';
   static const notifications_unreachable_content = 'notifications_unreachable_content';

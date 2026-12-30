@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/widgets/material/material_style_scaffold_with_inner_drawer.dart';
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../push/presentation/bloc/push_health_bloc.dart';
+import '../../../../push/presentation/bloc/push_sub_bloc.dart';
 import '../../bloc/settings_bloc.dart';
 import '../../widgets/material/material_style_app_update_alert_banner.dart';
 import '../../widgets/material/groups/material_style_app_settings_group.dart';
@@ -38,6 +39,7 @@ class _MaterialStyleSettingsViewState extends State<MaterialStyleSettingsView> {
   void initState() {
     super.initState();
     context.read<PushHealthBloc>().add(PushHealthCheck());
+    context.read<PushSubBloc>().add(PushSubCheck());
   }
 
   @override

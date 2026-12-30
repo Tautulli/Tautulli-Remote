@@ -11,15 +11,8 @@ class PushSubInitial extends PushSubState {}
 
 class PushSubSuccess extends PushSubState {}
 
-class PushSubFailure extends PushSubState {
-  final String title;
-  final String message;
+/// The phone does not allow notifications for the app.
+class PushSubPermissionFailure extends PushSubState {}
 
-  const PushSubFailure({
-    required this.title,
-    required this.message,
-  });
-
-  @override
-  List<Object> get props => [title, message];
-}
+/// Notifications are allowed, but no push token was issued.
+class PushSubTokenFailure extends PushSubState {}
