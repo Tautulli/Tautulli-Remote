@@ -7,8 +7,6 @@ sidebar_label: Troubleshooting
 
 Most of this page is a list of the error messages you can get in the app. For problems that don't come with a message, try [Address not accepted](#address-not-accepted), [QR code does not scan](#qr-code), [Notifications](#notifications), or [Wrong or old data](#wrong-data).
 
-In versions after v3.6.3, most pages that show an error have two buttons. **Retry** tries again, and **Get Help** opens the section for that error on this page.
-
 For most connection errors, start by opening the same address in the web browser on your phone. If Tautulli doesn't open there either, the problem is the address, your network, or the server, and not the app. To see the address, go to **Settings** in the app and tap the server.
 
 If nothing here helps, [ask for support](./support.md).
@@ -18,8 +16,6 @@ If nothing here helps, [ask for support](./support.md).
 Your phone isn't connected to a network. Turn on Wi-Fi or mobile data, and make sure airplane mode is off.
 
 On the Announcements page, it can also mean that the app couldn't reach tautulli.com.
-
-Up to v3.6.3, you also get this when your phone is online but the app can't reach your server. If that's what happened, go through the list for [Can't reach the server](#error_message_server_unreachable). Newer versions can often tell you more, with one of the three errors below that list.
 
 ## Can't reach the server {#error_message_server_unreachable}
 
@@ -74,8 +70,6 @@ The server didn't answer in time. If you have two addresses, the app tried both.
 
 Something in front of Tautulli wants a username and password, or didn't accept the ones you entered. Add or correct them as described in [Basic authentication](./reverse-proxies.md#basic-authentication) or [Custom headers](./reverse-proxies.md#custom-headers). Your Tautulli login doesn't go there.
 
-Up to v3.6.3, the text below this error can also be "Please verify your connection settings." The next four errors have replaced that one, so go through those instead.
-
 ## The server answered with an error {#error_message_server_error}
 
 The text below it is what the server said.
@@ -91,7 +85,7 @@ If there's only a code, it often comes from something in front of Tautulli:
 
 ## This address didn't lead to Tautulli {#error_message_not_tautulli}
 
-Something answered at the server's address, but it wasn't Tautulli. Up to v3.6.3, this is usually "Bad API Response". It's one of these:
+Something answered at the server's address, but it wasn't Tautulli. It's one of these:
 
 - The address leads somewhere else. Open it in a browser and make sure you get Tautulli, and not your router, your NAS, or another app. Check the port.
 - The end of the address is wrong. It needs the path if Tautulli runs under one, such as `/tautulli`. Take off anything else, such as `/home`.
@@ -111,8 +105,6 @@ The app gets everything through Tautulli's API. In Tautulli, go to **Settings > 
 ## Bad API Response {#error_message_bad_api_response}
 
 Tautulli answered when you registered, but something the app needs was missing. Update Tautulli and try again.
-
-Up to v3.6.3, you also get this when [the address didn't lead to Tautulli](#error_message_not_tautulli).
 
 ## Certificate verification failed {#error_message_certificate_verification}
 
@@ -174,18 +166,6 @@ If it's still there, try again. Stopping a stream needs Plex Pass on the Plex ac
 ## No servers are configured {#error_message_no_servers}
 
 The app has no Tautulli server to show. [Add yours](./setup.md).
-
-## Unable to determine this device's notification token {#error_message_push_token_unavailable}
-
-You only get this error in v3.6.3 and older. Newer versions register the server anyway, and set up its notifications once your phone can register for them, so updating the app fixes this.
-
-When notifications are turned on, the older versions need an ID from Google before they can register a server, and they couldn't get one. If you can't update:
-
-1. Check your internet connection.
-2. Turn off your VPN or ad blocker, or try another network. Something may be blocking Google's notification service. If you use a DNS filter such as Pi-hole, look in its log for blocked Google names, such as `firebaseinstallations.googleapis.com`, and allow them.
-3. Restart the app and register the server again.
-
-Android phones without Google Play services can't receive notifications. To register the server without them in v3.6.3 or older, block notifications for Tautulli Remote in the phone's settings first.
 
 ## Unable to identify this device {#error_message_device_id_unavailable}
 

@@ -59,7 +59,7 @@ Material (left) and Cupertino (right):
 
 ### Location
 
-**Location** is looked up from the IP address and can be wrong. It says "Unknown" if Plex has no location for the address. It isn't shown when the viewer has a private address, such as one on your own network.
+**Location** is looked up from the IP address and can be wrong. It isn't shown when the viewer has a private address, such as one on your own network.
 
 To hide names, IP addresses, and locations, for example before you share a screenshot, turn on [**Mask Sensitive Info**](./settings.md#advanced).
 

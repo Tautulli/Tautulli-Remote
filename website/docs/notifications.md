@@ -27,14 +27,14 @@ The app shows a warning at the top of **Settings** when something is keeping not
 
 **Notification Permission Disabled** means your phone doesn't allow notifications for Tautulli Remote. Tap **Go To Settings** and allow them.
 
-**Device Has Not Registered For Notifications** means your phone couldn't register with Google's notification service. The app checks again each time you open **Settings**. In v3.6.3 and older, this warning can also mean that notifications are turned off in your phone's settings. If it stays:
+**Device Has Not Registered For Notifications** means your phone couldn't register with Google's notification service. The app checks again each time you open **Settings**. If it stays:
 
 1. Try another network, or turn off your VPN or ad blocker, including a DNS filter such as Pi-hole. The phone has to be able to reach Google's notification service, and an iPhone also Apple's.
 2. Restart the app.
 
 Android phones without Google Play services can't receive notifications at all.
 
-In versions after v3.6.3, you can still register servers while this warning shows. Once your phone has registered, the app sets up notifications for them the next time you open it.
+You can still register servers while this warning shows. Once your phone has registered, the app sets up notifications for them the next time you open it.
 
 **Unable to reach the push relay** means your phone is offline or something is blocking `relay.tautulliremote.com`. Allow that name in your ad blocker, DNS filter, or firewall, then tap **Check Again**.
 

@@ -61,7 +61,7 @@ Service tokens can expire. If the app has worked for months and then stops conne
 
 ## Login pages {#login-pages}
 
-An interactive login page, such as one from Authelia, Authentik, or Google, won't work in the app. When the app gets a login page where it expected an answer from Tautulli, it says "This address didn't lead to Tautulli". Up to v3.6.3, it's usually "Bad API Response".
+An interactive login page, such as one from Authelia, Authentik, or Google, won't work in the app. When the app gets a login page where it expected an answer from Tautulli, it says "This address didn't lead to Tautulli".
 
 First check whether your proxy can take [basic authentication](#basic-authentication) or a [header](#custom-headers) for this address. If it can't, let requests to the API skip the login. The app only uses the path `/api/v2`, or `/tautulli/api/v2` if Tautulli runs under a path such as `/tautulli`.
 

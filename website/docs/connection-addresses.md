@@ -54,7 +54,7 @@ Both have to lead to the same Tautulli server, since they share one device token
 
 ### How the app picks an address
 
-The app starts with whichever address worked last. If that one fails for any reason, it tries the other, and if both fail you see an error. If Tautulli itself gave an error at one of them, such as **Invalid Device Token**, that's the one you see.
+The app starts with whichever address worked last. If that one fails for any reason, it tries the other, and if both fail you see an error.
 
 Once it has switched, it stays on that address, even after you restart the app. It won't go back to the primary address by itself while the secondary one still works. A dot in the server's settings marks the address in use.
 
