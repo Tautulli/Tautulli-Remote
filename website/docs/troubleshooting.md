@@ -70,19 +70,22 @@ The server didn't answer in time. If you have two addresses, the app tried both.
 
 ## Failed to connect to server {#error_message_server}
 
-Something answered but refused the request. The text below the error tells you more.
-
-**Server responded with Authorization Required. Verify connection details and headers.**
-
 Something in front of Tautulli wants a username and password, or didn't accept the ones you entered. Add or correct them as described in [Basic authentication](./reverse-proxies.md#basic-authentication) or [Custom headers](./reverse-proxies.md#custom-headers). Your Tautulli login doesn't go there.
 
-**Please verify your connection settings.**
+Up to v3.6.3, the text below this error can also be "Please verify your connection settings." The next four errors have replaced that one, so go through those instead.
 
-1. Make sure Cloudflare, or any other service you have in front of Tautulli, isn't blocking the app. For Cloudflare Access, [check the service token](./reverse-proxies.md#cloudflare-access).
-2. If the address starts with `http`, try it with `https`. Some servers answer this way when they only accept `https`.
-3. When it only happens on one page of the app, Tautulli probably ran into an error of its own. Look for one in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time.
+## The server answered with an error {#error_message_server_error}
 
-Up to v3.6.3, you also get this one for the next three errors, so go through those too.
+The text below it is what the server said.
+
+A sentence such as "Unable to retrieve user list." usually comes from Tautulli itself. Look for more in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time. "Check the logs for errors" also means Tautulli's logs, and not the ones in the app.
+
+If there's only a code, it often comes from something in front of Tautulli:
+
+- **HTTP 400:** If the address starts with `http`, try it with `https`. Some servers answer this way when they only accept `https`.
+- **HTTP 403:** Cloudflare, or another service, is blocking the app. For Cloudflare Access, [check the service token](./reverse-proxies.md#cloudflare-access).
+- **HTTP 429:** The app sent too many requests for the service's limit. Wait a few minutes.
+- **HTTP 500:** Tautulli or the proxy ran into a problem. Look in the logs of both.
 
 ## This address didn't lead to Tautulli {#error_message_not_tautulli}
 
@@ -105,7 +108,7 @@ The app gets everything through Tautulli's API. In Tautulli, go to **Settings > 
 
 ## Bad API Response {#error_message_bad_api_response}
 
-Tautulli answered, but something the app needs was missing. Look for an error in [Tautulli's logs](https://docs.tautulli.com/asking-for-support#how-can-i-share-my-logs) from the same time.
+Tautulli answered when you registered, but something the app needs was missing. Update Tautulli and try again.
 
 Up to v3.6.3, you also get this when [the address didn't lead to Tautulli](#error_message_not_tautulli).
 

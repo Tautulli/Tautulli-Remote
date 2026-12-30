@@ -157,6 +157,7 @@ abstract class  LocaleKeys {
   static const error_message_not_tautulli = 'error_message_not_tautulli';
   static const error_message_push_token_unavailable = 'error_message_push_token_unavailable';
   static const error_message_server = 'error_message_server';
+  static const error_message_server_error = 'error_message_server_error';
   static const error_message_server_unreachable = 'error_message_server_unreachable';
   static const error_message_server_version = 'error_message_server_version';
   static const error_message_terminate_stream_failed = 'error_message_terminate_stream_failed';
@@ -183,6 +184,7 @@ abstract class  LocaleKeys {
   static const error_suggestion_plex_connection = 'error_suggestion_plex_connection';
   static const error_suggestion_push_token_unavailable = 'error_suggestion_push_token_unavailable';
   static const error_suggestion_register_server = 'error_suggestion_register_server';
+  static const error_suggestion_server_error = 'error_suggestion_server_error';
   static const error_suggestion_server_unreachable = 'error_suggestion_server_unreachable';
   static const error_suggestion_server_version = 'error_suggestion_server_version';
   static const error_suggestion_terminate_stream_failed = 'error_suggestion_terminate_stream_failed';

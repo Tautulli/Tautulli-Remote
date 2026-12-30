@@ -116,7 +116,7 @@ void main() {
   });
 
   test('any other 403 stays a server failure', () async {
-    expect(await _failure(await _serve('Forbidden')), ServerFailure());
+    expect(await _failure(await _serve('Forbidden')), ServerFailure('Forbidden'));
   });
 
   test('an error from Tautulli itself is reported whichever address sent it', () async {
@@ -141,14 +141,24 @@ void main() {
       ('Not Found', 404, NotTautulliFailure()),
       ('Bad Gateway', 502, GatewayFailure()),
       ('Web server is down', 521, GatewayFailure()),
-      // Tautulli before 2.18 sent its own errors with HTTP 200.
-      (_apiError('Unable to retrieve metadata.'), 200, BadApiResponseFailure()),
-      (_apiError('Unable to retrieve metadata.'), 400, ServerFailure()),
     ]) {
       expect(await _failure(await _serve(body, status: status)), failure, reason: '$status $body');
     }
     const loop = 'HTTP/1.1 302 Found\r\nLocation: /\r\nConnection: close\r\nContent-Length: 0\r\n\r\n';
     expect(await _failure(await _serveRaw(loop)), NotTautulliFailure());
+  });
+
+  test('any other error keeps what the server said', () async {
+    for (final (body, status, detail) in [
+      (_apiError('Unable to retrieve metadata.'), 400, 'Unable to retrieve metadata.'),
+      // Tautulli before 2.18 sent its own errors with HTTP 200.
+      (_apiError('Unable to retrieve metadata.'), 200, 'Unable to retrieve metadata.'),
+      ('', 403, 'HTTP 403'),
+      (_apiError('No answer from http://10.0.0.2:32400/library'), 400, 'No answer from <host>/library'),
+      (_apiError('x' * 201), 400, '${'x' * 200}…'),
+    ]) {
+      expect(await _failure(await _serve(body, status: status)), ServerFailure(detail));
+    }
   });
 
   test('other pairs of errors report the second one', () async {

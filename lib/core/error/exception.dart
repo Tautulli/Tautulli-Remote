@@ -41,9 +41,6 @@ class PushTokenUnavailableException implements Exception {}
 // /// Throw when a json.decode() fails.
 // class JsonDecodeException implements Exception {}
 
-/// Throw when a server provides an undesired response.
-class ServerException implements Exception {}
-
 /// Throw when a returned ServerModel is null
 class ServerNotFoundException implements Exception {}
 

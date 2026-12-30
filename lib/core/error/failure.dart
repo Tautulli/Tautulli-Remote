@@ -71,8 +71,19 @@ class NotTautulliFailure extends Failure {}
 /// The push token could not be determined.
 class PushTokenUnavailableFailure extends Failure {}
 
-// Server has provided an undesired response.
-class ServerFailure extends Failure {}
+/// The server answered with an error that has no failure of its own.
+class ServerFailure extends Failure {
+  /// The server's error text, or its status such as `HTTP 403` if it sent none.
+  final String detail;
+
+  ServerFailure(this.detail);
+
+  @override
+  List<Object> get props => [detail];
+
+  @override
+  String toString() => 'ServerFailure ($detail)';
+}
 
 /// The device is on a network but could not connect to the server.
 class ServerUnreachableFailure extends Failure {}

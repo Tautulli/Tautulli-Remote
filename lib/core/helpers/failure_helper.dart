@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 import 'package:tautulli/tautulli.dart' as pkg;
 
@@ -48,6 +49,8 @@ class FailureHelper {
         return AuthorizationRequiredFailure();
       case pkg.TautulliBadResponseException(:final message?) when _notTautulli.hasMatch(message):
         return NotTautulliFailure();
+      case pkg.TautulliBadResponseException(:final message?):
+        return _serverFailure(message);
       case pkg.TautulliBadResponseException _:
         return BadApiResponseFailure();
       case pkg.TautulliCertExpiredException _:
@@ -75,8 +78,8 @@ class FailureHelper {
       case pkg.TautulliServerException(statusCode: final code?)
           when code >= 502 && code <= 504 || code >= 520 && code <= 530:
         return GatewayFailure();
-      case pkg.TautulliServerException _:
-        return ServerFailure();
+      case pkg.TautulliServerException(:final message, :final statusCode):
+        return _serverFailure(message ?? 'HTTP $statusCode');
       case pkg.TautulliTerminateStreamException _:
         return TerminateStreamFailure();
       case pkg.TautulliTimeoutException _:
@@ -106,8 +109,6 @@ class FailureHelper {
         return InvalidHeaderFailure();
       // case JsonDecodeException _:
       //   return JsonDecodeFailure();
-      case ServerException _:
-        return ServerFailure();
       case ServerNotFoundException _:
         // No server matched the tautulliId (row deleted / active id went stale
         // while a fetch was in flight). Expected + handled — map it so it no
@@ -147,6 +148,12 @@ class FailureHelper {
         FirebaseCrashlytics.instance.recordError(safeException, stack ?? StackTrace.current, fatal: false);
         return GenericFailure();
     }
+  }
+
+  /// Redacted because the failure is written to the exportable log. An unknown command lists every command there is.
+  static ServerFailure _serverFailure(String text) {
+    final detail = redactSensitive(text).characters;
+    return ServerFailure(detail.length > 200 ? '${detail.take(200)}…' : '$detail');
   }
 
   static String mapFailureToMessage(Failure failure) {
@@ -190,7 +197,7 @@ class FailureHelper {
       case NotTautulliFailure _:
         return LocaleKeys.error_message_not_tautulli.tr();
       case ServerFailure _:
-        return LocaleKeys.error_message_server.tr();
+        return LocaleKeys.error_message_server_error.tr();
       case ServerUnreachableFailure _:
         return LocaleKeys.error_message_server_unreachable.tr();
       case ServerVersionFailure _:
@@ -253,8 +260,11 @@ class FailureHelper {
         return LocaleKeys.error_suggestion_no_password.tr();
       case NotTautulliFailure _:
         return LocaleKeys.error_suggestion_not_tautulli.tr();
-      case ServerFailure _:
-        return LocaleKeys.error_suggestion_check_server_settings.tr();
+      case ServerFailure(:final detail):
+        return [
+          LocaleKeys.error_suggestion_server_error.tr(args: [detail]),
+          if (detail.startsWith('HTTP ')) LocaleKeys.error_suggestion_check_server_settings.tr(),
+        ].join('\n');
       case ServerUnreachableFailure _:
         return LocaleKeys.error_suggestion_server_unreachable.tr();
       case ServerVersionFailure _:
