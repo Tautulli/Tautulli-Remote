@@ -96,8 +96,6 @@ class _MaterialStyleMediaHistoryTabState extends State<MaterialStyleMediaHistory
                       return MaterialStyleBottomLoader(
                         status: state.status,
                         failure: state.failure,
-                        message: state.message,
-                        suggestion: state.suggestion,
                         onTap: () {
                           _individualHistoryBloc.add(
                             IndividualHistoryFetched(

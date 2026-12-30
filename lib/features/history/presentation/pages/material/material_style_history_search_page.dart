@@ -118,8 +118,6 @@ class _MaterialStyleHistorySearchViewState extends State<MaterialStyleHistorySea
                       return MaterialStyleBottomLoader(
                         status: searchState.status,
                         failure: searchState.failure,
-                        message: searchState.message,
-                        suggestion: searchState.suggestion,
                         onTap: () {
                           _searchHistoryBloc.add(
                             SearchHistoryFetched(

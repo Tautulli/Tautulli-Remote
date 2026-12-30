@@ -109,8 +109,6 @@ class _CupertinoStyleUserDetailsHistoryTabState extends State<CupertinoStyleUser
                           return CupertinoStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               final userId = widget.user.userId;
                               if (userId == null) return;

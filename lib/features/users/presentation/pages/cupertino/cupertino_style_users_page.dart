@@ -185,8 +185,6 @@ class _CupertinoStyleUsersViewState extends State<CupertinoStyleUsersView> {
                           return CupertinoStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _usersTableBloc.add(
                                 UsersTableFetched(

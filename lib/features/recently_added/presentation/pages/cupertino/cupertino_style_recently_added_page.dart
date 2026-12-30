@@ -190,8 +190,6 @@ class _CupertinoStyleRecentlyAddedViewState extends State<CupertinoStyleRecently
                           return CupertinoStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _recentlyAddedBloc.add(
                                 RecentlyAddedFetched(

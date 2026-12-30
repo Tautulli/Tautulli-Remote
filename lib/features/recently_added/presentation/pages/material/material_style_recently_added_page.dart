@@ -151,8 +151,6 @@ class _MaterialStyleRecentlyAddedViewState extends State<MaterialStyleRecentlyAd
                           return MaterialStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _recentlyAddedBloc.add(
                                 RecentlyAddedFetched(

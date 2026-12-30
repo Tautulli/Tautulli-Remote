@@ -107,8 +107,6 @@ class _CupertinoStyleLibraryDetailsHistoryTabState extends State<CupertinoStyleL
                           return CupertinoStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _libraryHistoryBloc.add(
                                 LibraryHistoryFetched(

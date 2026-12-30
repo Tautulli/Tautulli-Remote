@@ -90,8 +90,6 @@ class _MaterialStyleUserDetailsHistoryTabState extends State<MaterialStyleUserDe
                       return MaterialStyleBottomLoader(
                         status: state.status,
                         failure: state.failure,
-                        message: state.message,
-                        suggestion: state.suggestion,
                         onTap: () {
                           final userId = widget.user.userId;
                           if (userId == null) return;

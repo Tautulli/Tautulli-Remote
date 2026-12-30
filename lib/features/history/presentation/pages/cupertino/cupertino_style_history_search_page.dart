@@ -216,8 +216,6 @@ class _CupertinoStyleHistorySearchViewState extends State<CupertinoStyleHistoryS
                               return CupertinoStyleBottomLoader(
                                 status: state.status,
                                 failure: state.failure,
-                                message: state.message,
-                                suggestion: state.suggestion,
                                 onTap: () {
                                   _searchHistoryBloc.add(
                                     SearchHistoryFetched(

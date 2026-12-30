@@ -146,8 +146,6 @@ class _MaterialStyleLibrariesViewState extends State<MaterialStyleLibrariesView>
                           return MaterialStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _librariesBloc.add(
                                 LibrariesFetched(

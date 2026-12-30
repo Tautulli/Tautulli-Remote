@@ -147,8 +147,6 @@ class _MaterialStyleUsersViewState extends State<MaterialStyleUsersView> {
                           return MaterialStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               context.read<UsersTableBloc>().add(
                                 UsersTableFetched(

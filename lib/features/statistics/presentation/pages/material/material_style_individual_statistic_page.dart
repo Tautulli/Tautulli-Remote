@@ -101,8 +101,6 @@ class _MaterialStyleIndividualStatisticViewState extends State<MaterialStyleIndi
                   return MaterialStyleBottomLoader(
                     status: state.status,
                     failure: state.failure,
-                    message: state.message,
-                    suggestion: state.suggestion,
                     onTap: () {
                       // Paging cannot repopulate a cleared cache; retry starts over.
                       _statisticsBloc.add(

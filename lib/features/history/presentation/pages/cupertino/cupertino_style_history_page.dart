@@ -260,8 +260,6 @@ class _CupertinoStyleHistoryViewState extends State<CupertinoStyleHistoryView> {
                           return CupertinoStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _historyBloc.add(
                                 HistoryFetched(

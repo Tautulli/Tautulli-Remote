@@ -212,8 +212,6 @@ class _MaterialStyleHistoryViewState extends State<MaterialStyleHistoryView> {
                           return MaterialStyleBottomLoader(
                             status: state.status,
                             failure: state.failure,
-                            message: state.message,
-                            suggestion: state.suggestion,
                             onTap: () {
                               _historyBloc.add(
                                 HistoryFetched(
