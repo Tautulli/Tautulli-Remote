@@ -4,13 +4,15 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../features/history/presentation/widgets/material/dialogs/material_style_users_load_issue_dialog.dart';
+import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../features/users/presentation/bloc/users_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../types/bloc_status.dart';
 import '../base/sensitive_text.dart';
 import 'material_style_list_tile_chevron.dart';
 
-/// Shows the filtered user and calls [onOpen] to pick another. A tap while the users are still loading waits for them.
+/// Shows the filtered user and calls [onOpen] to pick another. A tap while the users are still loading waits for them,
+/// and one after they failed to load tries again.
 class MaterialStyleUserFilterTile extends StatefulWidget {
   final int userId;
   final VoidCallback onOpen;
@@ -27,6 +29,11 @@ class MaterialStyleUserFilterTile extends StatefulWidget {
 
 class _MaterialStyleUserFilterTileState extends State<MaterialStyleUserFilterTile> {
   bool _waiting = false;
+
+  void _fetchUsers() {
+    final settingsState = context.read<SettingsBloc>().state as SettingsSuccess;
+    context.read<UsersBloc>().add(UsersFetched(server: settingsState.appSettings.activeServer));
+  }
 
   void _showLoadIssue() {
     showDialog<void>(
@@ -91,10 +98,9 @@ class _MaterialStyleUserFilterTileState extends State<MaterialStyleUserFilterTil
               onTap: () {
                 if (state.status == BlocStatus.success) {
                   widget.onOpen();
-                } else if (failed) {
-                  _showLoadIssue();
                 } else {
                   setState(() => _waiting = true);
+                  if (failed) _fetchUsers();
                 }
               },
             ),

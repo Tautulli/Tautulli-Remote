@@ -3,13 +3,15 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../features/history/presentation/widgets/cupertino/dialogs/cupertino_style_users_load_issue_dialog.dart';
+import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../../features/users/presentation/bloc/users_bloc.dart';
 import '../../../translations/locale_keys.g.dart';
 import '../../types/bloc_status.dart';
 import '../base/sensitive_text.dart';
 import 'cupertino_style_notched_cupertino_list_tile.dart';
 
-/// Shows the filtered user and calls [onOpen] to pick another. A tap while the users are still loading waits for them.
+/// Shows the filtered user and calls [onOpen] to pick another. A tap while the users are still loading waits for them,
+/// and one after they failed to load tries again.
 class CupertinoStyleUserFilterTile extends StatefulWidget {
   final int userId;
   final VoidCallback onOpen;
@@ -26,6 +28,11 @@ class CupertinoStyleUserFilterTile extends StatefulWidget {
 
 class _CupertinoStyleUserFilterTileState extends State<CupertinoStyleUserFilterTile> {
   bool _waiting = false;
+
+  void _fetchUsers() {
+    final settingsState = context.read<SettingsBloc>().state as SettingsSuccess;
+    context.read<UsersBloc>().add(UsersFetched(server: settingsState.appSettings.activeServer));
+  }
 
   void _showLoadIssue() {
     showCupertinoDialog<void>(
@@ -71,10 +78,9 @@ class _CupertinoStyleUserFilterTileState extends State<CupertinoStyleUserFilterT
           onTap: () {
             if (state.status == BlocStatus.success) {
               widget.onOpen();
-            } else if (failed) {
-              _showLoadIssue();
             } else {
               setState(() => _waiting = true);
+              if (failed) _fetchUsers();
             }
           },
         );
