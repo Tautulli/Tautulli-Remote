@@ -17,4 +17,5 @@ Please delete options that are not relevant.
 - [ ] My code follows the style guidelines of this project
 - [ ] I have performed a self-review of my own code
 - [ ] I have commented my code, particularly in hard-to-understand areas
+- [ ] I have added tests for when the change works and for when it fails, and `flutter test` passes
 - [ ] I have updated the docs in `website/docs` for any change a user can see

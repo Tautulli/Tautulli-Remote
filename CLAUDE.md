@@ -19,6 +19,9 @@ flutter build ipa          # iOS
 # Analyze / lint
 flutter analyze
 
+# Test
+flutter test
+
 # Code generation (run after changing JSON models or adding features)
 dart run build_runner build --delete-conflicting-outputs
 
@@ -31,8 +34,6 @@ dart run easy_localization:generate -S assets/translations -s en.json -O lib/tra
 shorebird release android
 shorebird release ios
 ```
-
-`test/` holds about 20 focused unit and widget tests, run with `flutter test`; the repository has no broader test suite.
 
 ## Architecture
 
@@ -102,6 +103,20 @@ The exception is the settings error screen (`MaterialStyleSettingsNotLoaded` / `
 - **Git commits:** Never stage or commit files unless the user explicitly asks. Do not run `git add` or `git commit` automatically at the end of a task.
 
 **`PrimaryScrollController` ownership:** When a widget uses `PrimaryScrollController.of(context)` rather than creating its own controller, do not call `.dispose()` on it — the ancestor owns it. Assign the reference in `didChangeDependencies()`, not `build()`, and only call `.removeListener()` in dispose.
+
+## Tests
+
+Test folders match `lib/`: the tests for `lib/features/history/` are in `test/features/history/`. Code shared by tests is in `test/support/`; use it before writing another copy of a fake.
+
+- **Pass and fail:** each behavior has a case that works and a case that fails or sits on the edge.
+- **Seen red once:** break the line a new test protects, see that test fail, then restore the line.
+- **No red or skipped tests on `develop`:** a bug's test lands with its fix. Never write a test that expects behavior known to be wrong.
+- **Both styles:** widget tests loop over `AppStyle.values`.
+- **Fakes check what they are asked:** they record arguments and events, and the test checks them. Extend `Fake`, so that a call the test does not expect fails it. A fake that only one test needs stays in that test.
+- **No real waiting:** use `fakeAsync` or `pumpEventQueue()`, not a delay. A test must not depend on the computer's time zone, language, or folders, or on the order the tests run in.
+- **Fake only the edges** (HTTP, database, plugins) and use the real code between them.
+- **Shared bloc caches:** many blocs keep their data in variables outside the class, which carry over from one test to the next. Call `resetBlocCaches()` in `setUp`, and add any new variable to it.
+- **Local servers:** a file that uses `test/support/server.dart` can contain only `test()`. `testWidgets` and `TestWidgetsFlutterBinding` block real requests for the whole file.
 
 ## Translation Keys
 

@@ -2,42 +2,19 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tautulli_remote/core/database/data/models/server_model.dart';
 import 'package:tautulli_remote/core/error/failure.dart';
 import 'package:tautulli_remote/core/types/bloc_status.dart';
 import 'package:tautulli_remote/core/types/tautulli_types.dart';
 import 'package:tautulli_remote/features/image_url/domain/usecases/image_url.dart';
-import 'package:tautulli_remote/features/logging/domain/usecases/logging.dart';
-import 'package:tautulli_remote/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:tautulli_remote/features/statistics/data/models/statistic_data_model.dart';
 import 'package:tautulli_remote/features/statistics/data/models/statistic_model.dart';
 import 'package:tautulli_remote/features/statistics/domain/usecases/statistics.dart';
 import 'package:tautulli_remote/features/statistics/presentation/bloc/statistics_bloc.dart';
 
-const _server = ServerModel(
-  id: 1,
-  sortIndex: 0,
-  plexName: 'Test',
-  plexIdentifier: 'plex',
-  tautulliId: 'tautulli',
-  primaryConnectionAddress: 'http://test',
-  primaryConnectionProtocol: 'http',
-  primaryConnectionDomain: 'test',
-  deviceToken: 'token',
-  primaryActive: true,
-  pushRegistered: false,
-  plexPass: false,
-  customHeaders: [],
-);
-
-class _Logging extends Fake implements Logging {}
+import '../../support/bloc_caches.dart';
+import '../../support/fakes.dart';
 
 class _ImageUrl extends Fake implements ImageUrl {}
-
-class _SettingsBloc extends Fake implements SettingsBloc {
-  @override
-  void add(SettingsEvent event) {}
-}
 
 /// Answers each request with one Top Movies row whose count is the request's time range, once the test completes
 /// that request's [Completer].
@@ -69,7 +46,7 @@ class _Statistics extends Fake implements Statistics {
 }
 
 StatisticsFetched _fetch({int timeRange = 30, bool freshFetch = false}) => StatisticsFetched(
-  server: _server,
+  server: testServer,
   timeRange: timeRange,
   statsType: PlayMetricType.plays,
   freshFetch: freshFetch,
@@ -87,17 +64,13 @@ void main() {
   late StatisticsBloc bloc;
 
   setUp(() {
-    statCache.clear();
-    tautulliIdCache = null;
-    hasReachedMaxCache = {};
-    statsTypeCache = null;
-    timeRangeCache = null;
+    resetBlocCaches();
     statistics = _Statistics();
     bloc = StatisticsBloc(
       statistics: statistics,
       imageUrl: _ImageUrl(),
-      logging: _Logging(),
-      settingsBloc: _SettingsBloc(),
+      logging: FakeLogging(),
+      settingsBloc: FakeSettingsBloc(),
     );
   });
 

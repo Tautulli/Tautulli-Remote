@@ -24,29 +24,17 @@ import 'package:tautulli_remote/features/activity/presentation/pages/material/ma
 import 'package:tautulli_remote/features/activity/presentation/widgets/base/activity_info_card_streams_info.dart';
 import 'package:tautulli_remote/features/announcements/presentation/bloc/announcements_bloc.dart';
 import 'package:tautulli_remote/features/image_url/domain/usecases/image_url.dart';
-import 'package:tautulli_remote/features/logging/domain/usecases/logging.dart';
 import 'package:tautulli_remote/features/settings/data/models/app_settings_model.dart';
 import 'package:tautulli_remote/features/settings/domain/usecases/settings.dart';
 import 'package:tautulli_remote/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:tautulli_remote/translations/locale_keys.g.dart';
 
-ServerModel _server(int id, String name) => ServerModel(
-  id: id,
-  sortIndex: id,
-  plexName: name,
-  plexIdentifier: name,
-  tautulliId: name,
-  primaryConnectionAddress: 'http://$name',
-  primaryConnectionProtocol: 'http',
-  primaryConnectionDomain: name,
-  deviceToken: 'token',
-  primaryActive: true,
-  pushRegistered: false,
-  plexPass: false,
-  customHeaders: const [],
-);
+import '../../support/app.dart';
+import '../../support/fakes.dart';
 
-final _servers = [_server(0, 'a'), _server(1, 'b')];
+final _servers = [
+  for (final id in ['a', 'b']) testServer.copyWith(tautulliId: id, plexName: id),
+];
 
 const _stream = ActivityModel(
   sessionKey: 1,
@@ -81,11 +69,6 @@ class _Settings extends Fake implements Settings {
 }
 
 class _ImageUrl extends Fake implements ImageUrl {}
-
-class _Logging extends Fake implements Logging {
-  @override
-  void error(String text) {}
-}
 
 class _RateApp extends Fake implements RateMyApp {
   @override
@@ -126,19 +109,6 @@ class _AppSettings extends Fake implements AppSettingsModel {
   bool get wizardComplete => true;
 }
 
-class _SettingsBloc extends Fake implements SettingsBloc {
-  @override
-  final SettingsState state;
-
-  _SettingsBloc(AppSettingsModel appSettings) : state = SettingsSuccess(serverList: _servers, appSettings: appSettings);
-
-  @override
-  Stream<SettingsState> get stream => const Stream.empty();
-
-  @override
-  void add(SettingsEvent event) {}
-}
-
 class _AnnouncementsBloc extends Fake implements AnnouncementsBloc {
   @override
   AnnouncementsState get state => AnnouncementsInitial();
@@ -165,11 +135,13 @@ void main() {
         tester,
       ) async {
         final activity = _Activity();
-        final settingsBloc = _SettingsBloc(_AppSettings(style, multiserver));
+        final settingsBloc = FakeSettingsBloc(
+          SettingsSuccess(serverList: _servers, appSettings: _AppSettings(style, multiserver)),
+        );
         final bloc = ActivityBloc(
           activity: activity,
           imageUrl: _ImageUrl(),
-          logging: _Logging(),
+          logging: FakeLogging(),
           settings: _Settings(),
           settingsBloc: settingsBloc,
         );
@@ -191,17 +163,17 @@ void main() {
           return settle();
         }
 
-        await tester.pumpWidget(
-          MultiBlocProvider(
-            providers: [
-              BlocProvider<SettingsBloc>.value(value: settingsBloc),
-              BlocProvider<AnnouncementsBloc>.value(value: _AnnouncementsBloc()),
-              BlocProvider<ActivityBloc>.value(value: bloc),
-            ],
-            child: style == AppStyle.material
-                ? const MaterialApp(home: MaterialStyleActivityView())
-                : const CupertinoApp(home: CupertinoStyleActivityView(showBackButton: false)),
-          ),
+        await pumpApp(
+          tester,
+          style,
+          style == AppStyle.material
+              ? const MaterialStyleActivityView()
+              : const CupertinoStyleActivityView(showBackButton: false),
+          providers: [
+            BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            BlocProvider<AnnouncementsBloc>.value(value: _AnnouncementsBloc()),
+            BlocProvider<ActivityBloc>.value(value: bloc),
+          ],
         );
         await settle();
         expect(_nothingPlaying, findsNothing);

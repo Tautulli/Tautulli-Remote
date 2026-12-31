@@ -14,6 +14,9 @@ The code should work with the latest stable versions of Dart and Flutter.
 #### Code conventions
 Tautulli Remote works to follow the [Dart Style Guide](https://dart.dev/guides/language/effective-dart/style) using [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) and Test Driven Development.
 
+#### Tests
+Add tests for the behavior you change, both for when it works and for when it fails, and run `flutter test` before you open the pull request. Test folders match `lib/`, and code shared by tests is in `test/support/`. The full rules are under **Tests** in [`CLAUDE.md`](CLAUDE.md).
+
 #### Documentation
 Document your code. Use doc comments, see [Effective Dart: Documentation](https://dart.dev/guides/language/effective-dart/documentation) for more information.
 

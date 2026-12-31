@@ -1,31 +1,31 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:easy_localization/src/localization.dart';
-import 'package:easy_localization/src/translations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tautulli_remote/core/error/failure.dart';
 import 'package:tautulli_remote/core/pages/cupertino/cupertino_style_failure_page.dart';
 import 'package:tautulli_remote/core/pages/material/material_style_failure_page.dart';
+import 'package:tautulli_remote/core/types/app_style.dart';
 import 'package:tautulli_remote/core/widgets/cupertino/cupertino_style_refresh_page.dart';
 import 'package:tautulli_remote/core/widgets/material/material_style_refresh_indicator.dart';
-import 'package:tautulli_remote/translations/codegen_loader.g.dart';
+
+import '../../support/app.dart';
 
 void main() {
-  setUpAll(() {
-    Localization.load(const Locale('en'), translations: Translations(CodegenLoader.mapLocales['en']!));
-  });
+  setUpAll(loadEnglish);
 
-  for (final material in [true, false]) {
-    Widget app(Failure? failure) => material
-        ? MaterialApp(
-            home: Scaffold(body: MaterialStyleFailurePage(failure: failure)),
-          )
-        : CupertinoApp(
-            home: CupertinoPageScaffold(child: CupertinoStyleFailurePage(failure: failure)),
-          );
+  for (final style in AppStyle.values) {
+    final material = style == AppStyle.material;
 
-    testWidgets('${material ? 'Material' : 'Cupertino'} Get Help opens the docs section for the error', (tester) async {
+    Future<void> pumpPage(WidgetTester tester, Failure? failure) => pumpApp(
+      tester,
+      style,
+      material
+          ? Scaffold(body: MaterialStyleFailurePage(failure: failure))
+          : CupertinoPageScaffold(child: CupertinoStyleFailurePage(failure: failure)),
+    );
+
+    testWidgets('${style.name}: Get Help opens the docs section for the error', (tester) async {
       final opened = <String>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('plugins.flutter.io/url_launcher'),
@@ -36,7 +36,7 @@ void main() {
       );
 
       for (final failure in [ConnectionRefusedFailure(), null]) {
-        await tester.pumpWidget(app(failure));
+        await pumpPage(tester, failure);
         await tester.tap(find.text('Get Help'));
         await tester.pump();
       }
@@ -47,28 +47,26 @@ void main() {
       ]);
     });
 
-    testWidgets('${material ? 'Material' : 'Cupertino'} Retry does the refresh of the page around it', (tester) async {
+    testWidgets('${style.name}: Retry does the refresh of the page around it', (tester) async {
       int refreshes = 0;
       Future<void> onRefresh() async => refreshes++;
 
-      Future<void> pump(Failure failure, {bool loading = false}) => tester.pumpWidget(
+      Future<void> pump(Failure failure, {bool loading = false}) => pumpApp(
+        tester,
+        style,
         material
-            ? MaterialApp(
-                home: Scaffold(
-                  body: MaterialStyleRefreshIndicator(
-                    onRefresh: onRefresh,
-                    child: MaterialStyleFailurePage(failure: failure, loading: loading),
-                  ),
+            ? Scaffold(
+                body: MaterialStyleRefreshIndicator(
+                  onRefresh: onRefresh,
+                  child: MaterialStyleFailurePage(failure: failure, loading: loading),
                 ),
               )
-            : CupertinoApp(
-                home: CupertinoStyleRefreshPage(
-                  onRefresh: onRefresh,
-                  sliver: SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: 400,
-                      child: CupertinoStyleFailurePage(failure: failure, loading: loading),
-                    ),
+            : CupertinoStyleRefreshPage(
+                onRefresh: onRefresh,
+                sliver: SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: 400,
+                    child: CupertinoStyleFailurePage(failure: failure, loading: loading),
                   ),
                 ),
               ),
@@ -98,14 +96,14 @@ void main() {
       expect(find.text('Get Help'), findsOneWidget);
     });
 
-    testWidgets('${material ? 'Material' : 'Cupertino'} Get Help can be reached with large text', (tester) async {
+    testWidgets('${style.name}: Get Help can be reached with large text', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 480);
       tester.platformDispatcher.textScaleFactorTestValue = 3;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearAllTestValues);
 
-      await tester.pumpWidget(app(ServerUnreachableFailure()));
+      await pumpPage(tester, ServerUnreachableFailure());
       expect(find.text('Get Help').hitTestable(), findsNothing);
 
       await tester.drag(find.byType(SingleChildScrollView), const Offset(0, -2000));

@@ -1,6 +1,3 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core_platform_interface/test.dart';
-import 'package:firebase_crashlytics_platform_interface/firebase_crashlytics_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tautulli_remote/core/database/data/datasources/database.dart';
@@ -10,27 +7,12 @@ import 'package:tautulli_remote/core/local_storage/local_storage.dart';
 import 'package:tautulli_remote/core/manage_cache/manage_cache.dart';
 import 'package:tautulli_remote/core/network_info/network_info.dart';
 import 'package:tautulli_remote/core/package_information/package_information.dart';
-import 'package:tautulli_remote/features/logging/domain/usecases/logging.dart';
 import 'package:tautulli_remote/features/settings/data/datasources/settings_data_source.dart';
 import 'package:tautulli_remote/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:tautulli_remote/features/settings/domain/usecases/settings.dart';
 import 'package:tautulli_remote/features/settings/presentation/bloc/settings_bloc.dart';
 
-const _server = ServerModel(
-  id: 1,
-  sortIndex: 0,
-  plexName: 'Test',
-  plexIdentifier: 'plex',
-  tautulliId: 'tautulli',
-  primaryConnectionAddress: 'http://test',
-  primaryConnectionProtocol: 'http',
-  primaryConnectionDomain: 'test',
-  deviceToken: 'token',
-  primaryActive: true,
-  pushRegistered: false,
-  plexPass: false,
-  customHeaders: [],
-);
+import '../../support/fakes.dart';
 
 const _otherServer = ServerModel(
   id: 2,
@@ -63,17 +45,6 @@ class _DeviceInfo extends Fake implements DeviceInfo {
   final String platform;
 }
 
-class _Logging extends Fake implements Logging {
-  @override
-  void debug(String text) {}
-
-  @override
-  void info(String text) {}
-
-  @override
-  void warning(String text) {}
-}
-
 class _ManageCache extends Fake implements ManageCache {}
 
 class _NetworkInfo extends Fake implements NetworkInfo {}
@@ -86,42 +57,8 @@ class _PackageInformation extends Fake implements PackageInformation {
   Future<String> get version async => '3.6.4';
 }
 
-class _FirebaseApp extends MockFirebaseApp {
-  @override
-  Future<List<CoreInitializeResponse>> initializeCore() async => [
-    for (final app in await super.initializeCore())
-      CoreInitializeResponse(
-        name: app.name,
-        options: app.options,
-        pluginConstants: {
-          'plugins.flutter.io/firebase_crashlytics': {'isCrashlyticsCollectionEnabled': true},
-        },
-      ),
-  ];
-}
-
-class _Crashlytics extends FirebaseCrashlyticsPlatform {
-  _Crashlytics() : super(appInstance: Firebase.app());
-
-  final reports = <String>[];
-
-  @override
-  FirebaseCrashlyticsPlatform setInitialValues({required bool isCrashlyticsCollectionEnabled}) => this;
-
-  @override
-  Future<void> recordError({
-    required String exception,
-    required String information,
-    required String? reason,
-    bool fatal = false,
-    String? buildId,
-    List<String> loadingUnits = const [],
-    List<Map<String, String>>? stackTraceElements,
-  }) async => reports.add('${fatal ? 'fatal' : 'non-fatal'}: $exception');
-}
-
 Future<SettingsBloc> _bloc(DBProvider db, {String platform = 'android'}) async => SettingsBloc(
-  logging: _Logging(),
+  logging: FakeLogging(),
   manageCache: _ManageCache(),
   settings: Settings(
     repository: SettingsRepositoryImpl(
@@ -138,13 +75,10 @@ Future<SettingsBloc> _bloc(DBProvider db, {String platform = 'android'}) async =
 );
 
 void main() {
-  late _Crashlytics crashlytics;
+  late FakeCrashlytics crashlytics;
 
   setUpAll(() async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    TestFirebaseCoreHostApi.setUp(_FirebaseApp());
-    await Firebase.initializeApp();
-    FirebaseCrashlyticsPlatform.instance = crashlytics = _Crashlytics();
+    crashlytics = await FakeCrashlytics.install();
   });
 
   setUp(() => crashlytics.reports.clear());
@@ -163,11 +97,11 @@ void main() {
     expect(states, [isA<SettingsInProgress>(), isA<SettingsSuccess>()]);
 
     states.clear();
-    db.servers = [_server];
+    db.servers = [testServer];
     bloc.add(const SettingsLoad(updateServerInfo: false));
     await bloc.stream.first;
     expect(states, [isA<SettingsSuccess>()]);
-    expect((bloc.state as SettingsSuccess).serverList, [_server]);
+    expect((bloc.state as SettingsSuccess).serverList, [testServer]);
 
     states.clear();
     final loaded = bloc.state;
@@ -183,16 +117,16 @@ void main() {
   });
 
   for (final (name, savedId, servers, activeServer, idAfter, reports) in [
-    ('the saved server', 'other', [_server, _otherServer], _otherServer, 'other', []),
+    ('the saved server', 'other', [testServer, _otherServer], _otherServer, 'other', []),
     (
       'the first server when the saved one is missing',
       'gone',
-      [_server, _otherServer],
-      _server,
+      [testServer, _otherServer],
+      testServer,
       'tautulli',
       ['non-fatal: Saved active server not found (2 other servers loaded)'],
     ),
-    ('the first server when none is saved', '', [_server, _otherServer], _server, 'tautulli', []),
+    ('the first server when none is saved', '', [testServer, _otherServer], testServer, 'tautulli', []),
     (
       'no server when the saved one is missing and there are no others',
       'gone',
