@@ -1,12 +1,14 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/date_symbol_data_local.dart';
@@ -131,6 +133,9 @@ void main() async {
 
   // Override global HttpClient to check for trusted cert hashes on certificate failure.
   HttpOverrides.global = MyHttpOverrides(di.sl<Settings>());
+
+  // Must come after HttpOverrides.global, or pictures from servers with a trusted certificate fail to load.
+  CachedNetworkImageProvider.defaultCacheManager = di.sl<BaseCacheManager>();
 
   Future<String?> calculateInitialRoute() async {
     final runningVersion = await di.sl<PackageInformation>().version;

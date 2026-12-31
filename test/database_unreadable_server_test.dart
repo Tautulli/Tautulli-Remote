@@ -5,8 +5,10 @@ import 'package:tautulli_remote/core/database/data/models/server_model.dart';
 import 'package:tautulli_remote/features/logging/domain/usecases/logging.dart';
 
 class _Logging extends Fake implements Logging {
+  final errors = <String>[];
+
   @override
-  void error(String text) {}
+  void error(String text) => errors.add(text);
 }
 
 /// Holds the servers table in memory. The only filter it knows is `tautulli_id`.
@@ -54,7 +56,7 @@ class _Database extends Fake implements Database, Transaction {
 }
 
 class _DBProvider extends DBProvider {
-  _DBProvider(this.db) : super(logging: _Logging());
+  _DBProvider(this.db, {_Logging? logging}) : super(logging: logging ?? _Logging());
 
   final Database db;
 
@@ -92,5 +94,20 @@ void main() {
 
     expect((await provider.getServerByTautulliId('broken'))?.plexName, 'broken');
     expect(db.rows.map((row) => row['tautulli_id']), ['other', 'broken']);
+  });
+
+  test('a server whose row cannot be read is logged once', () async {
+    final db = _Database()
+      ..rows.addAll([
+        {..._server('other').toJson(), 'id': 1},
+        {..._server('broken').toJson(), 'id': 2, 'plex_name': null},
+      ]);
+    final logging = _Logging();
+    final provider = _DBProvider(db, logging: logging);
+
+    await provider.getAllServers();
+    await provider.getAllServers();
+
+    expect(logging.errors, hasLength(1));
   });
 }

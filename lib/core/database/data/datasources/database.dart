@@ -21,6 +21,9 @@ class DBProvider {
 
   Database? _database;
 
+  /// Rows already logged as unreadable. Servers are read for every picture, which would flood the log.
+  final _loggedRowIds = <Object?>{};
+
   Future<Database?> get database async {
     // Avoid possible race condition where openDatabase is called twice
     if (_database != null) {
@@ -282,7 +285,7 @@ class DBProvider {
       try {
         servers.add(ServerModel.fromJson(row));
       } catch (e) {
-        logging.error('Database :: Skipping unparseable server row [$e]');
+        if (_loggedRowIds.add(row['id'])) logging.error('Database :: Skipping unparseable server row [$e]');
       }
     }
     return servers;

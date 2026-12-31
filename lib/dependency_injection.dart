@@ -17,6 +17,7 @@ import 'core/demo/demo_settings.dart';
 import 'core/device_info/device_info.dart';
 import 'core/helpers/demo_data_helper.dart';
 import 'core/local_storage/local_storage.dart';
+import 'core/manage_cache/image_file_service.dart';
 import 'core/manage_cache/manage_cache.dart';
 import 'core/network_info/network_info.dart';
 import 'core/open_in_plex/open_in_plex.dart';
@@ -168,7 +169,9 @@ Future<void> init() async {
   //! External
   final sharedPreferences = await SharedPreferences.getInstance();
   if (demoDataEnabled) DemoSettings.instance.load(sharedPreferences);
-  sl.registerLazySingleton(() => DefaultCacheManager());
+  sl.registerLazySingleton<BaseCacheManager>(
+    () => CacheManager(Config(DefaultCacheManager.key, fileService: ImageFileService(sl()))),
+  );
   sl.registerLazySingleton(() => sharedPreferences);
   // Only the push relay uses this client. MyHttpOverrides accepts any certificate
   // the user has trusted for their own Tautulli server, for every host it is

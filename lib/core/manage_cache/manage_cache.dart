@@ -5,7 +5,7 @@ abstract class ManageCache {
 }
 
 class ManageCacheImpl implements ManageCache {
-  final DefaultCacheManager cacheManager;
+  final BaseCacheManager cacheManager;
 
   ManageCacheImpl(this.cacheManager);
 
