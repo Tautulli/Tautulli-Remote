@@ -960,7 +960,7 @@ A new `DemoClient` is made for every API call. Each one takes `DemoSanitizer.ins
 | `lib/features/settings/presentation/pages/cupertino/cupertino_style_demo_panel_page.dart` | The demo panel in the Cupertino style. |
 | `material_style_data_dump_page.dart`, `cupertino_style_data_dump_page.dart` | The Demo Panel row at the top of Data Dump. |
 | `lib/dependency_injection.dart` | Loads the panel's saved values at startup, in demo builds only. |
-| `test/demo_sanitizer_test.dart` | Tests for all of the above. |
+| `test/core/demo/demo_sanitizer_test.dart` | Tests for all of the above. |
 
 ### 11.3 Commands that pass through untouched
 
@@ -983,7 +983,7 @@ Tautulli leaves archived users and libraries out of some replies unless asked fo
 1. In `demo_settings.dart`, add the name to `DemoSettings.envFile` with its `String.fromEnvironment(...)`, and add an entry (name, panel label, example) to `sanitizing` or `streams`. The panel shows a field for it automatically, and Save, Reset and Copy include it.
 2. In `demo_scenario.dart`, read it with `DemoSettings.instance['DEMO_YOUR_SETTING']` inside a getter, so it's read fresh each time (never in a `const` or a `final` that's computed once, or the panel can't change it).
 3. Use it from `DemoSanitizer` or `DemoStreams`, taking it in the constructor the way the other settings are taken, so tests can pass their own value.
-4. Add a test in `test/demo_sanitizer_test.dart`.
+4. Add a test in `test/core/demo/demo_sanitizer_test.dart`.
 5. Document it in this guide.
 
 ### 11.6 Adding a stream setup
@@ -1008,7 +1008,7 @@ Add a `DemoStream(...)` to `demoStreams` in `demo_scenario.dart`. The fields:
 ### 11.7 Tests
 
 ```bash
-flutter test test/demo_sanitizer_test.dart
+flutter test test/core/demo/demo_sanitizer_test.dart
 ```
 
 The tests use a fake server and cover personas, hiding, archiving, replacing, IP addresses, the leak check, simulated streams (counts, types, one of each type, chosen items, seeds, terminating), and the demo panel's saving, loading, copying and resetting.
