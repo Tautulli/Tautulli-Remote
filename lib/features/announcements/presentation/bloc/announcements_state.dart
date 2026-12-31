@@ -36,8 +36,7 @@ class AnnouncementsSuccess extends AnnouncementsState {
     return AnnouncementsSuccess(
       announcementList: announcementList ?? this.announcementList,
       filteredList: filteredList ?? this.filteredList,
-      lastReadAnnouncementId:
-          lastReadAnnouncementId ?? this.lastReadAnnouncementId,
+      lastReadAnnouncementId: lastReadAnnouncementId ?? this.lastReadAnnouncementId,
       maxId: maxId ?? this.maxId,
       unread: unread ?? this.unread,
     );
@@ -45,12 +44,12 @@ class AnnouncementsSuccess extends AnnouncementsState {
 
   @override
   List<Object> get props => [
-        announcementList,
-        filteredList,
-        lastReadAnnouncementId,
-        maxId,
-        unread,
-      ];
+    announcementList,
+    filteredList,
+    lastReadAnnouncementId,
+    maxId,
+    unread,
+  ];
 }
 
 class AnnouncementsFailure extends AnnouncementsState {

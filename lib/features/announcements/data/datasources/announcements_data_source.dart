@@ -18,9 +18,6 @@ class AnnouncementsDataSourceImpl implements AnnouncementsDataSource {
 
     final List<dynamic> data = jsonDecode(response.body) as List<dynamic>;
 
-    return data
-        .whereType<Map<String, dynamic>>()
-        .map(AnnouncementModel.fromJson)
-        .toList();
+    return data.whereType<Map<String, dynamic>>().map(AnnouncementModel.fromJson).toList();
   }
 }

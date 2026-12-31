@@ -46,7 +46,6 @@ class _CupertinoStyleUserDetailsStatsTabState extends State<CupertinoStyleUserDe
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -284,5 +283,4 @@ class _CupertinoStyleUserDetailsStatsTabState extends State<CupertinoStyleUserDe
 
     return statList;
   }
-
 }

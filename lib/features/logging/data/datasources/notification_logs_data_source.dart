@@ -35,9 +35,7 @@ class NotificationLogsDataSourceImpl implements NotificationLogsDataSource {
 
     final content = await file.readAsString();
     final List<dynamic> raw = jsonDecode(content) as List<dynamic>;
-    return raw
-        .map((e) => NotificationLogEntryModel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return raw.map((e) => NotificationLogEntryModel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   @override

@@ -20,8 +20,7 @@ class UsersRepositoryImpl implements UsersRepository {
   });
 
   @override
-  Future<Either<Failure, Tuple2<List<UserPlayerStatModel>, bool>>>
-      getPlayerStats({
+  Future<Either<Failure, Tuple2<List<UserPlayerStatModel>, bool>>> getPlayerStats({
     required String tautulliId,
     required int userId,
     bool? grouping,
@@ -45,8 +44,7 @@ class UsersRepositoryImpl implements UsersRepository {
   }
 
   @override
-  Future<Either<Failure, Tuple2<List<UserWatchTimeStatModel>, bool>>>
-      getWatchTimeStats({
+  Future<Either<Failure, Tuple2<List<UserWatchTimeStatModel>, bool>>> getWatchTimeStats({
     required String tautulliId,
     required int userId,
     bool? grouping,

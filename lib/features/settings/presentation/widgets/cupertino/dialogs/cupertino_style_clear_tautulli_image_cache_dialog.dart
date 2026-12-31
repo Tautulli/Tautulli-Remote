@@ -24,7 +24,9 @@ class CupertinoStyleClearTautulliImageCacheDialog extends StatelessWidget {
 
         return CupertinoAlertDialog(
           title: const Text(LocaleKeys.clear_tautulli_image_cache_title).tr(args: [serverDisplayName(server)]),
-          content: const Text(LocaleKeys.clear_tautulli_image_cache_dialog_content).tr(args: [serverDisplayName(server)]),
+          content: const Text(
+            LocaleKeys.clear_tautulli_image_cache_dialog_content,
+          ).tr(args: [serverDisplayName(server)]),
           actions: [
             CupertinoDialogAction(
               isDefaultAction: true,

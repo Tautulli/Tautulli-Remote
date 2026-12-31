@@ -38,21 +38,20 @@ class GeoIpModel extends Equatable {
     this.continent,
   });
 
-  factory GeoIpModel.fromJson(Map<String, dynamic> json) =>
-      _$GeoIpModelFromJson(json);
+  factory GeoIpModel.fromJson(Map<String, dynamic> json) => _$GeoIpModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GeoIpModelToJson(this);
 
   @override
   List<Object?> get props => [
-        code,
-        country,
-        region,
-        city,
-        postalCode,
-        timezone,
-        latitude,
-        longitude,
-        continent,
-      ];
+    code,
+    country,
+    region,
+    city,
+    postalCode,
+    timezone,
+    latitude,
+    longitude,
+    continent,
+  ];
 }

@@ -60,8 +60,7 @@ class UserTableModel extends Equatable {
   final String? thumb;
   @JsonKey(name: 'title', fromJson: Cast.castToString)
   final String? title;
-  @JsonKey(
-      name: 'transcode_decision', fromJson: Cast.castStringToStreamDecision)
+  @JsonKey(name: 'transcode_decision', fromJson: Cast.castStringToStreamDecision)
   final StreamDecision? transcodeDecision;
   @JsonKey(name: 'user_id', fromJson: Cast.castToInt)
   final int? userId;
@@ -106,8 +105,7 @@ class UserTableModel extends Equatable {
     this.year,
   });
 
-  factory UserTableModel.fromJson(Map<String, dynamic> json) =>
-      _$UserTableModelFromJson(json);
+  factory UserTableModel.fromJson(Map<String, dynamic> json) => _$UserTableModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserTableModelToJson(this);
 
@@ -124,36 +122,36 @@ class UserTableModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        allowGuest,
-        doNotify,
-        duration,
-        friendlyName,
-        username,
-        title,
-        email,
-        guid,
-        historyRowId,
-        ipAddress,
-        isActive,
-        isArchived,
-        keepHistory,
-        lastPlayed,
-        lastSeen,
-        live,
-        mediaIndex,
-        mediaType,
-        originallyAvailableAt,
-        parentMediaIndex,
-        parentTitle,
-        platform,
-        player,
-        plays,
-        ratingKey,
-        rowId,
-        thumb,
-        transcodeDecision,
-        userId,
-        userThumb,
-        year,
-      ];
+    allowGuest,
+    doNotify,
+    duration,
+    friendlyName,
+    username,
+    title,
+    email,
+    guid,
+    historyRowId,
+    ipAddress,
+    isActive,
+    isArchived,
+    keepHistory,
+    lastPlayed,
+    lastSeen,
+    live,
+    mediaIndex,
+    mediaType,
+    originallyAvailableAt,
+    parentMediaIndex,
+    parentTitle,
+    platform,
+    player,
+    plays,
+    ratingKey,
+    rowId,
+    thumb,
+    transcodeDecision,
+    userId,
+    userThumb,
+    year,
+  ];
 }

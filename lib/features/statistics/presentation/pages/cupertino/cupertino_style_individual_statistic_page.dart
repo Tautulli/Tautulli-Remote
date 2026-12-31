@@ -84,8 +84,9 @@ class _CupertinoStyleIndividualStatisticViewState extends State<CupertinoStyleIn
       child: BlocBuilder<StatisticsBloc, StatisticsState>(
         builder: (context, state) {
           final int statIndex = state.statList.indexWhere((e) => e.statIdType == widget.statIdType);
-          final List<Widget> statsListWidgets =
-              statIndex < 0 ? const [] : _buildStatListWidgets(state.statList[statIndex]);
+          final List<Widget> statsListWidgets = statIndex < 0
+              ? const []
+              : _buildStatListWidgets(state.statList[statIndex]);
 
           return CupertinoScrollbar(
             controller: _scrollController,

@@ -18,8 +18,7 @@ class RecentlyAddedRepositoryImpl implements RecentlyAddedRepository {
   });
 
   @override
-  Future<Either<Failure, Tuple2<List<RecentlyAddedModel>, bool>>>
-      getRecentlyAdded({
+  Future<Either<Failure, Tuple2<List<RecentlyAddedModel>, bool>>> getRecentlyAdded({
     required String tautulliId,
     required int count,
     int? start,

@@ -66,16 +66,16 @@ class SearchHistoryFetched extends SearchHistoryEvent {
 
   @override
   List<Object> get props => [
-        server,
-        movieMediaType,
-        episodeMediaType,
-        trackMediaType,
-        liveMediaType,
-        directPlayDecision,
-        directStreamDecision,
-        transcodeDecision,
-        freshFetch,
-      ];
+    server,
+    movieMediaType,
+    episodeMediaType,
+    trackMediaType,
+    liveMediaType,
+    directPlayDecision,
+    directStreamDecision,
+    transcodeDecision,
+    freshFetch,
+  ];
 }
 
 class SearchHistoryClear extends SearchHistoryEvent {}

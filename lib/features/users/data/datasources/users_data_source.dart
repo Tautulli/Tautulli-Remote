@@ -56,11 +56,14 @@ class UsersDataSourceImpl implements UsersDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_user_player_stats', params: {
-        ...adapter.archivedParams,
-        'user_id': userId,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-      }),
+      action: (client) => client.execute(
+        'get_user_player_stats',
+        params: {
+          ...adapter.archivedParams,
+          'user_id': userId,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+        },
+      ),
     );
 
     final List<UserPlayerStatModel> playerStatList = result.data['data']
@@ -79,12 +82,15 @@ class UsersDataSourceImpl implements UsersDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_user_watch_time_stats', params: {
-        ...adapter.archivedParams,
-        'user_id': userId,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-        if (queryDays != null) 'query_days': queryDays,
-      }),
+      action: (client) => client.execute(
+        'get_user_watch_time_stats',
+        params: {
+          ...adapter.archivedParams,
+          'user_id': userId,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+          if (queryDays != null) 'query_days': queryDays,
+        },
+      ),
     );
 
     final List<UserWatchTimeStatModel> watchTimeStatList = result.data['data']
@@ -102,11 +108,14 @@ class UsersDataSourceImpl implements UsersDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_user', params: {
-        ...adapter.archivedParams,
-        'user_id': userId,
-        'include_last_seen': includeLastSeen ?? true ? 1 : 0,
-      }),
+      action: (client) => client.execute(
+        'get_user',
+        params: {
+          ...adapter.archivedParams,
+          'user_id': userId,
+          'include_last_seen': includeLastSeen ?? true ? 1 : 0,
+        },
+      ),
     );
 
     return Tuple2(UserModel.fromJson(result.data['data']), result.primaryActive);
@@ -121,8 +130,7 @@ class UsersDataSourceImpl implements UsersDataSource {
       action: (client) => client.execute('get_user_names', params: adapter.archivedParams),
     );
 
-    final List<UserModel> userList =
-        result.data['data'].map<UserModel>((item) => UserModel.fromJson(item)).toList();
+    final List<UserModel> userList = result.data['data'].map<UserModel>((item) => UserModel.fromJson(item)).toList();
 
     return Tuple2(userList, result.primaryActive);
   }
@@ -139,15 +147,18 @@ class UsersDataSourceImpl implements UsersDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_users_table', params: {
-        ...adapter.archivedParams,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-        if (orderColumn != null) 'order_column': orderColumn,
-        if (orderDir != null) 'order_dir': orderDir,
-        if (start != null) 'start': start,
-        if (length != null) 'length': length,
-        if (search != null) 'search': search,
-      }),
+      action: (client) => client.execute(
+        'get_users_table',
+        params: {
+          ...adapter.archivedParams,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+          if (orderColumn != null) 'order_column': orderColumn,
+          if (orderDir != null) 'order_dir': orderDir,
+          if (start != null) 'start': start,
+          if (length != null) 'length': length,
+          if (search != null) 'search': search,
+        },
+      ),
     );
 
     final List<UserTableModel> userTableList = result.data['data']['data']

@@ -29,7 +29,9 @@ class MaterialStyleServerSecondaryConnectionListTile extends StatelessWidget {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       title: LocaleKeys.secondary_connection_title.tr(),
-      subtitle: inactive ? LocaleKeys.not_configured_message.tr() : connectionDisplayAddress(server.secondaryConnectionAddress!),
+      subtitle: inactive
+          ? LocaleKeys.not_configured_message.tr()
+          : connectionDisplayAddress(server.secondaryConnectionAddress!),
       trailing: server.primaryActive != true ? const MaterialStyleActiveConnectionIndicator() : null,
       onTap: () {
         showModalBottomSheet<void>(

@@ -66,28 +66,31 @@ class HistoryDataSourceImpl implements HistoryDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_history', params: {
-        ...adapter.archivedParams,
-        'grouping': grouping ?? true ? 1 : 0,
-        'include_activity': includeActivity ?? false ? 1 : 0,
-        if (user != null) 'user': user,
-        if (userId != null) 'user_id': userId,
-        if (ratingKey != null) 'rating_key': ratingKey,
-        if (parentRatingKey != null) 'parent_rating_key': parentRatingKey,
-        if (grandparentRatingKey != null) 'grandparent_rating_key': grandparentRatingKey,
-        if (startDate != null) 'start_date': _formatDate(startDate),
-        if (before != null) 'before': _formatDate(before),
-        if (after != null) 'after': _formatDate(after),
-        if (sectionId != null) 'section_id': sectionId,
-        if (mediaType != null) 'media_type': mediaType,
-        if (transcodeDecision != null) 'transcode_decision': transcodeDecision,
-        if (guid != null) 'guid': guid,
-        if (orderColumn != null) 'order_column': orderColumn,
-        if (orderDir != null) 'order_dir': orderDir,
-        if (start != null) 'start': start,
-        if (length != null) 'length': length,
-        if (search != null) 'search': search,
-      }),
+      action: (client) => client.execute(
+        'get_history',
+        params: {
+          ...adapter.archivedParams,
+          'grouping': grouping ?? true ? 1 : 0,
+          'include_activity': includeActivity ?? false ? 1 : 0,
+          if (user != null) 'user': user,
+          if (userId != null) 'user_id': userId,
+          if (ratingKey != null) 'rating_key': ratingKey,
+          if (parentRatingKey != null) 'parent_rating_key': parentRatingKey,
+          if (grandparentRatingKey != null) 'grandparent_rating_key': grandparentRatingKey,
+          if (startDate != null) 'start_date': _formatDate(startDate),
+          if (before != null) 'before': _formatDate(before),
+          if (after != null) 'after': _formatDate(after),
+          if (sectionId != null) 'section_id': sectionId,
+          if (mediaType != null) 'media_type': mediaType,
+          if (transcodeDecision != null) 'transcode_decision': transcodeDecision,
+          if (guid != null) 'guid': guid,
+          if (orderColumn != null) 'order_column': orderColumn,
+          if (orderDir != null) 'order_dir': orderDir,
+          if (start != null) 'start': start,
+          if (length != null) 'length': length,
+          if (search != null) 'search': search,
+        },
+      ),
     );
 
     final List<HistoryModel> historyList = result.data['data']['data']
@@ -104,9 +107,12 @@ class HistoryDataSourceImpl implements HistoryDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_stream_data', params: {
-        if (rowId != null) 'row_id': rowId,
-      }),
+      action: (client) => client.execute(
+        'get_stream_data',
+        params: {
+          if (rowId != null) 'row_id': rowId,
+        },
+      ),
     );
 
     return Tuple2(StreamDataModel.fromJson(result.data['data']), result.primaryActive);

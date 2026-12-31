@@ -27,8 +27,7 @@ class GraphDataModel extends Equatable {
     );
   }
 
-  factory GraphDataModel.fromJson(Map<String, dynamic> json) =>
-      _$GraphDataModelFromJson(json);
+  factory GraphDataModel.fromJson(Map<String, dynamic> json) => _$GraphDataModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GraphDataModelToJson(this);
 

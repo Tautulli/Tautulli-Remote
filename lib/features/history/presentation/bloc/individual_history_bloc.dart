@@ -78,24 +78,27 @@ class IndividualHistoryBloc extends Bloc<IndividualHistoryEvent, IndividualHisto
         includeActivity: event.includeActivity,
         user: event.user,
         userId: event.userId,
-        ratingKey: [
-          MediaType.movie,
-          MediaType.otherVideo,
-          MediaType.episode,
-          MediaType.track,
-        ].contains(event.mediaType)
+        ratingKey:
+            [
+              MediaType.movie,
+              MediaType.otherVideo,
+              MediaType.episode,
+              MediaType.track,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : null,
-        parentRatingKey: [
-          MediaType.album,
-          MediaType.season,
-        ].contains(event.mediaType)
+        parentRatingKey:
+            [
+              MediaType.album,
+              MediaType.season,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : event.parentRatingKey,
-        grandparentRatingKey: [
-          MediaType.artist,
-          MediaType.show,
-        ].contains(event.mediaType)
+        grandparentRatingKey:
+            [
+              MediaType.artist,
+              MediaType.show,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : event.grandparentRatingKey,
         startDate: event.startDate,
@@ -129,24 +132,27 @@ class IndividualHistoryBloc extends Bloc<IndividualHistoryEvent, IndividualHisto
         includeActivity: event.includeActivity,
         user: event.user,
         userId: event.userId,
-        ratingKey: [
-          MediaType.movie,
-          MediaType.otherVideo,
-          MediaType.episode,
-          MediaType.track,
-        ].contains(event.mediaType)
+        ratingKey:
+            [
+              MediaType.movie,
+              MediaType.otherVideo,
+              MediaType.episode,
+              MediaType.track,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : null,
-        parentRatingKey: [
-          MediaType.album,
-          MediaType.season,
-        ].contains(event.mediaType)
+        parentRatingKey:
+            [
+              MediaType.album,
+              MediaType.season,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : event.parentRatingKey,
-        grandparentRatingKey: [
-          MediaType.artist,
-          MediaType.show,
-        ].contains(event.mediaType)
+        grandparentRatingKey:
+            [
+              MediaType.artist,
+              MediaType.show,
+            ].contains(event.mediaType)
             ? event.ratingKey
             : event.grandparentRatingKey,
         startDate: event.startDate,

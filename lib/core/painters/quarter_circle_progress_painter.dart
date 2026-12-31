@@ -33,12 +33,12 @@ class QuarterCircleProgressPainter extends CustomPainter {
       quarterCircleProgress == QuarterCircleProgress.empty
           ? 0
           : quarterCircleProgress == QuarterCircleProgress.quarter
-              ? pi / 2
-              : quarterCircleProgress == QuarterCircleProgress.twoquarter
-                  ? pi
-                  : quarterCircleProgress == QuarterCircleProgress.threequarter
-                      ? 3 * pi / 2
-                      : 2 * pi,
+          ? pi / 2
+          : quarterCircleProgress == QuarterCircleProgress.twoquarter
+          ? pi
+          : quarterCircleProgress == QuarterCircleProgress.threequarter
+          ? 3 * pi / 2
+          : 2 * pi,
       true,
       paint,
     );

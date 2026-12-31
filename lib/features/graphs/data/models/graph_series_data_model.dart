@@ -18,8 +18,7 @@ class GraphSeriesDataModel extends Equatable {
     required this.seriesData,
   });
 
-  factory GraphSeriesDataModel.fromJson(Map<String, dynamic> json) =>
-      _$GraphSeriesDataModelFromJson(json);
+  factory GraphSeriesDataModel.fromJson(Map<String, dynamic> json) => _$GraphSeriesDataModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GraphSeriesDataModelToJson(this);
 

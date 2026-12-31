@@ -120,22 +120,21 @@ class GraphsDataSourceImpl implements GraphsDataSource {
   }
 
   Map<String, dynamic> _yAxisParams(PlayMetricType yAxis, int timeRange, int? userId, bool? grouping) => {
-        'y_axis': yAxis.value,
-        'time_range': timeRange,
-        if (userId != null) 'user_id': userId,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-      };
+    'y_axis': yAxis.value,
+    'time_range': timeRange,
+    if (userId != null) 'user_id': userId,
+    if (grouping != null) 'grouping': grouping ? 1 : 0,
+  };
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getConcurrentStreamsByStreamType({
     required String tautulliId,
     required int timeRange,
     int? userId,
-  }) =>
-      _fetch(tautulliId, 'get_concurrent_streams_by_stream_type', {
-        'time_range': timeRange,
-        if (userId != null) 'user_id': userId,
-      });
+  }) => _fetch(tautulliId, 'get_concurrent_streams_by_stream_type', {
+    'time_range': timeRange,
+    if (userId != null) 'user_id': userId,
+  });
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByDate({
@@ -144,8 +143,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_by_date', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_date', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByDayOfWeek({
@@ -154,8 +152,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_by_dayofweek', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_dayofweek', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByHourOfDay({
@@ -164,8 +161,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_by_hourofday', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_hourofday', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysBySourceResolution({
@@ -174,9 +170,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(
-          tautulliId, 'get_plays_by_source_resolution', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_source_resolution', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByStreamResolution({
@@ -185,9 +179,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(
-          tautulliId, 'get_plays_by_stream_resolution', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_stream_resolution', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByStreamType({
@@ -196,8 +188,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_by_stream_type', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_stream_type', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByTop10Platforms({
@@ -206,9 +197,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(
-          tautulliId, 'get_plays_by_top_10_platforms', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_top_10_platforms', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysPerMonth({
@@ -217,8 +206,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_per_month', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_per_month', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getPlaysByTop10Users({
@@ -227,8 +215,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_plays_by_top_10_users', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_plays_by_top_10_users', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getStreamTypeByTop10Platforms({
@@ -237,9 +224,7 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(tautulliId, 'get_stream_type_by_top_10_platforms',
-          _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_stream_type_by_top_10_platforms', _yAxisParams(yAxis, timeRange, userId, grouping));
 
   @override
   Future<Tuple2<GraphDataModel, bool>> getStreamTypeByTop10Users({
@@ -248,7 +233,5 @@ class GraphsDataSourceImpl implements GraphsDataSource {
     required int timeRange,
     int? userId,
     bool? grouping,
-  }) =>
-      _fetch(
-          tautulliId, 'get_stream_type_by_top_10_users', _yAxisParams(yAxis, timeRange, userId, grouping));
+  }) => _fetch(tautulliId, 'get_stream_type_by_top_10_users', _yAxisParams(yAxis, timeRange, userId, grouping));
 }

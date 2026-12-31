@@ -99,15 +99,15 @@ class GraphHelper {
                   barWidth < 10
                       ? 1
                       : barWidth < 30
-                          ? 3
-                          : 5,
+                      ? 3
+                      : 5,
                 ),
                 topRight: Radius.circular(
                   barWidth < 10
                       ? 1
                       : barWidth < 30
-                          ? 2
-                          : 5,
+                      ? 2
+                      : 5,
                 ),
               ),
               rodStackItems: rodStackItems,

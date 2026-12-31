@@ -16,8 +16,7 @@ class TautulliDateFormatsModel {
     this.timeFormat,
   });
 
-  factory TautulliDateFormatsModel.fromJson(Map<String, dynamic> json) =>
-      _$TautulliDateFormatsModelFromJson(json);
+  factory TautulliDateFormatsModel.fromJson(Map<String, dynamic> json) => _$TautulliDateFormatsModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$TautulliDateFormatsModelToJson(this);
 }

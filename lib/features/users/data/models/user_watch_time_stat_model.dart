@@ -19,8 +19,7 @@ class UserWatchTimeStatModel {
     required this.totalTime,
   });
 
-  factory UserWatchTimeStatModel.fromJson(Map<String, dynamic> json) =>
-      _$UserWatchTimeStatModelFromJson(json);
+  factory UserWatchTimeStatModel.fromJson(Map<String, dynamic> json) => _$UserWatchTimeStatModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserWatchTimeStatModelToJson(this);
 }

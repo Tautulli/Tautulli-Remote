@@ -163,7 +163,9 @@ class ServerSettingsIosView extends StatelessWidget {
                     CupertinoStyleServerOpenInBrowserListTile(server: server),
                     CupertinoStyleNotchedCupertinoListTile(
                       titleText: LocaleKeys.clear_tautulli_image_cache_title.tr(args: [serverDisplayName(server)]),
-                      subtitleText: LocaleKeys.clear_tautulli_image_cache_subtitle.tr(args: [serverDisplayName(server)]),
+                      subtitleText: LocaleKeys.clear_tautulli_image_cache_subtitle.tr(
+                        args: [serverDisplayName(server)],
+                      ),
                       leading: const FaIcon(
                         FontAwesomeIcons.eraser,
                         color: ThemeHelper.cupertinoListTileIconColor,

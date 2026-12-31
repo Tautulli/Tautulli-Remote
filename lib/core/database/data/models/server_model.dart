@@ -121,22 +121,14 @@ class ServerModel extends Equatable {
       plexName: plexName ?? this.plexName,
       plexIdentifier: plexIdentifier ?? this.plexIdentifier,
       tautulliId: tautulliId ?? this.tautulliId,
-      primaryConnectionAddress:
-          primaryConnectionAddress ?? this.primaryConnectionAddress,
-      primaryConnectionProtocol:
-          primaryConnectionProtocol ?? this.primaryConnectionProtocol,
-      primaryConnectionDomain:
-          primaryConnectionDomain ?? this.primaryConnectionDomain,
-      primaryConnectionPath:
-          primaryConnectionPath ?? this.primaryConnectionPath,
-      secondaryConnectionAddress:
-          secondaryConnectionAddress ?? this.secondaryConnectionAddress,
-      secondaryConnectionProtocol:
-          secondaryConnectionProtocol ?? this.secondaryConnectionProtocol,
-      secondaryConnectionDomain:
-          secondaryConnectionDomain ?? this.secondaryConnectionDomain,
-      secondaryConnectionPath:
-          secondaryConnectionPath ?? this.secondaryConnectionPath,
+      primaryConnectionAddress: primaryConnectionAddress ?? this.primaryConnectionAddress,
+      primaryConnectionProtocol: primaryConnectionProtocol ?? this.primaryConnectionProtocol,
+      primaryConnectionDomain: primaryConnectionDomain ?? this.primaryConnectionDomain,
+      primaryConnectionPath: primaryConnectionPath ?? this.primaryConnectionPath,
+      secondaryConnectionAddress: secondaryConnectionAddress ?? this.secondaryConnectionAddress,
+      secondaryConnectionProtocol: secondaryConnectionProtocol ?? this.secondaryConnectionProtocol,
+      secondaryConnectionDomain: secondaryConnectionDomain ?? this.secondaryConnectionDomain,
+      secondaryConnectionPath: secondaryConnectionPath ?? this.secondaryConnectionPath,
       deviceToken: deviceToken ?? this.deviceToken,
       primaryActive: primaryActive ?? this.primaryActive,
       pushRegistered: pushRegistered ?? this.pushRegistered,
@@ -149,30 +141,29 @@ class ServerModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        sortIndex,
-        plexName,
-        plexIdentifier,
-        tautulliId,
-        primaryConnectionAddress,
-        primaryConnectionProtocol,
-        primaryConnectionDomain,
-        primaryConnectionPath,
-        secondaryConnectionAddress,
-        secondaryConnectionProtocol,
-        secondaryConnectionDomain,
-        secondaryConnectionPath,
-        deviceToken,
-        primaryActive,
-        pushRegistered,
-        plexPass,
-        dateFormat,
-        timeFormat,
-        customHeaders,
-      ];
+    id,
+    sortIndex,
+    plexName,
+    plexIdentifier,
+    tautulliId,
+    primaryConnectionAddress,
+    primaryConnectionProtocol,
+    primaryConnectionDomain,
+    primaryConnectionPath,
+    secondaryConnectionAddress,
+    secondaryConnectionProtocol,
+    secondaryConnectionDomain,
+    secondaryConnectionPath,
+    deviceToken,
+    primaryActive,
+    pushRegistered,
+    plexPass,
+    dateFormat,
+    timeFormat,
+    customHeaders,
+  ];
 
-  factory ServerModel.fromJson(Map<String, dynamic> json) =>
-      _$ServerModelFromJson(json);
+  factory ServerModel.fromJson(Map<String, dynamic> json) => _$ServerModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ServerModelToJson(this);
 

@@ -40,10 +40,10 @@ class WizardInitial extends WizardState {
 
   @override
   List<Object> get props => [
-        activeStep,
-        notificationsSkipped,
-        notificationsAllowed,
-        stepCount,
-        serversSkipped,
-      ];
+    activeStep,
+    notificationsSkipped,
+    notificationsAllowed,
+    stepCount,
+    serversSkipped,
+  ];
 }

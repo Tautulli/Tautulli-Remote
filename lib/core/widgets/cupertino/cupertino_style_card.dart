@@ -1,7 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:tautulli_remote/core/helpers/color_palette_helper.dart';
 
-
 class CupertinoStyleCard extends StatelessWidget {
   final Widget child;
   final double? horizontalPadding;

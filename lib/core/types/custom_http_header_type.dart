@@ -1,4 +1,1 @@
-enum CustomHttpHeaderType {
-  basic,
-  custom;
-}
+enum CustomHttpHeaderType { basic, custom }

@@ -27,7 +27,9 @@ class CupertinoStyleServerSecondaryConnectionListTile extends StatelessWidget {
     return CupertinoStyleNotchedCupertinoListTile(
       sensitive: true,
       titleText: LocaleKeys.secondary_connection_title.tr(),
-      subtitleText: inactive ? LocaleKeys.not_configured_message.tr() : connectionDisplayAddress(server.secondaryConnectionAddress!),
+      subtitleText: inactive
+          ? LocaleKeys.not_configured_message.tr()
+          : connectionDisplayAddress(server.secondaryConnectionAddress!),
       leading: const Icon(
         CupertinoIcons.square_line_vertical_square_fill,
         color: ThemeHelper.cupertinoListTileIconColor,

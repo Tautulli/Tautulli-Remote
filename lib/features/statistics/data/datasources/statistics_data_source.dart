@@ -38,15 +38,18 @@ class StatisticsDataSourceImpl implements StatisticsDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_home_stats', params: {
-        ...adapter.archivedParams,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-        if (timeRange != null) 'time_range': timeRange,
-        if (statsType != null) 'stats_type': statsType.value,
-        if (statsStart != null) 'stats_start': statsStart,
-        if (statsCount != null) 'stats_count': statsCount,
-        if (statId != null) 'stat_id': statId.value,
-      }),
+      action: (client) => client.execute(
+        'get_home_stats',
+        params: {
+          ...adapter.archivedParams,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+          if (timeRange != null) 'time_range': timeRange,
+          if (statsType != null) 'stats_type': statsType.value,
+          if (statsStart != null) 'stats_start': statsStart,
+          if (statsCount != null) 'stats_count': statsCount,
+          if (statId != null) 'stat_id': statId.value,
+        },
+      ),
     );
 
     List<StatisticModel> statisticModelList = [];

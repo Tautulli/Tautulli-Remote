@@ -24,10 +24,10 @@ class UserIndividualBloc extends Bloc<UserIndividualEvent, UserIndividualState> 
     required this.logging,
     required this.settingsBloc,
   }) : super(
-          const UserIndividualState(
-            user: UserModel(),
-          ),
-        ) {
+         const UserIndividualState(
+           user: UserModel(),
+         ),
+       ) {
     on<UserIndividualFetched>(_onUserIndividualFetched);
   }
 

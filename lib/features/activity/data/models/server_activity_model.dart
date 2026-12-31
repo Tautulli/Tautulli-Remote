@@ -67,17 +67,17 @@ class ServerActivityModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        sortIndex,
-        serverName,
-        tautulliId,
-        status,
-        loaded,
-        activityList,
-        copyCount,
-        directPlayCount,
-        transcodeCount,
-        lanBandwidth,
-        wanBandwidth,
-        failure,
-      ];
+    sortIndex,
+    serverName,
+    tautulliId,
+    status,
+    loaded,
+    activityList,
+    copyCount,
+    directPlayCount,
+    transcodeCount,
+    lanBandwidth,
+    wanBandwidth,
+    failure,
+  ];
 }

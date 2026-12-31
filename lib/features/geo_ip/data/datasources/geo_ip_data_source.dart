@@ -22,9 +22,12 @@ class GeoIpDataSourceImpl implements GeoIpDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_geoip_lookup', params: {
-        'ip_address': ipAddress,
-      }),
+      action: (client) => client.execute(
+        'get_geoip_lookup',
+        params: {
+          'ip_address': ipAddress,
+        },
+      ),
     );
 
     return Tuple2(GeoIpModel.fromJson(result.data['data']), result.primaryActive);

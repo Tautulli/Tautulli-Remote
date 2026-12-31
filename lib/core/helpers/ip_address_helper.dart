@@ -33,8 +33,7 @@ class IpAddressHelper {
     }
 
     if (parsedAddress.type == InternetAddressType.IPv4) {
-      List<int> octets =
-          parsedAddress.address.split('.').map((e) => int.parse(e)).toList();
+      List<int> octets = parsedAddress.address.split('.').map((e) => int.parse(e)).toList();
 
       if ((octets[0] == 10) ||
           (octets[0] == 172 && octets[1] >= 16 && octets[1] <= 31) ||

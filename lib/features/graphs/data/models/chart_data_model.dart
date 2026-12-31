@@ -15,9 +15,9 @@ class ChartDataModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        horizontalLineStep,
-        verticalLineStep,
-        maxYLines,
-        leftReservedSize,
-      ];
+    horizontalLineStep,
+    verticalLineStep,
+    maxYLines,
+    leftReservedSize,
+  ];
 }

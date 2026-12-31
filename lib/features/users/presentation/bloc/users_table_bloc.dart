@@ -30,11 +30,11 @@ class UsersTableBloc extends Bloc<UsersTableEvent, UsersTableState> {
     required this.logging,
     required this.settingsBloc,
   }) : super(
-          UsersTableState(
-            users: tautulliIdCache != null ? usersCache[tautulliIdCache]! : [],
-            hasReachedMax: hasReachedMaxCache,
-          ),
-        ) {
+         UsersTableState(
+           users: tautulliIdCache != null ? usersCache[tautulliIdCache]! : [],
+           hasReachedMax: hasReachedMaxCache,
+         ),
+       ) {
     on<UsersTableFetched>(
       _onUsersTableFetched,
       transformer: fetchTransformer((event) => event.freshFetch || event.server.tautulliId != tautulliIdCache),

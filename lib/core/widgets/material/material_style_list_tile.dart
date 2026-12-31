@@ -56,9 +56,7 @@ class MaterialStyleListTile extends StatelessWidget {
                 subtitle!,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: inactive
-                      ? Theme.of(context).disabledColor
-                      : Theme.of(context).colorScheme.onSurfaceVariant,
+                  color: inactive ? Theme.of(context).disabledColor : Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ).sensitive(enabled: sensitive)
             : null,

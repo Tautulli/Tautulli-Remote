@@ -64,19 +64,21 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_libraries_table', params: {
-        ...adapter.archivedParams,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-        if (orderColumn != null) 'order_column': orderColumn,
-        if (orderDir != null) 'order_dir': orderDir,
-        if (start != null) 'start': start,
-        if (length != null) 'length': length,
-        if (search != null) 'search': search,
-      }),
+      action: (client) => client.execute(
+        'get_libraries_table',
+        params: {
+          ...adapter.archivedParams,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+          if (orderColumn != null) 'order_column': orderColumn,
+          if (orderDir != null) 'order_dir': orderDir,
+          if (start != null) 'start': start,
+          if (length != null) 'length': length,
+          if (search != null) 'search': search,
+        },
+      ),
     );
 
-    final List<LibraryTableModel> librariesList =
-        result.data['data']['data'].map<LibraryTableModel>((item) {
+    final List<LibraryTableModel> librariesList = result.data['data']['data'].map<LibraryTableModel>((item) {
       LibraryTableModel library = LibraryTableModel.fromJson(item);
 
       if (library.live == true) {
@@ -108,18 +110,21 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_library_media_info', params: {
-        ...adapter.archivedParams,
-        'section_id': sectionId,
-        if (ratingKey != null) 'rating_key': ratingKey,
-        if (sectionType != null) 'section_type': sectionType.value,
-        if (orderColumn != null) 'order_column': orderColumn,
-        if (orderDir != null) 'order_dir': orderDir,
-        if (start != null) 'start': start,
-        if (length != null) 'length': length,
-        if (search != null) 'search': search,
-        if (refresh != null) 'refresh': refresh ? 1 : 0,
-      }),
+      action: (client) => client.execute(
+        'get_library_media_info',
+        params: {
+          ...adapter.archivedParams,
+          'section_id': sectionId,
+          if (ratingKey != null) 'rating_key': ratingKey,
+          if (sectionType != null) 'section_type': sectionType.value,
+          if (orderColumn != null) 'order_column': orderColumn,
+          if (orderDir != null) 'order_dir': orderDir,
+          if (start != null) 'start': start,
+          if (length != null) 'length': length,
+          if (search != null) 'search': search,
+          if (refresh != null) 'refresh': refresh ? 1 : 0,
+        },
+      ),
     );
 
     final List<LibraryMediaInfoModel> libraryMediaList = [];
@@ -138,11 +143,14 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_library_user_stats', params: {
-        ...adapter.archivedParams,
-        'section_id': sectionId,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-      }),
+      action: (client) => client.execute(
+        'get_library_user_stats',
+        params: {
+          ...adapter.archivedParams,
+          'section_id': sectionId,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+        },
+      ),
     );
 
     final List<LibraryUserStatModel> userStatList = result.data['data']
@@ -161,12 +169,15 @@ class LibrariesDataSourceImpl implements LibrariesDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_library_watch_time_stats', params: {
-        ...adapter.archivedParams,
-        'section_id': sectionId,
-        if (grouping != null) 'grouping': grouping ? 1 : 0,
-        if (queryDays != null) 'query_days': queryDays,
-      }),
+      action: (client) => client.execute(
+        'get_library_watch_time_stats',
+        params: {
+          ...adapter.archivedParams,
+          'section_id': sectionId,
+          if (grouping != null) 'grouping': grouping ? 1 : 0,
+          if (queryDays != null) 'query_days': queryDays,
+        },
+      ),
     );
 
     final List<LibraryWatchTimeStatModel> watchTimeStatList = result.data['data']

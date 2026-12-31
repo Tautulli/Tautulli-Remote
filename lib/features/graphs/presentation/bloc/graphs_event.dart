@@ -26,11 +26,11 @@ class GraphsFetched extends GraphsEvent {
 
   @override
   List<Object> get props => [
-        server,
-        yAxis,
-        timeRange,
-        freshFetch,
-      ];
+    server,
+    yAxis,
+    timeRange,
+    freshFetch,
+  ];
 }
 
 class GraphsEmit extends GraphsEvent {
@@ -46,8 +46,8 @@ class GraphsEmit extends GraphsEvent {
 
   @override
   List<Object> get props => [
-        graphType,
-        failureOrGraph,
-        server,
-      ];
+    graphType,
+    failureOrGraph,
+    server,
+  ];
 }

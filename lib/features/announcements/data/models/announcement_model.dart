@@ -28,8 +28,7 @@ class AnnouncementModel extends Equatable {
     required this.title,
   });
 
-  factory AnnouncementModel.fromJson(Map<String, dynamic> json) =>
-      _$AnnouncementModelFromJson(json);
+  factory AnnouncementModel.fromJson(Map<String, dynamic> json) => _$AnnouncementModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AnnouncementModelToJson(this);
 

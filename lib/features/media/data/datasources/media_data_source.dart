@@ -28,9 +28,12 @@ class MediaDataSourceImpl implements MediaDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_metadata', params: {
-        'rating_key': ratingKey,
-      }),
+      action: (client) => client.execute(
+        'get_metadata',
+        params: {
+          'rating_key': ratingKey,
+        },
+      ),
     );
 
     return Tuple2(MediaModel.fromJson(result.data['data']), result.primaryActive);
@@ -43,14 +46,16 @@ class MediaDataSourceImpl implements MediaDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_children_metadata', params: {
-        'rating_key': ratingKey,
-      }),
+      action: (client) => client.execute(
+        'get_children_metadata',
+        params: {
+          'rating_key': ratingKey,
+        },
+      ),
     );
 
     final responseData = result.data['data'];
-    final List<MediaModel> childrenList =
-        (responseData['children_list'] as List).map<MediaModel>((childItem) {
+    final List<MediaModel> childrenList = (responseData['children_list'] as List).map<MediaModel>((childItem) {
       final mediaModel = MediaModel.fromJson(childItem);
 
       if ([MediaType.photo, MediaType.clip].contains(mediaModel.mediaType) &&

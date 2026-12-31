@@ -133,8 +133,7 @@ class PushDataSourceImpl implements PushDataSource {
 
   /// Both callers want the same endpoint on the same bound; kept in one place so
   /// the URL and the timeout cannot drift apart.
-  Future<http.Response> _getHealth() =>
-      client.get(Uri.parse('$pushRelayUrl/v1/health')).timeout(_relayTimeout);
+  Future<http.Response> _getHealth() => client.get(Uri.parse('$pushRelayUrl/v1/health')).timeout(_relayTimeout);
 
   @override
   Future<PushHealth> get isReachable async {

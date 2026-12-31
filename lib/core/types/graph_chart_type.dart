@@ -1,4 +1,1 @@
-enum GraphChartType {
-  line,
-  bar;
-}
+enum GraphChartType { line, bar }

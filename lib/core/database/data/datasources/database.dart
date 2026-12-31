@@ -184,22 +184,24 @@ class DBProvider {
 
     var servers = await db.query('servers');
     for (var i = 0; i <= servers.length - 1; i++) {
-      final Map<String, dynamic> currentHeaders = await db.query(
-        'servers',
-        where: 'id = ?',
-        whereArgs: [servers[i]['id']],
-      ).then(
-        (value) {
-          try {
-            return json.decode(
-              value.first['custom_headers'] as String,
-            );
-          } catch (e) {
-            logging.error('DB :: Error parsing headers [$e]');
-            return {};
-          }
-        },
-      );
+      final Map<String, dynamic> currentHeaders = await db
+          .query(
+            'servers',
+            where: 'id = ?',
+            whereArgs: [servers[i]['id']],
+          )
+          .then(
+            (value) {
+              try {
+                return json.decode(
+                  value.first['custom_headers'] as String,
+                );
+              } catch (e) {
+                logging.error('DB :: Error parsing headers [$e]');
+                return {};
+              }
+            },
+          );
 
       final List refactoredHeaders = [];
       for (String key in currentHeaders.keys) {

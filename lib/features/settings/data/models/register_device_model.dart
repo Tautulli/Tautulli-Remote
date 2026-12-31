@@ -76,8 +76,7 @@ class RegisterDeviceModel {
     this.tautulliVersion,
   });
 
-  factory RegisterDeviceModel.fromJson(Map<String, dynamic> json) =>
-      _$RegisterDeviceModelFromJson(json);
+  factory RegisterDeviceModel.fromJson(Map<String, dynamic> json) => _$RegisterDeviceModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$RegisterDeviceModelToJson(this);
 }

@@ -84,18 +84,18 @@ class GraphsBloc extends Bloc<GraphsEvent, GraphsState> {
     required this.graphs,
     required this.logging,
     required SettingsBloc settingsBloc,
-  })  : settingsBloc = settingsBloc,
-        super(
-          GraphsState(
-            userId: userIdCache,
-            // The saved selection, not a hardcoded default: the headings read
-            // yAxis to pick their title, so guessing here shows the wrong one
-            // until the first response lands.
-            yAxis: yAxisCache ?? (settingsBloc.state as SettingsSuccess).appSettings.graphYAxis,
-            timeRange: timeRangeCache ?? (settingsBloc.state as SettingsSuccess).appSettings.graphTimeRange,
-            graphs: Map.of(graphsCache),
-          ),
-        ) {
+  }) : settingsBloc = settingsBloc,
+       super(
+         GraphsState(
+           userId: userIdCache,
+           // The saved selection, not a hardcoded default: the headings read
+           // yAxis to pick their title, so guessing here shows the wrong one
+           // until the first response lands.
+           yAxis: yAxisCache ?? (settingsBloc.state as SettingsSuccess).appSettings.graphYAxis,
+           timeRange: timeRangeCache ?? (settingsBloc.state as SettingsSuccess).appSettings.graphTimeRange,
+           graphs: Map.of(graphsCache),
+         ),
+       ) {
     on<GraphsFetched>(_onGraphsFetched);
     on<GraphsEmit>(_onGraphsEmit);
   }

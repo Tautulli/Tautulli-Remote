@@ -94,7 +94,9 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
     final ratingKey = widget.media.ratingKey;
     final mediaType = widget.media.mediaType;
     if (ratingKey == null || mediaType == null) {
-      di.sl<Logging>().error('Media :: Cannot load media page — ratingKey or mediaType is null for media ${widget.media.title}');
+      di.sl<Logging>().error(
+        'Media :: Cannot load media page — ratingKey or mediaType is null for media ${widget.media.title}',
+      );
       // Kept visible now that it no longer crashes. The details go in the message rather than `reason`,
       // which the plugin stores as a custom key that sticks to every later report in the session.
       // live and ancestryDisabled narrow down which screen opened the page.
@@ -107,7 +109,6 @@ class _MaterialStyleMediaViewState extends State<MaterialStyleMediaView> {
       );
       return;
     }
-
 
     context.read<MetadataBloc>().add(
       MetadataFetched(

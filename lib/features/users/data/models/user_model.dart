@@ -77,8 +77,7 @@ class UserModel extends Equatable {
     this.username,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) =>
-      _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserModelToJson(this);
 
@@ -95,27 +94,27 @@ class UserModel extends Equatable {
 
   @override
   List<Object?> get props => [
-        allowGuest,
-        doNotify,
-        email,
-        filterAll,
-        filterMovies,
-        filterMusic,
-        filterPhotos,
-        filterTv,
-        friendlyName,
-        isActive,
-        isAdmin,
-        isAllowSync,
-        isArchived,
-        isHomeUser,
-        isRestricted,
-        keepHistory,
-        lastSeen,
-        rowId,
-        sharedLibraries,
-        userThumb,
-        userId,
-        username,
-      ];
+    allowGuest,
+    doNotify,
+    email,
+    filterAll,
+    filterMovies,
+    filterMusic,
+    filterPhotos,
+    filterTv,
+    friendlyName,
+    isActive,
+    isAdmin,
+    isAllowSync,
+    isArchived,
+    isHomeUser,
+    isRestricted,
+    keepHistory,
+    lastSeen,
+    rowId,
+    sharedLibraries,
+    userThumb,
+    userId,
+    username,
+  ];
 }

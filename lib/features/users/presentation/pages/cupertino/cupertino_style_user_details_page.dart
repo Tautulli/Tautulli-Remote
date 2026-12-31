@@ -142,7 +142,9 @@ class _CupertinoStyleUserDetailsViewState extends State<CupertinoStyleUserDetail
               : BlocBuilder<UserIndividualBloc, UserIndividualState>(
                   builder: (context, state) {
                     return FutureBuilder<Color?>(
-                      future: hasNetworkImage && !widget.fetchUser ? getColorFuture : getDominantColor(state.user.userThumb),
+                      future: hasNetworkImage && !widget.fetchUser
+                          ? getColorFuture
+                          : getDominantColor(state.user.userThumb),
                       builder: (context, snapshot) {
                         final color = snapshot.connectionState == ConnectionState.done ? snapshot.data : null;
                         return Container(

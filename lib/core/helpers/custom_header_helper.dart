@@ -131,8 +131,7 @@ bool isValidHeaderName(String key) => _headerNameToken.hasMatch(key.trim());
 /// tab. That covers CR and LF, which would otherwise allow header injection, and
 /// also anything non-ASCII — an accented letter or an emoji reaches the socket as
 /// a `FormatException` rather than a request.
-bool isValidHeaderValue(String value) =>
-    value.codeUnits.every((unit) => (unit > 31 && unit < 128) || unit == 9);
+bool isValidHeaderValue(String value) => value.codeUnits.every((unit) => (unit > 31 && unit < 128) || unit == 9);
 
 /// Throws [InvalidHeaderException] if any entry in [headers] has a name or value
 /// that HTTP (and dart:io) would reject.

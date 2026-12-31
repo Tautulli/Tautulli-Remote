@@ -92,10 +92,7 @@ class MaterialStyleHistoryDetailsView extends StatelessWidget {
       return history.year.toString();
     }
 
-    if (mediaType == MediaType.episode &&
-        history.live == true &&
-        history.mediaIndex == null &&
-        history.date != null) {
+    if (mediaType == MediaType.episode && history.live == true && history.mediaIndex == null && history.date != null) {
       return TimeHelper.cleanDateTime(history.date!, dateOnly: true, dateFormat: dateFormat);
     }
 

@@ -171,8 +171,7 @@ class LibraryTableModel extends Equatable {
       live: live ?? this.live,
       mediaIndex: mediaIndex ?? this.mediaIndex,
       mediaType: mediaType ?? this.mediaType,
-      originallyAvailableAt:
-          originallyAvailableAt ?? this.originallyAvailableAt,
+      originallyAvailableAt: originallyAvailableAt ?? this.originallyAvailableAt,
       parentCount: parentCount ?? this.parentCount,
       parentMediaIndex: parentMediaIndex ?? this.parentMediaIndex,
       parentTitle: parentTitle ?? this.parentTitle,
@@ -188,8 +187,7 @@ class LibraryTableModel extends Equatable {
     );
   }
 
-  factory LibraryTableModel.fromJson(Map<String, dynamic> json) =>
-      _$LibraryTableModelFromJson(json);
+  factory LibraryTableModel.fromJson(Map<String, dynamic> json) => _$LibraryTableModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$LibraryTableModelToJson(this);
 

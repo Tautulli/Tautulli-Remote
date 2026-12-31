@@ -43,8 +43,7 @@ class PlexInfoModel {
     required this.pmsVersion,
   });
 
-  factory PlexInfoModel.fromJson(Map<String, dynamic> json) =>
-      _$PlexInfoModelFromJson(json);
+  factory PlexInfoModel.fromJson(Map<String, dynamic> json) => _$PlexInfoModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PlexInfoModelToJson(this);
 }

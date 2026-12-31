@@ -28,8 +28,7 @@ class UserPlayerStatModel {
     required this.totalTime,
   });
 
-  factory UserPlayerStatModel.fromJson(Map<String, dynamic> json) =>
-      _$UserPlayerStatModelFromJson(json);
+  factory UserPlayerStatModel.fromJson(Map<String, dynamic> json) => _$UserPlayerStatModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserPlayerStatModelToJson(this);
 }

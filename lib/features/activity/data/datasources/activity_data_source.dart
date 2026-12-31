@@ -33,17 +33,20 @@ class ActivityDataSourceImpl implements ActivityDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('get_activity', params: {
-        if (sessionKey != null) 'session_key': sessionKey,
-        if (sessionId != null) 'session_id': sessionId,
-      }),
+      action: (client) => client.execute(
+        'get_activity',
+        params: {
+          if (sessionKey != null) 'session_key': sessionKey,
+          if (sessionId != null) 'session_id': sessionId,
+        },
+      ),
     );
 
     final List<ActivityModel> activityList =
         (result.data['data']['sessions'] as List?)
-                ?.map<ActivityModel>((item) => ActivityModel.fromJson(item))
-                .toList() ??
-            [];
+            ?.map<ActivityModel>((item) => ActivityModel.fromJson(item))
+            .toList() ??
+        [];
 
     return Tuple2(activityList, result.primaryActive);
   }
@@ -57,11 +60,14 @@ class ActivityDataSourceImpl implements ActivityDataSource {
   }) async {
     final result = await adapter.call(
       tautulliId: tautulliId,
-      action: (client) => client.execute('terminate_session', params: {
-        if (sessionId != null) 'session_id': sessionId,
-        if (sessionKey != null) 'session_key': sessionKey,
-        if (message != null) 'message': message,
-      }),
+      action: (client) => client.execute(
+        'terminate_session',
+        params: {
+          if (sessionId != null) 'session_id': sessionId,
+          if (sessionKey != null) 'session_key': sessionKey,
+          if (message != null) 'message': message,
+        },
+      ),
     );
 
     return Tuple2(null, result.primaryActive);

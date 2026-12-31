@@ -10,8 +10,7 @@ import 'settings_bloc.dart';
 part 'clear_tautulli_image_cache_event.dart';
 part 'clear_tautulli_image_cache_state.dart';
 
-class ClearTautulliImageCacheBloc
-    extends Bloc<ClearTautulliImageCacheEvent, ClearTautulliImageCacheState> {
+class ClearTautulliImageCacheBloc extends Bloc<ClearTautulliImageCacheEvent, ClearTautulliImageCacheState> {
   final Settings settings;
   final Logging logging;
   final SettingsBloc settingsBloc;

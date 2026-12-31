@@ -16,8 +16,7 @@ class CustomHeaderModel extends Equatable {
   @override
   List<Object> get props => [key, value];
 
-  factory CustomHeaderModel.fromJson(Map<String, dynamic> json) =>
-      _$CustomHeaderModelFromJson(json);
+  factory CustomHeaderModel.fromJson(Map<String, dynamic> json) => _$CustomHeaderModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CustomHeaderModelToJson(this);
 }

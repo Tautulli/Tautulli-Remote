@@ -13,8 +13,7 @@ class Users {
   Users({required this.repository});
 
   /// Returns a list of player stats for the user with the provided `userId`.
-  Future<Either<Failure, Tuple2<List<UserPlayerStatModel>, bool>>>
-      getPlayerStats({
+  Future<Either<Failure, Tuple2<List<UserPlayerStatModel>, bool>>> getPlayerStats({
     required String tautulliId,
     required int userId,
     bool? grouping,
@@ -27,8 +26,7 @@ class Users {
   }
 
   /// Returns a list of watch time stats for the user with the provided `userId`.
-  Future<Either<Failure, Tuple2<List<UserWatchTimeStatModel>, bool>>>
-      getWatchTimeStats({
+  Future<Either<Failure, Tuple2<List<UserWatchTimeStatModel>, bool>>> getWatchTimeStats({
     required String tautulliId,
     required int userId,
     bool? grouping,

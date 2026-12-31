@@ -67,7 +67,10 @@ class TranslationHelper {
 
   static void registerTimeagoLocales() {
     timeago.setLocaleMessages('ca', timeago.CaMessages());
-    timeago.setLocaleMessages('cs', timeago.CsMessages()); // also used as fallback for Slovak (sk); mutually intelligible West Slavic languages
+    timeago.setLocaleMessages(
+      'cs',
+      timeago.CsMessages(),
+    ); // also used as fallback for Slovak (sk); mutually intelligible West Slavic languages
     timeago.setLocaleMessages('da', timeago.DaMessages());
     timeago.setLocaleMessages('de', timeago.DeMessages());
     timeago.setLocaleMessages('es', timeago.EsMessages());
@@ -80,13 +83,19 @@ class TranslationHelper {
     timeago.setLocaleMessages('nb_NO', timeago.NbNoMessages());
     timeago.setLocaleMessages('nl', timeago.NlMessages());
     timeago.setLocaleMessages('pl', timeago.PlMessages());
-    timeago.setLocaleMessages('pt_BR', timeago.PtBrMessages()); // also used as fallback for pt_PT; regional variants are near-identical for relative time strings
+    timeago.setLocaleMessages(
+      'pt_BR',
+      timeago.PtBrMessages(),
+    ); // also used as fallback for pt_PT; regional variants are near-identical for relative time strings
     timeago.setLocaleMessages('ru', timeago.RuMessages());
     timeago.setLocaleMessages('sr', timeago.SrMessages()); // fallback for Bulgarian (bg)
     timeago.setLocaleMessages('sv', timeago.SvMessages());
     timeago.setLocaleMessages('uk', timeago.UkMessages());
     timeago.setLocaleMessages('zh_CN', timeago.ZhCnMessages());
-    timeago.setLocaleMessages('hr', timeago.HrMessages()); // fallback for Slovenian (sl); Croatian is the closest South Slavic match
+    timeago.setLocaleMessages(
+      'hr',
+      timeago.HrMessages(),
+    ); // fallback for Slovenian (sl); Croatian is the closest South Slavic match
   }
 
   static List<Locale> supportedLocales() {

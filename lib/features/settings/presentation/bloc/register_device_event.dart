@@ -22,11 +22,11 @@ class RegisterDeviceStarted extends RegisterDeviceEvent {
 
   @override
   List<Object> get props => [
-        primaryConnectionAddress,
-        secondaryConnectionAddress,
-        deviceToken,
-        headers,
-      ];
+    primaryConnectionAddress,
+    secondaryConnectionAddress,
+    deviceToken,
+    headers,
+  ];
 }
 
 class RegisterDeviceUnverifiedCert extends RegisterDeviceEvent {}

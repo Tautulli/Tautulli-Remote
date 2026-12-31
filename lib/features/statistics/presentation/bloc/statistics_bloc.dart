@@ -36,13 +36,13 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
     required this.logging,
     required this.settingsBloc,
   }) : super(
-          StatisticsState(
-            statList: statCache[tautulliIdCache] ?? [],
-            hasReachedMaxMap: Map<StatIdType, bool>.from(hasReachedMaxCache),
-            statsType: statsTypeCache ?? PlayMetricType.plays,
-            timeRange: timeRangeCache ?? 30,
-          ),
-        ) {
+         StatisticsState(
+           statList: statCache[tautulliIdCache] ?? [],
+           hasReachedMaxMap: Map<StatIdType, bool>.from(hasReachedMaxCache),
+           statsType: statsTypeCache ?? PlayMetricType.plays,
+           timeRange: timeRangeCache ?? 30,
+         ),
+       ) {
     on<StatisticsEvent>(
       (event, emit) => event is StatisticsFetched
           ? _onStatisticsFetched(event, emit)
@@ -156,8 +156,9 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
     if (hasReachedMaxCache.containsKey(event.statIdType) && hasReachedMaxCache[event.statIdType]!) return;
 
     // Guard before the emit below, or the bottom loader is left spinning.
-    final int cachedIndex =
-        statCache[tautulliIdCache]!.indexWhere((statisticModel) => statisticModel.statIdType == event.statIdType);
+    final int cachedIndex = statCache[tautulliIdCache]!.indexWhere(
+      (statisticModel) => statisticModel.statIdType == event.statIdType,
+    );
     if (cachedIndex < 0) return;
 
     emit(
@@ -203,8 +204,9 @@ class StatisticsBloc extends Bloc<StatisticsEvent, StatisticsState> {
         if (emit.isDone) return;
 
         // Get StatisticModel index in statCache
-        final int index =
-            statCache[tautulliIdCache]!.indexWhere((statisticModel) => statisticModel.statIdType == event.statIdType);
+        final int index = statCache[tautulliIdCache]!.indexWhere(
+          (statisticModel) => statisticModel.statIdType == event.statIdType,
+        );
 
         if (index < 0 || statListWithUris.isEmpty) {
           if (statListWithUris.isEmpty) hasReachedMaxCache[event.statIdType] = true;
