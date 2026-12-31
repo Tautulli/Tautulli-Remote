@@ -57,8 +57,10 @@ class _DBProvider extends Fake implements DBProvider {
 }
 
 class _DeviceInfo extends Fake implements DeviceInfo {
+  _DeviceInfo(this.platform);
+
   @override
-  String get platform => 'android';
+  final String platform;
 }
 
 class _Logging extends Fake implements Logging {
@@ -76,7 +78,13 @@ class _ManageCache extends Fake implements ManageCache {}
 
 class _NetworkInfo extends Fake implements NetworkInfo {}
 
-class _PackageInformation extends Fake implements PackageInformation {}
+class _PackageInformation extends Fake implements PackageInformation {
+  @override
+  Future<String> get buildNumber async => '201';
+
+  @override
+  Future<String> get version async => '3.6.4';
+}
 
 class _FirebaseApp extends MockFirebaseApp {
   @override
@@ -112,14 +120,14 @@ class _Crashlytics extends FirebaseCrashlyticsPlatform {
   }) async => reports.add('${fatal ? 'fatal' : 'non-fatal'}: $exception');
 }
 
-Future<SettingsBloc> _bloc(DBProvider db) async => SettingsBloc(
+Future<SettingsBloc> _bloc(DBProvider db, {String platform = 'android'}) async => SettingsBloc(
   logging: _Logging(),
   manageCache: _ManageCache(),
   settings: Settings(
     repository: SettingsRepositoryImpl(
       dataSource: SettingsDataSourceImpl(
         dbProvider: db,
-        deviceInfo: _DeviceInfo(),
+        deviceInfo: _DeviceInfo(platform),
         localStorage: LocalStorageImpl(await SharedPreferences.getInstance()),
         packageInfo: _PackageInformation(),
         adapterProvider: () => throw UnimplementedError(),
@@ -211,6 +219,43 @@ void main() {
       await bloc.close();
     });
   }
+
+  for (final (platform, storeVersion, available) in [
+    ('android', '202', true),
+    ('android', '201', false),
+    ('android', '200', false),
+    ('android', '', false),
+    ('ios', '3.10.0', true),
+    ('ios', '3.6.4', false),
+    ('ios', '3.6.3', false),
+    ('ios', 'unreadable', false),
+  ]) {
+    test("a stored $platform store version of '$storeVersion' shows an update: $available", () async {
+      SharedPreferences.setMockInitialValues({'appUpdateAvailable': true, 'storeVersion': storeVersion});
+      final bloc = await _bloc(_DBProvider(), platform: platform);
+
+      bloc.add(const SettingsLoad(updateServerInfo: false));
+      final state = await bloc.stream.firstWhere((state) => state is! SettingsInProgress);
+      expect((state as SettingsSuccess).appSettings.appUpdateAvailable, available);
+
+      await bloc.close();
+    });
+  }
+
+  test('a store check shows and clears the update', () async {
+    SharedPreferences.setMockInitialValues({});
+    final bloc = await _bloc(_DBProvider());
+    bloc.add(const SettingsLoad(updateServerInfo: false));
+    await bloc.stream.firstWhere((state) => state is SettingsSuccess);
+
+    for (final (storeVersion, available) in [('202', true), ('', false)]) {
+      bloc.add(SettingsUpdateStoreVersion(storeVersion: storeVersion));
+      final state = await bloc.stream.first;
+      expect((state as SettingsSuccess).appSettings.appUpdateAvailable, available);
+    }
+
+    await bloc.close();
+  });
 
   test('failing to load settings at launch shows the error and reports it without the server address', () async {
     SharedPreferences.setMockInitialValues({});

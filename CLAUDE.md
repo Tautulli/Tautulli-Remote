@@ -123,7 +123,7 @@ Add new keys only to `en.json`, at their alphabetical position near related keys
 
 ## Notifications & App Lifecycle
 
-`lib/tautulli_remote.dart` handles app-level initialization: Firebase Messaging and push-relay registration, FLog structured logging, the app store update check (`app_version_update`), and device re-registration. Notification taps arrive from the native message handlers (`PushMessagingService` on Android, the notification service extension on iOS) and their actions (e.g., "watched") are routed to specific pages from here.
+`lib/tautulli_remote.dart` handles app-level initialization: Firebase Messaging and push-relay registration, FLog structured logging, the app store update check (`app_version_update` on iOS, `in_app_update` on Android), and device re-registration. Notification taps arrive from the native message handlers (`PushMessagingService` on Android, the notification service extension on iOS) and their actions (e.g., "watched") are routed to specific pages from here.
 
 Shorebird patches are not downloaded automatically (`auto_update: false` in `shorebird.yaml`). The Data Dump page checks for and installs them on demand, and `SettingsBloc` reads the current patch number.
 

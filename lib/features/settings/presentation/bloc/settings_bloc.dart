@@ -68,9 +68,6 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     on<SettingsUpdateAppStyle>(
       (event, emit) => _onSettingsUpdateAppStyle(event, emit),
     );
-    on<SettingsUpdateAppUpdateAvailable>(
-      (event, emit) => _onSettingsUpdateAppUpdateAvailable(event, emit),
-    );
     on<SettingsUpdateConnectionInfo>(
       (event, emit) => _onSettingsUpdateConnectionInfo(event, emit),
     );
@@ -151,6 +148,9 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     );
     on<SettingsUpdateStatisticsTimeRange>(
       (event, emit) => _onSettingsUpdateStatisticsTimeRange(event, emit),
+    );
+    on<SettingsUpdateStoreVersion>(
+      (event, emit) => _onSettingsUpdateStoreVersion(event, emit),
     );
     on<SettingsUpdateTheme>(
       (event, emit) => _onSettingsUpdateTheme(event, emit),
@@ -393,7 +393,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       final AppSettingsModel appSettings = AppSettingsModel(
         activeServer: activeServer,
         appStyle: settings.getAppStyle(),
-        appUpdateAvailable: settings.getAppUpdateAvailable(),
+        appUpdateAvailable: await settings.getAppUpdateAvailable(),
         crashReporting: settings.getCrashReporting(),
         disableImageBackgrounds: settings.getDisableImageBackgrounds(),
         doubleBackToExit: settings.getDoubleBackToExit(),
@@ -469,21 +469,6 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     emit(
       currentState.copyWith(
         appSettings: currentState.appSettings.copyWith(activeServer: event.activeServer),
-      ),
-    );
-  }
-
-  void _onSettingsUpdateAppUpdateAvailable(
-    SettingsUpdateAppUpdateAvailable event,
-    Emitter<SettingsState> emit,
-  ) async {
-    final currentState = state as SettingsSuccess;
-
-    await settings.setAppUpdateAvailable(event.appUpdateAvailable);
-
-    emit(
-      currentState.copyWith(
-        appSettings: currentState.appSettings.copyWith(appUpdateAvailable: event.appUpdateAvailable),
       ),
     );
   }
@@ -1239,6 +1224,22 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     emit(
       currentState.copyWith(
         appSettings: currentState.appSettings.copyWith(statisticsTimeRange: event.statisticsTimeRange),
+      ),
+    );
+  }
+
+  void _onSettingsUpdateStoreVersion(
+    SettingsUpdateStoreVersion event,
+    Emitter<SettingsState> emit,
+  ) async {
+    await settings.setStoreVersion(event.storeVersion);
+    final appUpdateAvailable = await settings.getAppUpdateAvailable();
+
+    final currentState = state as SettingsSuccess;
+
+    emit(
+      currentState.copyWith(
+        appSettings: currentState.appSettings.copyWith(appUpdateAvailable: appUpdateAvailable),
       ),
     );
   }

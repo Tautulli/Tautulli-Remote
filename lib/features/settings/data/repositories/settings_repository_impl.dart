@@ -240,13 +240,13 @@ class SettingsRepositoryImpl implements SettingsRepository {
 
   // App Update Available
   @override
-  bool getAppUpdateAvailable() {
-    return dataSource.getAppUpdateAvailable();
+  Future<bool> getAppUpdateAvailable() async {
+    return await dataSource.getAppUpdateAvailable();
   }
 
   @override
-  Future<bool> setAppUpdateAvailable(bool value) async {
-    return await dataSource.setAppUpdateAvailable(value);
+  Future<bool> setStoreVersion(String value) async {
+    return await dataSource.setStoreVersion(value);
   }
 
   // Crash Reporting

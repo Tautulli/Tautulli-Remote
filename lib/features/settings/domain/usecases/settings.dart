@@ -211,16 +211,18 @@ class Settings {
     return await repository.setAppStyle(value);
   }
 
-  /// Returns if there is an available app update on the App Store or Play Store.
+  /// Returns if the stored App Store or Play Store version is newer than the installed one.
   ///
   /// If no value is stored returns `false`.
-  bool getAppUpdateAvailable() {
-    return repository.getAppUpdateAvailable();
+  Future<bool> getAppUpdateAvailable() async {
+    return await repository.getAppUpdateAvailable();
   }
 
-  /// Sets if there is an available app update on the App Store or Play Store.
-  Future<bool> setAppUpdateAvailable(bool value) async {
-    return await repository.setAppUpdateAvailable(value);
+  /// Sets the version offered by the store: the version name on iOS, the version code on Android.
+  ///
+  /// Blank when Google Play has no update.
+  Future<bool> setStoreVersion(String value) async {
+    return await repository.setStoreVersion(value);
   }
 
   /// Returns if crash reports should be sent to Crashlytics.

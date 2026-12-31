@@ -100,17 +100,6 @@ class SettingsUpdateActiveServer extends SettingsEvent {
   List<Object> get props => [activeServer];
 }
 
-class SettingsUpdateAppUpdateAvailable extends SettingsEvent {
-  final bool appUpdateAvailable;
-
-  const SettingsUpdateAppUpdateAvailable({
-    required this.appUpdateAvailable,
-  });
-
-  @override
-  List<Object> get props => [appUpdateAvailable];
-}
-
 class SettingsUpdateConnectionInfo extends SettingsEvent {
   final bool primary;
   final String connectionAddress;
@@ -416,6 +405,17 @@ class SettingsUpdateStatisticsTimeRange extends SettingsEvent {
 
   @override
   List<Object> get props => [statisticsTimeRange];
+}
+
+class SettingsUpdateStoreVersion extends SettingsEvent {
+  final String storeVersion;
+
+  const SettingsUpdateStoreVersion({
+    required this.storeVersion,
+  });
+
+  @override
+  List<Object> get props => [storeVersion];
 }
 
 class SettingsUpdateTheme extends SettingsEvent {

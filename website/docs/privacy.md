@@ -18,7 +18,7 @@ It also contacts a few other services:
 | [Notifications](./notifications.md#privacy) | The Tautulli Remote relay, Google, and Apple | Only after you turn them on. The app checks that the relay can be reached even before that. |
 | Crash reports | Google | When the app hits an error, unless you [turn them off](#crash-reports) |
 | Announcements | tautulli.com | When the app starts |
-| Update check | Google Play or the App Store | When the app starts |
+| Update check | Google Play or the App Store | When the app starts and, on Android, when you return to it |
 | Profile pictures | Plex | When a page shows them |
 | QR code scanner on Android | Google | When you scan a code. The scanner sends usage and diagnostic data, not pictures. |
 | Donations | Google or Apple, and RevenueCat | When you open **Donate** |

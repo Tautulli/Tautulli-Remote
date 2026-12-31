@@ -167,7 +167,7 @@ On Android, and on Apple devices whose App Store account is in the United States
 ## Other connections the app makes
 
 - **Announcements.** Each time it starts, the app downloads a small announcements file from tautulli.com. The website is hosted on GitHub Pages behind Cloudflare, which receive your IP address and standard request details, as with any website visit.
-- **Update check.** Each time it starts, the app checks the App Store or Google Play listing for a newer version, which sends Apple or Google a standard web request that includes your IP address.
+- **Update check.** Each time it starts, the app checks the App Store or Google Play for a newer version, which can show Apple or Google your IP address. On Android, the check can repeat when you return to the app.
 - **Plex profile pictures.** Pictures of your Plex users are loaded directly from Plex's servers (plex.tv), which see your IP address.
 - **Links you open.** Links to Tautulli's websites (tautulli.com and docs.tautulli.com), Plex, GitHub (the issue tracker, GitHub Sponsors, and these legal documents), Ko-fi, Discord, Reddit, Weblate, Google Firebase, the GNU website, and the app stores open in your browser or the relevant app, and those sites' own policies apply. The app also links to our documentation website, which the next section covers.
 

@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:system_theme/system_theme.dart';
+import 'package:version/version.dart';
 
 import '../models/plex_info_model.dart';
 import '../models/register_device_model.dart';
@@ -99,8 +100,8 @@ abstract class SettingsDataSource {
   Future<bool> setAppStyle(AppStyle value);
 
   // App Update Available
-  bool getAppUpdateAvailable();
-  Future<bool> setAppUpdateAvailable(bool value);
+  Future<bool> getAppUpdateAvailable();
+  Future<bool> setStoreVersion(String value);
 
   // Crash Reporting
   bool getCrashReporting();
@@ -238,7 +239,6 @@ abstract class SettingsDataSource {
 
 const activeServerId = 'activeServerId';
 const appStyle = 'appStyle';
-const appUpdateAvailable = 'appUpdateAvailable';
 const crashReporting = 'crashReporting';
 const customCertHashList = 'customCertHashList';
 const disableImageBackgrounds = 'disableImageBackgrounds';
@@ -272,6 +272,7 @@ const serverTimeout = 'serverTimeout';
 const showArchivedData = 'showArchivedData';
 const statisticsStatType = 'statisticsStatsType';
 const statisticsTimeRange = 'statisticsTimeRange';
+const storeVersion = 'storeVersion';
 const theme = 'theme';
 const themeCustomColor = 'themeCustomColor';
 const themeEnhancement = 'themeEnhancement';
@@ -563,13 +564,21 @@ class SettingsDataSourceImpl implements SettingsDataSource {
 
   // App Update Available
   @override
-  bool getAppUpdateAvailable() {
-    return localStorage.getBool(appUpdateAvailable) ?? false;
+  Future<bool> getAppUpdateAvailable() async {
+    final available = localStorage.getString(storeVersion) ?? '';
+    if (available.isEmpty) return false;
+
+    try {
+      final installed = deviceInfo.platform == 'ios' ? await packageInfo.version : await packageInfo.buildNumber;
+      return Version.parse(available) > Version.parse(installed);
+    } catch (_) {
+      return false;
+    }
   }
 
   @override
-  Future<bool> setAppUpdateAvailable(bool value) {
-    return localStorage.setBool(appUpdateAvailable, value);
+  Future<bool> setStoreVersion(String value) {
+    return localStorage.setString(storeVersion, value);
   }
 
   // Crash Reporting

@@ -86,8 +86,8 @@ abstract class SettingsRepository {
   Future<bool> setAppStyle(AppStyle value);
 
   // App Update Available
-  bool getAppUpdateAvailable();
-  Future<bool> setAppUpdateAvailable(bool value);
+  Future<bool> getAppUpdateAvailable();
+  Future<bool> setStoreVersion(String value);
 
   // Crash Reporting
   bool getCrashReporting();

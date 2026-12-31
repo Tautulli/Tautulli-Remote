@@ -8,6 +8,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:in_app_update/in_app_update.dart';
 import 'package:quick_actions/quick_actions.dart';
 
 import 'app_framework.dart';
@@ -277,25 +278,24 @@ class TautulliRemoteState extends State<TautulliRemote> with WidgetsBindingObser
     await context.read<SettingsBloc>().stream.firstWhere((state) => state is SettingsSuccess);
 
     try {
-      final data = await AppVersionUpdate.checkForUpdates(
-        appleId: '1570909086',
-        playStoreId: 'com.tautulli.tautulli_remote',
+      final String storeVersion;
+      if (Platform.isIOS) {
+        storeVersion = (await AppVersionUpdate.checkForUpdates(appleId: '1570909086')).storeVersion ?? '';
+      } else {
+        final info = await InAppUpdate.checkForUpdate();
+        // Play gives an arbitrary version code when there is no update.
+        storeVersion = info.updateAvailability == UpdateAvailability.updateAvailable
+            ? '${info.availableVersionCode ?? ''}'
+            : '';
+      }
+
+      final packageInfo = di.sl<PackageInformation>();
+      di.sl<Logging>().info(
+        'App Update :: Installed: ${await packageInfo.version} (${await packageInfo.buildNumber}) | Store: ${storeVersion.isEmpty ? 'no update' : storeVersion}',
       );
 
-      if (data.canUpdate != null) {
-        if (data.canUpdate == true) {
-          di.sl<Logging>().info(
-            'App Update :: Update available. Local Version: ${await di.sl<PackageInformation>().version} | Store Version: ${data.storeVersion}',
-          );
-        }
-
-        if (!mounted) return;
-        context.read<SettingsBloc>().add(
-          SettingsUpdateAppUpdateAvailable(
-            appUpdateAvailable: data.canUpdate!,
-          ),
-        );
-      }
+      if (!mounted) return;
+      context.read<SettingsBloc>().add(SettingsUpdateStoreVersion(storeVersion: storeVersion));
     } catch (e) {
       di.sl<Logging>().warning('App Update :: Failed to check for updates [$e]');
     }
