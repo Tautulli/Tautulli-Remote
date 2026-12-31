@@ -423,11 +423,8 @@
     "visuals_title": "Visuelle elementer",
     "media_details_loading_message": "Mediedetaljerne indlæses stadig.",
     "custom_http_header_invalid_key_message": "Headernøglen må ikke indeholde ':' eller mellemrum.",
-    "custom_http_header_invalid_value_message": "Headerværdien må ikke indeholde linjeskift.",
     "error_message_invalid_header": "Ugyldig brugerdefineret header",
     "error_suggestion_invalid_header": "Kontrollér dine brugerdefinerede headere. Et headernavn må ikke indeholde ':' eller mellemrum – angiv kun navnet, f.eks. CF-Access-Client-Id.",
-    "error_message_push_token_unavailable": "Kunne ikke bestemme denne enheds notifikationstoken",
-    "error_suggestion_push_token_unavailable": "Kontrollér, at denne enhed kan oprette forbindelse til Tautulli Remote-relætjenesten, og prøv derefter igen.",
     "notifications_consent_switch_title": "Samtykke til databeskyttelse for notifikationer",
     "notifications_data_privacy_not_accepted_content": "Du skal give samtykke til behandlingen af notifikationsdata for at modtage notifikationer fra Tautulli.",
     "notifications_data_privacy_not_accepted_title": "Samtykke til notifikationsdata mangler",
@@ -436,10 +433,7 @@
     "notifications_data_privacy_text_block_3": "Relætjenesten gemmer hverken et enhedsregister eller indholdet af notifikationer. Den registrerer kun et antal beskeder pr. enhed: et hash af enheds-id’et, om enheden er iOS eller Android, og et dagligt samlet antal, som slettes efter 30 dage uden notifikationer. Relætjenesten selv gemmer aldrig indholdet af notifikationer, enhedstokens eller IP-adresser, men Cloudflare, der hoster den, gemmer et udsnit af oplysninger om forespørgsler, herunder IP-adresser, i 31 dage for at beskytte tjenesten.",
     "notifications_data_privacy_text_block_4": "Når du har givet dit samtykke, registreres denne enhed til at modtage notifikationer. Du kan til enhver tid trække dit samtykke tilbage, så der ikke længere leveres notifikationer til denne enhed.",
     "notifications_data_privacy_title": "Behandling af notifikationsdata",
-    "notifications_error_registration_message": "Denne enhed registreres til notifikationer. Det kan tage et øjeblik.",
     "notifications_error_registration_title": "Enheden er ikke registreret til notifikationer",
-    "notifications_error_unexpected_message": "Kontakt Tautullis support for at få hjælp.",
-    "notifications_error_unexpected_title": "Uventet fejl under registrering til notifikationer",
     "notifications_server_outdated_content": "{} kan ikke levere notifikationer via Tautulli Remote-relætjenesten. Opdatér Tautulli til v{} eller nyere for fortsat at modtage dem.",
     "notifications_server_outdated_title": "Serveren kan ikke levere notifikationer",
     "notifications_unreachable_content": "I denne tilstand virker notifikationer ikke, og Tautulli Remote kan ikke registrere denne enhed til at modtage dem.",
@@ -474,5 +468,6 @@
     "graphs_options_title": "Grafindstillinger",
     "resolution_title": "Opløsning",
     "search_users_hint": "Søg i brugere",
-    "dynamic_range_title": "Interval"
+    "dynamic_range_title": "Interval",
+    "documentation_title": "Dokumentation"
 }

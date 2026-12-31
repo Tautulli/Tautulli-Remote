@@ -423,11 +423,8 @@
     "notification_logs_title": "Aviseringsloggar",
     "media_details_loading_message": "Medieinformationen läses fortfarande in.",
     "custom_http_header_invalid_key_message": "Nyckeln för huvudet får inte innehålla ”:” eller blanksteg.",
-    "custom_http_header_invalid_value_message": "Värdet för huvudet får inte innehålla radbrytningar.",
     "error_message_invalid_header": "Ogiltigt anpassat huvud",
     "error_suggestion_invalid_header": "Kontrollera dina anpassade huvuden. Namnet får inte innehålla ”:” eller blanksteg. Ange bara namnet, t.ex. CF-Access-Client-Id.",
-    "error_message_push_token_unavailable": "Det gick inte att fastställa enhetens aviseringstoken",
-    "error_suggestion_push_token_unavailable": "Kontrollera att enheten kan nå Tautulli Remote-reläet och försök sedan igen.",
     "notifications_consent_switch_title": "Godkänn integritetsvillkoren för aviseringar",
     "notifications_data_privacy_not_accepted_content": "För att ta emot aviseringar från Tautulli måste du godkänna integritetsvillkoren för aviseringsdata.",
     "notifications_data_privacy_not_accepted_title": "Integritetsvillkoren för aviseringsdata godkändes inte",
@@ -436,10 +433,7 @@
     "notifications_data_privacy_text_block_3": "Reläet har inget enhetsregister och lagrar inget aviseringsinnehåll. Det registrerar bara antalet meddelanden per enhet, en hashad enhetsidentifierare, om enheten kör iOS eller Android och en daglig totalsumma. Uppgifterna raderas efter 30 dagar utan aviseringar. Reläet lagrar aldrig aviseringsinnehåll, enhetstoken eller IP-adresser, men Cloudflare, som står för värdtjänsten, sparar ett urval av uppgifter om begäranden, inklusive IP-adresser, i 31 dagar för att skydda tjänsten.",
     "notifications_data_privacy_text_block_4": "När du godkänner detta registreras enheten för att ta emot aviseringar. Du kan när som helst återkalla ditt samtycke för att stoppa aviseringarna till enheten.",
     "notifications_data_privacy_title": "Integritet för aviseringsdata",
-    "notifications_error_registration_message": "Enheten registreras för att ta emot aviseringar. Det kan ta en stund.",
     "notifications_error_registration_title": "Enheten har inte registrerats för aviseringar",
-    "notifications_error_unexpected_message": "Kontakta Tautullis support för hjälp.",
-    "notifications_error_unexpected_title": "Oväntat fel vid aviseringsregistrering",
     "notifications_server_outdated_content": "{} kan inte leverera aviseringar via Tautulli Remote-reläet. Uppdatera Tautulli till v{} eller senare för att fortsätta ta emot dem.",
     "notifications_server_outdated_title": "Servern kan inte skicka aviseringar",
     "notifications_unreachable_content": "I det här läget fungerar inte aviseringar och Tautulli Remote kan inte registrera enheten för att ta emot dem.",
@@ -474,5 +468,6 @@
     "codec_title": "Kodek",
     "dynamic_range_title": "Intervall",
     "format_title": "Format",
-    "resolution_title": "Upplösning"
+    "resolution_title": "Upplösning",
+    "documentation_title": "Dokumentation"
 }
