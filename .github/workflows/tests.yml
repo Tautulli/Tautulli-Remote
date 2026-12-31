@@ -1,0 +1,59 @@
+name: Tests
+
+# Checks formatting, analyzer warnings, generated code and tests.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  flutter:
+    name: Flutter
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: 3.50.1
+          cache: true
+      - name: Install packages
+        id: install
+        run: flutter pub get --enforce-lockfile
+
+      # Once the packages are installed, every step runs even if one before it fails, so one run shows every problem.
+      - name: Format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: git ls-files -z '*.dart' ':!*.g.dart' ':!lib/firebase_options.dart' | xargs -0 dart format --output=none --set-exit-if-changed
+
+      - name: Analyze
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: flutter analyze --no-pub --no-fatal-infos
+
+      - name: Tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: flutter test --no-pub --coverage --test-randomize-ordering-seed=random
+
+      # codegen_loader.g.dart is not checked, because Weblate changes the translations without generating it.
+      - name: Generated code is up to date
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          dart run build_runner build
+          dart run easy_localization:generate -S assets/translations -s en.json -O lib/translations -f keys -o locale_keys.g.dart
+          git diff --exit-code
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        with:
+          name: coverage
+          path: coverage/lcov.info
+          retention-days: 7

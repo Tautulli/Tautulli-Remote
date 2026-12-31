@@ -1,0 +1,5 @@
+# Commits that `git blame` skips. GitHub reads this file by itself. To use it locally, run:
+#   git blame --ignore-revs-file .git-blame-ignore-revs <file>
+
+# Format all hand-written Dart files
+3e76b099933f42f0a3d624406b2870a9b0124a6c

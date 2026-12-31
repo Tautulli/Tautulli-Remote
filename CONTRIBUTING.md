@@ -17,6 +17,10 @@ Tautulli Remote works to follow the [Dart Style Guide](https://dart.dev/guides/l
 #### Tests
 Add tests for the behavior you change, both for when it works and for when it fails, and run `flutter test` before you open the pull request. Test folders match `lib/`, and code shared by tests is in `test/support/`. The full rules are under **Tests** in [`CLAUDE.md`](CLAUDE.md).
 
+GitHub checks every pull request for formatting, analyzer warnings, up-to-date generated code and passing tests. If it is your first one, a maintainer has to approve the run. The commands and the Flutter version are in [`tests.yml`](.github/workflows/tests.yml).
+
+Format only the files you changed. `dart format .` also rewrites generated files, and the check then fails.
+
 #### Documentation
 Document your code. Use doc comments, see [Effective Dart: Documentation](https://dart.dev/guides/language/effective-dart/documentation) for more information.
 
