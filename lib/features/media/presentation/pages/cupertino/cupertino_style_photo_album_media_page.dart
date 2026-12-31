@@ -1,13 +1,10 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_poster.dart';
 import '../../../../../translations/locale_keys.g.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
 import '../../widgets/cupertino/cupertino_style_media_children_tab.dart';
 import '../../widgets/cupertino/cupertino_style_media_navigate_button.dart';
@@ -55,53 +52,43 @@ class CupertinoStylePhotoAlbumMediaView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SettingsBloc, SettingsState>(
-      builder: (context, settingsState) {
-        settingsState as SettingsSuccess;
-
-        return CupertinoStyleTabbedPosterDetailsPage(
-          previousPageTitle: previousPageTitle,
-          backgroundBuilder: (meshHeight) => ImageGradientBackground(
-            imageUri: media.imageUri,
-            httpHeaders: {
-              for (CustomHeaderModel headerModel in settingsState.appSettings.activeServer.customHeaders)
-                headerModel.key: headerModel.value,
-            },
-            meshHeight: meshHeight,
+    return CupertinoStyleTabbedPosterDetailsPage(
+      previousPageTitle: previousPageTitle,
+      backgroundBuilder: (meshHeight) => ImageGradientBackground(
+        imageUri: media.imageUri,
+        meshHeight: meshHeight,
+      ),
+      navBarActions: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CupertinoStyleViewOnPlexButton(
+            plexIdentifier: server.plexIdentifier,
+            ratingKey: media.ratingKey,
+            useLegacy: true,
           ),
-          navBarActions: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CupertinoStyleViewOnPlexButton(
-                plexIdentifier: server.plexIdentifier,
-                ratingKey: media.ratingKey,
-                useLegacy: true,
-              ),
-              if (!disableAncestryNavigation && media.parentRatingKey != null)
-                CupertinoStyleMediaNavigateButton(
-                  server: server,
-                  media: media,
-                ),
-            ],
-          ),
-          poster: CupertinoStylePoster(
-            mediaType: media.mediaType,
-            uri: media.imageUri,
-          ),
-          itemTitle: media.title,
-          segments: {
-            0: const Text(LocaleKeys.media_title).tr(),
-          },
-          segmentChildren: [
-            CupertinoStyleMediaChildrenTab(
+          if (!disableAncestryNavigation && media.parentRatingKey != null)
+            CupertinoStyleMediaNavigateButton(
               server: server,
-              ratingKey: media.ratingKey!,
-              mediaType: media.mediaType!,
-              parentPosterUri: media.imageUri,
+              media: media,
             ),
-          ],
-        );
+        ],
+      ),
+      poster: CupertinoStylePoster(
+        mediaType: media.mediaType,
+        uri: media.imageUri,
+      ),
+      itemTitle: media.title,
+      segments: {
+        0: const Text(LocaleKeys.media_title).tr(),
       },
+      segmentChildren: [
+        CupertinoStyleMediaChildrenTab(
+          server: server,
+          ratingKey: media.ratingKey!,
+          mediaType: media.mediaType!,
+          parentPosterUri: media.imageUri,
+        ),
+      ],
     );
   }
 }

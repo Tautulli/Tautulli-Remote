@@ -1,10 +1,7 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_icon_card.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 import '../../pages/material/material_style_library_details_page.dart';
 import 'material_style_library_icon.dart';
@@ -22,18 +19,8 @@ class MaterialStyleLibraryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialStyleIconCard(
-      background: BlocBuilder<SettingsBloc, SettingsState>(
-        builder: (context, state) {
-          state as SettingsSuccess;
-
-          return ImageGradientBackground(
-            imageUri: library.backgroundUri,
-            httpHeaders: {
-              for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                headerModel.key: headerModel.value,
-            },
-          );
-        },
+      background: ImageGradientBackground(
+        imageUri: library.backgroundUri,
       ),
       icon: MaterialStyleLibraryIcon(library: library),
       details: details,

@@ -7,7 +7,6 @@ import '../../../../../core/types/media_type.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_card.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/activity_model.dart';
 import '../../bloc/activity_bloc.dart';
@@ -56,8 +55,7 @@ class _MaterialStyleActivityCardState extends State<MaterialStyleActivityCard> {
         child: BlocBuilder<SettingsBloc, SettingsState>(
           buildWhen: (previous, current) {
             if (previous is SettingsSuccess && current is SettingsSuccess) {
-              return previous.appSettings.disableImageBackgrounds != current.appSettings.disableImageBackgrounds ||
-                  previous.appSettings.activeServer.customHeaders != current.appSettings.activeServer.customHeaders;
+              return previous.appSettings.disableImageBackgrounds != current.appSettings.disableImageBackgrounds;
             }
             return true;
           },
@@ -70,10 +68,6 @@ class _MaterialStyleActivityCardState extends State<MaterialStyleActivityCard> {
                   Positioned.fill(
                     child: ImageGradientBackground(
                       imageUri: posterUri,
-                      httpHeaders: {
-                        for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                          headerModel.key: headerModel.value,
-                      },
                     ),
                   ),
                 Positioned.fill(

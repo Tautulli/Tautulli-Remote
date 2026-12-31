@@ -1,13 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/database/data/models/server_model.dart';
 import '../../../../../core/widgets/base/image_gradient_background.dart';
 import '../../../../../core/widgets/material/material_style_poster.dart';
 import '../../../../../translations/locale_keys.g.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/media_model.dart';
 import '../../widgets/material/material_style_media_children_tab.dart';
 import '../../widgets/material/material_style_media_details_tab.dart';
@@ -48,19 +45,9 @@ class MaterialStyleArtistMediaView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: MaterialStyleTabbedPosterDetailsPage(
-        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            state as SettingsSuccess;
-
-            return ImageGradientBackground(
-              imageUri: media.imageUri,
-              httpHeaders: {
-                for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                  headerModel.key: headerModel.value,
-              },
-              meshHeight: meshHeight,
-            );
-          },
+        backgroundBuilder: (meshHeight) => ImageGradientBackground(
+          imageUri: media.imageUri,
+          meshHeight: meshHeight,
         ),
         appBarActions: [
           MaterialStyleViewOnPlexButton(

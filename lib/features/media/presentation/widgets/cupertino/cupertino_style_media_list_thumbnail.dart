@@ -1,12 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../../translations/locale_keys.g.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 
 class CupertinoStyleMediaListThumbnail extends StatelessWidget {
   final String? title;
@@ -31,21 +28,11 @@ class CupertinoStyleMediaListThumbnail extends StatelessWidget {
             onTap: onTap,
             child: ClipRSuperellipse(
               borderRadius: BorderRadius.circular(12),
-              child: BlocBuilder<SettingsBloc, SettingsState>(
-                builder: (context, state) {
-                  state as SettingsSuccess;
-
-                  return CachedNetworkImage(
-                    imageUrl: thumbUri.toString(),
-                    httpHeaders: {
-                      for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                        headerModel.key: headerModel.value,
-                    },
-                    placeholder: (context, url) => Image.asset('assets/images/art_fallback.png', fit: BoxFit.cover),
-                    errorWidget: (context, url, error) => Image.asset('assets/images/art_error.png', fit: BoxFit.cover),
-                    fit: BoxFit.cover,
-                  );
-                },
+              child: CachedNetworkImage(
+                imageUrl: thumbUri.toString(),
+                placeholder: (context, url) => Image.asset('assets/images/art_fallback.png', fit: BoxFit.cover),
+                errorWidget: (context, url, error) => Image.asset('assets/images/art_error.png', fit: BoxFit.cover),
+                fit: BoxFit.cover,
               ),
             ),
           ),

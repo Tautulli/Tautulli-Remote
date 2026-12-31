@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/helpers/palette_helper.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 
 class LibraryDetailsIcon extends StatefulWidget {
@@ -27,10 +25,8 @@ class _LibraryDetailsIconState extends State<LibraryDetailsIcon> {
   @override
   void initState() {
     super.initState();
-    final settings = context.read<SettingsBloc>().state as SettingsSuccess;
     getColorFuture = getDominantColor(
       widget.libraryTableModel.backgroundUri.toString(),
-      headers: {for (final header in settings.appSettings.activeServer.customHeaders) header.key: header.value},
     );
   }
 

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../types/media_type.dart';
 import '../../types/playback_state.dart';
 import '../base/image_gradient_background.dart';
-import '../../../features/settings/data/models/custom_header_model.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import 'material_style_poster.dart';
 import '../../helpers/theme_helper.dart';
@@ -78,11 +77,6 @@ class MaterialStylePosterDetailsPage extends StatelessWidget {
                       child: !settingsState.appSettings.disableImageBackgrounds
                           ? ImageGradientBackground(
                               imageUri: posterUri,
-                              httpHeaders: {
-                                for (CustomHeaderModel headerModel
-                                    in settingsState.appSettings.activeServer.customHeaders)
-                                  headerModel.key: headerModel.value,
-                              },
                               meshHeight: backgroundHeight,
                             )
                           : null,

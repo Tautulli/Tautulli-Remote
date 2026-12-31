@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-import '../../../features/settings/data/models/custom_header_model.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../types/media_type.dart';
 import '../base/image_gradient_background.dart';
@@ -40,10 +39,6 @@ class CupertinoStylePosterCard extends StatelessWidget {
                     Positioned.fill(
                       child: ImageGradientBackground(
                         imageUri: uri,
-                        httpHeaders: {
-                          for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                            headerModel.key: headerModel.value,
-                        },
                       ),
                     ),
                   Positioned.fill(

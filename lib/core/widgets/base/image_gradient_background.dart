@@ -144,7 +144,6 @@ final Future<FragmentProgram?> _programFuture = FragmentProgram.fromAsset(
 /// drawn by a fragment shader.
 class ImageGradientBackground extends StatefulWidget {
   final Uri? imageUri;
-  final Map<String, String> httpHeaders;
 
   /// Height the top and middle anchor rows are placed against; the bottom row stays at the bottom. Defaults to the full
   /// height.
@@ -153,7 +152,6 @@ class ImageGradientBackground extends StatefulWidget {
   const ImageGradientBackground({
     super.key,
     required this.imageUri,
-    this.httpHeaders = const {},
     this.meshHeight,
   });
 
@@ -167,14 +165,14 @@ class _ImageGradientBackgroundState extends State<ImageGradientBackground> {
   @override
   void initState() {
     super.initState();
-    _colorsFuture = _load(widget.imageUri, widget.httpHeaders);
+    _colorsFuture = _load(widget.imageUri);
   }
 
   @override
   void didUpdateWidget(ImageGradientBackground oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.imageUri != widget.imageUri) {
-      _colorsFuture = _load(widget.imageUri, widget.httpHeaders);
+      _colorsFuture = _load(widget.imageUri);
     }
   }
 
@@ -209,25 +207,25 @@ class _ImageGradientBackgroundState extends State<ImageGradientBackground> {
 }
 
 // Extracts the colors while the shader loads, so the gradient appears once both are ready.
-Future<List<Color>?> _load(Uri? uri, Map<String, String> headers) async {
-  final colors = _extractColors(uri, headers);
+Future<List<Color>?> _load(Uri? uri) async {
+  final colors = _extractColors(uri);
   await _programFuture;
   return colors;
 }
 
 // ─── Color extraction ─────────────────────────────────────────────────────────
 
-Future<List<Color>?> _extractColors(Uri? uri, Map<String, String> headers) {
+Future<List<Color>?> _extractColors(Uri? uri) {
   if (uri == null) return Future.value(null);
   final cacheKey = uri.toString();
   final cached = _colorCache[cacheKey];
   if (cached != null) return Future.value(cached);
-  return _pendingRequests[cacheKey] ??= _fetch(cacheKey, headers);
+  return _pendingRequests[cacheKey] ??= _fetch(cacheKey);
 }
 
-Future<List<Color>?> _fetch(String cacheKey, Map<String, String> headers) async {
+Future<List<Color>?> _fetch(String cacheKey) async {
   try {
-    final provider = CachedNetworkImageProvider(cacheKey, headers: headers);
+    final provider = CachedNetworkImageProvider(cacheKey);
 
     // Region rects need absolute pixel dimensions before palette calls can be made.
     final imageSize = await _resolveImageSize(provider);

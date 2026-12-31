@@ -1,9 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../features/settings/data/models/custom_header_model.dart';
-import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../helpers/theme_helper.dart';
 import '../../types/media_type.dart';
 import '../../types/playback_state.dart';
@@ -62,32 +59,22 @@ class _PosterRegular extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: AspectRatio(
         aspectRatio: 2 / 3,
-        child: BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            state as SettingsSuccess;
-
-            return Stack(
-              children: [
-                Positioned.fill(
-                  child: CachedNetworkImage(
-                    imageUrl: uri.toString(),
-                    httpHeaders: {
-                      for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                        headerModel.key: headerModel.value,
-                    },
-                    placeholder: (context, url) => Image.asset('assets/images/poster_fallback.png', fit: BoxFit.cover),
-                    errorWidget: (context, url, error) => Image.asset(
-                      'assets/images/poster_error.png',
-                      fit: BoxFit.cover,
-                    ),
-                    fit: BoxFit.cover,
-                  ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: CachedNetworkImage(
+                imageUrl: uri.toString(),
+                placeholder: (context, url) => Image.asset('assets/images/poster_fallback.png', fit: BoxFit.cover),
+                errorWidget: (context, url, error) => Image.asset(
+                  'assets/images/poster_error.png',
+                  fit: BoxFit.cover,
                 ),
-                if (activityState != null && activityState != PlaybackState.playing)
-                  _PosterState(activityState: activityState!),
-              ],
-            );
-          },
+                fit: BoxFit.cover,
+              ),
+            ),
+            if (activityState != null && activityState != PlaybackState.playing)
+              _PosterState(activityState: activityState!),
+          ],
         ),
       ),
     );
@@ -111,52 +98,32 @@ class _PosterSquare extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: AspectRatio(
         aspectRatio: 2 / 3,
-        child: BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            state as SettingsSuccess;
-
-            return Stack(
-              children: [
-                if (opaqueBackground == true)
-                  Positioned.fill(child: Container(color: CupertinoColors.systemBackground.darkElevatedColor)),
-                Positioned.fill(
-                  child: BlocBuilder<SettingsBloc, SettingsState>(
-                    builder: (context, state) {
-                      state as SettingsSuccess;
-
-                      return ImageGradientBackground(
-                        imageUri: uri,
-                        httpHeaders: {
-                          for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                            headerModel.key: headerModel.value,
-                        },
-                      );
-                    },
+        child: Stack(
+          children: [
+            if (opaqueBackground == true)
+              Positioned.fill(child: Container(color: CupertinoColors.systemBackground.darkElevatedColor)),
+            Positioned.fill(
+              child: ImageGradientBackground(
+                imageUri: uri,
+              ),
+            ),
+            Center(
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: ClipRSuperellipse(
+                  borderRadius: BorderRadius.circular(12),
+                  child: CachedNetworkImage(
+                    imageUrl: uri.toString(),
+                    placeholder: (context, url) => Image.asset('assets/images/cover_fallback.png'),
+                    errorWidget: (context, url, error) => Image.asset('assets/images/cover_error.png'),
+                    fit: BoxFit.cover,
                   ),
                 ),
-                Center(
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: ClipRSuperellipse(
-                      borderRadius: BorderRadius.circular(12),
-                      child: CachedNetworkImage(
-                        imageUrl: uri.toString(),
-                        httpHeaders: {
-                          for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                            headerModel.key: headerModel.value,
-                        },
-                        placeholder: (context, url) => Image.asset('assets/images/cover_fallback.png'),
-                        errorWidget: (context, url, error) => Image.asset('assets/images/cover_error.png'),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                ),
-                if (activityState != null && activityState != PlaybackState.playing)
-                  _PosterState(activityState: activityState!),
-              ],
-            );
-          },
+              ),
+            ),
+            if (activityState != null && activityState != PlaybackState.playing)
+              _PosterState(activityState: activityState!),
+          ],
         ),
       ),
     );

@@ -11,7 +11,6 @@ import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../history/presentation/bloc/library_history_bloc.dart';
 import '../../../../recently_added/presentation/bloc/library_recently_added_bloc.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 import '../../bloc/library_media_bloc.dart';
@@ -110,78 +109,68 @@ class _CupertinoStyleLibraryDetailsViewState extends State<CupertinoStyleLibrary
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SettingsBloc, SettingsState>(
-      builder: (context, settingsState) {
-        settingsState as SettingsSuccess;
-
-        return CupertinoStyleTabbedIconDetailsPage(
-          previousPageTitle: LocaleKeys.libraries_title.tr(),
-          backgroundBuilder: (meshHeight) => ImageGradientBackground(
-            imageUri: widget.libraryTableModel.backgroundUri,
-            httpHeaders: {
-              for (CustomHeaderModel headerModel in settingsState.appSettings.activeServer.customHeaders)
-                headerModel.key: headerModel.value,
-            },
-            meshHeight: meshHeight,
-          ),
-          icon: LibraryDetailsIcon(
-            libraryTableModel: widget.libraryTableModel,
-            libraryIcon: CupertinoStyleLibraryIcon(library: widget.libraryTableModel),
-            cardColor: CupertinoColors.systemBackground.darkElevatedColor,
-          ),
-          title: widget.libraryTableModel.sectionName ?? '',
-          subtitle: widget.libraryTableModel.sectionType == SectionType.photo
-              ? const Text('')
-              : Text.rich(
+    return CupertinoStyleTabbedIconDetailsPage(
+      previousPageTitle: LocaleKeys.libraries_title.tr(),
+      backgroundBuilder: (meshHeight) => ImageGradientBackground(
+        imageUri: widget.libraryTableModel.backgroundUri,
+        meshHeight: meshHeight,
+      ),
+      icon: LibraryDetailsIcon(
+        libraryTableModel: widget.libraryTableModel,
+        libraryIcon: CupertinoStyleLibraryIcon(library: widget.libraryTableModel),
+        cardColor: CupertinoColors.systemBackground.darkElevatedColor,
+      ),
+      title: widget.libraryTableModel.sectionName ?? '',
+      subtitle: widget.libraryTableModel.sectionType == SectionType.photo
+          ? const Text('')
+          : Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: LocaleKeys.last_streamed_title.tr()),
+                  const TextSpan(text: ' '),
                   TextSpan(
-                    children: [
-                      TextSpan(text: LocaleKeys.last_streamed_title.tr()),
-                      const TextSpan(text: ' '),
-                      TextSpan(
-                        text: widget.libraryTableModel.lastAccessed != null
-                            ? TimeHelper.relativeTime(widget.libraryTableModel.lastAccessed, context.locale)
-                            : LocaleKeys.never.tr(),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w300,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
+                    text: widget.libraryTableModel.lastAccessed != null
+                        ? TimeHelper.relativeTime(widget.libraryTableModel.lastAccessed, context.locale)
+                        : LocaleKeys.never.tr(),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w300,
+                      fontSize: 13,
+                    ),
                   ),
-                  style: const TextStyle(fontSize: 14),
-                ),
-          segments: {
-            if (widget.libraryTableModel.sectionType != SectionType.photo) 0: const Text(LocaleKeys.stats_title).tr(),
-            if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
-              1: const Text(LocaleKeys.new_title).tr(),
-            if (widget.libraryTableModel.sectionType != SectionType.photo) 2: const Text(LocaleKeys.history_title).tr(),
-            if (widget.libraryTableModel.sectionType != SectionType.live) 3: const Text(LocaleKeys.media_title).tr(),
-          },
-          segmentChildren: [
-            if (widget.libraryTableModel.sectionType != SectionType.photo)
-              CupertinoStyleLibraryDetailsStatsTab(
-                server: server,
-                libraryTableModel: widget.libraryTableModel,
+                ],
               ),
-            if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
-              CupertinoStyleLibraryDetailsNewTab(
-                server: server,
-                libraryTableModel: widget.libraryTableModel,
-              ),
-            if (widget.libraryTableModel.sectionType != SectionType.photo)
-              CupertinoStyleLibraryDetailsHistoryTab(
-                server: server,
-                libraryTableModel: widget.libraryTableModel,
-              ),
-            if (widget.libraryTableModel.sectionType != SectionType.live)
-              CupertinoStyleLibraryDetailsMediaTab(
-                server: server,
-                libraryTableModel: widget.libraryTableModel,
-                currentPageTitle: widget.libraryTableModel.sectionName,
-              ),
-          ],
-        );
+              style: const TextStyle(fontSize: 14),
+            ),
+      segments: {
+        if (widget.libraryTableModel.sectionType != SectionType.photo) 0: const Text(LocaleKeys.stats_title).tr(),
+        if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
+          1: const Text(LocaleKeys.new_title).tr(),
+        if (widget.libraryTableModel.sectionType != SectionType.photo) 2: const Text(LocaleKeys.history_title).tr(),
+        if (widget.libraryTableModel.sectionType != SectionType.live) 3: const Text(LocaleKeys.media_title).tr(),
       },
+      segmentChildren: [
+        if (widget.libraryTableModel.sectionType != SectionType.photo)
+          CupertinoStyleLibraryDetailsStatsTab(
+            server: server,
+            libraryTableModel: widget.libraryTableModel,
+          ),
+        if (![SectionType.live, SectionType.photo].contains(widget.libraryTableModel.sectionType))
+          CupertinoStyleLibraryDetailsNewTab(
+            server: server,
+            libraryTableModel: widget.libraryTableModel,
+          ),
+        if (widget.libraryTableModel.sectionType != SectionType.photo)
+          CupertinoStyleLibraryDetailsHistoryTab(
+            server: server,
+            libraryTableModel: widget.libraryTableModel,
+          ),
+        if (widget.libraryTableModel.sectionType != SectionType.live)
+          CupertinoStyleLibraryDetailsMediaTab(
+            server: server,
+            libraryTableModel: widget.libraryTableModel,
+            currentPageTitle: widget.libraryTableModel.sectionName,
+          ),
+      ],
     );
   }
 }

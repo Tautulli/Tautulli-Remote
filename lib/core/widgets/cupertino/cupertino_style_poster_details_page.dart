@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 
-import '../../../features/settings/data/models/custom_header_model.dart';
 import '../../../features/settings/presentation/bloc/settings_bloc.dart';
 import '../../helpers/theme_helper.dart';
 import '../../overrides/cupertino/nav_bar_override.dart' as nav;
@@ -107,11 +106,6 @@ class _CupertinoStylePosterDetailsPageState extends State<CupertinoStylePosterDe
                     child: !settingsState.appSettings.disableImageBackgrounds
                         ? ImageGradientBackground(
                             imageUri: widget.posterUri,
-                            httpHeaders: {
-                              for (CustomHeaderModel headerModel
-                                  in settingsState.appSettings.activeServer.customHeaders)
-                                headerModel.key: headerModel.value,
-                            },
                             meshHeight: backgroundHeight,
                           )
                         : null,

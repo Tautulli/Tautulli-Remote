@@ -23,7 +23,7 @@ class ImageFileService extends HttpFileService {
     return super.get(
       url,
       headers: {
-        // The only one of [headers] to keep: the cache adds it, while the rest are the selected server's.
+        // The only one of [headers] to keep: the cache adds it, while any others could be another server's.
         HttpHeaders.ifNoneMatchHeader: ?headers?[HttpHeaders.ifNoneMatchHeader],
         if (server != null)
           for (final header in server.customHeaders) header.key: header.value,

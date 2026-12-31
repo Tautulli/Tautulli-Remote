@@ -11,7 +11,6 @@ import '../../../../../dependency_injection.dart' as di;
 import '../../../../../translations/locale_keys.g.dart';
 import '../../../../history/presentation/bloc/library_history_bloc.dart';
 import '../../../../recently_added/presentation/bloc/library_recently_added_bloc.dart';
-import '../../../../settings/data/models/custom_header_model.dart';
 import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 import '../../bloc/library_media_bloc.dart';
@@ -111,19 +110,9 @@ class _MaterialStyleLibraryDetailsViewState extends State<MaterialStyleLibraryDe
   Widget build(BuildContext context) {
     return Scaffold(
       body: MaterialStyleTabbedIconDetailsPage(
-        backgroundBuilder: (meshHeight) => BlocBuilder<SettingsBloc, SettingsState>(
-          builder: (context, state) {
-            state as SettingsSuccess;
-
-            return ImageGradientBackground(
-              imageUri: widget.libraryTableModel.backgroundUri,
-              httpHeaders: {
-                for (CustomHeaderModel headerModel in state.appSettings.activeServer.customHeaders)
-                  headerModel.key: headerModel.value,
-              },
-              meshHeight: meshHeight,
-            );
-          },
+        backgroundBuilder: (meshHeight) => ImageGradientBackground(
+          imageUri: widget.libraryTableModel.backgroundUri,
+          meshHeight: meshHeight,
         ),
         icon: LibraryDetailsIcon(
           libraryTableModel: widget.libraryTableModel,

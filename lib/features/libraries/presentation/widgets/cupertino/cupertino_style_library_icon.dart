@@ -1,12 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../../core/helpers/asset_helper.dart';
 import '../../../../../core/helpers/theme_helper.dart';
 import '../../../../../core/widgets/cupertino/cupertino_style_archived_icon.dart';
-import '../../../../settings/presentation/bloc/settings_bloc.dart';
 import '../../../data/models/library_table_model.dart';
 
 class CupertinoStyleLibraryIcon extends StatelessWidget {
@@ -27,23 +25,13 @@ class CupertinoStyleLibraryIcon extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Builder(
-          builder: (context) {
-            if (library.iconUri != null) {
-              final settings = context.watch<SettingsBloc>().state as SettingsSuccess;
-
-              return CachedNetworkImage(
-                imageUrl: library.iconUri.toString(),
-                httpHeaders: {
-                  for (final header in settings.appSettings.activeServer.customHeaders) header.key: header.value,
-                },
-                errorWidget: (context, url, error) => sectionIcon,
-              );
-            } else {
-              return sectionIcon;
-            }
-          },
-        ),
+        if (library.iconUri != null)
+          CachedNetworkImage(
+            imageUrl: library.iconUri.toString(),
+            errorWidget: (context, url, error) => sectionIcon,
+          )
+        else
+          sectionIcon,
         if (library.isArchived == true)
           const Positioned(
             bottom: -4,
